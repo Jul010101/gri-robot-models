@@ -1,0 +1,160 @@
+{
+ "role": "config_truth",
+ "protocol": 3,
+ "version": "41988d30b6eb",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd73f31c3ffe5B8nFYSYmyb7vL",
+ "started": "2026-11-29T19:20:53Z",
+ "seconds": 30,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/xarm-6",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/xarm-6)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/xarm-control-boxes",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/xarm-control-boxes)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/6-axis-ft-sensor",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/6-axis-ft-sensor)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/vacuum-gripper",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/vacuum-gripper)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/camera-stand",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/camera-stand)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/direct-drive-linear-motor",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/direct-drive-linear-motor)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/bio-gripper-g2",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/bio-gripper-g2)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/gripper-g2",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/gripper-g2)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "UFACTORY identifies xArm 6 as a six-axis model in the xArm series; no separate generation is claimed in config.json."
+   },
+   "editions_supported": {
+    "result": "uncertain",
+    "note": "The manufacturer confirms the xArm 6 name and the stated axes, payload, reach and weight. Its series page gives a starting price for the series, not an xArm 6-specific price; the linked official store returned HTTP 429, so the null price could not be verified."
+   },
+   "options_supported": {
+    "result": "pass",
+    "note": "The cited xArm series page lists all eight options with the quoted descriptions, including both control-box types."
+   },
+   "availability_by_edition": {
+    "result": "uncertain",
+    "note": "The manufacturer describes the accessories as fully compatible with xArm and the DC controller as an option. Its reference to AC boxes in 'standard installations' does not unambiguously establish that an AC box is included as standard with every xArm 6."
+   },
+   "rules_supported": {
+    "result": "pass",
+    "note": "config.json contains no explicit requires or excludes rules to verify."
+   },
+   "prices_supported": {
+    "result": "uncertain",
+    "note": "All configured prices are null. The manufacturer links to its own store and publishes a series starting price, but the relevant official store product pages returned HTTP 429; model-specific and accessory prices could not be checked."
+   },
+   "nothing_invented": {
+    "result": "uncertain",
+    "note": "The manufacturer lists the individual accessories as xArm-compatible, and no manufacturer contradiction of the reachable combinations was established. However, the claimed standard inclusion of ac-control-box is not unambiguously established by the cited wording."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "https://www.ufactory.cc",
+   "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "https://www.shop.ufactory.cc/products/xarm-6",
+   "https://www.shop.ufactory.cc/products/gripper-g2",
+   "https://www.shop.ufactory.cc/products/bio-gripper-g2",
+   "https://www.shop.ufactory.cc/products/vacuum-gripper",
+   "https://www.shop.ufactory.cc/products/6-axis-ft-sensor",
+   "https://www.shop.ufactory.cc/products/camera-stand",
+   "https://www.shop.ufactory.cc/products/direct-drive-linear-motor",
+   "https://www.shop.ufactory.cc/products/xarm-control-boxes"
+  ],
+  "summary": "The cited manufacturer page supports the model specifications and individual options, but standard AC-box inclusion and prices remain unverified, with the official store returning HTTP 429."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"UFACTORY identifies xArm 6 as a six-axis model in the xArm series; no separate generation is claimed in config.json.\"},\"editions_supported\":{\"result\":\"uncertain\",\"note\":\"The manufacturer confirms the xArm 6 name and the stated axes, payload, reach and weight. Its series page gives a starting price for the series, not an xArm 6-specific price; the linked official store returned HTTP 429, so the null price could not be verified.\"},\"options_supported\":{\"result\":\"pass\",\"note\":\"The cited xArm series page lists all eight options with the quoted descriptions, including both control-box types.\"},\"availability_by_edition\":{\"result\":\"uncertain\",\"note\":\"The manufacturer describes the accessories as fully compatible with xArm and the DC controller as an option. Its reference to AC boxes in 'standard installations' does not unambiguously establish that an AC box is included as standard with every xArm 6.\"},\"rules_supported\":{\"result\":\"pass\",\"note\":\"config.json contains no explicit requires or excludes rules to verify.\"},\"prices_supported\":{\"result\":\"uncertain\",\"note\":\"All configured prices are null. The manufacturer links to its own store and publishes a series starting price, but the relevant official store product pages returned HTTP 429; model-specific and accessory prices could not be checked.\"},\"nothing_invented\":{\"result\":\"uncertain\",\"note\":\"The manufacturer lists the individual accessories as xArm-compatible, and no manufacturer contradiction of the reachable combinations was established. However, the claimed standard inclusion of ac-control-box is not unambiguously established by the cited wording.\"}},\"defects\":[],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"https://www.ufactory.cc\",\"https://www.ufactory.cc/products/ufactory-xarm-series\",\"https://www.shop.ufactory.cc/products/xarm-6\",\"https://www.shop.ufactory.cc/products/gripper-g2\",\"https://www.shop.ufactory.cc/products/bio-gripper-g2\",\"https://www.shop.ufactory.cc/products/vacuum-gripper\",\"https://www.shop.ufactory.cc/products/6-axis-ft-sensor\",\"https://www.shop.ufactory.cc/products/camera-stand\",\"https://www.shop.ufactory.cc/products/direct-drive-linear-motor\",\"https://www.shop.ufactory.cc/products/xarm-control-boxes\"],\"summary\":\"The cited manufacturer page supports the model specifications and individual options, but standard AC-box inclusion and prices remain unverified, with the official store returning HTTP 429.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "4e8446db3c39"
+}

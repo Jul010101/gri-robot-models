@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -60,6 +61,21 @@ def catalog_assets(slug: str) -> list[str]:
     return [e['asset'] for e in CATALOG if e.get('asset') and e['gri'] == slug and (ROOT / 'robots' / e['asset'] / 'manifest.json').exists()]
 
 
+def pinned(m: dict, facts: dict) -> dict:
+    """Where the reviewer can read the exact source revision. A repository's default branch may be older or newer
+    than the commit the model was built from (xarm_ros2 master lacks the BIO gripper argument the pinned commit has)."""
+    p = m.get('provenance') or {}
+    repo, commit, file = p.get('repository') or '', p.get('commit'), p.get('file')
+    out = {'source_repository': repo or None, 'source_commit': commit}
+    gh = re.match(r'https://github\.com/([^/]+/[^/]+?)(?:\.git)?/?$', repo)
+    if gh and commit and file:
+        out['source_file_at_commit'] = f'https://raw.githubusercontent.com/{gh.group(1)}/{commit}/{file}'
+    names = ((facts.get('asset') or {}).get('names_inside_file') or {})
+    if names.get('xacro_arguments_used'):
+        out['xacro_arguments_used'] = names['xacro_arguments_used']
+    return out
+
+
 def assemblies(slug: str, assets: list[dict]) -> list[dict]:
     out = []
     keys = {a['key'] for a in assets} | set(catalog_assets(slug))
@@ -69,9 +85,11 @@ def assemblies(slug: str, assets: list[dict]) -> list[dict]:
         st = state.get(key) or {}
         out.append({'key': 'base' if key == slug else key, 'model_key': key, 'options': sorted(m.get('options') or []),
                     'variant': m.get('variant'), 'source_file': m['provenance'].get('file'), 'source': m.get('source'),
+                    **pinned(m, facts),
                     'joints': [j['name'] for j in m.get('joints') or []], 'model_stage': st.get('stage'),
                     'model_version': state.version(key), 'components': (facts.get('measured') or {}).get('components'),
-                    **({'not_shown': sorted(m['not_shown'])} if m.get('not_shown') else {})})
+                    **({'not_shown': sorted(m['not_shown'])} if m.get('not_shown') else {}),
+                    **({'limitations': [x['en'] for x in m['limitations']]} if m.get('limitations') else {})})
     return out
 
 
@@ -141,7 +159,8 @@ def packet(slug: str) -> dict:
                         'label': o['label_en']} for o in data['options']],
            'rules': [{'option': r['option_key'], 'rule': r['rule'], 'target': r['target_key']} for r in data['rules']],
            'assemblies': [{'key': a['key'], 'options': a['options'], 'variant': a['variant'],
-                           **({'notShown': a['not_shown']} if a.get('not_shown') else {})} for a in asm]}
+                           **({'notShown': a['not_shown']} if a.get('not_shown') else {}),
+                           **({'limitations': a['limitations']} if a.get('limitations') else {})} for a in asm]}
     (out / 'logic-input.json').write_text(json.dumps(cfg, indent=1))
     p = subprocess.run(['node', '--no-warnings', '--experimental-strip-types', 'scripts/config-check.ts', str(out / 'logic-input.json')],
                        cwd=SITE, capture_output=True, text=True, timeout=120)
@@ -192,7 +211,9 @@ def _prompt(role: str, facts: dict) -> str:
             "config.json (the rows the page shows, each with its source URL and verbatim quote), selections.json (every selection a "
             "visitor can reach and the 3D assembly the page then shows), facts.json (assemblies with their option sets and joint names, "
             "deterministic checks, and combination_basis: the maker evidence for combining options). Read them fully. They contain no "
-            "verdicts.\n")
+            "verdicts.\nEach assembly names its source_commit and source_file_at_commit: the exact revision of the maker's model file it "
+            "was built from (with xacro_arguments_used when the file is a xacro). Check model files at that commit; a repository's "
+            "default branch may be older or newer.\n")
     if role == 'config_truth':
         task = ("Verify every edition, option, rule and price against the cited manufacturer page(s) yourself with webfetch "
                 f"(start with the source URLs in config.json and {r['maker_website']}). Report each unsupported row as a defect "

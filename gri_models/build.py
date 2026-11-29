@@ -107,6 +107,15 @@ def load_ir(res, opts):
     return mesh_imp.load(res.path, up=opts.get('up', 'y'), unit_scale=opts.get('unit_scale', 1.0))
 
 
+def explode_note(splits=None):
+    """What the exploded view separates; names pieces GRI split out of a source link."""
+    if not splits:
+        return 'Visual separation of the documented links; not a disassembly procedure.'
+    names = sorted({f"{r['name']} (from {r['body']})" for r in splits})
+    return ('Visual separation of the documented links, plus pieces GRI split out of a link for display: '
+            + ', '.join(names) + '; not a disassembly procedure.')
+
+
 def linear_to_display(rgba):
     """Linear RGB(A) colour -> display (sRGB) values; alpha unchanged."""
     c = np.clip(np.asarray(rgba, dtype=float), 0, 1)
@@ -247,7 +256,7 @@ def build(entry: dict, render: bool = True) -> dict:
                        'ai': {'used': False}, 'import_notes': ir.notes[:20]},
         'license_info': {'spdx': spdx, 'status': lic_status, 'file': 'LICENSE' if res.license_file else None,
                          'attribution': attribution},
-        'explode_note': 'Visual separation of the documented links; not a disassembly procedure.',
+        'explode_note': explode_note(opts.get('split')),
         # known differences from the real product, shown to visitors next to the viewer
         'limitations': list(entry.get('limits', [])),
     }

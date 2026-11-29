@@ -1,0 +1,123 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "a7d637cb3a2a",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd730e097ffeoynzTTs90LcCcD",
+ "started": "2026-11-29T19:36:32Z",
+ "seconds": 17,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The folded links, cylindrical base and curved wrist match the xArm family shown in refs/01-photo.jpg and refs/02-maker.jpg; the pose differs from the listing photo."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The relative link, base and wrist proportions are plausible compared with refs/02-maker.jpg in a similar pose."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One serial arm is shown, with no duplicated limb."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The visible arm, base, covers and tool flange are present. The separate control box is not shown; that limitation is disclosed."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The links and flange appear connected at their joints in front.png and perspective.png."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "The assembled views show faceted but coherent shells, without a severe artifact confirmed across views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "Flat light grey is appropriate for this engineering model and does not misrepresent the light-coloured reference."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "parts.png sensibly identifies the base, arm, wrist and terminal flange."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "exploded-perspective.png separates recognisable links along the assembly without sending pieces to unrelated locations."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The exploded view shows link shells and simple joint faces, not apparent added internal hardware."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The separate control box is not represented; the visitor-facing limitation discloses this.",
+    "where": "renders/perspective.png; model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "Retain the disclosure or add the control box if an appropriate source model becomes available."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/01-photo.jpg",
+   "refs/02-maker.jpg"
+  ],
+  "summary": "The model visually matches the xArm family, with the omitted control box disclosed as a limitation."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The folded links, cylindrical base and curved wrist match the xArm family shown in refs/01-photo.jpg and refs/02-maker.jpg; the pose differs from the listing photo.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The relative link, base and wrist proportions are plausible compared with refs/02-maker.jpg in a similar pose.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One serial arm is shown, with no duplicated limb.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The visible arm, base, covers and tool flange are present. The separate control box is not shown; that limitation is disclosed.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The links and flange appear connected at their joints in front.png and perspective.png.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"The assembled views show faceted but coherent shells, without a severe artifact confirmed across views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"Flat light grey is appropriate for this engineering model and does not misrepresent the light-coloured reference.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"parts.png sensibly identifies the base, arm, wrist and terminal flange.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"exploded-perspective.png separates recognisable links along the assembly without sending pieces to unrelated locations.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The exploded view shows link shells and simple joint faces, not apparent added internal hardware.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The separate control box is not represented; the visitor-facing limitation discloses this.\",\"where\":\"renders/perspective.png; model_on_gri.limitations_shown_to_visitors\",\"fix_hint\":\"Retain the disclosure or add the control box if an appropriate source model becomes available.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/01-photo.jpg\",\"refs/02-maker.jpg\"],\"summary\":\"The model visually matches the xArm family, with the omitted control box disclosed as a limitation.\"}",
+ "sandbox": true,
+ "listing_sha": "42cdcb3474b8",
+ "evidence_basis": "0454c9367119"
+}

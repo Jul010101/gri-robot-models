@@ -1,0 +1,135 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "2e936640c364",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd72c2436ffe2kb4rEhbIer5Zc",
+ "started": "2026-11-29T19:41:42Z",
+ "seconds": 38,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/R1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b26/robots/r1_air_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/R1_AIR.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned URDF names the robot R1_AIR, and Unitree lists R1 AIR as an edition of the R1 humanoid family. The configurator restricts this model to that edition."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The pinned robots README identifies R1 Air as a 20-DoF URDF with no waist or head joints. The URDF has four revolute joints per arm, consistent with the label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository-level BSD licence covers the repository; the inspected R1 Air description and meshes directories show no separate licence or mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The BSD 3-Clause licence permits redistribution and use with or without modification, including commercial use, subject to notice preservation and its non-endorsement condition. The licence excerpt is included in the GRI package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.23 m, matching Unitree's 1230 mm R1 AIR standing height. Measured width is 365 mm versus 357 mm specified; the 362 mm model depth includes the posed limbs and is not directly comparable to the 190 mm standing thickness."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The measured 20 moving joints match Unitree's R1 AIR specification and the pinned README; the listing's 26 DoF describes its default R1 edition."
+   },
+   "no_fabrication": {
+    "result": "fail",
+    "note": "The explode note calls the pieces documented links, but facts.json records that the importer split part of pelvis_link into a separate head component. The URDF does not document that head as a separate link or joint. The variant label correctly says there are no head joints."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The explode note implies every separated piece is a documented link, although the head component was derived by splitting pelvis_link.",
+    "where": "model_on_gri.explode_note and component_groups.head",
+    "fix_hint": "Describe the head as a visual subdivision of the source pelvis mesh, not a separate documented link or disassembly part."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b26/robots/r1_air_description",
+   "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/meshes",
+   "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/R1_AIR.urdf",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/README.md",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/README.md",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE",
+   "https://www.unitree.com/R1"
+  ],
+  "summary": "The asset matches the R1 AIR configurator edition and has a permissible repository licence, but the explode note should disclose the derived head subdivision."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned URDF names the robot R1_AIR, and Unitree lists R1 AIR as an edition of the R1 humanoid family. The configurator restricts this model to that edition.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned robots README identifies R1 Air as a 20-DoF URDF with no waist or head joints. The URDF has four revolute joints per arm, consistent with the label.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository-level BSD licence covers the repository; the inspected R1 Air description and meshes directories show no separate licence or mesh exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The BSD 3-Clause licence permits redistribution and use with or without modification, including commercial use, subject to notice preservation and its non-endorsement condition. The licence excerpt is included in the GRI package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured height is 1.23 m, matching Unitree's 1230 mm R1 AIR standing height. Measured width is 365 mm versus 357 mm specified; the 362 mm model depth includes the posed limbs and is not directly comparable to the 190 mm standing thickness.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 20 moving joints match Unitree's R1 AIR specification and the pinned README; the listing's 26 DoF describes its default R1 edition.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"fail\",\n      \"note\": \"The explode note calls the pieces documented links, but facts.json records that the importer split part of pelvis_link into a separate head component. The URDF does not document that head as a separate link or joint. The variant label correctly says there are no head joints.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The explode note implies every separated piece is a documented link, although the head component was derived by splitting pelvis_link.\",\n      \"where\": \"model_on_gri.explode_note and component_groups.head\",\n      \"fix_hint\": \"Describe the head as a visual subdivision of the source pelvis mesh, not a separate documented link or disassembly part.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b26/robots/r1_air_description\",\n    \"https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/meshes\",\n    \"https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots\",\n    \"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/R1_AIR.urdf\",\n    \"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/README.md\",\n    \"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/README.md\",\n    \"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE\",\n    \"https://www.unitree.com/R1\"\n  ],\n  \"summary\": \"The asset matches the R1 AIR configurator edition and has a permissible repository licence, but the explode note should disclose the derived head subdivision.\"\n}",
+ "sandbox": true,
+ "listing_sha": "ac6001b5f95c",
+ "evidence_basis": "7665f2b2a72b"
+}

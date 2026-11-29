@@ -30,6 +30,11 @@ FT_CLAIM = ('The flange offset link7_to_flange z is 0.081 m in ' + FT_RAW + 'Riz
             'and {rs} for "Rizon {n} + F/T Sensor" (43 mm more).')
 FT_PAGE = ('https://www.flexiv.com/product/rizon compares "RIZON 4", "Rizon 4 + F/T Sensor", "RIZON 10" and '
            '"Rizon 10 + F/T Sensor" (reach, weight, force sensing accuracy).')
+# UFACTORY's files draw the arm (and a gripper when chosen), not the control box that runs it
+# (independent configurator review, 30 Nov 2026: the caption must say so; the wording must
+# also hold for the gripper models, evidence review 30 Nov 2026).
+XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs the arm (AC, or DC as an option).",
+                zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
     # --- MuJoCo Menagerie (the original 20) ---
@@ -73,13 +78,14 @@ CATALOG = [
     # --- Maker-published descriptions (robot_descriptions.py index) ---
     dict(gri='unitree-b2', cat='quadruped', src='rd:b2_description', variant='B2 (standing pose)', author='Unitree Robotics (unitree_ros)', origin='maker',
          opts=dict(cfg={f'{l}_{j}_joint': v for l in ('FL', 'FR', 'RL', 'RR') for j, v in (('thigh', 0.8), ('calf', -1.5))})),
-    dict(gri='ufactory-xarm-6', cat='cobot', src='rd:xarm6_description', variant='xArm 6', author='UFACTORY (xarm_ros2)', origin='maker'),
+    dict(gri='ufactory-xarm-6', cat='cobot', src='rd:xarm6_description', variant='xArm 6', author='UFACTORY (xarm_ros2)', origin='maker',
+         limits=(XARM_BOX,)),
     # Configurator assemblies: UFACTORY's xArm page lists Gripper G2, BIO Gripper G2 and the Vacuum
     # Gripper as official accessories, and xarm_ros2 draws each of them on the arm (xacro arguments
     # add_gripper / add_bio_gripper / add_vacuum_gripper, gripper_version G2).
     *[dict(gri='ufactory-xarm-6', asset=f'ufactory-xarm-6-{k}', cat='cobot', src='rd:xarm6_description',
            variant=f'xArm 6 with the {name} (UFACTORY model files, xacro argument {arg})',
-           author='UFACTORY (xarm_ros2)', origin='maker', options=[k],
+           author='UFACTORY (xarm_ros2)', origin='maker', options=[k], limits=(XARM_BOX,),
            ref_pages=['https://www.ufactory.cc/products/ufactory-xarm-series'],
            opts=dict(xacro_args={arg: 'true', **extra},
                      parts={r'^link[45]$': 'wrist', r'^link6$': 'flange'}))  # same groups as the bare arm
@@ -207,6 +213,18 @@ CATALOG += [
     # construction geometry, not hardware; flagged by the independent visual review)
     dict(gri='unitree-r1', cat='humanoid', src=UROS + 'r1_description/R1.urdf', variant='R1', author='Unitree Robotics (unitree_ros)', origin='maker',
          opts=dict(drop=[dict(body='camera_link', max_faces=8, why='flat CAD construction planes in front of the face, not hardware')])),
+    # R1 AIR body for the R1 configurator: Unitree's R1 page gives the AIR 20 joints (arms 4, legs 6, no waist or
+    # head joints), the joints of R1_AIR.urdf; its torso and head are one fixed pelvis mesh.
+    dict(gri='unitree-r1', asset='unitree-r1-air', cat='humanoid', src=UROS + 'r1_air_description/R1_AIR.urdf',
+         variant='R1 AIR (Unitree model file R1_AIR: 20 joints, 4-DoF arms, no waist or head joints)',
+         author='Unitree Robotics (unitree_ros)', origin='maker', options=['edition:air'],
+         ref_pages=['https://www.unitree.com/R1'],
+         # the fixed head is part of the pelvis mesh (everything 32 cm or more above the pelvis frame)
+         opts=dict(split=[dict(body='pelvis_link', name='head', part='head', above=0.32)]),
+         claims=['The unitree_ros README at the pinned commit lists "R1 Air | r1_air_description | URDF | 20 | No waist or head joints; no catkin package" '
+                 '(https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/README.md).',
+                 'Unitree\'s R1 page table gives "Degree of Freedom(Total Joints)" 20 for R1 AIR, "Single Arm" 4, and "/" for waist and head '
+                 '(https://www.unitree.com/R1).']),
     dict(gri='unitree-dex3-1', cat='dexterous-hand', src=UROS + 'dexterous_hand_description/dex3_1/dex3_1_r.urdf', variant='Dex3-1 (right)',
          author='Unitree Robotics (unitree_ros)', origin='maker', opts=dict(upright=True)),
     dict(gri='unitree-dex5-1', cat='dexterous-hand', src=UROS + 'dexterous_hand_description/dex5_1/Dex5-URDF-R/Dex5-URDF-R.urdf', variant='Dex5-1 (right)',

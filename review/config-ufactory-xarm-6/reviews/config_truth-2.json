@@ -1,0 +1,127 @@
+{
+ "role": "config_truth",
+ "protocol": 3,
+ "version": "0e51eb931d56",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd738b13cffeHK8KbpiUHiwyw2",
+ "started": "2026-11-29T19:28:00Z",
+ "seconds": 31,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/xarm-6",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/xarm-6)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/master/xarm_description/urdf/xarm_device.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shop.ufactory.cc/products/xarm-control-boxes",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/xarm-control-boxes)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "UFACTORY identifies the xArm 6 as its six-axis model; config.json lists only that edition."
+   },
+   "editions_supported": {
+    "result": "pass",
+    "note": "The manufacturer lists xArm 6 with six degrees of freedom, 5 kg payload, 700 mm reach and 12.5 kg weight. Its series-level starting price is not identified as the xArm 6 price."
+   },
+   "options_supported": {
+    "result": "pass",
+    "note": "The cited xArm page lists all eight options with the quoted descriptions, including both control boxes and the compatible accessories."
+   },
+   "availability_by_edition": {
+    "result": "uncertain",
+    "note": "The xArm page describes the accessories as compatible with the series and the DC controller as an option, but does not establish whether the AC control box is standard with xArm 6. The manufacturer's control-box store page returned HTTP 429."
+   },
+   "rules_supported": {
+    "result": "pass",
+    "note": "config.json contains no explicit requires or excludes rules."
+   },
+   "prices_supported": {
+    "result": "pass",
+    "note": "No numerical edition or option prices are shown. The cited page gives a series-level starting price, not an xArm 6-specific price, so the edition's not-listed wording fits the checked page."
+   },
+   "nothing_invented": {
+    "result": "fail",
+    "note": "The BIO gripper selection attributes its 3D assembly to the xacro argument add_bio_gripper, but the opened manufacturer xarm_device.urdf.xacro defines no such argument. The manufacturer does list the BIO Gripper G2 as compatible with xArm."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "bio-gripper-g2: The selection and assembly claim that the 3D model uses the manufacturer's xacro argument add_bio_gripper. The opened xarm_device.urdf.xacro defines add_gripper and add_vacuum_gripper, but not add_bio_gripper.",
+    "where": "selections.json BIO Gripper G2 captions; facts.json assembly ufactory-xarm-6-bio-gripper-g2",
+    "fix_hint": "Verify the actual model source and generation arguments against a specific manufacturer repository revision; correct the caption and assembly attribution or use a documented model."
+   }
+  ],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "https://www.ufactory.cc",
+   "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "https://www.shop.ufactory.cc/products/xarm-6 (HTTP 429)",
+   "https://www.shop.ufactory.cc/products/xarm-control-boxes (HTTP 429)",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/master/xarm_description/urdf/xarm_device.urdf.xacro"
+  ],
+  "summary": "The manufacturer supports the listed xArm 6 and accessories, but the BIO gripper 3D assembly attribution is unsupported and AC control-box standard availability remains uncertain."
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"UFACTORY identifies the xArm 6 as its six-axis model; config.json lists only that edition.\"\n    },\n    \"editions_supported\": {\n      \"result\": \"pass\",\n      \"note\": \"The manufacturer lists xArm 6 with six degrees of freedom, 5 kg payload, 700 mm reach and 12.5 kg weight. Its series-level starting price is not identified as the xArm 6 price.\"\n    },\n    \"options_supported\": {\n      \"result\": \"pass\",\n      \"note\": \"The cited xArm page lists all eight options with the quoted descriptions, including both control boxes and the compatible accessories.\"\n    },\n    \"availability_by_edition\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The xArm page describes the accessories as compatible with the series and the DC controller as an option, but does not establish whether the AC control box is standard with xArm 6. The manufacturer's control-box store page returned HTTP 429.\"\n    },\n    \"rules_supported\": {\n      \"result\": \"pass\",\n      \"note\": \"config.json contains no explicit requires or excludes rules.\"\n    },\n    \"prices_supported\": {\n      \"result\": \"pass\",\n      \"note\": \"No numerical edition or option prices are shown. The cited page gives a series-level starting price, not an xArm 6-specific price, so the edition's not-listed wording fits the checked page.\"\n    },\n    \"nothing_invented\": {\n      \"result\": \"fail\",\n      \"note\": \"The BIO gripper selection attributes its 3D assembly to the xacro argument add_bio_gripper, but the opened manufacturer xarm_device.urdf.xacro defines no such argument. The manufacturer does list the BIO Gripper G2 as compatible with xArm.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"bio-gripper-g2: The selection and assembly claim that the 3D model uses the manufacturer's xacro argument add_bio_gripper. The opened xarm_device.urdf.xacro defines add_gripper and add_vacuum_gripper, but not add_bio_gripper.\",\n      \"where\": \"selections.json BIO Gripper G2 captions; facts.json assembly ufactory-xarm-6-bio-gripper-g2\",\n      \"fix_hint\": \"Verify the actual model source and generation arguments against a specific manufacturer repository revision; correct the caption and assembly attribution or use a documented model.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"config.json\",\n    \"selections.json\",\n    \"facts.json\",\n    \"https://www.ufactory.cc\",\n    \"https://www.ufactory.cc/products/ufactory-xarm-series\",\n    \"https://www.shop.ufactory.cc/products/xarm-6 (HTTP 429)\",\n    \"https://www.shop.ufactory.cc/products/xarm-control-boxes (HTTP 429)\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/master/xarm_description/urdf/xarm_device.urdf.xacro\"\n  ],\n  \"summary\": \"The manufacturer supports the listed xArm 6 and accessories, but the BIO gripper 3D assembly attribution is unsupported and AC control-box standard availability remains uncertain.\"\n}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "325ff816d6f9"
+}

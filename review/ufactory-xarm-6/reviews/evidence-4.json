@@ -1,0 +1,158 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "a11a7e1ac1bd",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd729e730ffe2vIjV65Xf0i1ur",
+ "started": "2026-11-29T19:44:09Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/blob/ac736c92b02d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.us/product/ufactory-xarm-6",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/xarm6",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/config/kinematics/default/xarm6_default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/xarm6/visual",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source macro selects the XArm6 robot when dof=6 and robot_type=xarm, the expansion arguments recorded in facts.json. UFACTORY describes the X-ARM 6 as a six-axis, 5 kg robot, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The recorded expansion is xarm with six DoF and no optional equipment. The source defaults the grippers, camera and other geometry to false, consistent with the xArm 6 label and empty options list."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository-wide UFACTORY BSD licence covers redistribution with modification; the xarm6 visual mesh folder contains the seven link meshes and no separate licence notice. The description package's licence field is a TODO, but no mesh exclusion was found in the checked folders."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository licence permits redistribution and use with or without modification, subject to preserving the copyright notice, conditions and disclaimer and avoiding implied endorsement. The supplied package licence excerpt matches those terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The listing gives a 700 mm maximum reach, whereas the 341 mm measurement is in the shipped zero pose from joint 2; these are not comparable reach definitions. No comparable height or base-footprint specification is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "facts.json reports six revolute moving joints; both the listing and UFACTORY's product page specify six axes."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven reported components correspond to the source's base and six visual links. The displayed groups describe exterior parts, the explode note limits the view to visual separation, and the omitted control box is disclosed; no unsupported optional equipment or internal hardware is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/xarm6",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/xarm6/visual",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/config/kinematics/default/xarm6_default_kinematics.yaml",
+   "https://www.ufactory.us/product/ufactory-xarm-6"
+  ],
+  "summary": "The maker's xArm 6 source and permissive repository licence support publication, although the supplied pose measurement cannot verify maximum reach."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The source macro selects the XArm6 robot when dof=6 and robot_type=xarm, the expansion arguments recorded in facts.json. UFACTORY describes the X-ARM 6 as a six-axis, 5 kg robot, matching the listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The recorded expansion is xarm with six DoF and no optional equipment. The source defaults the grippers, camera and other geometry to false, consistent with the xArm 6 label and empty options list.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The repository-wide UFACTORY BSD licence covers redistribution with modification; the xarm6 visual mesh folder contains the seven link meshes and no separate licence notice. The description package's licence field is a TODO, but no mesh exclusion was found in the checked folders.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository licence permits redistribution and use with or without modification, subject to preserving the copyright notice, conditions and disclaimer and avoiding implied endorsement. The supplied package licence excerpt matches those terms.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The listing gives a 700 mm maximum reach, whereas the 341 mm measurement is in the shipped zero pose from joint 2; these are not comparable reach definitions. No comparable height or base-footprint specification is supplied.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"facts.json reports six revolute moving joints; both the listing and UFACTORY's product page specify six axes.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The seven reported components correspond to the source's base and six visual links. The displayed groups describe exterior parts, the explode note limits the view to visual separation, and the omitted control box is disclosed; no unsupported optional equipment or internal hardware is claimed.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/xarm6\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/xarm6/visual\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/config/kinematics/default/xarm6_default_kinematics.yaml\",\"https://www.ufactory.us/product/ufactory-xarm-6\"],\"summary\":\"The maker's xArm 6 source and permissive repository licence support publication, although the supplied pose measurement cannot verify maximum reach.\"}",
+ "sandbox": true,
+ "listing_sha": "42cdcb3474b8",
+ "evidence_basis": "005cb6be41f6"
+}

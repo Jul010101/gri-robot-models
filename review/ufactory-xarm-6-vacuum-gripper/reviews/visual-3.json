@@ -1,0 +1,123 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "10e81b052d86",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd72a2405ffehitDG6fWwTSdzk",
+ "started": "2026-11-29T19:43:53Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-gripper.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The rounded, offset links, cylindrical base and curved wrist match the xArm family in refs/01-photo.jpg; the render adds the labelled vacuum gripper."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Link and base proportions are plausible against refs/01-photo.jpg, allowing for the different wrist pose."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One articulated arm and one vacuum gripper are visible, with no duplicated limb."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The base, arm covers, wrist, flange and labelled vacuum gripper are present. The omitted control box is disclosed to visitors."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "In renders/perspective.png the links and gripper appear connected at their expected joints."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the inspected assembled views; faceting is visible."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "Flat light grey is acceptable for this engineering model and is consistent with the light-coloured reference."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In renders/parts.png the base, arm, wrist, flange and gripper colours correspond sensibly to those components."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "renders/exploded-perspective.png separates recognisable links, flange and gripper along their assembly."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The exploded view shows link shells and flat joint faces, with no apparent added internal hardware."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The control box needed to run the arm is omitted, as disclosed to visitors.",
+    "where": "renders/perspective.png; model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "Keep the existing limitation visible beside the viewer."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "renders/closeup-gripper.png",
+   "refs/01-photo.jpg"
+  ],
+  "summary": "The model visually matches the xArm family and its labelled vacuum-gripper variant, with the omitted control box disclosed."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The rounded, offset links, cylindrical base and curved wrist match the xArm family in refs/01-photo.jpg; the render adds the labelled vacuum gripper.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"Link and base proportions are plausible against refs/01-photo.jpg, allowing for the different wrist pose.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One articulated arm and one vacuum gripper are visible, with no duplicated limb.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The base, arm covers, wrist, flange and labelled vacuum gripper are present. The omitted control box is disclosed to visitors.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"In renders/perspective.png the links and gripper appear connected at their expected joints.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the inspected assembled views; faceting is visible.\"},\"materials\":{\"result\":\"pass\",\"note\":\"Flat light grey is acceptable for this engineering model and is consistent with the light-coloured reference.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In renders/parts.png the base, arm, wrist, flange and gripper colours correspond sensibly to those components.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"renders/exploded-perspective.png separates recognisable links, flange and gripper along their assembly.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The exploded view shows link shells and flat joint faces, with no apparent added internal hardware.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The control box needed to run the arm is omitted, as disclosed to visitors.\",\"where\":\"renders/perspective.png; model_on_gri.limitations_shown_to_visitors\",\"fix_hint\":\"Keep the existing limitation visible beside the viewer.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"renders/closeup-gripper.png\",\"refs/01-photo.jpg\"],\"summary\":\"The model visually matches the xArm family and its labelled vacuum-gripper variant, with the omitted control box disclosed.\"}",
+ "sandbox": true,
+ "listing_sha": "42cdcb3474b8",
+ "evidence_basis": "661e7744f563"
+}

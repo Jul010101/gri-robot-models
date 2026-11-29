@@ -1,0 +1,160 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "ada43713cf59",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd72f2644ffeeqgyAtXk0KMcQr",
+ "started": "2026-11-29T19:38:25Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf/gripper",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/gripper/xarm_gripper.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/gripper/xarm_gripper_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/gripper",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The supplied expansion uses robot_type=xarm and dof=6; the pinned device macro selects the xArm6 robot model for those arguments. UFACTORY identifies xArm 6 as a 6-axis, 5 kg, 700 mm-reach arm, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The supplied arguments select add_gripper=true and gripper_version=G2. The pinned gripper URDF selects _g2 meshes for G2; the maker lists Gripper G2 as an xArm-compatible two-finger accessory."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The maker's repository describes xarm_description as containing robot descriptions and 3D models, and its root licence is BSD-3-Clause. No mesh exclusion or separate restrictive licence was identified in the source directories checked; package.xml has a placeholder licence declaration."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD-3-Clause licence permits redistribution and use with or without modification, including commercial use, subject to preserving the copyright notice, conditions and disclaimer and respecting the non-endorsement clause. The licence text is reported as included in the GRI package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker specifies a 700 mm maximum reach and a Ø126 mm footprint. The reported 539 mm reach is a farthest geometry point from joint 2 in one pose, not maximum TCP reach; the 155 × 126 mm root-link bounds are not directly comparable to the specified circular footprint. These measurements do not establish a scale error or confirm reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The reported 12 moving joints comprise six arm joints and six gripper joints. The maker specifies six arm degrees of freedom; the gripper URDF makes five of its joints mimic its drive joint."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported groups and joints correspond to the arm and gripper links in the supplied expansion; the explode note describes visual separation rather than internal disassembly. The visitor limitation correctly notes that the control box is not shown."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "https://github.com/xArm-Developer/xarm_ros2",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf/gripper",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/gripper/xarm_gripper_macro.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/gripper/xarm_gripper.urdf.xacro",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/gripper",
+   "https://www.ufactory.cc/products/ufactory-xarm-series"
+  ],
+  "summary": "The source supports the xArm 6 with Gripper G2 and permits the intended use, although the supplied measurements do not directly verify the published maximum reach or footprint."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The supplied expansion uses robot_type=xarm and dof=6; the pinned device macro selects the xArm6 robot model for those arguments. UFACTORY identifies xArm 6 as a 6-axis, 5 kg, 700 mm-reach arm, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The supplied arguments select add_gripper=true and gripper_version=G2. The pinned gripper URDF selects _g2 meshes for G2; the maker lists Gripper G2 as an xArm-compatible two-finger accessory.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository describes xarm_description as containing robot descriptions and 3D models, and its root licence is BSD-3-Clause. No mesh exclusion or separate restrictive licence was identified in the source directories checked; package.xml has a placeholder licence declaration.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned BSD-3-Clause licence permits redistribution and use with or without modification, including commercial use, subject to preserving the copyright notice, conditions and disclaimer and respecting the non-endorsement clause. The licence text is reported as included in the GRI package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The maker specifies a 700 mm maximum reach and a Ø126 mm footprint. The reported 539 mm reach is a farthest geometry point from joint 2 in one pose, not maximum TCP reach; the 155 × 126 mm root-link bounds are not directly comparable to the specified circular footprint. These measurements do not establish a scale error or confirm reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 12 moving joints comprise six arm joints and six gripper joints. The maker specifies six arm degrees of freedom; the gripper URDF makes five of its joints mimic its drive joint.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported groups and joints correspond to the arm and gripper links in the supplied expansion; the explode note describes visual separation rather than internal disassembly. The visitor limitation correctly notes that the control box is not shown.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf\",\n    \"https://github.com/xArm-Developer/xarm_ros2\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro\",\n    \"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf/gripper\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/gripper/xarm_gripper_macro.xacro\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/gripper/xarm_gripper.urdf.xacro\",\n    \"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes\",\n    \"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes/gripper\",\n    \"https://www.ufactory.cc/products/ufactory-xarm-series\"\n  ],\n  \"summary\": \"The source supports the xArm 6 with Gripper G2 and permits the intended use, although the supplied measurements do not directly verify the published maximum reach or footprint.\"\n}",
+ "sandbox": true,
+ "listing_sha": "42cdcb3474b8",
+ "evidence_basis": "c5519cb94ea9"
+}
