@@ -120,4 +120,16 @@ def load(path: str | Path, keyframe: int | None = 0, cfg: dict | None = None) ->
         joints.append(Joint(name=mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_JOINT, j) or f'j{j}', type=t,
                             parent=f'b{p}' if p > 0 else None, child=f'b{b}',
                             origin=d.xanchor[j].copy(), axis=d.xaxis[j].copy(), limit=lim))
+    # joint couplings: <equality><joint joint1 joint2 polycoef="c0 c1 0 0 0"/> means q1 = c0 + c1 * q2
+    for e in range(m.neq):
+        if int(m.eq_type[e]) != mujoco.mjtEq.mjEQ_JOINT or int(m.eq_obj2id[e]) < 0 or not bool(m.eq_active0[e]):
+            continue
+        c = m.eq_data[e][:5]
+        if any(abs(float(x)) > 1e-9 for x in c[2:]):
+            continue  # non-linear coupling: leave the joint independent
+        jname = lambda i: mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_JOINT, i) or f'j{i}'
+        follower, leader = jname(int(m.eq_obj1id[e])), jname(int(m.eq_obj2id[e]))
+        for k, jt in enumerate(joints):
+            if jt.name == follower:
+                joints[k].mimic = (leader, float(c[1]), float(c[0]))
     return RobotIR(bodies=bodies, joints=joints, up='z', source_format='mjcf')

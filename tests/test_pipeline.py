@@ -294,3 +294,36 @@ def test_motion_keeps_closed_linkages_still(tmp_path, monkeypatch):
                          license='MIT', opts=dict(motion=r'motor')), render=False)
     assert [j['name'] for j in m['joints']] == ['motor']
     assert any(n.startswith('motion: 1 joints') for n in m['provenance']['import_notes'])
+
+
+def test_coupled_joints_follow_their_leader(tmp_path, monkeypatch):
+    from gri_models import build
+    # URDF <mimic>: a gripper finger follows the other one
+    for n in ('palm', 'left', 'right'):
+        trimesh.creation.box(extents=[0.02, 0.02, 0.06]).export(tmp_path / f'{n}.stl')
+    u = tmp_path / 'g.urdf'
+    u.write_text(textwrap.dedent('''\
+        <?xml version="1.0"?><robot name="g">
+          <link name="palm"><visual><geometry><mesh filename="palm.stl"/></geometry></visual></link>
+          <link name="left"><visual><geometry><mesh filename="left.stl"/></geometry></visual></link>
+          <link name="right"><visual><geometry><mesh filename="right.stl"/></geometry></visual></link>
+          <joint name="finger" type="prismatic"><parent link="palm"/><child link="left"/><origin xyz="0.03 0 0.06"/>
+            <axis xyz="1 0 0"/><limit lower="0" upper="0.02" effort="1" velocity="1"/></joint>
+          <joint name="finger_mirror" type="prismatic"><parent link="palm"/><child link="right"/><origin xyz="-0.03 0 0.06"/>
+            <axis xyz="1 0 0"/><limit lower="-0.02" upper="0" effort="1" velocity="1"/><mimic joint="finger" multiplier="-1"/></joint>
+        </robot>'''))
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    monkeypatch.setattr(build, 'ROBOTS', tmp_path / 'robots')
+    m = build.build(dict(gri='t-mimic', cat='dexterous-hand', src=f'file:{u}', variant='t', author='t', origin='lab',
+                         license='MIT'), render=False)
+    j = {x['name']: x for x in m['joints']}
+    assert 'mimic' not in j['finger']
+    assert j['finger_mirror']['mimic'] == {'joint': 'finger', 'multiplier': -1.0, 'offset': 0.0}
+    from gri_models.publish import db_meta
+    meta = {x['name']: x for x in db_meta(m)['joints']}
+    assert meta['finger_mirror']['mimic']['joint'] == 'finger' and 'mimic' not in meta['finger']
+    # MJCF <equality><joint>: q1 = c0 + c1 * q2
+    p = tmp_path / 'arm.xml'
+    p.write_text(ARM_MJCF.replace('</worldbody>', '</worldbody><equality><joint joint1="j3" joint2="j2" polycoef="0.1 0.5 0 0 0"/></equality>'))
+    ir = mjcf.load(p)
+    assert {x.name: x for x in ir.joints}['j3'].mimic == ('j2', pytest.approx(0.5), pytest.approx(0.1))

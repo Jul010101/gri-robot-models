@@ -70,6 +70,7 @@ def normalize(ir: RobotIR, upright: bool = False, yaw_deg: float = 0.0, scale: f
         joints.append({'name': j.name, 'type': j.type, 'parent': j.parent, 'child': j.child,
                        'origin': R @ to_yup(j.origin * scale, ir.up) + shift,
                        'axis': R @ to_yup(j.axis, ir.up),
-                       'limit': list(j.limit) if j.limit else None})
+                       'limit': list(j.limit) if j.limit else None,
+                       'mimic': list(j.mimic) if j.mimic else None})
     size = hi - lo
     return {'meshes': meshes, 'xpos': xpos, 'joints': joints, 'size': (float(size[0]), float(size[1]), float(size[2]))}

@@ -1,0 +1,319 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "denso-robotics-hsr-series",
+ "robot": "denso-robotics-hsr-series",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "HSR065A1-N32, 650 mm reach (DENSO model files \"hsr065a1_n32\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 4,
+  "faces": 9542,
+  "bytes": 58196
+ },
+ "height_m": 0.554,
+ "size_m": [
+  0.943,
+  0.2,
+  0.554
+ ],
+ "faces": 9542,
+ "bytes": 58196,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.329,
+    0.1294,
+    0.0013
+   ],
+   "faces": 1738
+  },
+  {
+   "node": "n1",
+   "name": "J1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.182,
+    0.1714,
+    -0.001
+   ],
+   "c": [
+    -0.0594,
+    0.3832,
+    -0.0001
+   ],
+   "faces": 2245
+  },
+  {
+   "node": "n2",
+   "name": "J2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.432,
+    0.1751,
+    -0.0018
+   ],
+   "c": [
+    0.2802,
+    0.3882,
+    -0.0013
+   ],
+   "faces": 3171
+  },
+  {
+   "node": "n3",
+   "name": "J3",
+   "part": "flange",
+   "parent": "n2",
+   "ex": [
+    0.5553,
+    0.0625,
+    -0.0006
+   ],
+   "c": [
+    0.4035,
+    0.2756,
+    -0.0001
+   ],
+   "faces": 2388
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.329,
+    0.1294,
+    0.0013
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2"
+   ],
+   "anchor": [
+    -0.0594,
+    0.3832,
+    -0.0001
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n3"
+   ],
+   "anchor": [
+    0.4035,
+    0.2756,
+    -0.0001
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    -0.2467,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.2689,
+    2.2689
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    0.1283,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.618,
+    2.618
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "prismatic",
+   "origin": [
+    -0.2467,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -0.1,
+    0.22
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3"
+   ]
+  }
+ ],
+ "source": "DENSORobot/denso_robot_ros2 / denso_robot",
+ "source_url": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf",
+ "license": "Apache-2.0: This package contains the MIT, Apache2.0 and BSD licenses.",
+ "provenance": {
+  "repository": "https://github.com/DENSORobot/denso_robot_ros2",
+  "commit": "2805694999b0375861e632426b5abc484d9a9936",
+  "file": "denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+  "format": "xacro",
+  "author": "DENSO WAVE (denso_robot_ros2)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T17:26:38Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "This package contains the MIT, Apache2.0 and BSD licenses."
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "DENSO builds the HSR in 480, 550 and 650 mm reach versions; this model shows the 650 mm HSR065A1-N32.",
+   "zh": "电装HSR有480、550和650毫米三种臂展版本；此模型展示的是650毫米的HSR065A1-N32。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "4 nodes in GLB, 4 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "3 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "56 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.554 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

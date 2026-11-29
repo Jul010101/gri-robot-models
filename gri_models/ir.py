@@ -39,6 +39,7 @@ class Joint:
     origin: np.ndarray     # (3,) pivot
     axis: np.ndarray       # (3,) unit axis
     limit: tuple[float, float] | None = None  # rad or m
+    mimic: tuple[str, float, float] | None = None  # (leader joint, multiplier, offset): q = m * q_leader + o
 
 
 @dataclass

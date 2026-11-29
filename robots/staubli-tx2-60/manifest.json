@@ -1,0 +1,465 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "staubli-tx2-60",
+ "robot": "staubli-tx2-60",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "TX2-60 (ROS-Industrial model file \"tx2_60\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 37235,
+  "bytes": 208836
+ },
+ "height_m": 1.045,
+ "size_m": [
+  0.31,
+  0.326,
+  1.045
+ ],
+ "faces": 37235,
+ "bytes": 208836,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0394,
+    0.0972,
+    0.0569
+   ],
+   "faces": 7894
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.067,
+    0.2408,
+    -0.0047
+   ],
+   "c": [
+    0.0333,
+    0.3588,
+    0.0518
+   ],
+   "faces": 5688
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0684,
+    0.3951,
+    -0.1744
+   ],
+   "c": [
+    0.0347,
+    0.513,
+    -0.1179
+   ],
+   "faces": 5986
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0669,
+    0.5509,
+    -0.0198
+   ],
+   "c": [
+    0.0333,
+    0.6689,
+    0.0367
+   ],
+   "faces": 5762
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.0594,
+    0.7811,
+    -0.0225
+   ],
+   "c": [
+    0.0257,
+    0.8991,
+    0.034
+   ],
+   "faces": 7500
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0736,
+    0.8888,
+    -0.022
+   ],
+   "c": [
+    0.0399,
+    1.0067,
+    0.0345
+   ],
+   "faces": 3413
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.0671,
+    0.9384,
+    -0.0226
+   ],
+   "c": [
+    0.0356,
+    1.0398,
+    0.0341
+   ],
+   "faces": 992
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0394,
+    0.0972,
+    0.0569
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    0.0333,
+    0.6689,
+    0.0367
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5"
+   ],
+   "anchor": [
+    0.0399,
+    1.0067,
+    0.0345
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    0.0356,
+    1.0398,
+    0.0341
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    0.0343,
+    0.375,
+    0.0541
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.1416,
+    3.1416
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    0.0343,
+    0.375,
+    0.0541
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.2253,
+    2.2253
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    0.0343,
+    0.665,
+    0.0341
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.6616,
+    2.6616
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0343,
+    0.665,
+    0.0341
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -4.7124,
+    4.7124
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.0343,
+    0.975,
+    0.0341
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.1118,
+    2.3126
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.0343,
+    1.045,
+    0.0341
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -4.7124,
+    4.7124
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "ros-industrial/staubli_experimental / tx2_60",
+ "source_url": "https://github.com/ros-industrial/staubli_experimental/tree/256a71acea21/staubli_tx2_60_support/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/ros-industrial/staubli_experimental",
+  "commit": "256a71acea2161b64e12af1a6b925a7f26695007",
+  "file": "staubli_tx2_60_support/urdf/tx2_60.xacro",
+  "format": "xacro",
+  "author": "ROS-Industrial (staubli_tx2_60_support)",
+  "origin": "community",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T17:31:28Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "xacro package staubli_resources taken from https://github.com/ros-industrial/staubli at 367d92ec7432"
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "203 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "xacro package staubli_resources taken from https://github.com/ros-industrial/staubli at 367d92ec7432"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.045 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

@@ -1,0 +1,471 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "kuka-kr-quantec",
+ "robot": "kuka-kr-quantec",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "KR 120 R2700-2 (one type of the KR QUANTEC family)",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 220000,
+  "bytes": 1241736
+ },
+ "height_m": 2.053,
+ "size_m": [
+  2.519,
+  0.782,
+  2.053
+ ],
+ "faces": 220000,
+ "bytes": 1241736,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.849,
+    0.1425,
+    -0.0809
+   ],
+   "faces": 39490
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.1557,
+    0.1935,
+    0.0283
+   ],
+   "c": [
+    -0.5228,
+    0.5477,
+    -0.0217
+   ],
+   "faces": 63746
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.2709,
+    0.402,
+    0.1043
+   ],
+   "c": [
+    -0.1969,
+    1.1376,
+    0.1936
+   ],
+   "faces": 24582
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.3276,
+    0.636,
+    0.0373
+   ],
+   "c": [
+    -0.0225,
+    1.8577,
+    -0.0125
+   ],
+   "faces": 69247
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.5771,
+    0.6517,
+    0.0349
+   ],
+   "c": [
+    0.8764,
+    1.9142,
+    -0.0214
+   ],
+   "faces": 9081
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.8007,
+    0.6507,
+    0.0115
+   ],
+   "c": [
+    1.1,
+    1.9131,
+    -0.0448
+   ],
+   "faces": 14379
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.9503,
+    0.6476,
+    0.0412
+   ],
+   "c": [
+    1.2495,
+    1.9101,
+    -0.0151
+   ],
+   "faces": 2618
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.849,
+    0.1425,
+    -0.0809
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    -0.1969,
+    1.1376,
+    0.1936
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    0.8764,
+    1.9142,
+    -0.0214
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    1.2495,
+    1.9101,
+    -0.0151
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    -0.5056,
+    0.3056,
+    -0.014
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -3.2289,
+    3.2289
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    -0.1756,
+    0.645,
+    0.058
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.4435,
+    -0.0873
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    -0.1756,
+    1.795,
+    0.161
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.9322
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.6524,
+    1.91,
+    -0.014
+   ],
+   "axis": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "limit": [
+    -6.1087,
+    6.1087
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    1.0444,
+    1.91,
+    -0.11
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.1817,
+    2.1817
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    1.2109,
+    1.91,
+    -0.014
+   ],
+   "axis": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "limit": [
+    -6.1087,
+    6.1087
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "kuka-ros/kuka_robot_descriptions / kr120_r2700_2",
+ "source_url": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_quantec_support/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/kuka-ros/kuka_robot_descriptions",
+  "commit": "5ddbc41ce8726fd680bcc19562d78bcabfbdf96d",
+  "file": "kuka_quantec_support/urdf/kr120_r2700_2.urdf.xacro",
+  "format": "xacro",
+  "author": "KUKA (kuka_robot_descriptions)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T17:27:38Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "pose: initial joint positions from the ros2_control block of the source files joint_2=-1.5708, joint_3=1.5708",
+   "colours: the source files store linear colour values; converted to display (sRGB) values"
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "KUKA builds the KR QUANTEC in several payload and reach types; this model shows the KR 120 R2700-2, so its size can differ from the figures listed for the family.",
+   "zh": "库卡KR QUANTEC系列有多种负载和臂展型号；此模型展示的是KR 120 R2700-2，尺寸可能与该系列列出的数据不同。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1212 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "pose: initial joint positions from the ros2_control block of the source files joint_2=-1.5708, joint_3=1.5708; colours: the source files store linear colour values; converted to display (sRGB) values"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "2.053 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

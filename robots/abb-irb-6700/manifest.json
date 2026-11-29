@@ -1,0 +1,563 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "abb-irb-6700",
+ "robot": "abb-irb-6700",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "IRB 6700-235/2.65 (ROS-Industrial model file \"irb6700_235_265\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 9,
+  "faces": 61203,
+  "bytes": 315000
+ },
+ "height_m": 2.3,
+ "size_m": [
+  2.463,
+  0.816,
+  2.3
+ ],
+ "faces": 61203,
+ "bytes": 315000,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.619,
+    0.1396,
+    -0.0512
+   ],
+   "faces": 10292
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.1134,
+    0.2206,
+    -0.0316
+   ],
+   "c": [
+    -0.3846,
+    0.5956,
+    -0.1166
+   ],
+   "faces": 14929
+  },
+  {
+   "node": "n2",
+   "name": "cylinder",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    -0.1116,
+    0.2315,
+    0.0769
+   ],
+   "c": [
+    -0.9286,
+    0.6222,
+    0.1459
+   ],
+   "faces": 2266
+  },
+  {
+   "node": "n3",
+   "name": "piston",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.1337,
+    0.2802,
+    0.078
+   ],
+   "c": [
+    -0.3934,
+    0.7283,
+    0.1483
+   ],
+   "faces": 1244
+  },
+  {
+   "node": "n4",
+   "name": "link_2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.1943,
+    0.43,
+    0.0783
+   ],
+   "c": [
+    -0.1483,
+    1.2069,
+    0.2043
+   ],
+   "faces": 8938
+  },
+  {
+   "node": "n5",
+   "name": "link_3",
+   "part": "arm",
+   "parent": "n4",
+   "ex": [
+    0.1701,
+    0.6665,
+    0.0009
+   ],
+   "c": [
+    -0.2334,
+    2.0374,
+    -0.0674
+   ],
+   "faces": 8046
+  },
+  {
+   "node": "n6",
+   "name": "link_4",
+   "part": "arm",
+   "parent": "n5",
+   "ex": [
+    0.4192,
+    0.6853,
+    0.0112
+   ],
+   "c": [
+    0.7524,
+    2.1118,
+    -0.0268
+   ],
+   "faces": 10146
+  },
+  {
+   "node": "n7",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n6",
+   "ex": [
+    0.6668,
+    0.6757,
+    -0.0216
+   ],
+   "c": [
+    1.0975,
+    2.0984,
+    -0.0725
+   ],
+   "faces": 3008
+  },
+  {
+   "node": "n8",
+   "name": "link_6",
+   "part": "flange",
+   "parent": "n7",
+   "ex": [
+    0.7855,
+    0.7036,
+    0.0083
+   ],
+   "c": [
+    1.2161,
+    2.1263,
+    -0.0426
+   ],
+   "faces": 2334
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.619,
+    0.1396,
+    -0.0512
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    -0.1483,
+    1.2069,
+    0.2043
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    1.0975,
+    2.0984,
+    -0.0725
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n8"
+   ],
+   "anchor": [
+    1.2161,
+    2.1263,
+    -0.0426
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    -0.4712,
+    0.78,
+    -0.048
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    -0.1512,
+    0.78,
+    -0.048
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.1345,
+    1.4835
+   ],
+   "depth": 2,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    -0.1512,
+    1.915,
+    -0.048
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.1416,
+    1.2217
+   ],
+   "depth": 3,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    -0.1512,
+    2.115,
+    -0.048
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limit": [
+    -5.236,
+    5.236
+   ],
+   "depth": 4,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7",
+    "n8"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    1.0313,
+    2.115,
+    -0.048
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.2689,
+    2.2689
+   ],
+   "depth": 5,
+   "child": "n7",
+   "moves": [
+    "n7",
+    "n8"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    1.2313,
+    2.115,
+    -0.048
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 6,
+   "child": "n8",
+   "moves": [
+    "n8"
+   ]
+  },
+  {
+   "name": "cylinder_joint",
+   "type": "revolute",
+   "origin": [
+    -0.8202,
+    0.638,
+    0.146
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -0.2836,
+    0.3709
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3"
+   ],
+   "mimic": {
+    "joint": "joint_2",
+    "multiplier": -0.25,
+    "offset": 0.0
+   }
+  },
+  {
+   "name": "piston_joint",
+   "type": "prismatic",
+   "origin": [
+    -0.8202,
+    0.638,
+    0.146
+   ],
+   "axis": [
+    0.9782,
+    0.2075,
+    -0.0
+   ],
+   "limit": [
+    -0.25,
+    0.25
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3"
+   ],
+   "mimic": {
+    "joint": "joint_2",
+    "multiplier": 0.15,
+    "offset": 0.0
+   }
+  }
+ ],
+ "source": "ros-industrial/abb / irb6700_235_265",
+ "source_url": "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_irb6700_support/urdf",
+ "license": "Apache-2.0: Apache-2.0, as declared by the repository owner; the repository has no separate licence file.",
+ "provenance": {
+  "repository": "https://github.com/ros-industrial/abb",
+  "commit": "45f4769d826cf3ac62a65495f2db67b78b0c81df",
+  "file": "abb_irb6700_support/urdf/irb6700_235_265.xacro",
+  "format": "xacro",
+  "author": "ROS-Industrial (abb_irb6700_support)",
+  "origin": "community",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T17:31:40Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache-2.0, as declared by the repository owner; the repository has no separate licence file."
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "ABB builds the IRB 6700 in several payload and reach versions; this model shows the IRB 6700-235/2.65, so its size can differ from the figures listed for the family.",
+   "zh": "ABB的IRB 6700有多种负载和臂展版本；此模型展示的是IRB 6700-235/2.65，尺寸可能与该系列列出的数据不同。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "9 nodes in GLB, 9 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "307 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "2.3 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

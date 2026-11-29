@@ -38,6 +38,9 @@ Rules:
   `declared_license`; the build writes a licence file that says what was declared and where, then
   the standard text (`gri_models/license_texts/`). Not enough: `TODO` tags (FAIRINO, JAKA),
   unversioned names such as `BSD` (AUBO), or a licence declared only by a third party.
+  Community repositories that hold the descriptions on behalf of a project (ROS-Industrial `abb`:
+  every `package.xml` says `Apache-2.0`, the README shows the same badge) count the same way, and
+  the package is labelled origin "community", not "maker".
 - When statements conflict, the owner's licence file wins only if the owner's own history shows
   it is the newer decision. Shadow Robot relicensed `sr_common` from GPL-2.0 to BSD-3-Clause in
   September 2022 (commit `bda95932` replaced `LICENSE`, the xacros carry BSD headers); the old

@@ -148,6 +148,20 @@ ROBOTIQ = 'git:https://github.com/robotiq/robotiq-ros@2aa9724d6f74a24595ae1eadd9
 STRETCH4 = 'git:https://github.com/hello-robot/stretch4_urdf@46aaace1c235d1d828352f5f06593380e4401e9e:'
 ROBOTERA = 'git:https://github.com/roboterax/models@e8660e664e39e5b80ebb1f252e1b77b0e6929cff:'
 ASTRIBOT = 'git:https://github.com/Astribot-Dev/astribot_descriptions@273fbfba177dbc68b2ce197de9b0854223ee733c:'
+# ROS-Industrial community support packages (not the makers' own): Staubli (staubli_experimental, Apache-2.0 LICENSE;
+# materials from staubli_resources in ros-industrial/staubli) and ABB (ros-industrial/abb: no licence file, every
+# package.xml declares Apache-2.0).
+STAUBLI = 'git:https://github.com/ros-industrial/staubli_experimental@256a71acea2161b64e12af1a6b925a7f26695007:'
+STAUBLI_RES = {'staubli_resources': 'git:https://github.com/ros-industrial/staubli@367d92ec7432867d9ba87c3399d49a940c4afc67:staubli_resources'}
+DENSO = 'git:https://github.com/DENSORobot/denso_robot_ros2@2805694999b0375861e632426b5abc484d9a9936:'
+ABB = 'git:https://github.com/ros-industrial/abb@45f4769d826cf3ac62a65495f2db67b78b0c81df:'
+ABB_LICENCE = dict(spdx='Apache-2.0', where=[
+    'README.md of ros-industrial/abb (branch noetic-devel) shows licence badges for Apache-2.0 and BSD-3-Clause',
+    'package.xml of abb_resources and of every abb_irb*_support package used here declares <license>Apache-2.0</license> '
+    '(maintainer: ROS-Industrial community)'])
+ABB_FAMILY = lambda fam, v: dict(
+    en=f"ABB builds the {fam} in several payload and reach versions; this model shows the {v}, so its size can differ from the figures listed for the family.",
+    zh=f"ABB的{fam}有多种负载和臂展版本；此模型展示的是{v}，尺寸可能与该系列列出的数据不同。")
 YASKAWA_LICENCE = dict(spdx='BSD-3-Clause', where=[
     'README.md of Yaskawa-Global/motoman_ros2_support_packages shows the licence badges "license - Apache-2.0" and "license - BSD-3-Clause".',
     'Every robot package manifest (motoman_<model>_support/package.xml, 40 packages) declares <license>BSD-3-Clause</license>; '
@@ -393,6 +407,16 @@ CATALOG += [
                          ('lbr-iisy-8-r930', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy8_r930.urdf.xacro', 'LBR iisy 8 R930'),
                          ('lbr-iisy-11-r1300', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300.urdf.xacro', 'LBR iisy 11 R1300'),
                          ('lbr-iisy-15-r930', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy15_r930.urdf.xacro', 'LBR iisy 15 R930'))],
+    # KUKA family listings: one documented type each (KR QUANTEC: the listing's 120 kg / 2701 mm are the KR 120 R2700-2;
+    # KR FORTEC: 340 kg; KR CYBERTECH: 35 kg; KR AGILUS: the 1101 mm top reach), named in the variant and the limitation.
+    *[dict(gri=f'kuka-{g}', cat='industrial-arm', src=KUKA + f, variant=f'{v} (one type of the {fam} family)',
+           author='KUKA (kuka_robot_descriptions)', origin='maker', opts=dict(cfg='ros2_control', colours_linear=True),
+           limits=(dict(en=f'KUKA builds the {fam} in several payload and reach types; this model shows the {v}, so its size can differ from the figures listed for the family.',
+                        zh=f'库卡{fam}系列有多种负载和臂展型号；此模型展示的是{v}，尺寸可能与该系列列出的数据不同。'),))
+      for g, fam, f, v in (('kr-quantec', 'KR QUANTEC', 'kuka_quantec_support/urdf/kr120_r2700_2.urdf.xacro', 'KR 120 R2700-2'),
+                           ('kr-fortec', 'KR FORTEC', 'kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro', 'KR 340 R3400-2'),
+                           ('kr-cybertech', 'KR CYBERTECH', 'kuka_cybertech_support/urdf/kr35_r1840_3.urdf.xacro', 'KR 35 R1840-3'),
+                           ('kr-agilus', 'KR AGILUS', 'kuka_agilus_support/urdf/kr10_r1100_2.urdf.xacro', 'KR 10 R1100-2'))],
     # Rainbow Robotics (rbpodo_ros2, Apache-2.0, maintained by Rainbow Robotics). Each product page offers drawings of an
     # "E-Version" (control box CB04/CB05) and a "U-Version" (CB06-CB08); the U files exist for every listed model, so we use
     # them throughout. No file for the RB6-920.
@@ -437,6 +461,30 @@ CATALOG += [
          author='RobotEra (roboterax/models)', origin='maker', refs=['images/upright.png'],
          opts=dict(cfg={f'{s}_{j}': v for s in ('left', 'right')
                         for j, v in (('hip_pitch_joint', 0.5236), ('knee_joint', -1.0472), ('ankle_pitch_joint', 0.5236))})),
+    # Staubli TX2-60 / TX2-90 standard arms (the listings show the standard reach: 670 mm, 1000 mm).
+    *[dict(gri=f'staubli-tx2-{n}', cat='industrial-arm', src=STAUBLI + f'staubli_tx2_{n}_support/urdf/tx2_{n}.xacro',
+           variant=f'TX2-{n} (ROS-Industrial model file "tx2_{n}")', author=f'ROS-Industrial (staubli_tx2_{n}_support)',
+           origin='community', opts=dict(packages=STAUBLI_RES),
+           ref_pages=[f'https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-{n}.html'])
+      for n in ('60', '90')],
+    # ABB: GRI lists the families; each model is one documented version, named in the variant and the limitation.
+    *[dict(gri=g, cat='industrial-arm', src=ABB + f'abb_{fam.lower().replace(" ", "")}_support/urdf/{f}.xacro',
+           variant=f'{v} (ROS-Industrial model file "{f}")', author=f'ROS-Industrial (abb_{fam.lower().replace(" ", "")}_support)',
+           origin='community', declared_license=ABB_LICENCE, limits=(ABB_FAMILY(fam, v),))
+      for g, fam, f, v in (('abb-irb-2600', 'IRB 2600', 'irb2600_12_185', 'IRB 2600-12/1.85'),
+                           ('abb-irb-4600', 'IRB 4600', 'irb4600_60_205', 'IRB 4600-60/2.05'),
+                           ('abb-irb-6700', 'IRB 6700', 'irb6700_235_265', 'IRB 6700-235/2.65'))],
+    # DENSO WAVE (denso_robot_ros2, maintainer fa-support@denso-wave.com): the description package.xml declares
+    # Apache-2.0; the root LICENSE reproduces MIT, Apache-2.0 and BSD texts. GRI lists the HSR series (480, 550 and
+    # 650 mm reach); DENSO publishes the 650 mm HSR065A1-N32.
+    dict(gri='denso-robotics-hsr-series', cat='industrial-arm', src=DENSO + 'denso_robot_descriptions/urdf/denso_robot.urdf.xacro',
+         variant='HSR065A1-N32, 650 mm reach (DENSO model files "hsr065a1_n32")', author='DENSO WAVE (denso_robot_ros2)',
+         origin='maker', license='Apache-2.0',
+         # SCARA: J1 and J2 are the two arm links, J3 the spline shaft (J4.dae is empty: the shaft rotation has no own mesh)
+         opts=dict(xacro_args={'model': 'hsr065a1_n32'}, parts={r'^J[12]$': 'arm'}),
+         limits=(dict(en='DENSO builds the HSR in 480, 550 and 650 mm reach versions; this model shows the 650 mm HSR065A1-N32.',
+                      zh='电装HSR有480、550和650毫米三种臂展版本；此模型展示的是650毫米的HSR065A1-N32。'),),
+         ref_pages=['https://www.densorobotics.com/products/hsr-series/']),
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---

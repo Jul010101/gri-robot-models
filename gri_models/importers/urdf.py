@@ -153,7 +153,9 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
         if j.limit is not None and j.type in ('revolute', 'prismatic') and j.limit.lower is not None:
             lim = (float(j.limit.lower), float(j.limit.upper))
         joints.append(Joint(name=j.name, type=j.type, parent=j.parent, child=j.child,
-                            origin=Tc[:3, 3].copy(), axis=ax / (np.linalg.norm(ax) or 1), limit=lim))
+                            origin=Tc[:3, 3].copy(), axis=ax / (np.linalg.norm(ax) or 1), limit=lim,
+                            mimic=(j.mimic.joint, float(1.0 if j.mimic.multiplier is None else j.mimic.multiplier),
+                                   float(j.mimic.offset or 0.0)) if j.mimic is not None else None))
     return RobotIR(bodies=bodies, joints=joints, up='z', source_format='urdf', notes=notes)
 
 

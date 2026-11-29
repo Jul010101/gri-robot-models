@@ -90,13 +90,19 @@ def load_ir(res, opts):
         args = {k: v.replace('{repo}', str(res.repo_dir)) if isinstance(v, str) else v for k, v in args.items()}
         out = ROOT / 'cache' / 'xacro' / f"{opts.get('_slug', res.path.stem)}.urdf"
         out.parent.mkdir(parents=True, exist_ok=True)
-        path = xacro.expand(res.path, res.repo_dir, args, out, res.packages)
-        pkgs = {**xacro.packages(res.repo_dir), **{k: Path(v) for k, v in (res.packages or {}).items()}}
+        # packages the xacro needs from other repositories, each pinned as a git: source of the package folder
+        extra = {k: resolve(v) for k, v in (opts.get('packages') or {}).items()}
+        found = {**(res.packages or {}), **{k: str(r.path) for k, r in extra.items()}}
+        path = xacro.expand(res.path, res.repo_dir, args, out, found)
+        pkgs = {**xacro.packages(res.repo_dir), **{k: Path(v) for k, v in found.items()}}
         if cfg != 'ros2_control':
-            return urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
-        cfg = initial_pose(path)
-        ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
-        ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
+            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
+        else:
+            cfg = initial_pose(path)
+            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
+            ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
+        for k, r in extra.items():
+            ir.notes.append(f'xacro package {k} taken from {r.repo_url} at {r.commit[:12]}')
         return ir
     return mesh_imp.load(res.path, up=opts.get('up', 'y'), unit_scale=opts.get('unit_scale', 1.0))
 
@@ -193,6 +199,11 @@ def build(entry: dict, render: bool = True) -> dict:
         joints.append({'name': j['name'], 'type': j['type'], 'origin': r4(j['origin']), 'axis': r4(j['axis']),
                        'limit': [round(x, 4) for x in j['limit']] if j['limit'] else None,
                        'depth': depth[j['child']], 'child': node_of.get(j['child']), 'moves': moves})
+        if j.get('mimic'):  # a coupled joint follows its leader (q = multiplier * q_leader + offset)
+            joints[-1]['mimic'] = {'joint': j['mimic'][0], 'multiplier': round(j['mimic'][1], 6), 'offset': round(j['mimic'][2], 6)}
+    # a coupled joint whose leader is not animated would swing on its own: keep it still as well
+    names = {j['name'] for j in joints}
+    joints = [j for j in joints if 'mimic' not in j or j['mimic']['joint'] in names]
 
     if isinstance(entry.get('license_file'), (list, tuple)):  # several notices apply (repository + package)
         res.license_file = combined_license(res.repo_dir, entry['license_file'])
