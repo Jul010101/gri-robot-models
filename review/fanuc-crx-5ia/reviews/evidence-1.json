@@ -1,0 +1,81 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "bb005f517266",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda75db1dffekvld21tQZCO3FH",
+ "started": "2026-11-29T04:22:20Z",
+ "seconds": 56,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-5ia-20261129-122220-013af2/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fanuc_crx5ia",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanucamerica.com/products/robot/crx-5ia",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://www.fanucamerica.com/products/robot/crx-5ia)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fanuc_crx5ia/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fanuc_crx5ia/crx5ia.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanuc.eu/eu-en/product/robot/crx-5ia",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fanuc_crx5ia/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Fanuc_robot_CRX-5iA.jpg/1280px-Fanuc_robot_CRX-5iA.jpg",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/jpeg"
+  }
+ ],
+ "errors": [],
+ "result": null,
+ "raw": "Now I have all the evidence needed. Let me compile my review.\n\n**Summary of findings:**\n\n- **Identity**: Source file `fanuc_crx5ia.xml` with model name `fanuc_crx5ia`, README calls it \"FANUC CRX-5iA Description (MJCF)\". FANU EU page confirms: CRX-5𝑖A, 5 kg payload, 994 mm reach, 6 axes. All match GRI listing \"CRX-5iA\" by FANUC. ✓\n\n- **Variant label**: Label is \"CRX-5iA\"; options shown: []. Source describes the standard model with no add-on variants. Matches. ✓\n\n- **Licence covers asset**: Both repo root `LICENSE` and per-model `fanuc_crx5ia/LICENSE` are Apache-2.0 with identical text. Meshes and URDF from FANUC-CORPORATION/fanuc_description also Apache-2.0. No restrictive separate mesh licence. ✓\n\n- **Licence permits use**: Apache-2.0 explicitly allows public display, redistribution, derivative works (conversion), with attribution only. No NC/ND restrictions found. ✓\n\n- **Dimensions vs specs**: GRI listing has empty `gri_specs: []` — no comparable spec in the listing data to verify against. Marked uncertain per rules.\n\n- **DOF vs specs**: 6 moving joints (J1–J6, all revolute) in source; FANU EU confirms 6 axes. Consistent. ✓\n\n- **No fabrication**: Source model is a basic simulation description with no claims of internal hardware beyond the standard CRX-5iA. No fabrication issues found. ✓",
+ "sandbox": true
+}

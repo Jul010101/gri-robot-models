@@ -1,0 +1,145 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "fdfb3094ae21",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda780f00ffetycDHQXJPjXcXQ",
+ "started": "2026-11-29T04:19:55Z",
+ "seconds": 77,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/universal-robots-ur5e-20261129-121955-c2e2d9/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/ur5e.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/universal_robots_ur5e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/products/ur5-robot/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/products/e-series/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/products/ur5-robot/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/products/ur-series/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/universal-robots-ur5e-20261129-121955-c2e2d9/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing names UR5e by Universal Robots (e-Series). Source file ur5e.xml declares model='ur5e', README confirms 'Universal Robots UR5e Description (MJCF)', derived from ros-industrial URDF for ur_e_description/ur5e. All identifiers match exactly — same maker, model, hardware generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'UR5e' with no options shown matches the source file name (ur5e.xml) and description. No additional options claimed in listing or present in source."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Per-package LICENSE in universal_robots_ur5e/ is BSD-3-Clause (Copyright 2018 ROS Industrial Consortium). README states 'This model is released under a BSD-3-Clause License'. Meshes in assets/ directory are included; no exclusion of meshes noted."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion to other formats, and redistribution with attribution (copyright notice preservation). No NC, ND, or 'all rights reserved' restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.648m vs UR5e total height ~577mm (+12%, within 15% tolerance). Reach from joint2 at 0.709m in zero pose vs spec reach 850mm — measurement definitions differ (zero-pose vs fully-extended max), so the gap is expected."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving joints (shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3) measured; all revolute. GRI spec: 6 axes. Match."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source is a simplified MJCF kinematic model with no internal hardware, accessories, or optional capabilities claimed beyond the base UR5e arm. No fabrication of features."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json (local)",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/ur5e.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/README.md",
+   "https://www.universal-robots.com/products/e-series/",
+   "https://www.universal-robots.com/products/ur-series/"
+  ],
+  "summary": "The UR5e source asset from MuJoCo Menagerie correctly matches the GRI listing identity, carries an acceptable BSD-3-Clause licence, and all measured dimensions and DOF are consistent with published specifications."
+ },
+ "raw": "All evidence has been collected and verified. Here is my review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing names UR5e by Universal Robots (e-Series). Source file ur5e.xml declares model='ur5e', README confirms 'Universal Robots UR5e Description (MJCF)', derived from ros-industrial URDF for ur_e_description/ur5e. All identifiers match exactly — same maker, model, hardware generation.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'UR5e' with no options shown matches the source file name (ur5e.xml) and description. No additional options claimed in listing or present in source.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Per-package LICENSE in universal_robots_ur5e/ is BSD-3-Clause (Copyright 2018 ROS Industrial Consortium). README states 'This model is released under a BSD-3-Clause License'. Meshes in assets/ directory are included; no exclusion of meshes noted.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion to other formats, and redistribution with attribution (copyright notice preservation). No NC, ND, or 'all rights reserved' restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.648m vs UR5e total height ~577mm (+12%, within 15% tolerance). Reach from joint2 at 0.709m in zero pose vs spec reach 850mm — measurement definitions differ (zero-pose vs fully-extended max), so the gap is expected.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving joints (shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3) measured; all revolute. GRI spec: 6 axes. Match.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source is a simplified MJCF kinematic model with no internal hardware, accessories, or optional capabilities claimed beyond the base UR5e arm. No fabrication of features.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json (local)\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/ur5e.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/LICENSE\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/universal_robots_ur5e/README.md\",\n    \"https://www.universal-robots.com/products/e-series/\",\n    \"https://www.universal-robots.com/products/ur-series/\"\n  ],\n  \"summary\": \"The UR5e source asset from MuJoCo Menagerie correctly matches the GRI listing identity, carries an acceptable BSD-3-Clause licence, and all measured dimensions and DOF are consistent with published specifications.\"\n}\n```",
+ "sandbox": true
+}

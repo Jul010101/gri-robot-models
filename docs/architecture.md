@@ -37,7 +37,7 @@ Meshes (trimesh)    ┘   pieces = triangle meshes with RGBA, in the body frame
 | 11 | Manifest (joints, provenance, licence, fidelity, modes, options) | `build.py` | yes |
 | 12 | Validate (blocking + warnings) | `processing/validate.py` | yes |
 | 13 | Preview render | `processing/render.py` | yes (CPU only) |
-| 14 | Publish as review -> person approves -> live | `publish.py`, `/api/models/review` | upload automatic, go-live manual |
+| 14 | Evidence packet, independent AI review, gates A–H, publication service | `review/*`, `/api/models/publish` | yes; the owner only sees exceptions (see `review-and-publication.md`) |
 
 ## 3. Exploded-view engine (website `Robot3D.tsx` + `kinematics.ts`)
 
@@ -83,7 +83,9 @@ All 82 current packages are Level 3. Levels 1–2 are not produced yet (see `ai-
 
 ## 6. Review and validation dashboard
 
-`/api/models/review?t=<signed>` (link from `python -m gri_models.review_links`) lists every
-package with its preview, status, fidelity, modes, links/joints/parts, height, checks,
-source and licence, with Publish / Reject links, plus the official configurator data
-(editions, options with their source quotes, 3D assemblies) with Publish / Hide.
+`/api/admin` (owner session from the one-time link printed by `python -m gri_models.admin_link`)
+shows counts per pipeline stage, the exceptions that need an owner decision, gates A–H per
+model with notes and reviewer, the full state history, published versions (withdraw /
+rollback), worker heartbeats, manufacturer outreach and feedback. Every action is a POST with
+CSRF and same-origin checks and is written to `audit_log`. The old GET review links
+(`/api/models/review`) return 410.

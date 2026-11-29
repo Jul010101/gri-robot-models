@@ -1,0 +1,123 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "83c09aaa1124",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda34654bffevCLwk86xIKSly3",
+ "started": "2026-11-29T05:33:50Z",
+ "seconds": 89,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/linkerbot-linker-hand-o20-20261129-133350-ecb874/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandO20/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O20/right",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O20/right/linkerhand_o20_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.worldrobotconference.com/expo/company/514.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/linkerbot-linker-hand-o20-20261129-133350-ecb874/refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/linkerbot-linker-hand-o20-20261129-133350-ecb874/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source asset file linkerhand_o20_right.urdf in repo linker-bot/linkerhand-urdf matches GRI listing 'Linker Hand O20' by LinkerBot. Manufacturer page confirms the product name, 16 active DoF, direct drive, 36kg payload. Photo reference and maker images visually confirm a 5-finger dexterous hand consistent with this model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Directory O20/right/ and file linkerhand_o20_right.urdf → variant label 'Linker Hand O20 (right)' is accurate. No other options are shown in the listing."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache 2.0 at repo root covers all URDF and mesh files; no separate restrictive mesh licence or exclusion notice found. Copyright holder is LinkerHand,Ltd."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 permits public display, format conversion (to GLB), and redistribution with attribution; no NC or ND restrictions present."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF contains exactly 16 revolute joints (thumb: cmc_roll, cmc_yaw, cmc_pitch, mcp = 4; index/middle/ring/pinky: mcp_roll, mcp_pitch, dip × 4 fingers = 12; total = 16). Matches GRI active_dof=16 and dof=16."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs only include DoF, payload, drive type, fingertip force, grip force — no height/footprint/wrist dimensions are published. Measured height 0.213m cannot be compared against any spec."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No listing claims (payload=36kg, direct drive, 16 active joints) contradict source URDF or manufacturer page. No unsupported internal hardware options stated."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O20/right",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/LICENSE",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/O20/right/linkerhand_o20_right.urdf",
+   "https://www.linkerbot.cn/details/LinkerHandO20/",
+   "https://www.worldrobotconference.com/expo/company/514.html",
+   "facts.json"
+  ],
+  "summary": "All identity, licence, DOF, and fabrication criteria pass; dimensions_vs_specs is uncertain due to no published height spec in the GRI listing."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source asset file linkerhand_o20_right.urdf in repo linker-bot/linkerhand-urdf matches GRI listing 'Linker Hand O20' by LinkerBot. Manufacturer page confirms the product name, 16 active DoF, direct drive, 36kg payload. Photo reference and maker images visually confirm a 5-finger dexterous hand consistent with this model.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Directory O20/right/ and file linkerhand_o20_right.urdf → variant label 'Linker Hand O20 (right)' is accurate. No other options are shown in the listing.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 at repo root covers all URDF and mesh files; no separate restrictive mesh licence or exclusion notice found. Copyright holder is LinkerHand,Ltd.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 permits public display, format conversion (to GLB), and redistribution with attribution; no NC or ND restrictions present.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF contains exactly 16 revolute joints (thumb: cmc_roll, cmc_yaw, cmc_pitch, mcp = 4; index/middle/ring/pinky: mcp_roll, mcp_pitch, dip × 4 fingers = 12; total = 16). Matches GRI active_dof=16 and dof=16.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI specs only include DoF, payload, drive type, fingertip force, grip force — no height/footprint/wrist dimensions are published. Measured height 0.213m cannot be compared against any spec.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"No listing claims (payload=36kg, direct drive, 16 active joints) contradict source URDF or manufacturer page. No unsupported internal hardware options stated.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O20/right\",\n    \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/LICENSE\",\n    \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/O20/right/linkerhand_o20_right.urdf\",\n    \"https://www.linkerbot.cn/details/LinkerHandO20/\",\n    \"https://www.worldrobotconference.com/expo/company/514.html\",\n    \"facts.json\"\n  ],\n  \"summary\": \"All identity, licence, DOF, and fabrication criteria pass; dimensions_vs_specs is uncertain due to no published height spec in the GRI listing.\"\n}",
+ "sandbox": true
+}

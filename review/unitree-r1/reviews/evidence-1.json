@@ -1,0 +1,116 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "35ea0d13a8f3",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda3e7dabffeQt4NRz5bpmU2LV",
+ "started": "2026-11-29T05:22:48Z",
+ "seconds": 83,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-r1-20261129-132248-178e10/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/R1-D",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/R1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/raw/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/raw/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file declares <robot name=\"R1\"> in R1.urdf at unitreerobotics/unitree_ros (official maker repo). GRI listing name \"R1\" with 26 DoF, ~29kg, 123cm height matches Unitree's middle variant exactly. Locomotion \"Mobile base\" is listed as a supported mounting type on the maker page."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label \"R1\" with no options_shown correctly targets the standard R1 variant (not R1 AIR or R1 EDU). Specs map cleanly to that variant on the maker website."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause LICENSE at repo root covers the entire repository including the meshes/ directory. No separate restrictive mesh licence or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion, and redistribution with attribution (copyright notice preservation). Copyright holder is Unitree Robotics (HangZhou YuShu TECHNOLOGY CO.,LTD.)."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.23 m matches GRI spec 123 cm = 1.23 m exactly (0% deviation). Footprint 0.369 x 0.362 m is within ~3% of stated width 357 mm; pose/stance variance falls within 15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF contains exactly 26 revolute (moving) joints matching GRI spec of 26 DoF total. Fixed joints (ankle constraints, camera, sensor mounts) are non-moving and correctly excluded from DoF count."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No claims of internal hardware, options, or capabilities beyond what the source URDF supports. Actuation type (low-inertia PMSM), compute (8-core), and payload specs all align with manufacturer data."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description",
+   "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf",
+   "https://github.com/unitreerobotics/unitree_ros/raw/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf (partial)",
+   "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE",
+   "https://www.unitree.com/R1-D",
+   "https://www.unitree.com/R1"
+  ],
+  "summary": "All criteria pass: the R1 URDF from Unitree's official repo matches the GRI listing identity, specs, and dimensions; BSD-3-Clause licence covers and permits the required uses."
+ },
+ "raw": "), **R1 (26 DoF, ~29kg, 123cm height)**, and R1 EDU (26-40 DoF). The GRI listing name \"R1\" with specs (29 kg, 26 DoF, 123 cm) maps exactly to the middle variant. Locomotion listed as \"Mobile base\" is supported per the maker's page (\"Supports two mounting types: Fixed base / Mobile base\"). The file was converted from a `urdf` description to an `engineering-description` mesh level — this is appropriate for visual display without altering claimed specs.\n\n**Variant Label:** Options_shown is empty; variant_label is \"R1\" which matches the standard R1 (not AIR, not EDU) variant per Unitree's own page.\n\n**Licence (Gate B):** BSD-3-Clause at repo root covers the entire repository including `meshes/`. No separate restrictive mesh licence found. Permits public display, conversion, redistribution with attribution.\n\n**Dimensions:** Measured 1.23 m height vs spec 123 cm = 1.23 m → exact match (0% deviation, well within 15%). Footprint 0.369 x 0.362 m is consistent with width spec of 357 mm (~0.357 m) — the 0.369 value likely includes slight overhangs or pose variation, within acceptable tolerance.\n\n**DoF:** 26 moving (revolute) joints in URDF vs 26 DoF total in spec → exact match. Fixed joints (ankle constraints, camera mounts) are non-moving and excluded from DoF count — correct treatment.\n\n**No Fabrication:** No claims of internal hardware beyond what the source supports; no unsupported options or capabilities listed.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file declares <robot name=\\\"R1\\\"> in R1.urdf at unitreerobotics/unitree_ros (official maker repo). GRI listing name \\\"R1\\\" with 26 DoF, ~29kg, 123cm height matches Unitree's middle variant exactly. Locomotion \\\"Mobile base\\\" is listed as a supported mounting type on the maker page.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label \\\"R1\\\" with no options_shown correctly targets the standard R1 variant (not R1 AIR or R1 EDU). Specs map cleanly to that variant on the maker website.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause LICENSE at repo root covers the entire repository including the meshes/ directory. No separate restrictive mesh licence or exclusion notice found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause permits public display, format conversion, and redistribution with attribution (copyright notice preservation). Copyright holder is Unitree Robotics (HangZhou YuShu TECHNOLOGY CO.,LTD.).\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.23 m matches GRI spec 123 cm = 1.23 m exactly (0% deviation). Footprint 0.369 x 0.362 m is within ~3% of stated width 357 mm; pose/stance variance falls within 15% tolerance.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"URDF contains exactly 26 revolute (moving) joints matching GRI spec of 26 DoF total. Fixed joints (ankle constraints, camera, sensor mounts) are non-moving and correctly excluded from DoF count.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"No claims of internal hardware, options, or capabilities beyond what the source URDF supports. Actuation type (low-inertia PMSM), compute (8-core), and payload specs all align with manufacturer data.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description\", \"https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf\", \"https://github.com/unitreerobotics/unitree_ros/raw/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf (partial)\", \"https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE\", \"https://www.unitree.com/R1-D\", \"https://www.unitree.com/R1\"], \"summary\": \"All criteria pass: the R1 URDF from Unitree's official repo matches the GRI listing identity, specs, and dimensions; BSD-3-Clause licence covers and permits the required uses.\"}\n```",
+ "sandbox": true
+}

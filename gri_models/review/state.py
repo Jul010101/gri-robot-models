@@ -42,7 +42,8 @@ def transition(key: str, kind: str, robot_id: str | None, to: str, *, version: s
     if attempts is not None:
         row['attempts'] = attempts
     upsert('asset_states', [row], 'key')
-    if frm != to or gates is not None:
+    prev = cur or {}
+    if frm != to or prev.get('version') != version or (gates is not None and gates != prev.get('gates')):
         rest('POST', 'asset_events', [{'key': key, 'kind': kind, 'robot_id': robot_id, 'from_stage': frm, 'to_stage': to,
                                        'version': version, 'actor': actor, 'actor_kind': actor_kind, 'gates': gates,
                                        'evidence': evidence, 'reason': reason}])

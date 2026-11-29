@@ -1,0 +1,152 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "eeefd0f1dd4c",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda1fce31ffekkBPUrhZ8sm4Vj",
+ "started": "2026-11-29T05:56:19Z",
+ "seconds": 84,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr7-20261129-135619-5c05dd/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr7_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/dobot-cr7.png?v=1795894960",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/png"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://en.dobot.cn/cr-series/cr7-cobots.html",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.dobot-robots.com/cr-series/cr7-cobots.html)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr7-20261129-135619-5c05dd/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr7-20261129-135619-5c05dd/refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr7-20261129-135619-5c05dd/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file cr7_robot.urdf in Dobot-Arm/DOBOT_6Axis_ROS2_V4 (official maker repo). Manufacturer page confirms CR7: 6-axis, 7kg payload, 800mm radius, ±0.02mm repeatability. Reference images show 'DOBOT CR7' labeled arm."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CR7' matches file name, repo README listing, and manufacturer product table column exactly. No options shown."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT License at repo root covers all source tree contents including URDF and meshes. No separate restrictive mesh licence or exclusion found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "MIT permits public display, format conversion (URDF→GLB), redistribution with attribution. No NC/ND/all-rights-reserved terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.997 m is consistent with manufacturer Max Reach of 990 mm for CR7 (~0.7% difference, within 15% tolerance). Working radius 800mm matches class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving revolute joints (joint1–joint6) in URDF match GRI spec of 6 DOF exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No unsupported claims found. All listed specs (6-axis, ±0.02mm repeatability, IP54, 180°/s) are standard CR7 specs confirmed on manufacturer page."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr7_robot.urdf",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md",
+   "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "facts.json",
+   "refs/01-photo.jpg",
+   "refs/02-maker.jpg"
+  ],
+  "summary": "All criteria pass: the Dobot CR7 source asset from the official maker repository is correctly identified, MIT-licensed for permitted uses, and dimensions/DOF align with manufacturer specs."
+ },
+ "raw": "e at `dobot-robots.com/products/cr-series/russian.html` confirms \"CR7\" with 7kg payload, 800mm working radius, 6 DOF, ±0.02mm repeatability. Reference images show a white/grey robot with blue accent rings labeled **\"DOBOT CR7\"** on the arm. All sources agree on maker, model name, and hardware class.\n\n**variant_label (PASS)**: Variant label \"CR7\" matches the source file `cr7_robot.urdf`, repository README listing for \"CR7\", and manufacturer's product table column header \"CR7\". No options shown; consistent with base model.\n\n**licence_covers_asset (PASS)**: MIT License at repo root (`LICENSE` file), copyright Dobot 2026. No separate mesh licence or exclusion notice found. The URDF and associated meshes are within the MIT-licensed source tree.\n\n**licence_permits_use (PASS)**: MIT is a permissive open-source licence — explicitly allows public display, format conversion, redistribution with attribution (copyright notice + permission notice). No NC, ND, or \"all rights reserved\" restrictions detected.\n\n**dimensions_vs_specs (PASS)**: Measured height 0.997 m aligns with manufacturer's Max Reach spec of 990 mm for CR7 (~0.7% difference, well within ~15% tolerance). Working radius spec of 800mm is consistent with a 6-axis cobot of this footprint (0.148×0.322 m base).\n\n**dof_vs_specs (PASS)**: URDF defines 6 revolute joints (`joint1` through `joint6`) plus one fixed dummy joint. GRI specs list exactly 6 axes. Matches perfectly.\n\n**no_fabrication (PASS)**: No internal hardware claims, options, or capabilities listed that contradict the source. The 6-DOF, ±0.02mm repeatability, IP54 rating, and 180°/s joint speed are all standard Dobot CR7 specs confirmed on the manufacturer page.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file cr7_robot.urdf in Dobot-Arm/DOBOT_6Axis_ROS2_V4 (official maker repo). Manufacturer page confirms CR7: 6-axis, 7kg payload, 800mm radius, ±0.02mm repeatability. Reference images show 'DOBOT CR7' labeled arm.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'CR7' matches file name, repo README listing, and manufacturer product table column exactly. No options shown.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT License at repo root covers all source tree contents including URDF and meshes. No separate restrictive mesh licence or exclusion found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT permits public display, format conversion (URDF→GLB), redistribution with attribution. No NC/ND/all-rights-reserved terms.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.997 m is consistent with manufacturer Max Reach of 990 mm for CR7 (~0.7% difference, within 15% tolerance). Working radius 800mm matches class.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving revolute joints (joint1–joint6) in URDF match GRI spec of 6 DOF exactly.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"No unsupported claims found. All listed specs (6-axis, ±0.02mm repeatability, IP54, 180°/s) are standard CR7 specs confirmed on manufacturer page.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr7_robot.urdf\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md\",\n    \"https://www.dobot-robots.com/products/cr-series/russian.html\",\n    \"facts.json\",\n    \"refs/01-photo.jpg\",\n    \"refs/02-maker.jpg\"\n  ],\n  \"summary\": \"All criteria pass: the Dobot CR7 source asset from the official maker repository is correctly identified, MIT-licensed for permitted uses, and dimensions/DOF align with manufacturer specs.\"\n}\n```",
+ "sandbox": true
+}

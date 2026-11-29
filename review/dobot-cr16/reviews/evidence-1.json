@@ -1,0 +1,151 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "0b20be80d2c0",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda1cb6f9ffejPMUZtQLDht1T4",
+ "started": "2026-11-29T05:59:42Z",
+ "seconds": 74,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr16-20261129-135941-3a2524/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr16_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/en/products/cr-series/cr16/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.dobot-robots.com/en/products/cr-series/cr16/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/en/products/cr-series/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.dobot-robots.com/en/products/cr-series/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://en.dobot-robots.com/products/cr-series/cr16/",
+   "ok": false,
+   "note": "Transport error (GET https://en.dobot-robots.com/products/cr-series/cr16/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/dobot-cr-series.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr16_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/meshes/cr16",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/media/upload/cr-list/lists/cr16-ys(1).png",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/png"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source asset matches GRI listing: URDF robot name 'cr16_robot' with meshes in meshes/cr16/ confirms Dobot CR16. Repository README lists cr16 as a supported CR Series model. Manufacturer product page (dobot-robots.com) shows CR16 as 6-axis, 16 kg payload cobot—consistent with GRI specs."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CR16' matches the source file name (cr16_robot.urdf) and no options or variants are indicated in the URDF or repository."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT License (Copyright 2026 Dobot) from the official Dobot-Arm GitHub repo covers all files including URDF and mesh STL descriptions. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Standard MIT terms: permits public display, format conversion, and redistribution with attribution (copyright notice). No NC, ND, or all-rights-reserved restrictions."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF has exactly 6 revolute joints (joint1–joint6) plus 1 fixed dummy joint. GRI spec lists 6 DOF. Manufacturer page confirms 6 degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "URDF contains only standard links and joints for the base robot—no claims of internal hardware, end-effectors, grippers, or additional options beyond the stock CR16 arm mesh."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.232 m is consistent with Dobot spec Max Reach of 1223 mm (0.7% diff). No explicit height spec from manufacturer, but reach and payload class are consistent; within ~15% tolerance."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr16_robot.urdf",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/meshes/cr16",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/README.md",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE",
+   "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "facts.json"
+  ],
+  "summary": "The Dobot CR16 3D model from the official manufacturer repository passes all checks: identity matches (CR16, 6-axis, 16 kg payload class), MIT licence covers and permits use of all assets, dimensions are consistent with manufacturer specs, and no unsupported capabilities are claimed."
+ },
+ "raw": "I now have all the evidence needed for a complete review. Let me compile the final JSON verdict:\n\n- **Source**: Official Dobot repository (`Dobot-Arm/DOBOT_6Axis_ROS2_V4`) with MIT License, copyright Dobot\n- **URDF**: `cr16_robot.urdf` → `<robot name=\"cr16_robot\">`, meshes in `meshes/cr16/` (base_link.STL through Link6.STL), 6 revolute joints + 1 fixed joint\n- **Manufacturer page** (Russian): CR16 = 6 DOF, 16 kg payload, 40 kg weight, 1223 mm max reach, IP54\n- **GRI listing**: Dobot CR16, 6 DOF, IP54, family \"CR A-Series\"\n\nAll identity and specification cross-checks pass. The MIT license from Dobot covers all assets including meshes. No fabrication issues found.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source asset matches GRI listing: URDF robot name 'cr16_robot' with meshes in meshes/cr16/ confirms Dobot CR16. Repository README lists cr16 as a supported CR Series model. Manufacturer product page (dobot-robots.com) shows CR16 as 6-axis, 16 kg payload cobot—consistent with GRI specs.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'CR16' matches the source file name (cr16_robot.urdf) and no options or variants are indicated in the URDF or repository.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT License (Copyright 2026 Dobot) from the official Dobot-Arm GitHub repo covers all files including URDF and mesh STL descriptions. No separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Standard MIT terms: permits public display, format conversion, and redistribution with attribution (copyright notice). No NC, ND, or all-rights-reserved restrictions.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF has exactly 6 revolute joints (joint1–joint6) plus 1 fixed dummy joint. GRI spec lists 6 DOF. Manufacturer page confirms 6 degrees of freedom.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF contains only standard links and joints for the base robot—no claims of internal hardware, end-effectors, grippers, or additional options beyond the stock CR16 arm mesh.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.232 m is consistent with Dobot spec Max Reach of 1223 mm (0.7% diff). No explicit height spec from manufacturer, but reach and payload class are consistent; within ~15% tolerance.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr16_robot.urdf\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/meshes/cr16\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/README.md\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE\",\n    \"https://www.dobot-robots.com/products/cr-series/russian.html\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Dobot CR16 3D model from the official manufacturer repository passes all checks: identity matches (CR16, 6-axis, 16 kg payload class), MIT licence covers and permits use of all assets, dimensions are consistent with manufacturer specs, and no unsupported capabilities are claimed.\"\n}\n```",
+ "sandbox": true
+}

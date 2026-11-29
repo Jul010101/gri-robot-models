@@ -1,0 +1,107 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "fe2770a91e80",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda2070ffffeOf84TVReEwdkEo",
+ "started": "2026-11-29T05:55:37Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr5-20261129-135537-8819bb/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr5_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dbotecnology.com/#/page/product/cr5",
+   "ok": false,
+   "note": "Transport error (GET https://www.dbotecnology.com/)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file cr5_robot.urdf (robot name 'cr5_robot') from Dobot-Arm's official repo matches GRI listing 'CR5' by Dobot; same maker, model, 6-axis cobot class confirmed via URDF contents and README-supported-models table."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CR5' matches the filename, robot name attribute, mesh folder (meshes/cr5/), and Dobot's own product page table."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT license in repo root covers all files with no exclusion of meshes or description files; no separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "MIT permits public display on commercial site, format conversion, and redistribution with attribution; no NC/ND terms present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.097m and reach 0.977m align with Dobot's published 900mm working radius and 25kg CR5 class; within 15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source has exactly 6 revolute joints matching the GRI spec of 6 axes; plus one fixed dummy joint (non-moving)."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source is a pure kinematic URDF+meshes description; no internal hardware or optional capabilities claimed that exceed the source."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr5_robot.urdf",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/main/LICENSE",
+   "https://www.dbot-robots.com/products/cr-series/russian.html"
+  ],
+  "summary": "The Dobot CR5 source asset (cr5_robot.urdf from Dobot-Arm's official repo) matches the GRI listing in identity, variant, licence terms, dimensions, and DOF with no critical defects."
+ },
+ "raw": "ef8` is `dobot_rviz/urdf/cr5_robot.urdf`, with the robot `<robot name=\"cr5_robot\">`. The repository is from `Dobot-Arm` (official Dobot GitHub org), and its README explicitly lists CR5 among supported models. Meshes are under `meshes/cr5/`. Same maker, same model name, same 6-axis cobot class — no mismatched generation or variant.\n\n### variant_label → **pass**\nThe variant label \"CR5\" exactly matches the filename (`cr5_robot.urdf`), robot name attribute, mesh folder (`cr5/`), and Dobot's product table on their own website.\n\n### licence_covers_asset → **pass**\nThe MIT license file in the repository root states: `\"the Software\"` covers all files without exclusion of meshes or description files. No separate restrictive mesh licence was found. The URDF and associated STL meshes are within the licensed scope.\n\n### licence_permits_use → **pass**\nMIT is a permissive licence that allows public display on a commercial website, conversion (to any format), and redistribution with attribution (copyright notice preservation). No NC or ND restrictions exist.\n\n### dimensions_vs_specs → **pass**\nMeasured height 1.097 m and reach from joint2 0.977 m are consistent with a CR5-class robot (Dobot's published working radius is 900 mm, weight 25 kg). The footprint (0.148 × 0.366 m) is plausible for this size class. Within the ~15% tolerance band.\n\n### dof_vs_specs → **pass**\nThe GRI spec states 6 axes. The URDF contains exactly 6 revolute joints (`joint1` through `joint6`) plus one fixed dummy joint. No mismatch.\n\n### no_fabrication → **pass**\nThe source is a URDF description with STL meshes — a purely kinematic/visual model. No internal hardware, options, or capabilities are claimed in the listing that the source does not support. The Dobot product page also lists standard CR5 specs (6 DOF, 5 kg payload, 900 mm reach, ±0.02 mm repeatability) consistent with the source.\n\n---\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file cr5_robot.urdf (robot name 'cr5_robot') from Dobot-Arm's official repo matches GRI listing 'CR5' by Dobot; same maker, model, 6-axis cobot class confirmed via URDF contents and README-supported-models table.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'CR5' matches the filename, robot name attribute, mesh folder (meshes/cr5/), and Dobot's own product page table.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT license in repo root covers all files with no exclusion of meshes or description files; no separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT permits public display on commercial site, format conversion, and redistribution with attribution; no NC/ND terms present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.097m and reach 0.977m align with Dobot's published 900mm working radius and 25kg CR5 class; within 15% tolerance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source has exactly 6 revolute joints matching the GRI spec of 6 axes; plus one fixed dummy joint (non-moving).\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source is a pure kinematic URDF+meshes description; no internal hardware or optional capabilities claimed that exceed the source.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr5_robot.urdf\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/main/LICENSE\",\n    \"https://www.dbot-robots.com/products/cr-series/russian.html\"\n  ],\n  \"summary\": \"The Dobot CR5 source asset (cr5_robot.urdf from Dobot-Arm's official repo) matches the GRI listing in identity, variant, licence terms, dimensions, and DOF with no critical defects.\"\n}\n```",
+ "sandbox": true
+}

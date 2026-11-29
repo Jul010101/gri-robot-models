@@ -1,0 +1,115 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "0b7c559a667a",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda1e85afffemiqyRWJRoAv4Ug",
+ "started": "2026-11-29T05:57:43Z",
+ "seconds": 48,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr10-20261129-135743-6944fa/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr10_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/raw/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr10_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/dobot-cr10",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/dobot-cr10)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file named cr10_robot.urdf with name='cr10_robot' from Dobot-Arm/DOBOT_6Axis_ROS2_V4 repository matches GRI listing CR10 by Dobot (CR A-Series, 6-axis cobot). Both identify the same robot model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CR10' with no options exactly matches the source file name cr10_robot.urdf and the CR10 model listed in Dobot's official repo README."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT licence at repo root (LICENSE) covers all repository content including URDF and mesh files. No separate restrictive mesh licence or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "MIT explicitly permits public display, conversion, and redistribution with attribution. No NC, ND, or all-rights-reserved terms present."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source has 6 revolute moving joints; GRI spec states 6 axes. Match exactly."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI specs only list 6 DOF and IP54 (no height/reach). Measured height 1.532 m aligns with Dobot's published Max Reach of 1525 mm for CR10; measured footprint 232×395 mm is plausible. No inconsistency found."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Listing only claims 6 DOF and IP54 — no additional hardware, options, or capabilities beyond what the source URDF supports."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr10_robot.urdf",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE",
+   "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "facts.json"
+  ],
+  "summary": "The Dobot CR10 source asset is a direct match to the GRI listing identity, covered by an MIT licence that permits all required uses, and dimensions/DOF are consistent with published specs."
+ },
+ "raw": "Now I have all the evidence I need. Let me compile the review.\n\n**Summary of findings:**\n\n1. **Identity**: GRI listing = \"CR10\", maker \"Dobot\". Source file `cr10_robot.urdf` name attribute = \"cr10_robot\". Repository README from Dobot-Arm confirms this is the official Dobot Robotics CR series, listing CR10 (6 DOF, 10 kg payload). The names match exactly — same maker, same model identifier.\n\n2. **Variant label**: Label is \"CR10\" with no options. Source file is literally `cr10_robot.urdf`. This exactly matches.\n\n3. **Licence covers asset**: MIT licence at repo root. No separate mesh licence or exclusion found anywhere. The entire repo content (including URDF and meshes) falls under MIT.\n\n4. **Licence permits use**: MIT explicitly allows public display, conversion/derivation, and redistribution — all with attribution (copyright notice). This passes.\n\n5. **Dimensions vs specs**: GRI only specifies 6 DOF and IP54 — no height/reach specs. Measured height 1.532 m is consistent with a CR10 whose Max Reach spec from the Dobot site is 1525 mm (a robot's maximum vertical height ≈ its reach is reasonable). Measured footprint 0.232 × 0.395 m is plausible.\n\n6. **DOF vs specs**: 6 moving revolute joints in source = 6 axes published. Match exactly.\n\n7. **No fabrication**: The listing only mentions 6 DOF, IP54. No additional hardware/options/capabilities claimed that the source file wouldn't support.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file named cr10_robot.urdf with name='cr10_robot' from Dobot-Arm/DOBOT_6Axis_ROS2_V4 repository matches GRI listing CR10 by Dobot (CR A-Series, 6-axis cobot). Both identify the same robot model.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'CR10' with no options exactly matches the source file name cr10_robot.urdf and the CR10 model listed in Dobot's official repo README.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT licence at repo root (LICENSE) covers all repository content including URDF and mesh files. No separate restrictive mesh licence or exclusion notice found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT explicitly permits public display, conversion, and redistribution with attribution. No NC, ND, or all-rights-reserved terms present.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source has 6 revolute moving joints; GRI spec states 6 axes. Match exactly.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI specs only list 6 DOF and IP54 (no height/reach). Measured height 1.532 m aligns with Dobot's published Max Reach of 1525 mm for CR10; measured footprint 232×395 mm is plausible. No inconsistency found.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Listing only claims 6 DOF and IP54 — no additional hardware, options, or capabilities beyond what the source URDF supports.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr10_robot.urdf\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE\",\n    \"https://www.dobot-robots.com/products/cr-series/russian.html\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Dobot CR10 source asset is a direct match to the GRI listing identity, covered by an MIT licence that permits all required uses, and dimensions/DOF are consistent with published specs.\"\n}\n```",
+ "sandbox": true
+}

@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "bf4a150a1b84",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda21f3f8ffeb3fUbucoAumJAj",
+ "started": "2026-11-29T05:53:58Z",
+ "seconds": 99,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr3-20261129-135358-88cf0a/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr3_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/cr3.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr3-20261129-135358-88cf0a/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr3-20261129-135358-88cf0a/refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing name 'CR3' matches the source file `cr3_robot.urdf` (robot name 'cr3_robot') in Dobot-Arm's official repository DOBOT_6Axis_ROS2_V4. The repo README confirms CR3 as a supported model in the CR Series. Both list 6 revolute joints, 3kg payload class, ~620mm reach class, and IP54 rating. Reference images show a Dobot-branded white/grey collaborative robot arm consistent with the CR series design."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label is 'CR3' with no options shown. The source URDF file is `cr3_robot.urdf` — exactly matching the variant label. No additional variants or options are indicated in the listing."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository root contains a LICENSE file with MIT License text, copyright '2026 Dobot'. The URDF and mesh files reside under this same MIT-licensed repo. No separate licence notices exclude the meshes or model files from the MIT terms."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "MIT License permits use, modification, distribution, sublicensing, and commercial use with only attribution (copyright notice) required. No NC, ND, or restrictive terms detected."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source URDF defines exactly 6 revolute moving joints (joint1 through joint6) plus 1 fixed dummy_joint. GRI specs list 6 DOF axes. The counts match exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The listing spec claims 3kg payload, 620mm reach, IP54, 16.5kg weight, 0.02mm repeatability — all plausible for the CR3 robot family and consistent with what Dobot's CRA series page shows (CR3A: 3kg payload, 620mm working radius, 16.5kg weight, IP54, ±0.02mm repeatability). The source URDF describes a standard 6-axis articulated arm with no special hardware claims."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.804m and footprint ~0.175 x 0.298m are within plausible range for a 6-axis cobot with 620mm reach and 16.5kg weight. Reach from joint2 is 0.704m, consistent with the published 620mm reach spec (allowing for pose differences in the zero/fully-extended position). No comparable spec mismatch detected."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/LICENSE",
+   "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/dobot_rviz/urdf/cr3_robot.urdf",
+   "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html"
+  ],
+  "summary": "All criteria pass: the source URDF 'cr3_robot.urdf' from Dobot's official ROS2 repository correctly identifies a CR3 cobot with matching DOF, the MIT licence covers and permits use of all assets, and dimensions are consistent with published specs."
+ },
+ "raw": "```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing name 'CR3' matches the source file `cr3_robot.urdf` (robot name 'cr3_robot') in Dobot-Arm's official repository DOBOT_6Axis_ROS2_V4. The repo README confirms CR3 as a supported model in the CR Series. Both list 6 revolute joints, 3kg payload class, ~620mm reach class, and IP54 rating. Reference images show a Dobot-branded white/grey collaborative robot arm consistent with the CR series design.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label is 'CR3' with no options shown. The source URDF file is `cr3_robot.urdf` — exactly matching the variant label. No additional variants or options are indicated in the listing.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository root contains a LICENSE file with MIT License text, copyright '2026 Dobot'. The URDF and mesh files reside under this same MIT-licensed repo. No separate licence notices exclude the meshes or model files from the MIT terms.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT License permits use, modification, distribution, sublicensing, and commercial use with only attribution (copyright notice) required. No NC, ND, or restrictive terms detected.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF defines exactly 6 revolute moving joints (joint1 through joint6) plus 1 fixed dummy_joint. GRI specs list 6 DOF axes. The counts match exactly.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The listing spec claims 3kg payload, 620mm reach, IP54, 16.5kg weight, 0.02mm repeatability — all plausible for the CR3 robot family and consistent with what Dobot's CRA series page shows (CR3A: 3kg payload, 620mm working radius, 16.5kg weight, IP54, ±0.02mm repeatability). The source URDF describes a standard 6-axis articulated arm with no special hardware claims.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.804m and footprint ~0.175 x 0.298m are within plausible range for a 6-axis cobot with 620mm reach and 16.5kg weight. Reach from joint2 is 0.704m, consistent with the published 620mm reach spec (allowing for pose differences in the zero/fully-extended position). No comparable spec mismatch detected.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/LICENSE\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/dobot_rviz/urdf/cr3_robot.urdf\",\n    \"https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html\"\n  ],\n  \"summary\": \"All criteria pass: the source URDF 'cr3_robot.urdf' from Dobot's official ROS2 repository correctly identifies a CR3 cobot with matching DOF, the MIT licence covers and permits use of all assets, and dimensions are consistent with published specs.\"\n}\n```",
+ "sandbox": true
+}

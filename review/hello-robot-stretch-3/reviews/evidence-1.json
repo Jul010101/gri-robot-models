@@ -1,0 +1,179 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "95f096a01965",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda67e5b1ffehtn1eC6U0wux7f",
+ "started": "2026-11-29T04:37:34Z",
+ "seconds": 160,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/hello-robot-stretch-3-20261129-123734-3f85b4/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/hello_robot_stretch_3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://hello-stretch3.com/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/hello_robot_stretch_3/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/raw/main/hello_robot_stretch_3/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://hello-robot.com/stretch-3-product",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://hello-robot.com/stretch-3-product)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/scene.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://hello-robot.com/stretch-3",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://hello-robot.com/stretch-3)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/stretch.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://hello-stretch3.com/stretch-3-product",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.hello-robot.com/hardware/stretch3/specs.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.hello-robot.com/sitemap.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.hello-robot.com/stretch4_docs/readme.md?ask=What+are+the+Stretch+3+specifications%3A+size%2C+payload%2C+DOF%3F&goal=Find+Stretch+3+specification+details",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/hello-robot-stretch-3-20261129-123734-3f85b4/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source repo hello_robot_stretch_3/stretch.xml is explicitly the Hello Robot Stretch 3 (README: 'Hello Robot Stretch 3 Description (MJCF)'), directly provided by Hello Robot. Directory name, file contents, joint/link naming all confirm this robot identity."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Stretch 3' matches the source asset name exactly. No options listed in either listing or source."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Per-subdirectory LICENSE at hello_robot_stretch_3/LICENSE confirmed Apache-2.0 (© Hello Robot Inc., 2020-2024). No separate mesh-restrictive licence exists in the repo. README confirms model provided under Apache 2.0."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits public display, conversion to Object form (GLB), and redistribution with attribution. No NC/ND/all-rights-reserved terms present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Height 1.41 m matches manufacturer spec of 141 cm exactly; width ~327 mm matches 33 cm spec. Depth 593 mm exceeds the 34 cm base footprint spec but likely reflects full bounding box vs base-only measurement. GRI specs array is empty so no direct spec comparison possible."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs array is empty []. Source MJCF has 20 joint entries (continuous wheels, prismatic lift/arm/telescope, revolute wrist/head/fingers, spring-hinges). Manufacturer states ~10 DOF total. Cannot conclusively reconcile without GRI-published spec."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source provides all expected Stretch 3 components: mobile base, mast, head (pan/tilt), telescoping arm (l0-l4), DW3 wrist (yaw/pitch/roll), SG3 gripper, D405 camera. No unsupported hardware or capabilities claimed in listing."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "Measured depth (593 mm) significantly exceeds manufacturer base footprint spec (34 cm); may indicate full-bounding-box measurement vs base-only. Not critical for a 3D model but worth noting.",
+    "where": "dimensions check against hello-stretch3.com specs",
+    "fix_hint": "Verify whether the spec depth refers to base-only or full robot footprint; update measured dimension label if needed."
+   }
+  ],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/hello_robot_stretch_3",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/README.md",
+   "https://hello-stretch3.com/stretch-3-product",
+   "https://docs.hello-robot.com/sitemap.md",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/hello-robot-stretch-3-20261129-123734-3f85b4/facts.json"
+  ],
+  "summary": "The Stretch 3 MJCF model from Google DeepMind's MuJoCo Menagerie is correctly identified as Hello Robot's Stretch 3 mobile manipulator under an Apache-2.0 license that permits all required uses; dimensions and hardware content are consistent, though DOF count cannot be fully reconciled against specs due to empty GRI spec data."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source repo hello_robot_stretch_3/stretch.xml is explicitly the Hello Robot Stretch 3 (README: 'Hello Robot Stretch 3 Description (MJCF)'), directly provided by Hello Robot. Directory name, file contents, joint/link naming all confirm this robot identity.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'Stretch 3' matches the source asset name exactly. No options listed in either listing or source.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Per-subdirectory LICENSE at hello_robot_stretch_3/LICENSE confirmed Apache-2.0 (© Hello Robot Inc., 2020-2024). No separate mesh-restrictive licence exists in the repo. README confirms model provided under Apache 2.0.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly permits public display, conversion to Object form (GLB), and redistribution with attribution. No NC/ND/all-rights-reserved terms present.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Height 1.41 m matches manufacturer spec of 141 cm exactly; width ~327 mm matches 33 cm spec. Depth 593 mm exceeds the 34 cm base footprint spec but likely reflects full bounding box vs base-only measurement. GRI specs array is empty so no direct spec comparison possible.\"}, \"dof_vs_specs\": {\"result\": \"uncertain\", \"note\": \"GRI specs array is empty []. Source MJCF has 20 joint entries (continuous wheels, prismatic lift/arm/telescope, revolute wrist/head/fingers, spring-hinges). Manufacturer states ~10 DOF total. Cannot conclusively reconcile without GRI-published spec.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source provides all expected Stretch 3 components: mobile base, mast, head (pan/tilt), telescoping arm (l0-l4), DW3 wrist (yaw/pitch/roll), SG3 gripper, D405 camera. No unsupported hardware or capabilities claimed in listing.\"}}, \"defects\": [{\"severity\": \"minor\", \"issue\": \"Measured depth (593 mm) significantly exceeds manufacturer base footprint spec (34 cm); may indicate full-bounding-box measurement vs base-only. Not critical for a 3D model but worth noting.\", \"where\": \"dimensions check against hello-stretch3.com specs\", \"fix_hint\": \"Verify whether the spec depth refers to base-only or full robot footprint; update measured dimension label if needed.\"}], \"sources_checked\": [\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/hello_robot_stretch_3\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/LICENSE\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/README.md\", \"https://hello-stretch3.com/stretch-3-product\", \"https://docs.hello-robot.com/sitemap.md\", \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/hello-robot-stretch-3-20261129-123734-3f85b4/facts.json\"], \"summary\": \"The Stretch 3 MJCF model from Google DeepMind's MuJoCo Menagerie is correctly identified as Hello Robot's Stretch 3 mobile manipulator under an Apache-2.0 license that permits all required uses; dimensions and hardware content are consistent, though DOF count cannot be fully reconciled against specs due to empty GRI spec data.\"}\n```",
+ "sandbox": true
+}

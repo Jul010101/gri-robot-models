@@ -1,0 +1,108 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "2598d17798a6",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda2b24daffegi0p8VLpIb9JLy",
+ "started": "2026-11-29T05:43:56Z",
+ "seconds": 41,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-e0509-20261129-134356-2e0a95/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.doosanrobotics.com/en/product-solutions/product/e-series/e0509/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/e0509.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source URDF robot name 'e0509' in Doosan Robotics official repo matches GRI listing. Manufacturer page confirms: 5kg payload, 900mm reach, ±0.05mm repeatability — all consistent."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "variant_label 'E0509' matches the file e0509.urdf. options_shown is empty, consistent with base model variant (no color filter applied from available variants like white/blue)."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 at repo root with 'Copyright 2025 Doosan Robotics Inc.' covers the entire repository including .urdf and mesh files. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits reproduction, derivative works, public display, and redistribution with attribution only. No NC/ND restrictions detected."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach_from_joint2 = 919mm vs spec 900mm (+2.1%), well within 15% tolerance. Height (1123mm) and footprint have no comparable GRI spec for verification."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 revolute joints in URDF, 6 moving joints measured — matches a standard 6-axis E0509 cobot specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Listing describes standard E0509 (F&B, NSF, IP66). No options shown. Source URDF supports a standard 6-axis arm with no extra hardware claims."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "https://www.doosanrobotics.com/en/product-solutions/product/e-series/e0509/",
+   "facts.json"
+  ],
+  "summary": "The Doosan Robotics E0509 source asset is verified as the correct robot with matching specs, permissive Apache-2.0 licence, and dimensions within tolerance — all criteria pass."
+ },
+ "raw": "I've gathered all evidence from the source repository, manufacturer page, and facts.json. Here's my evaluation:\n\n**Identity:** The GRI listing is \"Doosan Robotics E0509\" (5kg payload, 900mm reach, ±0.05mm repeatability). The URDF file `e0509.urdf` in the official Doosan Robotics GitHub repo declares `<robot name=\"e0509\">`. The manufacturer's product page confirms matching specs (5kg, 900mm reach, ±0.05mm). All match.\n\n**Variant label:** Label is \"E0509\" with no options shown. The file is `e0509.urdf` (the base variant; color variants like `e0509.white.urdf` also exist in the repo but aren't selected here). Consistent.\n\n**Licence covers asset:** Apache-2.0 at repo root, copyright \"2025 Doosan Robotics Inc.\" No separate mesh licence or exclusion found. Applies to all files including .urdf and meshes.\n\n**Licence permits use:** Apache-2.0 grants permissions to reproduce, create Derivative Works, publicly display, distribute — with attribution only (preserve notices). Fits GRI's needs.\n\n**Dimensions vs specs:** Measured reach_from_joint2 = 0.919m vs spec 0.900m → +2.1%, well within 15%. Height and footprint have no comparable GRI spec.\n\n**DOF vs specs:** 6 revolute joints in URDF, 6 moving joints measured. Matches a standard 6-axis cobot like E0509.\n\n**No fabrication:** The listing describes the standard E0509 (NSF/IP66 F&B model). No claims of internal hardware/options beyond what the source URDF supports. Options shown is empty.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF robot name 'e0509' in Doosan Robotics official repo matches GRI listing. Manufacturer page confirms: 5kg payload, 900mm reach, ±0.05mm repeatability — all consistent.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"variant_label 'E0509' matches the file e0509.urdf. options_shown is empty, consistent with base model variant (no color filter applied from available variants like white/blue).\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 at repo root with 'Copyright 2025 Doosan Robotics Inc.' covers the entire repository including .urdf and mesh files. No separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits reproduction, derivative works, public display, and redistribution with attribution only. No NC/ND restrictions detected.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured reach_from_joint2 = 919mm vs spec 900mm (+2.1%), well within 15% tolerance. Height (1123mm) and footprint have no comparable GRI spec for verification.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 revolute joints in URDF, 6 moving joints measured — matches a standard 6-axis E0509 cobot specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Listing describes standard E0509 (F&B, NSF, IP66). No options shown. Source URDF supports a standard 6-axis arm with no extra hardware claims.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf\",\n    \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE\",\n    \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md\",\n    \"https://www.doosanrobotics.com/en/product-solutions/product/e-series/e0509/\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Doosan Robotics E0509 source asset is verified as the correct robot with matching specs, permissive Apache-2.0 licence, and dimensions within tolerance — all criteria pass.\"\n}\n```",
+ "sandbox": true
+}

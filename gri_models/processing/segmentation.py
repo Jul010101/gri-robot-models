@@ -53,9 +53,10 @@ def classify(cat: str, name: str, depth: int, maxdepth: int) -> str:
         return 'arm'
     if cat == 'dexterous-hand':
         if re.search(r'th(proximal|middle|distal|base|hub)|thumb|_th', n): return 'thumb'
-        if re.search(r'ff|mf|rf|lf|finger|index|middle|ring|little', n): return 'fingers'
+        if re.search(r'ff|mf|rf|lf|finger|index|middle|ring|little|pinky', n): return 'fingers'
         if re.search(r'palm', n): return 'palm'
-        return 'wrist'
+        if re.search(r'wrist|forearm|flange|mount|adapter', n): return 'wrist'
+        return 'palm'  # the hand's base link (base_link, hand_base, ability_hand...) is the palm shell
     if cat == 'mobile-manipulator':
         if re.search(r'gripper|finger|grasp|hand', n): return 'gripper'
         if re.search(r'head|pan|tilt', n): return 'head'
@@ -65,9 +66,9 @@ def classify(cat: str, name: str, depth: int, maxdepth: int) -> str:
     return 'body'
 
 
-LIMBS = {'arm', 'leg', 'hand', 'foot', 'gripper', 'head'}
+LIMBS = {'arm', 'leg', 'hand', 'foot', 'gripper', 'head', 'fingers', 'thumb'}
 # part a link falls back to when its name says nothing
-DEFAULT = {'humanoid': 'torso', 'quadruped': 'body', 'mobile-manipulator': 'base'}
+DEFAULT = {'humanoid': 'torso', 'quadruped': 'body', 'mobile-manipulator': 'base', 'dexterous-hand': 'palm'}
 
 
 def _refine(cat: str, out: dict[str, str], parent: dict[str, str | None], fixed: set[str]) -> None:
@@ -89,9 +90,24 @@ def _refine(cat: str, out: dict[str, str], parent: dict[str, str | None], fixed:
                 out[k] = 'hand'
 
 
+def _forearm(out: dict[str, str], sizes: dict[str, float], fixed: set[str]) -> None:
+    """Arms are classified by depth, so on arms whose forearm rolls at joint 4 (FANUC CRX, Doosan,
+    UFACTORY Lite 6) the long forearm would be called 'wrist'. A 'wrist' link at least twice as long
+    as the smallest wrist link and half as long as the longest arm link is the forearm."""
+    wrists = [k for k, p in out.items() if p == 'wrist' and k in sizes]
+    arm = max((sizes[k] for k, p in out.items() if p == 'arm' and k in sizes), default=0.0)
+    if len(wrists) < 2 or not arm:
+        return
+    small = min(sizes[k] for k in wrists)
+    for k in wrists:
+        if k not in fixed and sizes[k] >= 2 * small and sizes[k] >= 0.5 * arm:
+            out[k] = 'arm'
+
+
 def assign(cat: str, names: dict[str, str], gdepth: dict[str, int], overrides: dict[str, str] | None = None,
-           parent: dict[str, str | None] | None = None) -> dict[str, str]:
-    """body key -> part. overrides: {regex on body name: part}; parent: geometry-tree parent (body keys)."""
+           parent: dict[str, str | None] | None = None, sizes: dict[str, float] | None = None) -> dict[str, str]:
+    """body key -> part. overrides: {regex on body name: part}; parent: geometry-tree parent (body keys);
+    sizes: largest extent of each body's geometry in metres."""
     maxd = max(gdepth.values(), default=0)
     out, fixed = {}, set()
     for k, nm in names.items():
@@ -101,4 +117,6 @@ def assign(cat: str, names: dict[str, str], gdepth: dict[str, int], overrides: d
         out[k] = part or classify(cat, nm, gdepth[k], maxd)
     if parent and scheme(cat) in DEFAULT:
         _refine(scheme(cat), out, parent, fixed)
+    if sizes and scheme(cat) == 'cobot':
+        _forearm(out, sizes, fixed)
     return out

@@ -1,0 +1,115 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f521742eb2b7",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda19e79affeFrmttgAsadP4x5",
+ "started": "2026-11-29T06:02:46Z",
+ "seconds": 85,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "json"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr10af-20261129-140246-faf697/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cra-series/dobot-craf-series.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr10af_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "json",
+   "target": null,
+   "ok": false,
+   "note": "No tool named \"json\" is currently available. Please use a tool from the available tool list."
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file cr10af_robot.urdf has robot name 'cr10af_robot' from Dobot-Arm/DOBOT_6Axis_ROS2_V4 (official Dobot repo). Manufacturer page confirms CR10AF: Payload 10kg, Working Radius 1300mm, Repeatability ±0.03mm — all match GRI specs exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CR10AF' matches the filename (cr10af_robot.urdf) and name attribute (cr10af_robot). No options shown. Consistent with listing."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT License (copyright Dobot 2026) covers 'software and associated documentation files'. No separate restrictive mesh licence or exclusion found in repo. URDF description falls under this scope."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Standard MIT: permits public display, conversion (to GLB), redistribution with attribution. No NC, ND, or other restrictive clauses. Fully compliant with GRI usage requirements."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.53m and reach from joint2 1.365m are consistent with the published 1300mm reach spec (within ~5% tolerance, well under 15%). Footprint 0.187 x 0.411 m is plausible for a 10kg payload cobot class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source URDF contains exactly 6 revolute joints (joint1–joint6) plus 2 fixed joints. Measured moving joints: 6, all revolute. Consistent with a '6-axis' cobot specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "GRI listing contains only standard specs (10kg payload, 1300mm reach, ±0.03mm repeatability). Source URDF is a basic kinematic/mass description with no claims of internal hardware, force sensors, or special options beyond the base model."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/dobot_rviz/urdf/cr10af_robot.urdf",
+   "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/LICENSE",
+   "https://www.dobot-robots.com/products/cra-series/dobot-craf-series.html",
+   "facts.json"
+  ],
+  "summary": "The CR10AF source asset from Dobot's official ROS2 repository matches the GRI listing identity, specs, and variant label; MIT license covers and permits use; dimensions and DOF are consistent with published specs."
+ },
+ "raw": "```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file cr10af_robot.urdf has robot name 'cr10af_robot' from Dobot-Arm/DOBOT_6Axis_ROS2_V4 (official Dobot repo). Manufacturer page confirms CR10AF: Payload 10kg, Working Radius 1300mm, Repeatability ±0.03mm — all match GRI specs exactly.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'CR10AF' matches the filename (cr10af_robot.urdf) and name attribute (cr10af_robot). No options shown. Consistent with listing.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT License (copyright Dobot 2026) covers 'software and associated documentation files'. No separate restrictive mesh licence or exclusion found in repo. URDF description falls under this scope.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Standard MIT: permits public display, conversion (to GLB), redistribution with attribution. No NC, ND, or other restrictive clauses. Fully compliant with GRI usage requirements.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.53m and reach from joint2 1.365m are consistent with the published 1300mm reach spec (within ~5% tolerance, well under 15%). Footprint 0.187 x 0.411 m is plausible for a 10kg payload cobot class.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF contains exactly 6 revolute joints (joint1–joint6) plus 2 fixed joints. Measured moving joints: 6, all revolute. Consistent with a '6-axis' cobot specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing contains only standard specs (10kg payload, 1300mm reach, ±0.03mm repeatability). Source URDF is a basic kinematic/mass description with no claims of internal hardware, force sensors, or special options beyond the base model.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/dobot_rviz/urdf/cr10af_robot.urdf\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e/LICENSE\",\n    \"https://www.dobot-robots.com/products/cra-series/dobot-craf-series.html\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The CR10AF source asset from Dobot's official ROS2 repository matches the GRI listing identity, specs, and variant label; MIT license covers and permits use; dimensions and DOF are consistent with published specs.\"\n}\n```",
+ "sandbox": true
+}

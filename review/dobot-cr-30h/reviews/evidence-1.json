@@ -1,0 +1,129 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "239b633550e5",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda1b971effeUiEV2tL1KsD7bT",
+ "started": "2026-11-29T06:00:55Z",
+ "seconds": 64,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr-30h-20261129-140055-b6f513/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr30h_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/raw/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/raw/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr30h_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-30h/cr-30h-collaborative-robots.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-cr-30h-20261129-140055-b6f513/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing name 'CR 30H' / Dobot matches source file 'cr30h_robot.urdf' (robot name 'cr30h_robot') in repo DOBOT_6Axis_ROS2_V4 by Dobot-Arm. Manufacturer product page confirms 'CR 30H Collaborative Robots' with 30kg payload, 1800mm reach, ±0.05mm repeatability, IP65, 6 m/s TCP speed. Repo README lists 'CR30H' as a supported CR Series model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CR30H' matches the URDF filename 'cr30h_robot.urdf' and mesh directory 'meshes/cr30h/'. No options shown in listing."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT License (detected SPDX) from Dobot covers the entire repository including the URDF and associated mesh files. No separate restrictive mesh licence or exclusion notice was found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "MIT explicitly permits public display on a commercial website, conversion to another format, and redistribution of the converted file, with only attribution required (copyright notice and permission notice)."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI specs: 1800mm reach, IP65, any-orientation mounting. Measured height 2.262m and reach_from_joint2 1.929m are fully consistent with a ~1800mm-reach 6-axis cobot including base offset and zero pose."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Model has 6 moving revolute joints matching the 'CR30H' as a standard 6-axis robot (repo named 'DOBOT_6Axis_ROS2_V4'). GRI specs do not list an explicit DOF field but all other specs are consistent with a 6-axis class."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No hardware claims, options, or capabilities in the listing exceed what the source URDF supports. The source describes a standard 6-axis arm; the GRI specs (30kg payload, 1800mm reach, IP65, etc.) are consistent with manufacturer product page and source."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr30h_robot.urdf (raw)",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/raw/7807ef8fb31e/LICENSE",
+   "https://www.dobot-robots.com/products/cr-30h/cr-30h-collaborative-robots.html",
+   "facts.json"
+  ],
+  "summary": "The Dobot CR 30H source asset is correctly identified, MIT-licensed by the manufacturer covering all assets, dimensions and DOF are consistent with published specs, and no fabrication or unsupported hardware claims were found."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"GRI listing name 'CR 30H' / Dobot matches source file 'cr30h_robot.urdf' (robot name 'cr30h_robot') in repo DOBOT_6Axis_ROS2_V4 by Dobot-Arm. Manufacturer product page confirms 'CR 30H Collaborative Robots' with 30kg payload, 1800mm reach, ±0.05mm repeatability, IP65, 6 m/s TCP speed. Repo README lists 'CR30H' as a supported CR Series model.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"Variant label 'CR30H' matches the URDF filename 'cr30h_robot.urdf' and mesh directory 'meshes/cr30h/'. No options shown in listing.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"MIT License (detected SPDX) from Dobot covers the entire repository including the URDF and associated mesh files. No separate restrictive mesh licence or exclusion notice was found.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"MIT explicitly permits public display on a commercial website, conversion to another format, and redistribution of the converted file, with only attribution required (copyright notice and permission notice).\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"GRI specs: 1800mm reach, IP65, any-orientation mounting. Measured height 2.262m and reach_from_joint2 1.929m are fully consistent with a ~1800mm-reach 6-axis cobot including base offset and zero pose.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"Model has 6 moving revolute joints matching the 'CR30H' as a standard 6-axis robot (repo named 'DOBOT_6Axis_ROS2_V4'). GRI specs do not list an explicit DOF field but all other specs are consistent with a 6-axis class.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"No hardware claims, options, or capabilities in the listing exceed what the source URDF supports. The source describes a standard 6-axis arm; the GRI specs (30kg payload, 1800mm reach, IP65, etc.) are consistent with manufacturer product page and source.\"}},\"defects\":[],\"sources_checked\":[\"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf\",\"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/cr30h_robot.urdf (raw)\",\"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/raw/7807ef8fb31e/LICENSE\",\"https://www.dobot-robots.com/products/cr-30h/cr-30h-collaborative-robots.html\",\"facts.json\"],\"summary\":\"The Dobot CR 30H source asset is correctly identified, MIT-licensed by the manufacturer covering all assets, dimensions and DOF are consistent with published specs, and no fabrication or unsupported hardware claims were found.\"}",
+ "sandbox": true
+}

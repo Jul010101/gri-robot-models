@@ -1,0 +1,161 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "cee29d293d24",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda493350ffeFqEPif7qEgjQjL",
+ "started": "2026-11-29T05:11:06Z",
+ "seconds": 72,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/universal-robots-ur12e-20261129-131106-1f7edb/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/products/ur12e-1300/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da2fa7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da2fa7/urdf/ur.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/urdf/ur.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur12e/joint_limits.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur12e/visual_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur12e/physical_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7e2158254426107d1f257fd56aebb/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/manuals/EN/DataSheets/UR12e-1300_techsheet_pdf_online/UR12e-1300_techsheet_en.pdf",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/pdf"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/meshes/ur10e/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/meshes/ur10e/LICENSE)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file (ur.urdf.xacro from official UR ROS2 Description repo, commit 22f055da) lists ur12e as valid ur_type. Mesh config uses ur10e meshes which share hardware geometry with UR12e. GRI listing name 'UR12e' matches exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'UR12e' matches the file's name_attr 'ur12e'. Options shown is empty — no optional accessories claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause in root LICENSE covers all content except UR8LONG, UR15, UR18, UR20, UR30 meshes. ur12e uses ur10e meshes which are NOT in the exception list, so BSD-3-Clause applies."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion, and redistribution with attribution. No NC or ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.853m and reach 1300mm (per listing) are consistent with UR e-Series specs. Weight 33.5kg matches manufacturer page for UR12e-1300."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving revolute joints match standard UR e-Series 6-DOF configuration (shoulder pan, shoulder lift, elbow, wrist-1, wrist-2, wrist-3)."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "All listing specs (12.5kg payload, 1300mm reach, 4m/s TCP speed, 33.5kg weight) match official Universal Robots manufacturer data — no unsupported claims."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da/urdf/ur.urdf.xacro",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/LICENSE",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/README.md",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/config/ur12e/visual_parameters.yaml",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/config/ur12e/joint_limits.yaml",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/config/ur12e/physical_parameters.yaml",
+   "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da/meshes",
+   "https://www.universal-robots.com/products/ur12e-1300/",
+   "facts.json"
+  ],
+  "summary": "The UR12e source asset from the official Universal Robots ROS2 Description repo uses BSD-3-Clause licensed ur10e meshes (not in the excluded Graphical Documentation list), and all GRI specs are consistent with manufacturer-published data."
+ },
+ "raw": "ce `meshes/ur10e/` meshes (UR12e and UR10e share identical hardware geometry, differing only in payload/torque specs). The mesh config is consistent with a 1300mm reach e-Series arm. The GRI listing name \"UR12e\" matches perfectly.\n\n**License:** The LICENSE file (BSD-3-Clause) explicitly states: special \"Graphical Documentation\" terms apply ONLY to UR8LONG, UR15, UR18, UR20, and UR30 meshes. ur10e meshes are NOT in that exception list, so they fall under BSD-3-Clause. Since ur12e uses ur10e meshes, the BSD-3-Clause license covers them. No NC or ND restrictions.\n\n**Dimensions:** The measured height (0.853 m) is consistent for a UR e-Series robot of this class with 1300mm reach; manufacturer specs list 1300mm reach and 33.5kg weight, which matches the source model.\n\n**DOF:** 6 moving joints = standard UR e-Series configuration (shoulder pan, shoulder lift, elbow, wrist-1, wrist-2, wrist-3), consistent with specs.\n\n**No fabrication:** The listing's specs (12.5 kg payload, 1300mm reach, 4 m/s TCP speed, 33.5kg weight) are the official manufacturer specs found on universal-robots.com — no claims beyond what the source supports.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file (ur.urdf.xacro from official UR ROS2 Description repo, commit 22f055da) lists ur12e as valid ur_type. Mesh config uses ur10e meshes which share hardware geometry with UR12e. GRI listing name 'UR12e' matches exactly.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'UR12e' matches the file's name_attr 'ur12e'. Options shown is empty — no optional accessories claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause in root LICENSE covers all content except UR8LONG, UR15, UR18, UR20, UR30 meshes. ur12e uses ur10e meshes which are NOT in the exception list, so BSD-3-Clause applies.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, format conversion, and redistribution with attribution. No NC or ND restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.853m and reach 1300mm (per listing) are consistent with UR e-Series specs. Weight 33.5kg matches manufacturer page for UR12e-1300.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving revolute joints match standard UR e-Series 6-DOF configuration (shoulder pan, shoulder lift, elbow, wrist-1, wrist-2, wrist-3).\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"All listing specs (12.5kg payload, 1300mm reach, 4m/s TCP speed, 33.5kg weight) match official Universal Robots manufacturer data — no unsupported claims.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da/urdf/ur.urdf.xacro\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/LICENSE\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/README.md\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/config/ur12e/visual_parameters.yaml\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/config/ur12e/joint_limits.yaml\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da/config/ur12e/physical_parameters.yaml\",\n    \"https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da/meshes\",\n    \"https://www.universal-robots.com/products/ur12e-1300/\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The UR12e source asset from the official Universal Robots ROS2 Description repo uses BSD-3-Clause licensed ur10e meshes (not in the excluded Graphical Documentation list), and all GRI specs are consistent with manufacturer-published data.\"\n}\n```",
+ "sandbox": true
+}

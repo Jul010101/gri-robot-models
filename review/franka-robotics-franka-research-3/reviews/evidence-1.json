@@ -1,0 +1,116 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4441a303f527",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda61c73effehICOcf2YaoTLS4",
+ "started": "2026-11-29T04:44:15Z",
+ "seconds": 251,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/franka-robotics-franka-research-3-20261129-124415-1cfcfe/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_fr3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/fr3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/franka_fr3/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de/research",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/LICENSE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source explicitly identified as 'Franka Robotics FR3' (aka FR3, aka Franka Research 3) by Franka Robotics; model name fr3.xml with fr3_link*/fr3_joint* naming matches GRI listing identity and the 3 kg payload is consistent."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'FR3' exactly matches directory franka_fr3, model attribute model='fr3', and all joint/link naming (fr3_joint1..7, fr3_link0..7) in the source MJCF file."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "franka_fr3/LICENSE declares Apache-2.0 for all directory contents with no mesh exclusion notice; README.md confirms 'This model is released under an Apache-2.0 License' covering this specific directory."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display on a commercial site, conversion to GLB/other formats (Derivative Works), and redistribution with attribution; it contains no NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The GRI listing only specifies force_sensing=yes and payload_kg=3.0 kg; no height, reach, or footprint specs are published in the GRI data to compare against measured values (h=0.813m, reach_from_joint2_m=0.749m)."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Franka Robotics explicitly publishes the FR3 as having 7 degrees of freedom; the source model has exactly 7 moving revolute joints (fr3_joint1 through fr3_joint7) — fully consistent."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source asset describes a standard Franka Research 3 arm with 7 DOF force-sensing joints and no extra hardware options; GRI claims only force_sensing=yes and payload=3 kg, which the model supports without overclaiming."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_fr3",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/fr3.xml",
+   "https://franka.de/research",
+   "https://franka.de/franka-research-3"
+  ],
+  "summary": "The source model is the correctly identified Franka Research 3 (FR3) with matching identity, valid Apache-2.0 licensing that permits commercial use, and consistent DOF; no dimensional specs are published in the GRI listing for comparison."
+ },
+ "raw": "*: Source file `franka_fr3/fr3.xml` declares `model=\"fr3\"`. The README.md explicitly names it \"Franka Robotics FR3 Description (MJCF)\" and links to \"Franka Research 3 (aka FR3) developed by Franka Robotics\". GRI listing name is \"Franka Research 3\" by \"Franka Robotics\", payload 3 kg. All match. PASS.\n\n**Variant label**: Label \"FR3\" matches the directory name `franka_fr3`, model name `fr3`, and all link/joint names (`fr3_link*`, `fr3_joint*`). PASS.\n\n**Licence covers asset**: franka_fr3/LICENSE declares Apache-2.0 for all contents of the directory with no exclusion notices for meshes or other files. The README confirms: \"This model is released under an Apache-2.0 License.\" PASS.\n\n**Licence permits use**: Apache-2.0 (confirmed) explicitly allows public display, conversion to another format, redistribution, and commercial use — only requiring attribution/no-removal of notices. PASS.\n\n**Dimensions vs specs**: GRI listing only publisheds `force_sensing=yes` and `payload_kg=3.0`. No height/reach/footprint specs are in the GRI data. Per rules: \"uncertain\" if no comparable spec exists. UNCERTAIN.\n\n**DOF vs specs**: Franka's website clearly publishes the FR3 as 7-DOF (\"7 Degrees of freedom\"). The measured model has exactly 7 moving (revolute) joints. Consistent. PASS.\n\n**No fabrication**: GRI listing only claims force_sensing and payload=3 kg, both consistent with the source asset representing a standard Franka Research 3 arm. No unsupported hardware claims detected. PASS.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source explicitly identified as 'Franka Robotics FR3' (aka FR3, aka Franka Research 3) by Franka Robotics; model name fr3.xml with fr3_link*/fr3_joint* naming matches GRI listing identity and the 3 kg payload is consistent.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'FR3' exactly matches directory franka_fr3, model attribute model='fr3', and all joint/link naming (fr3_joint1..7, fr3_link0..7) in the source MJCF file.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"franka_fr3/LICENSE declares Apache-2.0 for all directory contents with no mesh exclusion notice; README.md confirms 'This model is released under an Apache-2.0 License' covering this specific directory.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 permits public display on a commercial site, conversion to GLB/other formats (Derivative Works), and redistribution with attribution; it contains no NC or ND restrictions.\"}, \"dimensions_vs_specs\": {\"result\": \"uncertain\", \"note\": \"The GRI listing only specifies force_sensing=yes and payload_kg=3.0 kg; no height, reach, or footprint specs are published in the GRI data to compare against measured values (h=0.813m, reach_from_joint2_m=0.749m).\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Franka Robotics explicitly publishes the FR3 as having 7 degrees of freedom; the source model has exactly 7 moving revolute joints (fr3_joint1 through fr3_joint7) — fully consistent.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source asset describes a standard Franka Research 3 arm with 7 DOF force-sensing joints and no extra hardware options; GRI claims only force_sensing=yes and payload=3 kg, which the model supports without overclaiming.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_fr3\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/LICENSE\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/franka_fr3/fr3.xml\", \"https://franka.de/research\", \"https://franka.de/franka-research-3\"], \"summary\": \"The source model is the correctly identified Franka Research 3 (FR3) with matching identity, valid Apache-2.0 licensing that permits commercial use, and consistent DOF; no dimensional specs are published in the GRI listing for comparison.\"}\n```",
+ "sandbox": true
+}

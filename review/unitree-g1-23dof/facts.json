@@ -1,5 +1,6 @@
 {
  "key": "unitree-g1-23dof",
+ "model_version": "991a29a702ce",
  "gri_listing": {
   "slug": "unitree-g1",
   "name": "G1",
@@ -55,9 +56,7 @@
  ],
  "asset": {
   "variant_label": "G1 23-DoF (rev 1.0)",
-  "options_shown": [
-   "fixed-hands"
-  ],
+  "options_shown": [],
   "source_repository": "https://github.com/unitreerobotics/unitree_ros",
   "commit": "ed3803887b2690d445b534084df0c50d7507d76a",
   "file_in_repository": "robots/g1_description/g1_23dof_rev_1_0.urdf",
@@ -101,39 +100,42 @@
     "right_wrist_roll_rubber_hand"
    ],
    "joints": [
-    "pelvis_contour_joint",
-    "left_hip_pitch_joint",
-    "left_hip_roll_joint",
-    "left_hip_yaw_joint",
-    "left_knee_joint",
-    "left_ankle_pitch_joint",
-    "left_ankle_roll_joint",
-    "right_hip_pitch_joint",
-    "right_hip_roll_joint",
-    "right_hip_yaw_joint",
-    "right_knee_joint",
-    "right_ankle_pitch_joint",
-    "right_ankle_roll_joint",
-    "waist_yaw_joint",
-    "logo_joint",
-    "head_joint",
-    "imu_in_torso_joint",
-    "imu_in_pelvis_joint",
-    "d435_joint",
-    "mid360_joint",
-    "left_shoulder_pitch_joint",
-    "left_shoulder_roll_joint",
-    "left_shoulder_yaw_joint",
-    "left_elbow_joint",
-    "left_wrist_roll_joint",
-    "right_shoulder_pitch_joint",
-    "right_shoulder_roll_joint",
-    "right_shoulder_yaw_joint",
-    "right_elbow_joint",
-    "right_wrist_roll_joint"
+    "pelvis_contour_joint (fixed)",
+    "left_hip_pitch_joint (revolute)",
+    "left_hip_roll_joint (revolute)",
+    "left_hip_yaw_joint (revolute)",
+    "left_knee_joint (revolute)",
+    "left_ankle_pitch_joint (revolute)",
+    "left_ankle_roll_joint (revolute)",
+    "right_hip_pitch_joint (revolute)",
+    "right_hip_roll_joint (revolute)",
+    "right_hip_yaw_joint (revolute)",
+    "right_knee_joint (revolute)",
+    "right_ankle_pitch_joint (revolute)",
+    "right_ankle_roll_joint (revolute)",
+    "waist_yaw_joint (revolute)",
+    "logo_joint (fixed)",
+    "head_joint (fixed)",
+    "imu_in_torso_joint (fixed)",
+    "imu_in_pelvis_joint (fixed)",
+    "d435_joint (fixed)",
+    "mid360_joint (fixed)",
+    "left_shoulder_pitch_joint (revolute)",
+    "left_shoulder_roll_joint (revolute)",
+    "left_shoulder_yaw_joint (revolute)",
+    "left_elbow_joint (revolute)",
+    "left_wrist_roll_joint (revolute)",
+    "right_shoulder_pitch_joint (revolute)",
+    "right_shoulder_roll_joint (revolute)",
+    "right_shoulder_yaw_joint (revolute)",
+    "right_elbow_joint (revolute)",
+    "right_wrist_roll_joint (revolute)"
    ]
   },
-  "import_notes": []
+  "import_notes": [
+   "split 1 piece(s) of left_wrist_roll_rubber_hand into 'left_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of left_wrist_roll_joint): forearm cover and rubber hand exported as one mesh",
+   "split 1 piece(s) of right_wrist_roll_rubber_hand into 'right_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of right_wrist_roll_joint): forearm cover and rubber hand exported as one mesh"
+  ]
  },
  "licence": {
   "detected": {
@@ -175,26 +177,72 @@
    },
    {
     "part": "arm",
-    "components": 8
+    "components": 10
    },
    {
     "part": "hand",
     "components": 2
    }
   ],
-  "explode_note": "Visual separation of the documented links; not a disassembly procedure."
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "The dark face visor is not part of the published model, so the face area appears open."
+  ]
  },
+ "reference_images": [
+  {
+   "file": "refs/01-photo.jpg",
+   "kind": "photo",
+   "image_url": "https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/unitree-g1.png?v=1795887447",
+   "page": "https://www.unitree.com/g1",
+   "note": "GRI listing photo, cut out from the maker's website; may show another variant or a costume"
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.unitree.com/images/dad69ece50de4f8683c84478a4834b25_494x1146.png?x-oss-process=image/format,webp",
+   "page": "https://www.unitree.com/G1-D",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/03-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/GzX1qOIO1bE/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=GzX1qOIO1bE",
+   "note": "thumbnail of the video 'Unitree Introducing | Unitree G1 Humanoid Agent | AI Avatar | Price from $16K' (Unitree Robotics, official channel); may show other robots, people or a mock-up"
+  },
+  {
+   "file": "refs/04-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/xwgaMdHzW40/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=xwgaMdHzW40",
+   "note": "thumbnail of the video 'Taking the Unitree G1 Humanoid Robot for a Spin | What The Future' (CNET); may show other robots, people or a mock-up"
+  },
+  {
+   "file": "refs/05-commons.jpg",
+   "kind": "commons",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Unitree_G1.jpg/1280px-Unitree_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg",
+   "note": "Wikimedia Commons search result: check that it really is this robot"
+  }
+ ],
  "measured": {
   "height_m": 1.323,
-  "footprint_m": [
+  "overall_extent_m": [
    0.442,
    0.363
   ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
   "moving_joints": 23,
-  "components": 27,
+  "components": 29,
   "joint_types": [
    "revolute"
-  ]
+  ],
+  "base_footprint_m": [
+   0.098,
+   0.129
+  ],
+  "base_footprint_note": "width x depth of the root link only (pelvis)"
  },
  "technical_checks": {
   "build": [
@@ -202,7 +250,7 @@
     "id": "component-boundaries",
     "ok": true,
     "level": "block",
-    "detail": "27 nodes in GLB, 27 in manifest"
+    "detail": "29 nodes in GLB, 29 in manifest"
    },
    {
     "id": "parts",
@@ -226,7 +274,7 @@
     "id": "size",
     "ok": true,
     "level": "block",
-    "detail": "1090 KB"
+    "detail": "1091 KB"
    },
    {
     "id": "licence",
@@ -238,7 +286,7 @@
     "id": "meshes-complete",
     "ok": true,
     "level": "block",
-    "detail": ""
+    "detail": "split 1 piece(s) of left_wrist_roll_rubber_hand into 'left_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of left_wrist_roll_joint): forearm cover and rubber hand exported as one mesh; split 1 piece(s) of right_wrist_roll_rubber_hand into 'right_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of right_wrist_roll_joint): forearm cover and rubber hand exported as one mesh"
    },
    {
     "id": "plausible-scale",
@@ -258,13 +306,13 @@
     "id": "loads",
     "ok": true,
     "level": "block",
-    "detail": "1116808 bytes"
+    "detail": "1117888 bytes"
    },
    {
     "id": "nodes-present",
     "ok": true,
     "level": "block",
-    "detail": "27 meshes; missing none; orphan meshes 0"
+    "detail": "29 meshes; missing none; orphan meshes 0"
    },
    {
     "id": "unique-ids",
@@ -282,7 +330,7 @@
     "id": "vertex-colours",
     "ok": true,
     "level": "block",
-    "detail": "0 meshes without colours (would render black)"
+    "detail": "0 meshes use their material colour (no COLOR_0)"
    },
    {
     "id": "scale-matches-manifest",
@@ -312,13 +360,13 @@
     "id": "face-budget",
     "ok": true,
     "level": "block",
-    "detail": "219875 faces (budget 250000)"
+    "detail": "219874 faces (budget 250000)"
    },
    {
     "id": "draw-calls",
     "ok": true,
     "level": "block",
-    "detail": "27 meshes (budget 400)"
+    "detail": "29 meshes (budget 400)"
    },
    {
     "id": "selectable",
@@ -336,7 +384,7 @@
     "id": "explode-separates",
     "ok": true,
     "level": "block",
-    "detail": "27/27 meshes move > 1% of size"
+    "detail": "29/29 meshes move > 1% of size"
    },
    {
     "id": "explode-in-frame",
@@ -376,10 +424,10 @@
    }
   ],
   "stats": {
-   "faces": 219875,
-   "verts": 109840,
-   "meshes": 27,
-   "bytes": 1116808,
+   "faces": 219874,
+   "verts": 109947,
+   "meshes": 29,
+   "bytes": 1117888,
    "size": [
     0.44165924191474915,
     1.322845458984375,

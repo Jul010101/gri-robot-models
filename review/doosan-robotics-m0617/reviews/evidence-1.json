@@ -1,0 +1,109 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "21509002fa9a",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda322bf5ffewWvUIcsxIasUN6",
+ "started": "2026-11-29T05:36:15Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-m0617-20261129-133615-a3804d/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.doosanrobotics.com/en/product-solutions/product/m-series/m0617/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m0617.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file m0617.urdf has <robot name=\"m0617\">, matching the GRI listing 'M0617' by Doosan Robotics exactly. The manufacturer's product page confirms M0617 is a real 6kg payload, 1700mm reach cobot. Mesh paths reference m0617_white/ and m0617_collision/ directories."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "variant_label is 'M0617' with no options shown. The URDF uses default white mesh paths but no color option claim contradicts the listing."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 at /LICENSE covers the entire repository including dsr_description2/urdf/m0617.urdf and all referenced meshes. No separate restrictive mesh licence or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 Section 2 grants perpetual, worldwide, royalty-free rights to reproduce, prepare Derivative Works, publicly display, and distribute. Section 4 permits redistribution in Source or Object form with attribution — no NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.897m is consistent with GRI reach spec of 1700mm (reach from joint2 = 1.699m, matching the published 1700mm). Measured footprint [0.206 x 0.662] m is plausible for this class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF declares exactly 6 revolute joints (joint_1 through joint_6), matching the GRI spec of 6 axes exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source URDF describes a standard 6-axis arm with no claims of internal hardware or extra capabilities beyond what the listing states. Manufacturer page confirms 6kg/1700mm/±0.1mm specs match."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m0617.urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "https://www.doosanrobotics.com/en/product-solutions/product/m-series/m0617/",
+   "facts.json"
+  ],
+  "summary": "All criteria pass: the M0617 URDF from Doosan Robotics' official repo correctly identifies a 6-axis, 6kg payload cobot with 1700mm reach; Apache-2.0 permits public display and redistribution with attribution; no dimensional or capability discrepancies found."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file m0617.urdf has <robot name=\\\"m0617\\\">, matching the GRI listing 'M0617' by Doosan Robotics exactly. The manufacturer's product page confirms M0617 is a real 6kg payload, 1700mm reach cobot. Mesh paths reference m0617_white/ and m0617_collision/ directories.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"variant_label is 'M0617' with no options shown. The URDF uses default white mesh paths but no color option claim contradicts the listing.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 at /LICENSE covers the entire repository including dsr_description2/urdf/m0617.urdf and all referenced meshes. No separate restrictive mesh licence or exclusion notice found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 Section 2 grants perpetual, worldwide, royalty-free rights to reproduce, prepare Derivative Works, publicly display, and distribute. Section 4 permits redistribution in Source or Object form with attribution — no NC or ND restrictions.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.897m is consistent with GRI reach spec of 1700mm (reach from joint2 = 1.699m, matching the published 1700mm). Measured footprint [0.206 x 0.662] m is plausible for this class.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"URDF declares exactly 6 revolute joints (joint_1 through joint_6), matching the GRI spec of 6 axes exactly.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"The source URDF describes a standard 6-axis arm with no claims of internal hardware or extra capabilities beyond what the listing states. Manufacturer page confirms 6kg/1700mm/±0.1mm specs match.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf\", \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE\", \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m0617.urdf\", \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md\", \"https://www.doosanrobotics.com/en/product-solutions/product/m-series/m0617/\", \"facts.json\"], \"summary\": \"All criteria pass: the M0617 URDF from Doosan Robotics' official repo correctly identifies a 6-axis, 6kg payload cobot with 1700mm reach; Apache-2.0 permits public display and redistribution with attribution; no dimensional or capability discrepancies found.\"}\n```",
+ "sandbox": true
+}

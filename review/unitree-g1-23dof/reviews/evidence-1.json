@@ -1,0 +1,94 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "fdf83905ef43",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda0ddfa5ffeM3bFRsd8sY1sVA",
+ "started": "2026-11-29T06:15:54Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-g1-23dof-20261129-141554-7f22c4/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b26/robots/g1_description/g1_23dof_rev_1_0.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b26/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/g1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file g1_23dof_rev_1_0.urdf (robot name g1_23dof_rev_1_0) from Unitree Robotics matches the GRI listing: same maker (Unitree), model (G1), size (132 cm humanoid), and 23-DoF base hardware variant confirmed by repo README and unitree.com/g1 product page."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'G1 23-DoF (rev 1.0)' is precisely reflected in the URDF filename and robot name attribute g1_23dof_rev_1_0."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause at repo root covers all files including meshes; no separate restrictive mesh licence or exclusion notice found in the robot description package."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion, and redistribution with attribution (retain copyright + disclaimer). No NC/ND/all-rights-reserved restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.323 m vs GRI spec 132 cm (1.32 m) — 0.2% difference, well within the 15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Exactly 23 revolute joints in URDF matching GRI spec of 23 DoF total; repo README confirms 'G1 | Humanoid | 23 / 29' variant listing."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model represents standard base G1: basic pelvis, 6-DoF-per-leg waist, torso, head, 5-DoF arms + wrist-roll joints, passive rubber hands. No optional hardware or capabilities beyond the base configuration."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b26/robots/g1_description/g1_23dof_rev_1_0.urdf",
+   "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b26/LICENSE",
+   "https://github.com/unitreerobotics/unitree_ros",
+   "https://www.unitree.com/g1",
+   "facts.json"
+  ],
+  "summary": "The Unitree G1 23-DoF (rev 1.0) model passes all identity, licensing, and specification checks; it is the correct base humanoid variant from Unitree with matching dimensions and DoF count under a permissive BSD-3-Clause licence."
+ },
+ "raw": "y README confirms this is \"G1 | Humanoid\" with \"23 / 29\" DoF variants. The Unitree product page at unitree.com/g1 confirms: G1 humanoid, 1320mm height (132 cm), 23 total DoF, ~35 kg weight. This matches the GRI listing exactly — same maker (Unitree Robotics), model (G1), size class (132 cm humanoid), and hardware generation (23-DoF base variant). **PASS.**\n\n**Variant label**: Label is \"G1 23-DoF (rev 1.0)\". The URDF file name `g1_23dof_rev_1_0.urdf` and robot name attribute `g1_23dof_rev_1_0` directly encode this exact variant. Options shown: none. **PASS.**\n\n**Licence covers asset**: BSD-3-Clause at the repository root with copyright \"(c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")\". No separate mesh licence, no exclusion notice — meshes are distributed under the same BSD-3-Clause as part of the ROS robot description package. **PASS.**\n\n**Licence permits use**: BSD-3-Clause is permissive: allows public display on commercial sites, format conversion, redistribution, with attribution (retain copyright notice + disclaimer). No NC/ND restrictions. **PASS.**\n\n**Dimensions vs specs**: Measured height 1.323 m vs spec 132 cm (1.32 m) — difference is ~0.2%, well within the 15% tolerance. **PASS.**\n\n**DoF vs specs**: Counted exactly 23 revolute (moving) joints in the URDF file, matching the GRI spec of 23 DoF total. The README table lists \"23 / 29\" for G1 variants. **PASS.**\n\n**No fabrication**: Source model is a standard base G1 with basic pelvis, 6-DoF-per-leg, waist (1 revolute), torso, head, 5-DoF arms + wrist-roll joints each, and simple rubber hands (no actuated fingers). No claims of optional hardware or capabilities beyond the base configuration. **PASS.**\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file g1_23dof_rev_1_0.urdf (robot name g1_23dof_rev_1_0) from Unitree Robotics matches the GRI listing: same maker (Unitree), model (G1), size (132 cm humanoid), and 23-DoF base hardware variant confirmed by repo README and unitree.com/g1 product page.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'G1 23-DoF (rev 1.0)' is precisely reflected in the URDF filename and robot name attribute g1_23dof_rev_1_0.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause at repo root covers all files including meshes; no separate restrictive mesh licence or exclusion notice found in the robot description package.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion, and redistribution with attribution (retain copyright + disclaimer). No NC/ND/all-rights-reserved restrictions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.323 m vs GRI spec 132 cm (1.32 m) — 0.2% difference, well within the 15% tolerance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Exactly 23 revolute joints in URDF matching GRI spec of 23 DoF total; repo README confirms 'G1 | Humanoid | 23 / 29' variant listing.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model represents standard base G1: basic pelvis, 6-DoF-per-leg waist, torso, head, 5-DoF arms + wrist-roll joints, passive rubber hands. No optional hardware or capabilities beyond the base configuration.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b26/robots/g1_description/g1_23dof_rev_1_0.urdf\",\n    \"https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b26/LICENSE\",\n    \"https://github.com/unitreerobotics/unitree_ros\",\n    \"https://www.unitree.com/g1\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Unitree G1 23-DoF (rev 1.0) model passes all identity, licensing, and specification checks; it is the correct base humanoid variant from Unitree with matching dimensions and DoF count under a permissive BSD-3-Clause licence.\"\n}\n```",
+ "sandbox": true
+}

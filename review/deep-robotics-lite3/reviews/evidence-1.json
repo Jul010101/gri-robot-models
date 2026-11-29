@@ -1,0 +1,117 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "6a568209ded1",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda3d3aa5ffeZeOMVw3kgq44lM",
+ "started": "2026-11-29T05:24:11Z",
+ "seconds": 48,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/deep-robotics-lite3-20261129-132411-a7c05b/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/en/products/detail/7.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/Lite3/mjcf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/Lite3/mjcf/Lite3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/Lite3/mjcf/Lite3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf7eda9e28f20715b42e871dbfd295",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file Lite3.xml in DeepRoboticsLab/deep_robotics_model repo declares mujoco model='Lite3', matching the GRI listing 'Lite3' by 'Deep Robotics'. Manufacturer page (detail/7.html) confirms the product as 'Jueying Lite3' quadruped. Repository README explicitly lists Lite3 among its 9 robot models."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The model represents a base standing-configuration quadruped with no optional accessories, matching the label 'Lite3 (standing pose)' and empty options_shown list."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE.txt is BSD-3-Clause applied to the entire repository containing all 9 robot models including their MJCF/URDF meshes. No separate restrictive licence for mesh files was found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display on a commercial site, format conversion (to GLB), and redistribution with attribution. No NC, ND, or all-rights-reserved restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.381m vs spec ~0.406m (lowest variant) — difference ~6%, within 15% tolerance. Footprint 0.622×0.372m vs 0.610×0.370m — consistent."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Model contains exactly 12 revolute motor joints (HipX/HipY/Knee per leg × 4), matching the measured moving_joints count of 12 and a standard 4-legged quadruped specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The MJCF defines only TORSO + 4 legs (hip/thigh/shank/foot) with no internal hardware, extra sensors, or payload modules — matching the base variant specs without overclaiming."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/Lite3/mjcf",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/Lite3/mjcf/Lite3.xml",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/README.md",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/LICENSE.txt",
+   "https://www.deeprobotics.cn/en/products/detail/7.html",
+   "facts.json"
+  ],
+  "summary": "The Lite3 model from Deep Robotics' official repository is correctly identified, BSD-3-Clause licensed for all uses, and dimensionally consistent with manufacturer specs -- all criteria pass."
+ },
+ "raw": " a standing configuration — consistent with this label. ✅\n\n3. **Licence covers asset**: LICENSE.txt is BSD-3-Clause, stated to cover all models in the repository. The README says \"This repository contains 3D models for nine Deep Robotics robots... Models are provided in MJCF, URDF...\" No separate restrictive mesh licence is indicated. The meshes referenced by Lite3.xml (`torso.STL`, `hip.STL`, etc.) are part of this MIT-style open model repo. ✅\n\n4. **Licence permits use**: BSD-3-Clause requires attribution only — it allows public display on a commercial website, conversion to another format, and redistribution with attribution. No NC or ND restrictions. ✅\n\n5. **Dimensions vs specs**: Measured height 0.381 m vs spec ~0.406 m (lowest of the four variants). Difference is ~6% — well within the 15% tolerance. Footprint 0.622×0.372 vs spec 0.610×0.370 — within tolerance. ✅\n\n6. **DOF vs specs**: The XML has exactly 12 revolute motor joints (HipX, HipY, Knee × 4 legs). Measured moving_joints = 12. Matches perfectly. ✅\n\n7. **No fabrication**: The source file models a bare quadruped — TORSO + 4×(hip+thigh+shank+foot) — with no internal hardware or options beyond what the listing states (no LiDAR, no depth camera mesh defined in the MJCF). The \"stand pose\" variant has no extra payload. ✅\n\n**Verdict: PASS** — All criteria pass. The source asset is an authentic Deep Robotics Lite3 quadruped model, properly licensed under BSD-3-Clause, with dimensions and DOF consistent with manufacturer specs.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file Lite3.xml in DeepRoboticsLab/deep_robotics_model repo declares mujoco model='Lite3', matching the GRI listing 'Lite3' by 'Deep Robotics'. Manufacturer page (detail/7.html) confirms the product as 'Jueying Lite3' quadruped. Repository README explicitly lists Lite3 among its 9 robot models.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"The model represents a base standing-configuration quadruped with no optional accessories, matching the label 'Lite3 (standing pose)' and empty options_shown list.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"LICENSE.txt is BSD-3-Clause applied to the entire repository containing all 9 robot models including their MJCF/URDF meshes. No separate restrictive licence for mesh files was found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause permits public display on a commercial site, format conversion (to GLB), and redistribution with attribution. No NC, ND, or all-rights-reserved restrictions.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 0.381m vs spec ~0.406m (lowest variant) — difference ~6%, within 15% tolerance. Footprint 0.622×0.372m vs 0.610×0.370m — consistent.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Model contains exactly 12 revolute motor joints (HipX/HipY/Knee per leg × 4), matching the measured moving_joints count of 12 and a standard 4-legged quadruped specification.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"The MJCF defines only TORSO + 4 legs (hip/thigh/shank/foot) with no internal hardware, extra sensors, or payload modules — matching the base variant specs without overclaiming.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/Lite3/mjcf\", \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/Lite3/mjcf/Lite3.xml\", \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf\", \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/README.md\", \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/LICENSE.txt\", \"https://www.deeprobotics.cn/en/products/detail/7.html\", \"facts.json\"], \"summary\": \"The Lite3 model from Deep Robotics' official repository is correctly identified, BSD-3-Clause licensed for all uses, and dimensionally consistent with manufacturer specs -- all criteria pass.\"}\n```",
+ "sandbox": true
+}

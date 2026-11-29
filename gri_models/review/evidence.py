@@ -13,6 +13,7 @@ CPU only (matplotlib + Pillow); never calls sips or other macOS image services.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -24,7 +25,7 @@ import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
 from ..sources.gri_db import rest  # noqa: E402
-from . import raster, references  # noqa: E402
+from . import raster, references, state  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path.home() / 'Projects' / 'GlobalRobotIndex'
@@ -204,18 +205,38 @@ def model_names(entry: dict) -> dict:
             p = c if c.exists() else p
         from lxml import etree
         root = etree.parse(str(p)).getroot()
-        tag = 'link' if root.tag == 'robot' else 'body'
-        return {'file': res.path.name, 'name_attr': root.get('name') or root.get('model'),
-                'links': [e.get('name') for e in root.iter(tag)][:60],
-                'joints': [e.get('name') for e in root.iter('joint')][:60]}
+        if root.tag == 'robot':  # URDF: only top-level joints (transmission / ros2_control blocks repeat names)
+            links = [e.get('name') for e in root.findall('link')]
+            joints = [f"{e.get('name')} ({e.get('type')})" for e in root.findall('joint')]
+        else:
+            links = [e.get('name') for e in root.iter('body')]
+            joints = [e.get('name') for e in root.iter('joint')]
+        out = {'file': res.path.name, 'name_attr': root.get('name') or root.get('model'),
+               'links': links[:60], 'joints': joints[:60]}
+        args = {**(res.xacro_args or {}), **((entry.get('opts') or {}).get('xacro_args') or {})}
+        if res.fmt == 'xacro':
+            out['xacro_arguments_used'] = args
+            out['expanded_from'] = 'names read from the URDF produced by expanding the xacro with these arguments'
+        return out
     except Exception as e:  # source not cached: reviewer still has the repository link
         return {'error': str(e)[:200]}
 
 
-def measured(V, m: dict) -> dict:
-    out = {'height_m': m['height_m'], 'footprint_m': [m['size_m'][0], m['size_m'][1]],
+def measured(V, m: dict, pieces=None) -> dict:
+    out = {'height_m': m['height_m'],
+           'overall_extent_m': [m['size_m'][0], m['size_m'][1]],
+           'overall_extent_note': 'width x depth of the whole model in the shipped pose, including arms or legs '
+                                  'that stick out; not the base footprint',
            'moving_joints': len(m['joints']), 'components': len(m['bodies']),
            'joint_types': sorted({j['type'] for j in m['joints']})}
+    roots = {b['node'] for b in m['bodies'] if not b.get('parent')}
+    sel = [V[p['start']:p['start'] + p['count']] for p in pieces or [] if p['node'] in roots]
+    if sel and len(V) > 1:
+        R = np.concatenate(sel)
+        ext = np.ptp(R, axis=0)
+        out['base_footprint_m'] = [round(float(ext[0]), 3), round(float(ext[2]), 3)]
+        out['base_footprint_note'] = 'width x depth of the root link only (' + ', '.join(
+            b['name'] for b in m['bodies'] if b['node'] in roots)[:120] + ')'
     if m['category'] in ('cobot', 'industrial-arm') and len(m['joints']) > 1:
         sh = np.array(sorted(m['joints'], key=lambda j: j['depth'])[1]['origin'])
         out['reach_from_joint2_m'] = round(float(np.linalg.norm(V - sh, axis=1).max()), 3)
@@ -234,10 +255,11 @@ def build(entry: dict) -> Path:
     (out / 'reference.jpg').unlink(missing_ok=True)
     refs = references.collect(entry, robot, out)
     files = renders(out, m) if (out / 'dump.json').exists() else []
-    V, _, _ = load_dump(out) if files else (np.zeros((1, 3)), None, None)
+    V, _, pieces = load_dump(out) if files else (np.zeros((1, 3)), None, None)
     company = robot.get('companies') or {}
     facts = {
         'key': key,
+        'model_version': state.version(key),
         'gri_listing': {'slug': robot.get('slug'), 'name': robot.get('name_en'), 'maker': company.get('name_en'),
                         'maker_website': company.get('website'), 'family': robot.get('model_family'),
                         'category': robot.get('category_slug'),
@@ -253,9 +275,10 @@ def build(entry: dict) -> Path:
                     if (d / 'LICENSE').exists() else None},
         'model_on_gri': {'fidelity': m['fidelity'], 'modes_enabled': m['modes'],
                          'component_groups': [{'part': p['part'], 'components': len(p['nodes'])} for p in m['parts']],
-                         'explode_note': m.get('explode_note')},
+                         'explode_note': m.get('explode_note'),
+                         'limitations_shown_to_visitors': [x['en'] for x in m.get('limitations', [])]},
         'reference_images': refs,
-        'measured': measured(V, m),
+        'measured': measured(V, m, pieces),
         'technical_checks': {'build': [c for c in m['verification']['checks']],
                              'viewer': chk.get('checks', []), 'stats': chk.get('stats', {})},
     }
@@ -264,6 +287,35 @@ def build(entry: dict) -> Path:
     for f in ('dump.bin',):
         (out / f).unlink(missing_ok=True)
     return out
+
+
+def listing_sha(facts: dict) -> str:
+    """Fingerprint of the GRI listing data a reviewer compared the model with."""
+    blob = json.dumps([facts.get('gri_listing'), sorted(facts.get('gri_specs') or [], key=json.dumps)], sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
+
+def refresh_specs(entry: dict) -> bool:
+    """Reload the GRI listing and specs into facts.json (no re-render). True when they changed."""
+    key = entry.get('asset') or entry['gri']
+    out = ROOT / 'review' / key
+    facts = json.loads((out / 'facts.json').read_text())
+    m = json.loads((ROOT / 'robots' / key / 'manifest.json').read_text())
+    robot = robot_row(m.get('robot') or key)
+    before = listing_sha(facts)
+    company = robot.get('companies') or {}
+    facts['gri_listing'].update({'name': robot.get('name_en'), 'maker': company.get('name_en'),
+                                 'maker_website': company.get('website'), 'family': robot.get('model_family'),
+                                 'category': robot.get('category_slug'), 'photo_source_page': robot.get('image_source_url')})
+    facts['gri_specs'] = specs(robot['id']) if robot.get('id') else []
+    names = model_names(entry)
+    names_changed = 'error' not in names and facts['asset'].get('names_inside_file') != names
+    if names_changed:
+        facts['asset']['names_inside_file'] = names
+    changed = listing_sha(facts) != before
+    if changed or names_changed:
+        (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))
+    return changed
 
 
 def refresh_refs(entry: dict) -> list[dict]:

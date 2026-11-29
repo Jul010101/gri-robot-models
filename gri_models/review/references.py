@@ -3,6 +3,8 @@
 The reviewer compares our renders with pictures the production side did not make:
   photo     GRI's listing photo (cut-out from the maker's website)
   maker     images published on the maker's own product / spec pages (og:image and product <img>)
+  media     photos in GRI's media library for this robot (robot_media, published)
+  video     thumbnails of videos linked to the robot (official channels first)
   commons   Wikimedia Commons photos found by a plain "<maker> <model>" search
   upstream  the render that the model's authors ship with the source repository: same engineering
             model, so it checks the conversion, not the identity
@@ -122,25 +124,91 @@ def upstream_renders(entry: dict) -> list[Path]:
         res = resolve(entry['src'])
     except Exception:
         return []
+    if entry.get('refs'):  # renders the authors keep elsewhere in the repository (catalog 'refs')
+        return [res.repo_dir / r for r in entry['refs'] if res.repo_dir and (res.repo_dir / r).exists()]
     pics = sorted(p for p in res.path.parent.glob('*.png') if p.stat().st_size > 20_000)
     same = [p for p in pics if p.stem.lower() in res.path.stem.lower() or res.path.stem.lower() in p.stem.lower()]
     return (same or pics)[:1]
 
 
-def maker_pages(robot: dict) -> list[str]:
+def product_links(page: str, toks: list[str], n: int = 2) -> list[str]:
+    """Same-site links whose address names this model (a series page linking to the model's own page)."""
+    strong = [t for t in toks if re.search(r'\d', t) or len(t) >= 5]
+    if not page or not strong:
+        return []
+    try:
+        doc = _get(page).decode('utf-8', 'replace')
+    except Exception:
+        return []
+    dom = urllib.parse.urlparse(page).netloc
+    out: list[str] = []
+    for h in re.findall(r'<a\b[^>]*href=["\']([^"\'#]+)', doc, re.I):
+        u = urllib.parse.urljoin(page, html.unescape(h.strip()))
+        pu = urllib.parse.urlparse(u)
+        segs = [w for w in re.split(r'[^a-z0-9]+', pu.path.lower()) if w]
+        if pu.netloc == dom and u.rstrip('/') != page.rstrip('/') and u not in out and any(t in segs for t in strong):
+            out.append(u)
+    return out[:n]
+
+
+def maker_pages(robot: dict, extra: list[str] | None = None) -> list[str]:
+    """Maker pages to take product images from: pages named in the catalog entry (`ref_pages`, the
+    model's own page on the maker's site), the GRI photo page, spec source pages, one hop to the
+    model's page, then the home page."""
     site = ((robot.get('companies') or {}).get('website') or '').lower()
     dom = urllib.parse.urlparse(site).netloc.removeprefix('www.')
-    pages = [robot['image_source_url']] if robot.get('image_source_url') else []
+    pages = list(extra or [])
+    if robot.get('image_source_url') and robot['image_source_url'] not in pages:
+        pages.append(robot['image_source_url'])
     if robot.get('id'):
         rows = rest('GET', f"robot_specs?select=sources(url)&robot_id=eq.{robot['id']}&is_current=eq.true")
         for r in rows:
             u = (r.get('sources') or {}).get('url')
             if u and u not in pages and (not dom or dom in u.lower()) and not u.lower().endswith('.pdf'):
                 pages.append(u)
-    pages = pages[:3]
+    pages = pages[:3 + len(extra or [])]
+    toks = tokens(robot.get('name_en') or '')
+    for pg in pages[:2] + ([site] if site else []):  # one hop: series/home page -> the model's own page
+        pages[:0] = [u for u in product_links(pg, toks) if u not in pages]
+        if len(pages) >= 5:
+            break
     if site and site not in pages:
         pages.append(site)  # last resort: the maker's home page
     return pages
+
+
+def media(robot_id: str, keep, seen: set, n_img: int = 2, n_vid: int = 2) -> None:
+    """GRI media library: published photos linked to the robot, and thumbnails of its videos
+    (official channels first). Thumbnails can show other robots or people, so the note says so."""
+    for r in rest('GET', f'robot_media?select=url,source_url,title,channel&robot_id=eq.{robot_id}&kind=eq.image'
+                         f'&status=eq.published&order=relevance.desc&limit=6') or []:
+        if n_img <= 0 or not r.get('url') or r['url'] in seen:
+            continue
+        seen.add(r['url'])
+        try:
+            im = _image(_get(r['url']))
+        except Exception:
+            continue
+        if _ok(im):
+            keep(im, 'media', r['url'], r.get('source_url') or '',
+                 f"photo from GRI's media library ({r.get('channel') or 'source page'}); may show another variant")
+            n_img -= 1
+    for r in rest('GET', f'robot_media?select=external_id,url,title,channel,channel_official&robot_id=eq.{robot_id}'
+                         f'&kind=eq.video&platform=eq.youtube&status=eq.published'
+                         f'&order=channel_official.desc,relevance.desc&limit=6') or []:
+        if n_vid <= 0 or not re.fullmatch(r'[\w-]{6,20}', r.get('external_id') or ''):
+            continue
+        for size in ('maxresdefault', 'hqdefault'):
+            try:
+                im = _image(_get(f"https://i.ytimg.com/vi/{r['external_id']}/{size}.jpg"))
+            except Exception:
+                continue
+            if _ok(im):
+                who = f"{r.get('channel') or 'unknown channel'}{', official channel' if r.get('channel_official') else ''}"
+                keep(im, 'video', f"https://i.ytimg.com/vi/{r['external_id']}/{size}.jpg", r.get('url') or '',
+                     f"thumbnail of the video '{(r.get('title') or '')[:90]}' ({who}); may show other robots, people or a mock-up")
+                n_vid -= 1
+                break
 
 
 def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dict]:
@@ -171,12 +239,19 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
                      "GRI listing photo, cut out from the maker's website; may show another variant or a costume" + warn(src))
         except Exception:
             pass
+    for x in entry.get('ref_images') or []:  # official images named in the catalog entry (with their page)
+        try:
+            im = _image(_get(x['url'], 60))
+            if _ok(im):
+                keep(im, 'maker', x['url'], x.get('page', ''), x.get('note', 'official image named by the production agent'))
+        except Exception:
+            pass
     seen = {r['image_url'] for r in refs}
     got = 0
     home = ((robot.get('companies') or {}).get('website') or '').lower()
     # images that also appear on the home page are site-wide banners (e.g. a quadruped og:image on an arm page)
     banners = {u for _, u in page_images(home, [])} if home else set()
-    for page in maker_pages(robot):
+    for page in maker_pages(robot, entry.get('ref_pages')):
         if page == home and got:
             break
         for score, u in page_images(page, toks)[:8]:
@@ -184,6 +259,8 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
                 continue
             if page != home and u in banners and not any(t in u.lower() for t in toks):
                 continue
+            if page == home and not any(t in u.lower() for t in toks):
+                continue  # on the home page only images whose address names the model
             seen.add(u)
             try:
                 im = _image(_get(u))
@@ -194,6 +271,8 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
                 got += 1
         if got >= max_maker:
             break
+    if robot.get('id'):
+        media(robot['id'], keep, seen)
     maker = (robot.get('companies') or {}).get('name_en') or ''
     for u, page in commons(f'"{maker}" {name}' if maker else name, 1):
         try:

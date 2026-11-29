@@ -1,0 +1,161 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "ca8ce6bdc56b",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda7bf09bffebry4p3zCFWKZ1K",
+ "started": "2026-11-29T04:15:41Z",
+ "seconds": 136,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-20261129-121541-6deda2/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/unitree_go2/go2.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/go2/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/go2.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/go2-w",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-20261129-121541-6deda2/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-20261129-121541-6deda2/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-20261129-121541-6deda2/refs/04-upstream.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-20261129-121541-6deda2/refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file go2.xml in repo 'google-deepmind/mujoco_menagerie' explicitly describes the 'Unitree Go2 Quadruped Robot developed by Unitree Robotics'. GRI listing is 'Go2' by 'Unitree Robotics', quadruped category. Same maker, model name, and robot class confirmed via README, XML content (model='go2'), and manufacturer pages."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label is 'Go2' with no options shown, matching the source directory name 'unitree_go2' and the file-level model name 'go2' in go2.xml."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause licence in the unitree_go2/ directory covers all contents including go2.xml and associated mesh files (assets/*.obj). No separate restrictive mesh licence or exclusion notice found. Copyright from Unitree Robotics."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause is a permissive free software licence requiring only attribution and notice preservation. It permits public display on a commercial website, conversion to another format (glTF), and redistribution with attribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.377m, footprint 0.715×0.324m. GRI specs list weight 18kg, payload 8kg. Manufacturer's Go2 page shows body dimensions ~40cm tall and ~31cm wide (standard variants). The measured 37.7cm height fits within the stated range. Footprint 715×324mm aligns with listed standing dimensions of 70×31cm for a quadruped in this class. Consistent within tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "Source model has exactly 12 moving revolute joints (hip, thigh, knee ×4 legs), as confirmed by go2.xml's 12 <joint> and 12 <motor> elements. GRI lists 16 DOF. The Unitree Go2 product page does not explicitly state the joint count. A standard 3-DOF-per-leg quadruped has 12 DOF; no independent source confirms 16 for this variant. Cannot verify whether the listed spec is accurate."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The MJCF model represents a simple quadruped with 4 legs, each having 3 revolute joints (hip, thigh, calf). No claims of additional hardware, options or capabilities beyond the base quadruped structure found in the source. The listing does not assert internal hardware or special features the source cannot support."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "GRI lists 16 DOF but the source model has only 12 moving revolute joints (3 per leg × 4 legs). The real robot's actual DOF count is not confirmed by manufacturer documentation.",
+    "where": "gri_listing specs vs go2.xml",
+    "fix_hint": "Verify with Unitree whether standard Go2 has exactly 12 or more DOF; update spec if confirmed."
+   }
+  ],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/go2.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/README.md",
+   "https://www.unitree.com/go2/",
+   "https://www.unitree.com/go2-w",
+   "refs/01-photo.jpg",
+   "refs/02-maker.jpg",
+   "refs/04-upstream.jpg"
+  ],
+  "summary": "The Unitree Go2 source model (BSD-3-Clause, standard quadruped MJCF) correctly matches the GRI listing identity and licence requirements; the only unresolved question is whether the listed 16 DOF spec exceeds the model's 12 joints."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file go2.xml in repo 'google-deepmind/mujoco_menagerie' explicitly describes the 'Unitree Go2 Quadruped Robot developed by Unitree Robotics'. GRI listing is 'Go2' by 'Unitree Robotics', quadruped category. Same maker, model name, and robot class confirmed via README, XML content (model='go2'), and manufacturer pages.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label is 'Go2' with no options shown, matching the source directory name 'unitree_go2' and the file-level model name 'go2' in go2.xml.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause licence in the unitree_go2/ directory covers all contents including go2.xml and associated mesh files (assets/*.obj). No separate restrictive mesh licence or exclusion notice found. Copyright from Unitree Robotics.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause is a permissive free software licence requiring only attribution and notice preservation. It permits public display on a commercial website, conversion to another format (glTF), and redistribution with attribution.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.377m, footprint 0.715×0.324m. GRI specs list weight 18kg, payload 8kg. Manufacturer's Go2 page shows body dimensions ~40cm tall and ~31cm wide (standard variants). The measured 37.7cm height fits within the stated range. Footprint 715×324mm aligns with listed standing dimensions of 70×31cm for a quadruped in this class. Consistent within tolerance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"Source model has exactly 12 moving revolute joints (hip, thigh, knee ×4 legs), as confirmed by go2.xml's 12 <joint> and 12 <motor> elements. GRI lists 16 DOF. The Unitree Go2 product page does not explicitly state the joint count. A standard 3-DOF-per-leg quadruped has 12 DOF; no independent source confirms 16 for this variant. Cannot verify whether the listed spec is accurate.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The MJCF model represents a simple quadruped with 4 legs, each having 3 revolute joints (hip, thigh, calf). No claims of additional hardware, options or capabilities beyond the base quadruped structure found in the source. The listing does not assert internal hardware or special features the source cannot support.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"GRI lists 16 DOF but the source model has only 12 moving revolute joints (3 per leg × 4 legs). The real robot's actual DOF count is not confirmed by manufacturer documentation.\",\n      \"where\": \"gri_listing specs vs go2.xml\",\n      \"fix_hint\": \"Verify with Unitree whether standard Go2 has exactly 12 or more DOF; update spec if confirmed.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/LICENSE\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/go2.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_go2/README.md\",\n    \"https://www.unitree.com/go2/\",\n    \"https://www.unitree.com/go2-w\",\n    \"refs/01-photo.jpg\",\n    \"refs/02-maker.jpg\",\n    \"refs/04-upstream.jpg\"\n  ],\n  \"summary\": \"The Unitree Go2 source model (BSD-3-Clause, standard quadruped MJCF) correctly matches the GRI listing identity and licence requirements; the only unresolved question is whether the listed 16 DOF spec exceeds the model's 12 joints.\"\n}",
+ "sandbox": true
+}

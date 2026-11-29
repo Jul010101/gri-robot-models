@@ -1,0 +1,123 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "854c6ef2ba20",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda703df3ffeiCObKrKoyg8nA1",
+ "started": "2026-11-29T04:28:27Z",
+ "seconds": 60,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/flexiv-rizon-4-20261129-122827-21d580/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/flexiv_rizon4.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/flexiv_rizon4/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/products/rizon",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.flexiv.com/products/rizon)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/product/rizon",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/LICENSE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source folder 'flexiv_rizon4/' in MuJoCo Menagerie explicitly named 'Flexiv Robotics Rizon4' (7 DoF). MJCF name attr 'A02L-M4' is Flexiv's part code. GRI specs (4kg payload, 876mm reach, IP65, any mounting, 7 axes) match manufacturer page flexiv.com/product/rizon exactly. No conflicting generation or variant."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'Rizon 4' maps to the 'flexiv_rizon4/' folder and Menagerie table entry 'Flexiv Robotics Rizon4'. Options shown is empty list; no accessories depicted in source."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 applies to the entire model directory per README ('This model is released under an Apache-2.0 License'). No separate restrictive mesh licence found; assets/ folder included under same terms."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 Section 2 grants rights to 'publicly display', 'reproduce, prepare Derivative Works of'. Section 4 permits conversion and redistribution with attribution. No NC or ND clauses present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.886m vs GRI spec reach 876mm: within ~1% margin, well inside the ~15% tolerance window. Reach from joint2 measured at 0.763m is consistent with a nominal 876mm arm."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file declares exactly 7 moving joints (joint1–joint7) matching the published 7 axes spec. No extra finger or mimic joints present."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source contains only the standard RIZON 4 arm without additional hardware, options, or capabilities beyond what the GRI listing and maker page state (7 DoF, 4kg payload, IP65, any mounting, 0–45°C)."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/flexiv_rizon4.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/LICENSE",
+   "https://www.flexiv.com/product/rizon",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/flexiv-rizon-4-20261129-122827-21d580/facts.json"
+  ],
+  "summary": "The Flexiv RIZON 4 source asset from MuJoCo Menagerie is correctly identified as the same cobot described in the GRI listing, with matching specs (4kg payload, 876mm reach, 7 DoF, IP65), an Apache-2.0 licence that permits all required uses, and no fabrication or dimension discrepancies."
+ },
+ "raw": "ttribute `A02L-M4` is Flexiv's part code. Specs match exactly: 4kg payload, 876mm reach, IP65, any mounting, 7 axes. No conflicting generation or variant found.\n\n**Variant label:** \"Rizon 4\" maps correctly to the MuJoCo `flexiv_rizon4/` folder and its listing in Menagerie's table as \"Flexiv Robotics Rizon4\".\n\n**Licence covers asset:** Apache-2.0 is applied to this model directory (per README: \"This model is released under an Apache-2.0 License\"). No separate restrictive mesh licence.\n\n**Licence permits use:** Apache-2.0 permits public display, conversion, redistribution with attribution. No NC/ND restrictions.\n\n**Dimensions vs specs:** Measured height 0.886m vs spec reach 876mm — within ~1% margin, well inside the ~15% tolerance. Reach from joint2 (0.763m) is consistent with an arm reaching ~876mm from base.\n\n**DOF vs specs:** 7 moving joints exactly match the 7 axes spec.\n\n**No fabrication:** Source file has no extra hardware, options, or capabilities beyond what the listing claims. The GRI listing's specs (4kg payload, IP65, any mounting) are all consistent with the RIZON 4 as described on the maker's page.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source folder 'flexiv_rizon4/' in MuJoCo Menagerie explicitly named 'Flexiv Robotics Rizon4' (7 DoF). MJCF name attr 'A02L-M4' is Flexiv's part code. GRI specs (4kg payload, 876mm reach, IP65, any mounting, 7 axes) match manufacturer page flexiv.com/product/rizon exactly. No conflicting generation or variant.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"'Rizon 4' maps to the 'flexiv_rizon4/' folder and Menagerie table entry 'Flexiv Robotics Rizon4'. Options shown is empty list; no accessories depicted in source.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 applies to the entire model directory per README ('This model is released under an Apache-2.0 License'). No separate restrictive mesh licence found; assets/ folder included under same terms.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 Section 2 grants rights to 'publicly display', 'reproduce, prepare Derivative Works of'. Section 4 permits conversion and redistribution with attribution. No NC or ND clauses present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.886m vs GRI spec reach 876mm: within ~1% margin, well inside the ~15% tolerance window. Reach from joint2 measured at 0.763m is consistent with a nominal 876mm arm.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file declares exactly 7 moving joints (joint1–joint7) matching the published 7 axes spec. No extra finger or mimic joints present.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source contains only the standard RIZON 4 arm without additional hardware, options, or capabilities beyond what the GRI listing and maker page state (7 DoF, 4kg payload, IP65, any mounting, 0–45°C).\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/flexiv_rizon4.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/LICENSE\",\n    \"https://www.flexiv.com/product/rizon\",\n    \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/flexiv-rizon-4-20261129-122827-21d580/facts.json\"\n  ],\n  \"summary\": \"The Flexiv RIZON 4 source asset from MuJoCo Menagerie is correctly identified as the same cobot described in the GRI listing, with matching specs (4kg payload, 876mm reach, 7 DoF, IP65), an Apache-2.0 licence that permits all required uses, and no fabrication or dimension discrepancies.\"\n}\n```",
+ "sandbox": true
+}

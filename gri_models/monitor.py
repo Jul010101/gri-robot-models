@@ -1,13 +1,14 @@
 """Upstream monitoring: has anything changed in the repositories our packages were built from?
 
-    python -m gri_models.monitor [--no-jobs]
+    python -m gri_models.monitor [--no-jobs] [--no-coverage]
 
 For every (repository, commit) used by a built package (manifest provenance), compares the pinned
 commit with the default-branch head (git ls-remote) and, when they differ, asks the GitHub compare API
 which files changed. A change under the package's source folder files one 'discover' job per
 repository (key 'upstream:<owner>/<repo>') for the production agent: updating a pin is a catalog
 change, and the new build goes through the full review before it can replace the published version.
-Writes registry/upstream.json.
+Writes registry/upstream.json. Then refreshes registry/inventory.json against the current GRI robots
+and files 'robot:<slug>' discover jobs for robots with an unused licence-clean description.
 """
 from __future__ import annotations
 
@@ -53,6 +54,37 @@ def changed_files(repo: str, base: str, new: str) -> list[str] | None:
         return None
 
 
+def coverage(file_jobs: bool) -> None:
+    """New GRI robots or new upstream descriptions: refresh the inventory and file one 'discover' job
+    per GRI robot that has a licence-clean candidate but no package yet (identity is decided by the
+    production agent, then the package goes through the normal review)."""
+    from catalog import CATALOG, REJECTED
+    from .sources import inventory
+    inventory.main()
+    cands = json.loads((ROOT / 'registry' / 'inventory.json').read_text())['candidates']
+    built = {e['gri'] for e in CATALOG}
+    todo: dict[str, list[dict]] = defaultdict(list)
+    for c in cands:
+        m = (c.get('matches') or [None])[0]
+        if (m and m['score'] >= 2 and m['slug'] not in built and (c['id'], m['slug']) not in REJECTED
+                and m['status'] != 'archived' and c['license_status'] in ('allowed', 'share-alike')):
+            todo[m['slug']].append({'id': c['id'], 'robot': c['robot'], 'maker': c['maker'], 'license': c['license'],
+                                    'formats': c['formats'], 'score': m['score']})
+    print(f'coverage: {len(todo)} GRI robot(s) with an unused licence-clean description: {", ".join(sorted(todo)) or "none"}')
+    if not file_jobs:
+        return
+    from .worker import enqueue, rest
+    n = 0
+    for slug, cs in sorted(todo.items()):
+        ids = sorted(c['id'] for c in cs)
+        seen = rest('GET', f'asset_jobs?select=payload&key=eq.robot:{slug}&task=eq.discover') or []
+        if any(sorted(x.get('id') for x in (j.get('payload') or {}).get('candidates', [])) == ids for j in seen):
+            continue
+        n += enqueue(f'robot:{slug}', 'discover', 4, {'robot': slug, 'candidates': cs,
+                     'note': 'check identity and variant, then add a catalog entry (or a REJECTED reason)'})
+    print(f'filed {n} coverage job(s)')
+
+
 def main(argv: list[str]) -> None:
     groups: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
     for p in sorted((ROOT / 'robots').glob('*/manifest.json')):
@@ -82,6 +114,8 @@ def main(argv: list[str]) -> None:
         from .worker import enqueue
         n = sum(enqueue(j['key'], j['task'], j['priority'], j['payload']) for j in jobs)
         print(f'filed {n} discover job(s)')
+    if '--no-coverage' not in argv:
+        coverage('--no-jobs' not in argv)
 
 
 if __name__ == '__main__':

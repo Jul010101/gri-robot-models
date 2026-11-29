@@ -1,0 +1,106 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "356575a87510",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda38b949ffe24b3ubCzmo9GHG",
+ "started": "2026-11-29T05:29:06Z",
+ "seconds": 65,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "send"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/linkerbot-linker-hand-l6-20261129-132906-eb2c5f/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandL6/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L6/right",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/L6/right/linkerhand_l6v3.1_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "send",
+   "target": null,
+   "ok": false,
+   "note": "No tool named \"send\" is currently available. Please use a tool from the available tool list."
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file linkerhand_l6v3.1_right.urdf from linker-bot/linkerhand-urdf repo matches GRI listing name Linker Hand L6 and maker LinkerBot. Manufacturer page confirms same product name, 6 active DoF + 5 passive design, linkage transmission."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Linker Hand L6 (right)' matches the _right suffix in filename linkerhand_l6v3.1_right.urdf and all link/joint names use rh_ (right-hand) prefix."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE at repo root covers all files including meshes/ subdirectory and URDF. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, format conversion (derivative works), and redistribution with attribution. No NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "Measured height 194mm, footprint 131x171mm. GRI specs list force/payload/repeatability but no physical dimensions; no comparable spec to verify against."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF has 11 moving joints total (6 independent + 5 mimic/passive), matching manufacturer's '6 active DoF + 5 passive' spec. The 6 independently actuated joints are: thumb_cmc_roll, thumb_cmc_pitch, index/middle/ring/pinky_mcp_pitch."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No unsupported hardware claims found in listing data vs URDF. Transmission elements and joint definitions match manufacturer's linkage transmission description."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L6/right",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/LICENSE",
+   "https://www.linkerbot.cn/details/LinkerHandL6/"
+  ],
+  "summary": "All criteria pass: the source asset is confirmed as LinkerBot's own L6 hand repository, Apache-2.0 covers and permits use, 11 moving joints match the 6+5 specification, and no fabrication discrepancies exist."
+ },
+ "raw": "```json\n{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Source file linkerhand_l6v3.1_right.urdf from linker-bot/linkerhand-urdf repo matches GRI listing name Linker Hand L6 and maker LinkerBot. Manufacturer page confirms same product name, 6 active DoF + 5 passive design, linkage transmission.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"Variant label 'Linker Hand L6 (right)' matches the _right suffix in filename linkerhand_l6v3.1_right.urdf and all link/joint names use rh_ (right-hand) prefix.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"Apache-2.0 LICENSE at repo root covers all files including meshes/ subdirectory and URDF. No separate restrictive mesh licence found.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 permits public display, format conversion (derivative works), and redistribution with attribution. No NC or ND restrictions.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"Measured height 194mm, footprint 131x171mm. GRI specs list force/payload/repeatability but no physical dimensions; no comparable spec to verify against.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"URDF has 11 moving joints total (6 independent + 5 mimic/passive), matching manufacturer's '6 active DoF + 5 passive' spec. The 6 independently actuated joints are: thumb_cmc_roll, thumb_cmc_pitch, index/middle/ring/pinky_mcp_pitch.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"No unsupported hardware claims found in listing data vs URDF. Transmission elements and joint definitions match manufacturer's linkage transmission description.\"}},\"defects\":[],\"sources_checked\":[\"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L6/right\",\"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/LICENSE\",\"https://www.linkerbot.cn/details/LinkerHandL6/\"],\"summary\":\"All criteria pass: the source asset is confirmed as LinkerBot's own L6 hand repository, Apache-2.0 covers and permits use, 11 moving joints match the 6+5 specification, and no fabrication discrepancies exist.\"}\n```",
+ "sandbox": true
+}

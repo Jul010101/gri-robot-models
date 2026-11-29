@@ -1,0 +1,107 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "abcb6f0b318b",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda23714bffehdGAv9uLt39C0J",
+ "started": "2026-11-29T05:52:21Z",
+ "seconds": 53,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm16-20261129-135221-b14625/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM16",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d2963/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm16-20261129-135221-b14625/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source URDF file is tm16-nominal.urdf with <robot name=\"tm16\">, matching GRI listing name TM16 by Techman Robot. Manufacturer website (tm-robot.com) confirms product name and specs (917mm reach, 16kg payload, 32kg weight)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'TM16' with empty options list matches the base model URDF; no variant-specific features shown."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause license in repo applies to all files including URDF and meshes. No separate restrictive mesh license or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause is permissive: allows public display on commercial site, conversion to another format, redistribution with attribution. No NC/ND clauses."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1188mm and reach_from_joint2 1068mm are consistent with a 917mm reach cobot class. Footprint 203x423mm is reasonable for this payload class. No contradictory specs found."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source has 6 revolute moving joints (joint_1 through joint_6); measured confirms 6 moving joints, all revolute. Consistent with standard 6-axis cobot."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "URDF describes a basic 6-axis articulated arm with meshes and inertial data. No claims of internal hardware options or capabilities beyond what the source supports."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+   "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf",
+   "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM16"
+  ],
+  "summary": "The TM16 source model from the manufacturer's official ROS 2 repository matches the GRI listing identity, carries a BSD-3-Clause license permitting commercial use, and has dimensions and DOF consistent with published specs."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Source URDF file is tm16-nominal.urdf with <robot name=\\\"tm16\\\">, matching GRI listing name TM16 by Techman Robot. Manufacturer website (tm-robot.com) confirms product name and specs (917mm reach, 16kg payload, 32kg weight).\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"Variant label 'TM16' with empty options list matches the base model URDF; no variant-specific features shown.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"BSD-3-Clause license in repo applies to all files including URDF and meshes. No separate restrictive mesh license or exclusion notice found.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"BSD-3-Clause is permissive: allows public display on commercial site, conversion to another format, redistribution with attribution. No NC/ND clauses.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Measured height 1188mm and reach_from_joint2 1068mm are consistent with a 917mm reach cobot class. Footprint 203x423mm is reasonable for this payload class. No contradictory specs found.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"Source has 6 revolute moving joints (joint_1 through joint_6); measured confirms 6 moving joints, all revolute. Consistent with standard 6-axis cobot.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"URDF describes a basic 6-axis articulated arm with meshes and inertial data. No claims of internal hardware options or capabilities beyond what the source supports.\"}},\"defects\":[],\"sources_checked\":[\"https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf\",\"https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE\",\"https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf\",\"https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM16\"],\"summary\":\"The TM16 source model from the manufacturer's official ROS 2 repository matches the GRI listing identity, carries a BSD-3-Clause license permitting commercial use, and has dimensions and DOF consistent with published specs.\"}",
+ "sandbox": true
+}

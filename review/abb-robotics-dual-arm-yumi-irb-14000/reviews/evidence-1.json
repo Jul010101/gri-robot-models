@@ -1,0 +1,121 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "6d97d030f024",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda46d32dffeaDUnIDYstMA26G",
+ "started": "2026-11-29T05:13:42Z",
+ "seconds": 101,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/abb-robotics-dual-arm-yumi-irb-14000-20261129-131342-3c7f7a/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ankurhanda/robot-assets/tree/12f1a3c89c99/urdfs/robots/yumi",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ankurhanda/robot-assets/blob/12f1a3c89c9975194551afaed0dfae1e09fdb27c/urdfs/robots/yumi/yumi.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ankurhanda/robot-assets/12f1a3c89c9975194551afaed0dfae1e09fdb27c/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ankurhanda/robot-assets/12f1a3c89c9975194551afaed0dfae1e09fdb27c/urdfs/robots/yumi/yumi.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.abb.com/global/en/areas/robotics/products/robots/collaborative-robots/dual-arm-yumi",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ankurhanda/robot-assets",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/abb-robotics-dual-arm-yumi-irb-14000-20261129-131342-3c7f7a",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source 'yumi' URDF represents ABB Dual-arm YuMi (IRB 14000). GRI specs (559mm reach, 14 axes) match ABB product page exactly. Source names it simply 'yumi', but this is the correct hardware family with no contradictory variant."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'YuMi IRB 14000 (dual arm)' matches: source has dual right/left arms with grippers, matching GRI's dual-arm designation."
+   },
+   "licence_covers_asset": {
+    "result": "fail",
+    "note": "Repository `ankurhanda/robot-assets` has no LICENSE file and no licence statement in README. SPDX=null, status=review. No identifiable licence governs the mesh/URDF files."
+   },
+   "licence_permits_use": {
+    "result": "fail",
+    "note": "With no licence found (no MIT/Apache/BSD/CC-BY or other open terms), cannot establish any grant of public display, conversion, or redistribution rights. Critical defect for a public robot catalogue."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI spec provides reach (559mm) only, not height. Measured 1.1m height is plausible for this ~560mm-reach dual-arm cobot class. Not directly comparable but within expected scale."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source URDF has exactly 14 revolute arm joints (7 right + 7 left) = 14 axes matching ABB spec. Measured 18 moving joints include 2 additional actuated gripper finger DOFs, which is consistent."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source describes dual-arm robot with simple revolute/prismatic joints and meshed links. No hidden hardware, special options, or capabilities beyond what the URDF supports."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "No licence file found in source repository; cannot establish any usage rights for public display and redistribution on Global Robot Index",
+    "where": "source repo (ankurhanda/robot-assets)",
+    "fix_hint": "Obtain or confirm an open-source licence (e.g., CC-BY, MIT, Apache-2.0) covering the YUMI URDF assets before publication"
+   }
+  ],
+  "sources_checked": [
+   "https://github.com/ankurhanda/robot-assets/tree/12f1a3c89c99/urdfs/robots/yumi",
+   "https://raw.githubusercontent.com/ankurhanda/robot-assets/12f1a3c89c9975194551afaed0dfae1e09fdb27c/urdfs/robots/yumi/yumi.urdf",
+   "https://github.com/ankurhanda/robot-assets/blob/master/README.md",
+   "https://www.abb.com/global/en/areas/robotics/products/robots/collaborative-robots/dual-arm-yumi"
+  ],
+  "summary": "The robot identity and specs match correctly (ABB Dual-arm YuMi = IRB 14000, 14 axes, 559mm reach), but the source repository has no identifiable open-source licence, creating a critical blocker for publication."
+ },
+ "raw": "no SPDX header, no licence statement in its README. The GRI licence detection correctly returned null/spdx=null. No identifiable licence governs these mesh/URDF files. **FAIL**.\n\n**Licence permits use**: With no licence file or terms found, we cannot confirm any grant of public display, format conversion, or redistribution rights. **FAIL**.\n\n**Dimensions vs specs**: GRI spec = 559mm reach. Measured height = 1.1m, reach_from_joint2 = 1.071m. These are not directly comparable to arm-length reach (height ≠ reach), but the overall scale is consistent with a ~560mm-reach dual-arm cobot class (base structure + arms downward). **PASS** (with note of limited comparability).\n\n**DOF vs specs**: ABB spec = 14 axes. Source has exactly 14 revolute arm joints (7 right + 7 left). The measured \"18 moving joints\" includes 2 additional gripper prismatic joints (actuated finger DOFs). Arm DOF matches the published spec. **PASS**.\n\n**No fabrication**: Source describes a dual-arm robot with meshed links, simple transmissions, no hidden capabilities or hardware claims beyond what the URDF supports. **PASS**.\n\n---\n\n{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source 'yumi' URDF represents ABB Dual-arm YuMi (IRB 14000). GRI specs (559mm reach, 14 axes) match ABB product page exactly. Source names it simply 'yumi', but this is the correct hardware family with no contradictory variant.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'YuMi IRB 14000 (dual arm)' matches: source has dual right/left arms with grippers, matching GRI's dual-arm designation.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"fail\",\n      \"note\": \"Repository `ankurhanda/robot-assets` has no LICENSE file and no licence statement in README. SPDX=null, status=review. No identifiable licence governs the mesh/URDF files.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"fail\",\n      \"note\": \"With no licence found (no MIT/Apache/BSD/CC-BY or other open terms), cannot establish any grant of public display, conversion, or redistribution rights. Critical defect for a public robot catalogue.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI spec provides reach (559mm) only, not height. Measured 1.1m height is plausible for this ~560mm-reach dual-arm cobot class. Not directly comparable but within expected scale.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF has exactly 14 revolute arm joints (7 right + 7 left) = 14 axes matching ABB spec. Measured 18 moving joints include 2 additional actuated gripper finger DOFs, which is consistent.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source describes dual-arm robot with simple revolute/prismatic joints and meshed links. No hidden hardware, special options, or capabilities beyond what the URDF supports.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"No licence file found in source repository; cannot establish any usage rights for public display and redistribution on Global Robot Index\",\n      \"where\": \"source repo (ankurhanda/robot-assets)\",\n      \"fix_hint\": \"Obtain or confirm an open-source licence (e.g., CC-BY, MIT, Apache-2.0) covering the YUMI URDF assets before publication\"\n    }\n  ],\n  \"sources_checked\": [\n    \"https://github.com/ankurhanda/robot-assets/tree/12f1a3c89c99/urdfs/robots/yumi\",\n    \"https://raw.githubusercontent.com/ankurhanda/robot-assets/12f1a3c89c9975194551afaed0dfae1e09fdb27c/urdfs/robots/yumi/yumi.urdf\",\n    \"https://github.com/ankurhanda/robot-assets/blob/master/README.md\",\n    \"https://www.abb.com/global/en/areas/robotics/products/robots/collaborative-robots/dual-arm-yumi\"\n  ],\n  \"summary\": \"The robot identity and specs match correctly (ABB Dual-arm YuMi = IRB 14000, 14 axes, 559mm reach), but the source repository has no identifiable open-source licence, creating a critical blocker for publication.\"\n}",
+ "sandbox": true
+}

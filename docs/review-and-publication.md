@@ -1,0 +1,130 @@
+# Independent review and publication
+
+The model that produces a package never approves it. Routine packages go live without the
+owner; the owner only sees exceptions (licence questions, quarantined packages, spending).
+
+## Workflow
+
+| # | Stage | Code | Who |
+|---|---|---|---|
+| 01 | Discovery (official repos, upstream changes) | `sources/inventory.py`, `monitor.py` | production agent; monitor files `discover` jobs |
+| 02 | Production (import, normalise, parts, explode, GLB) | `build.py` | production agent / local worker |
+| 03 | Technical validation | `processing/validate.py`, website `scripts/model-check.ts` | deterministic |
+| 04 | Independent review (visual + evidence) | `review/reviewers.py` | separate sessions, other model family |
+| 05 | Correction loop | `review/run.py decide` | production agent fixes, reviewers re-check the new version |
+| 06 | Publication | `review/run.py decide --publish` -> `/api/models/publish` | publication service, canary first |
+| 07 | Manufacturer invitation | website `src/lib/outreach.ts`, cron `/api/cron/outreach` | only after the owner switches outreach on |
+| 08 | Manufacturer feedback | `/api/maker` portal -> `maker_feedback` | triaged, verified, re-reviewed like any change |
+
+## Evidence packet (`review/<key>/`)
+
+Built by `python -m gri_models.review.run packets` from the package alone:
+
+- `renders/` — front, rear, left, right, two perspectives, exploded front and perspective,
+  part-colour map with legend, close-ups of hands/grippers/head/feet (800 px, CPU z-buffer
+  rasteriser, same camera and light for every robot), `sheet.png` contact sheet (1600 px).
+- `refs/` + `refs.json` — reference images downloaded by the pipeline (reviewers cannot see
+  images through web fetch): the GRI listing photo, product images from the maker's own
+  pages (site-wide banners dropped; a warning when the page address names another model),
+  one Wikimedia Commons photo, and the render shipped upstream with the source file
+  (checks conversion, not identity).
+- `viewer-check.json` — the website viewer code run headless on the GLB: loads, node ids,
+  finite geometry, scale vs manifest, grounded, duplicates, face/draw-call/memory budgets,
+  selection, rest pose = original, explode separates / stays in frame / is reversible,
+  joint poses valid / in frame / reversible.
+- `facts.json` — GRI listing (name, maker, category, specs with sources), the asset (source
+  repository, commit, file, names inside the file, import notes), licence file excerpt,
+  measured height / footprint / reach / joint count, the fidelity and modes the site would
+  enable.
+
+The packet holds no opinion of the production agent.
+
+## Reviewers
+
+| Role | Looks at | Model (existing subscriptions only) |
+|---|---|---|
+| Visual (agent B) | renders, references, viewer check | `openai/gpt-6.1-terra` (ChatGPT subscription) |
+| Evidence (agent C) | facts, source repository, licence, maker pages (web fetch) | `openai/gpt-6.1-terra` in a separate session; local Qwen as second opinion |
+| Configuration truth / visual | editions, options, rules, quotes vs the maker page; each reachable selection with its 3D assembly and caption | GPT + local Qwen |
+
+Production runs on Claude; `gates.py` refuses reviews from the Claude/Anthropic family.
+Each review is a fresh `opencode run --agent reviewer` session in the packet folder with
+read and web-fetch tools only (no edit, no shell, no delegation). The record keeps model,
+session id, seconds, every tool call with its target, and the JSON verdict. A review that
+did not actually open the required renders or `facts.json` is marked invalid.
+`reviewers.PROTOCOL` is bumped when criteria change; older records stop counting.
+
+Verdicts: `pass`, `fail` or `uncertain` per criterion, defects with severity
+(critical / major / minor) and fix hints. Agreement between reviewers is supporting
+evidence, not proof; a pass/fail conflict between two reviewers blocks gate F.
+
+## Gates (all must pass; a high score never compensates a failed gate)
+
+| Gate | Passes when |
+|---|---|
+| A Identity | both reviewers confirm maker, model and generation |
+| B Licensing | licence policy allows it and the evidence reviewer confirms the licence covers the meshes and permits public modified redistribution |
+| C Geometry | build and viewer geometry checks pass; visual proportions, limbs, completeness, attachment, mesh quality, materials pass; no critical/major defect. A criterion marked 'fail' only because of minor cosmetic defects, in a review whose overall verdict is pass, is accepted and the defect is kept in the gate note |
+| D Function | viewer function checks pass; exploded view judged usable |
+| E Product truth | variant label and nothing fabricated pass (dimensions/DoF may be uncertain, never fail); no invented internals. For a converted engineering description (fidelity 3-4, no AI geometry) a visual 'uncertain' on internals is settled by provenance when the evidence reviewer found nothing fabricated |
+| F Independent review | both reviews exist for this exact version, non-Claude family, distinct sessions, no conflict |
+| G Performance | budgets met (faces, draw calls, GPU memory, file ≤ 2.5 MB) |
+| H Transparency | source, commit, licence, fidelity label present and the package is listed in `/licenses/3d-models.txt` |
+
+Configurations use A, D, E and F (plus their own technical checks: every row sourced with a
+verbatim quote, one default edition, every reachable selection has a 3D view or says it is
+the closest model, base model reviewed).
+
+## Stages
+
+`discovered`, `awaiting_source`, `processing`, `awaiting_validation`, `awaiting_review`,
+`corrections_required`, `licensing_blocked`, `evidence_insufficient`, `ready_to_publish`,
+`published`, `manufacturer_review_requested`, `manufacturer_feedback_received`,
+`corrections_pending`, `updated`, `withdrawn`. Every transition is a row in `asset_events`
+(actor, actor kind, version, gates, reason).
+
+- A failed gate -> `corrections_required`; the defect and its evidence stay in the record.
+  After 3 failed versions the package is quarantined (reason starts with `quarantined`) and
+  shows under "Needs your decision".
+- Open questions (`uncertain`) -> a second reviewer; still open -> `evidence_insufficient`.
+- A changed package gets a new version (hash of GLB + metadata) and needs new reviews.
+
+## Publication
+
+- Candidate files are immutable: `models/<key>--<version>.glb` (+ preview), recorded in
+  `asset_versions`. Live rows (`robot_models`, `model_assets`, configurator tables) change only
+  through the publication service, which re-checks stage, version and gates, is idempotent,
+  and supports withdraw and rollback to the previous published version.
+- `decide --publish` publishes at most `app_settings.autopublish.canary` packages on its first
+  run (canary), then the rest. After each publication a smoke test loads the live robot page
+  (must reference the new file and show the model section) and the GLB (same byte size);
+  failure rolls back automatically.
+- Already-published legacy models stay live until a reviewed version replaces them or a
+  critical defect withdraws them.
+
+## Local worker and monitoring
+
+- `python -m gri_models.worker` (launchd agent `ops/com.globalrobotindex.models-worker.plist`,
+  `ops/worker.sh install|pause|resume|status`) pulls jobs from Supabase over outbound HTTPS
+  (no open port on the Mac), runs build -> evidence -> reviews -> gates with `nice`, bounded
+  retries with back-off, pauses on battery, high load, low memory/disk or `~/.gri-worker-pause`,
+  and sends heartbeats shown in the admin.
+- `python -m gri_models.monitor` (daily via the worker) compares pinned commits with upstream
+  HEAD and files a `discover` job per changed repository with the affected packages. A new
+  upstream version never replaces a published one without passing review again.
+
+## Costs
+
+`app_settings.spend_limit_usd = 0`. Reviews use the existing ChatGPT subscription and local
+Ollama models; renders and checks run on the Mac CPU; storage stays inside the current
+Supabase plan. Free hosted model tiers hit their limits and are not relied on. GPU rental,
+paid APIs (Tripo etc.) and new subscriptions are not used.
+
+## Limits
+
+- AI approval does not replace missing engineering evidence or licence permission.
+- Renders are flat-shaded CPU images; fine surface detail and textures are judged loosely.
+- Reviewers see public reference photos, which may show another variant or accessories; the
+  prompt asks them to say so instead of guessing.
+- Two reviews from the same family (GPT) in separate sessions are less independent than two
+  families; the local Qwen second opinion is used when the Mac has capacity.

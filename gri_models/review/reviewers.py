@@ -3,31 +3,39 @@ on models from other families than the production agent, through subscriptions o
 
   opencode run --agent reviewer -m <model> --format json --archived -f <images> "<prompt>"
 
-The reviewer sees the evidence packet (review/<key>/) and the acceptance criteria. It never sees the
-production agent's conclusions. Each run is stored in review/<key>/reviews/<role>-<n>.json.
+The reviewer works in a throw-away copy of the evidence packet (review/<key>/ without earlier reviews)
+with read/glob/grep/webfetch only, and sees the acceptance criteria. It never sees the production
+agent's conclusions or other reviews. Each run is stored in review/<key>/reviews/<role>-<n>.json.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
+import secrets
+import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+AGENT = ROOT / '.opencode' / 'agents' / 'reviewer.md'
+SANDBOX = Path(os.environ.get('GRI_REVIEW_SANDBOX') or Path(tempfile.gettempdir()) / 'opencode' / 'gri-review')
+TOOLS = {'read', 'glob', 'grep', 'webfetch'}
 
 # role -> reviewer models in order of preference; all zero-additional-cost (ChatGPT subscription,
 # OpenCode free tier, local Ollama). The production agent is Anthropic Claude: never used here.
 MODELS = {
     'visual': ['openai/gpt-6.1-terra', 'opencode/nemotron-3.5-super-vl-free'],
-    # local Qwen first choice for family diversity, but on the shared GPU it timed out (663 s, socket
-    # reset) and the free OpenCode tier is rate-limited: GPT in a separate session, second opinion local
-    'evidence': ['openai/gpt-6.1-terra', 'ollama/qwen3.8-flash-next:125b-mlx'],
+    # local Qwen 35B first for family diversity (the 125B timed out on the shared GPU: 663 s, socket
+    # reset; the free OpenCode tier is rate-limited); GPT in a separate session as second opinion
+    'evidence': ['ollama/qwen3.6:35b-mlx', 'openai/gpt-6.1-terra'],
     'config': ['openai/gpt-6.1-terra', 'ollama/qwen3.8-flash-next:125b-mlx'],
 }
 
 # Bump when prompts or criteria change: reviews made under an older protocol no longer count.
-PROTOCOL = 2
+PROTOCOL = 3  # 3: sandboxed packet copy, all other tools and outside paths denied
 
 VISUAL_CRITERIA = {
     'identity': ('The model shows this robot family and hardware generation as seen in the references that really show it '
@@ -43,7 +51,9 @@ VISUAL_CRITERIA = {
     'materials': 'Colours are not misleading (dark robot not shown bright, missing colour shown as black blobs, etc.). Flat grey is acceptable.',
     'parts_labels': "Component groups in the part-map image are labelled sensibly (e.g. what is coloured 'leg' is a leg).",
     'exploded_view': 'The exploded views separate the robot into recognisable pieces that clearly belong together; nothing flies off to an unrelated place.',
-    'no_invented_internals': 'Nothing suggests internal hardware (motors, boards, gears) that is not in the source; only exterior shells/links are shown.',
+    'no_invented_internals': 'Nothing in the renders looks like added internal hardware (motors, boards, gears) or decorative detail; '
+                             'only the links of the cited source file are shown. You do not need the source file for this: '
+                             'judge what the renders show, and pass when nothing looks added.',
 }
 
 EVIDENCE_CRITERIA = {
@@ -84,7 +94,7 @@ Attached: sheet.png (all views of the delivered model, rendered from the exact f
 Full-size 800 px renders are in ./renders/: {', '.join(renders)}. Open any of them with the read tool when you need detail; you MUST open at least front.png, perspective.png and parts.png.
 Reference images (attached, also in ./refs/), with where each came from:
 {refs_txt}
-Kinds: "photo" = GRI's listing photo cut out from the maker's site; "maker" = image found on the maker's own page; "commons" = Wikimedia Commons search hit; "upstream" = render shipped by the authors of the source model (same engineering model, so it checks the conversion, NOT the identity). Any reference can show another variant, an accessory or a costume: say so instead of failing the model for it, and judge identity only on references that really show this product. If no reference really shows this robot, identity is "uncertain".
+Kinds: "photo" = GRI's listing photo cut out from the maker's site; "maker" = image found on the maker's own page; "media" = photo from GRI's media library; "video" = thumbnail of a video about the robot (can show people, other robots or a mock-up); "commons" = Wikimedia Commons search hit; "upstream" = render shipped by the authors of the source model (same engineering model, so it checks the conversion, NOT the identity). Any reference can show another variant, an accessory or a costume: say so instead of failing the model for it, and judge identity only on references that really show this product. If no reference really shows this robot, identity is "uncertain".
 Model data (no verdicts): {json.dumps(sub, ensure_ascii=False)}
 
 Fidelity level 3 means an engineering description (URDF/MJCF) from the maker or a lab: simplified exterior link shells are normal; colours are often flat grey; a different pose than the photo is normal (models are shown in their zero/home pose). Judge geometry and identity, not marketing appearance. The renders come from a simple CPU z-buffer rasteriser with flat shading: isolated pixel speckles along silhouettes or thin parts are a render limitation, not mesh damage; call mesh damage only when the same defect is visible in two views.
@@ -116,18 +126,33 @@ Reply with only this JSON:
 
 
 def _parse(texts: list[str]) -> dict | None:
+    """Last JSON object with a 'verdict' in the reviewer's messages (tolerates text or a second object after it)."""
+    dec = json.JSONDecoder()
     for t in reversed(texts):
-        s, e = t.find('{'), t.rfind('}')
-        while s != -1 and e > s:
+        found = None
+        for s in (k for k, ch in enumerate(t) if ch == '{'):
             try:
-                r = json.loads(t[s:e + 1])
-                if isinstance(r, dict) and 'verdict' in r:
-                    return r
+                r, _ = dec.raw_decode(t, s)
             except json.JSONDecodeError:
-                pass
-            s = t.find('{', s + 1)
-    m = re.search(r'```json\s*(\{.*?\})\s*```', '\n'.join(texts), re.S)
-    return json.loads(m.group(1)) if m else None
+                continue
+            if isinstance(r, dict) and 'verdict' in r:
+                found = r
+        if found:
+            return found
+    return None
+
+
+def sandbox(src: Path, files: list[Path]) -> tuple[Path, list[Path]]:
+    """Copy the evidence packet (without earlier reviews) into its own throw-away project, so the
+    reviewer cannot see other robots, other reviews or the production code. The agent definition
+    denies every tool except read/glob/grep/webfetch and any path outside this folder."""
+    box = SANDBOX / f'{src.name}-{time.strftime("%Y%m%d-%H%M%S")}-{secrets.token_hex(3)}'
+    shutil.copytree(src, box, ignore=shutil.ignore_patterns('reviews', 'dump.*', '.*'))
+    (box / '.opencode' / 'agents').mkdir(parents=True)
+    shutil.copy(AGENT, box / '.opencode' / 'agents' / 'reviewer.md')
+    subprocess.run(['git', 'init', '-q'], cwd=box, check=True)
+    mapped = [box / Path(f).relative_to(src) if Path(f).is_relative_to(src) else Path(f) for f in files]
+    return box, mapped
 
 
 def run(role: str, key: str, prompt: str, files: list[Path], model: str | None = None, timeout: int = 1500,
@@ -135,6 +160,7 @@ def run(role: str, key: str, prompt: str, files: list[Path], model: str | None =
     """One reviewer session. `required` = files the reviewer must open itself (else the review is invalid)."""
     out = folder or ROOT / 'review' / key
     model = model or MODELS.get(role, MODELS['config'])[0]
+    box, files = sandbox(out, files)
     cmd = ['opencode', 'run', '--agent', 'reviewer', '-m', model, '--format', 'json', '--archived',
            '--title', f'GRI {role} review {key}']
     for f in files:
@@ -142,10 +168,14 @@ def run(role: str, key: str, prompt: str, files: list[Path], model: str | None =
     cmd.append(prompt)
     t0 = time.time()
     try:
-        p = subprocess.run(cmd, cwd=out, capture_output=True, text=True, timeout=timeout)
+        # OpenCode takes the session location from $PWD, which subprocess does not update
+        p = subprocess.run(cmd, cwd=box, env={**os.environ, 'PWD': str(box)}, capture_output=True, text=True,
+                           timeout=timeout)
         lines = p.stdout.splitlines()
     except subprocess.TimeoutExpired as e:
         lines = (e.stdout or b'').decode(errors='replace').splitlines() if isinstance(e.stdout, bytes) else (e.stdout or '').splitlines()
+    finally:
+        shutil.rmtree(box, ignore_errors=True)
     evs = []
     for ln in lines:
         try:
@@ -173,8 +203,17 @@ def run(role: str, key: str, prompt: str, files: list[Path], model: str | None =
            'tools_used': tools, 'tool_log': tool_log, 'errors': errors, 'result': result, 'raw': texts[-1][-4000:] if texts else ''}
     opened = {Path(str(t['target'])).as_posix().removeprefix('./') for t in tool_log if t['ok'] and t['tool'] == 'read' and t['target']}
     missing = [r for r in required if not any(o == r or o.endswith('/' + r) for o in opened)]
+    foreign = sorted({t['tool'] for t in tool_log if t['ok'] and t['tool'] not in TOOLS})
+    outside = [t['target'] for t in tool_log if t['ok'] and t['tool'] in ('read', 'glob', 'grep')
+               and t['target'] and str(t['target']).startswith('/') and f'/gri-review/{box.name}' not in str(t['target'])]
     if missing:
         rec['invalid'] = 'required files not opened: ' + ', '.join(missing)
+    elif foreign or outside:
+        rec['invalid'] = 'left the sandbox: ' + ', '.join(foreign + [str(o) for o in outside])[:300]
+    rec['sandbox'] = True
+    if (out / 'facts.json').exists():  # which GRI listing data this review saw (spec fixes trigger a new look)
+        from .evidence import listing_sha
+        rec['listing_sha'] = listing_sha(json.loads((out / 'facts.json').read_text()))
     d = out / 'reviews'
     d.mkdir(exist_ok=True)
     n = len(list(d.glob(f'{role}-*.json'))) + 1

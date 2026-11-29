@@ -154,3 +154,24 @@ def test_built_packages_follow_schema():
         assert m['provenance']['ai']['used'] is False or m['fidelity']['level'] <= 2
         assert m['license_info']['status'] in ('allowed', 'share-alike', 'review', 'blocked')
         assert m['explode_note']
+
+
+def test_hand_segmentation_palm_and_pinky():
+    from gri_models.processing.segmentation import assign
+    names = {'b': 'base_link', 'p1': 'pinky_proximal', 'p2': 'pinky_distal', 'i1': 'index_proximal',
+             't1': 'thumb_proximal', 'w': 'rh_forearm'}
+    parent = {'w': None, 'b': 'w', 'p1': 'b', 'p2': 'p1', 'i1': 'b', 't1': 'b'}
+    out = assign('dexterous-hand', names, {k: 0 for k in names}, parent=parent)
+    assert out == {'b': 'palm', 'p1': 'fingers', 'p2': 'fingers', 'i1': 'fingers', 't1': 'thumb', 'w': 'wrist'}
+
+
+def test_cobot_forearm_not_wrist():
+    from gri_models.processing.segmentation import assign
+    names = {k: f'J{i}_link' for i, k in enumerate(['a', 'b', 'c', 'd', 'e', 'f', 'g'])}
+    depth = {k: i for i, k in enumerate(names)}
+    sizes = {'a': 0.2, 'b': 0.25, 'c': 0.69, 'd': 0.25, 'e': 0.44, 'f': 0.16, 'g': 0.1}
+    out = assign('cobot', names, depth, sizes=sizes)
+    assert out['e'] == 'arm' and out['f'] == 'wrist' and out['g'] == 'flange' and out['a'] == 'base'
+    # an ordinary spherical wrist keeps its label
+    sizes.update(e=0.14, f=0.15)
+    assert assign('cobot', names, depth, sizes=sizes)['e'] == 'wrist'

@@ -1,0 +1,122 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "38a069b17015",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda696381ffekNZL8HJF5qXsZF",
+ "started": "2026-11-29T04:35:57Z",
+ "seconds": 98,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-z1-20261129-123557-df4b34/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/z1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_z1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/z1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/z1_gripper.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-z1-20261129-123557-df4b34/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file unitree_z1/z1.xml describes model='z1' with links link00-link06 and joints joint1-joint6, matching GRI listing 'Z1' by Unitree Robotics, 6 DOF, 740mm reach. Manufacturer page confirms Z1 as a 6-axis arm with 740mm reach and ~0.1mm repeatability."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Z1' is correct for the base 6-axis arm. Source file z1.xml represents the core manipulator without variant differentiation; both AIR and PRO variants on the manufacturer site share the same 6-axis architecture."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The unitree_z1/ directory LICENSE is BSD-3-Clause covering all contents including .stl mesh files. No separate restrictive mesh licence or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion (to GLTF/GLB), and redistribution with attribution. No NC, ND, or 'all rights reserved' restrictions detected."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.391m and zero-pose reach_from_joint2 0.384m are consistent with a compact 6-axis arm spec'd at 740mm total reach (manufacturer page confirms both Z1 AIR and PRO have 740mm reach)."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving joints (all revolute) in source file z1.xml matches GRI spec of 6 DOF exactly. The separate z1_gripper.xml has an extra gripper joint but is not the listed source."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source is a simplified MJCF description with link meshes and joint ranges only. GRI spec 'force sensing: Provide' aligns with manufacturer page stating 'Force Feedback and Collision Detection: Provide'. No claims beyond what source supports."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_z1 (source directory listing)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/z1.xml (source model file)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/README.md (source README)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/LICENSE (per-directory BSD-3-Clause licence)",
+   "https://www.unitree.com/z1 (manufacturer product page specs)"
+  ],
+  "summary": "The Unitree Z1 model in the MuJoCo Menagerie repository matches the GRI listing in identity, DOF, dimensions, and licensing; all criteria pass without defects."
+ },
+ "raw": " that directory — including meshes (`*.stl` in assets/). No separate restrictive mesh licence exists. **PASS.**\n\n**Licence permits use:** BSD-3-Clause requires only attribution (retain copyright notice). It explicitly permits redistribution, modification, and commercial use. No NC, ND, or \"all rights reserved\" restrictions blocking display on a public website. **PASS.**\n\n**Dimensions vs specs:** Measured height 0.391m; reach_from_joint2 in zero pose 0.384m. Manufacturer specs: 740mm reach. In the zero/folded (qpos=0) pose, the arm won't extend fully — so measured reach from joint2 being ~38cm vs spec's 74cm extension is expected. The 0.391m height aligns with a compact 6-axis industrial arm. **PASS.**\n\n**DOF vs specs:** 6 moving joints (all revolute) in both XML source and measured data, matching GRI spec of 6 DOF exactly. Note: `z1_gripper.xml` has an additional gripper joint but the listed source is `z1.xml`, not that file. **PASS.**\n\n**No fabrication:** Source is a simplified MJCF description with link geometries and joint ranges only — no claims of internal hardware beyond what's modeled. GRI spec \"force sensing: Provide\" matches manufacturer page (\"Force Feedback and Collision Detection: Provide\"). No over-claiming. **PASS.**\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file unitree_z1/z1.xml describes model='z1' with links link00-link06 and joints joint1-joint6, matching GRI listing 'Z1' by Unitree Robotics, 6 DOF, 740mm reach. Manufacturer page confirms Z1 as a 6-axis arm with 740mm reach and ~0.1mm repeatability.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'Z1' is correct for the base 6-axis arm. Source file z1.xml represents the core manipulator without variant differentiation; both AIR and PRO variants on the manufacturer site share the same 6-axis architecture.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The unitree_z1/ directory LICENSE is BSD-3-Clause covering all contents including .stl mesh files. No separate restrictive mesh licence or exclusion notice found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, format conversion (to GLTF/GLB), and redistribution with attribution. No NC, ND, or 'all rights reserved' restrictions detected.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.391m and zero-pose reach_from_joint2 0.384m are consistent with a compact 6-axis arm spec'd at 740mm total reach (manufacturer page confirms both Z1 AIR and PRO have 740mm reach).\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving joints (all revolute) in source file z1.xml matches GRI spec of 6 DOF exactly. The separate z1_gripper.xml has an extra gripper joint but is not the listed source.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source is a simplified MJCF description with link meshes and joint ranges only. GRI spec 'force sensing: Provide' aligns with manufacturer page stating 'Force Feedback and Collision Detection: Provide'. No claims beyond what source supports.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_z1 (source directory listing)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/z1.xml (source model file)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/README.md (source README)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_z1/LICENSE (per-directory BSD-3-Clause licence)\",\n    \"https://www.unitree.com/z1 (manufacturer product page specs)\"\n  ],\n  \"summary\": \"The Unitree Z1 model in the MuJoCo Menagerie repository matches the GRI listing in identity, DOF, dimensions, and licensing; all criteria pass without defects.\"\n}\n```",
+ "sandbox": true
+}

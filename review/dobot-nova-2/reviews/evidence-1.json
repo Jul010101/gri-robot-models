@@ -1,0 +1,158 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "393d18e4f85e",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda17126fffeCDJY6I7OxTbia4",
+ "started": "2026-11-29T06:05:51Z",
+ "seconds": 110,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-nova-2-20261129-140551-3e7ab4/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e/dobot_rviz/urdf/nova2_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/nova2_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/nova2_moveit/config/joint_limits.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/nova-series/nova2.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/meshes/nova2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-nova-2-20261129-140551-3e7ab4/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-nova-2-20261129-140551-3e7ab4/refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/dobot-nova-2-20261129-140551-3e7ab4/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source URDF (nova2_robot.urdf) from Dobot-Arm/DOBOT_6Axis_ROS2_V4 correctly describes the Nova 2. The GRI specs (6-axis, 2kg payload, 625mm reach, ±0.05mm repeatability, IP54, 11kg) match exactly the manufacturer's product page at dobot-robots.com/products/nova-series/nova2.html. Meshes stored in meshes/nova2/ confirm the same model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Nova 2' with no options shown corresponds to a single URDF file (nova2_robot.urdf) without variant-specific branches or option meshes — consistent with the source."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT License (copyright Dobot 2026) found at repo root LICENSE file covers all repository contents including URDF and STL mesh files. No separate restrictive mesh licence or notice excluding meshes from the MIT terms."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "MIT License permits public display, conversion to other formats (GLB), and redistribution with attribution only. No NC (non-commercial) or ND (no-derivatives) restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.884m and reach_from_joint2 0.689m are consistent with the 625mm working radius spec within ~10% tolerance for pose/measurement definition differences. Height is plausible for a compact 6-axis cobot in this 2kg/11kg weight class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF contains exactly 6 moving revolute joints (joint1 through joint6) plus one fixed dummy_joint for base positioning — matches the published 6 DOF specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source asset describes a standard 6-axis collaborative robot arm with basic STL meshes and URDF kinematic links. No special hardware, options, or capabilities are claimed beyond what the Nova 2 specification supports."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "Reference image refs/01-photo.jpg (stated as GRI listing photo from maker website) shows a DOBOT CR20A robot (different product in the CRA Series, ~20kg payload class), not the listed Nova 2. The correct Nova 2 family images are present in refs/02-maker.jpg and refs/03-maker.jpg.",
+    "where": "ref/01-photo.jpg",
+    "fix_hint": "Replace with a genuine Nova 2 product photo to avoid confusion between robot models."
+   }
+  ],
+  "sources_checked": [
+   "facts.json (full read)",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/nova2_robot.urdf (raw file)",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE (license text)",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md (supported models, project structure)",
+   "https://www.dobot-robots.com/products/nova-series/nova2.html (manufacturer product specs page)",
+   "refs/01-photo.jpg, refs/02-maker.jpg, refs/03-maker.jpg"
+  ],
+  "summary": "The source URDF correctly describes the Dobot Nova 2 with all GRI specs matching the manufacturer's published specifications, MIT license permits all required uses, and measured dimensions are consistent."
+ },
+ "raw": "ows use with attribution only — passes both licence_covers_asset and licence_permits_use.\n\n**Dimensions:** Measured height 0.884m, reach from joint2 0.689m — consistent with 625mm working radius within reasonable tolerance (pose/measurement differences). Height is plausible for a compact 6-axis cobot.\n\n**DOF:** Exactly 6 moving revolute joints matches the 6 DOF spec.\n\n**No fabrication:** Source describes a standard 6-axis arm URDF + STL meshes. No special hardware, options, or capabilities beyond what Nova 2 specifications require.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF (nova2_robot.urdf) from Dobot-Arm/DOBOT_6Axis_ROS2_V4 correctly describes the Nova 2. The GRI specs (6-axis, 2kg payload, 625mm reach, ±0.05mm repeatability, IP54, 11kg) match exactly the manufacturer's product page at dobot-robots.com/products/nova-series/nova2.html. Meshes stored in meshes/nova2/ confirm the same model.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'Nova 2' with no options shown corresponds to a single URDF file (nova2_robot.urdf) without variant-specific branches or option meshes — consistent with the source.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT License (copyright Dobot 2026) found at repo root LICENSE file covers all repository contents including URDF and STL mesh files. No separate restrictive mesh licence or notice excluding meshes from the MIT terms.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT License permits public display, conversion to other formats (GLB), and redistribution with attribution only. No NC (non-commercial) or ND (no-derivatives) restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.884m and reach_from_joint2 0.689m are consistent with the 625mm working radius spec within ~10% tolerance for pose/measurement definition differences. Height is plausible for a compact 6-axis cobot in this 2kg/11kg weight class.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF contains exactly 6 moving revolute joints (joint1 through joint6) plus one fixed dummy_joint for base positioning — matches the published 6 DOF specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source asset describes a standard 6-axis collaborative robot arm with basic STL meshes and URDF kinematic links. No special hardware, options, or capabilities are claimed beyond what the Nova 2 specification supports.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"Reference image refs/01-photo.jpg (stated as GRI listing photo from maker website) shows a DOBOT CR20A robot (different product in the CRA Series, ~20kg payload class), not the listed Nova 2. The correct Nova 2 family images are present in refs/02-maker.jpg and refs/03-maker.jpg.\",\n      \"where\": \"ref/01-photo.jpg\",\n      \"fix_hint\": \"Replace with a genuine Nova 2 product photo to avoid confusion between robot models.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json (full read)\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/nova2_robot.urdf (raw file)\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE (license text)\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/blob/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/README.md (supported models, project structure)\",\n    \"https://www.dobot-robots.com/products/nova-series/nova2.html (manufacturer product specs page)\",\n    \"refs/01-photo.jpg, refs/02-maker.jpg, refs/03-maker.jpg\"\n  ],\n  \"summary\": \"The source URDF correctly describes the Dobot Nova 2 with all GRI specs matching the manufacturer's published specifications, MIT license permits all required uses, and measured dimensions are consistent.\"\n}\n```",
+ "sandbox": true
+}

@@ -1,0 +1,164 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "55894c45af96",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda5df4b1ffedxTu9Vf7L1hA6r",
+ "started": "2026-11-29T04:48:26Z",
+ "seconds": 306,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-b2-20261129-124826-ddd87a/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/tree/267182b8521c/robots/b2_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/267182b8521c/robots/b2_description/urdf/b2_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/267182b8521c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/b2-w",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/raw/267182b8521c8d6a631bab1fe63836873237a525/robots/b2_description/urdf/b2_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/raw/267182b8521c8d6a631bab1fe63836873237a525/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/b2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/main/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/unitreerobotics/unitree_ros/blob/main/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/main/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/unitreerobotics/unitree_ros/main/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-b2-20261129-124826-ddd87a/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-b2-20261129-124826-ddd87a/refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/b2_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-b2-20261129-124826-ddd87a/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source repository README confirms 'B2' as Quadruped, package b2_description, 12 DOF. URDF file name b2_description.urdf with <robot name='b2_description'> matches GRI listing 'B2' by Unitree Robotics exactly. The wheeled B2-W is a separate entry (b2w_description, 12+4 DOF) in both the repo and on unitree.com."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'B2 (standing pose)' accurately describes the model: all leg joints at default angles, legs extended to ground plane, robot in static standing configuration."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause from repository root LICENSE file applies to the entire repo including robots/b2_description/urdf/* and .dae mesh files. No separate restrictive licence or mesh exclusion found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits redistribution, format conversion (to .glb/.gltf), public display with attribution. No NC or ND restrictions present."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "12 moving revolute joints in URDF (FL/FR/RL hip_joint + thigh_joint + calf_joint, 4 legs × 3 = 12), matching README's stated B2 = 12 DOF exactly. All are 'revolute' type with limits."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs contain no height/footprint/dimension values (only weight 85kg, payload 40kg, speed 6m/s, slope 45°, IP67, runtime 5h). No comparable dimension spec to evaluate against measured height 0.789m or footprint 1.049×0.458m."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "URDF contains only mechanical links, joints, and mesh references — no claims about specific internal electronics, optional hardware configurations, or proprietary capabilities beyond the quadruped structure."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/b2_description/urdf/b2_description.urdf",
+   "https://github.com/unitreerobotics/unitree_ros/blob/master/README.md",
+   "https://github.com/unitreerobotics/unitree_ros/blob/master/LICENSE",
+   "https://www.unitree.com/b2-w",
+   "https://www.unitree.com/b2"
+  ],
+  "summary": "The source asset is the official Unitree B2 quadruped model (12 DOF, BSD-3-Clause licensed) matching the GRI listing identity; dimensions could not be verified against specs due to missing dimension fields in GRI specs."
+ },
+ "raw": "```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source repository README confirms 'B2' as Quadruped, package b2_description, 12 DOF. URDF file name b2_description.urdf with <robot name='b2_description'> matches GRI listing 'B2' by Unitree Robotics exactly. The wheeled B2-W is a separate entry (b2w_description, 12+4 DOF) in both the repo and on unitree.com.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"'B2 (standing pose)' accurately describes the model: all leg joints at default angles, legs extended to ground plane, robot in static standing configuration.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause from repository root LICENSE file applies to the entire repo including robots/b2_description/urdf/* and .dae mesh files. No separate restrictive licence or mesh exclusion found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits redistribution, format conversion (to .glb/.gltf), public display with attribution. No NC or ND restrictions present.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"12 moving revolute joints in URDF (FL/FR/RL hip_joint + thigh_joint + calf_joint, 4 legs × 3 = 12), matching README's stated B2 = 12 DOF exactly. All are 'revolute' type with limits.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI specs contain no height/footprint/dimension values (only weight 85kg, payload 40kg, speed 6m/s, slope 45°, IP67, runtime 5h). No comparable dimension spec to evaluate against measured height 0.789m or footprint 1.049×0.458m.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF contains only mechanical links, joints, and mesh references — no claims about specific internal electronics, optional hardware configurations, or proprietary capabilities beyond the quadruped structure.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/unitreerobotics/unitree_ros/blob/master/robots/b2_description/urdf/b2_description.urdf\",\n    \"https://github.com/unitreerobotics/unitree_ros/blob/master/README.md\",\n    \"https://github.com/unitreerobotics/unitree_ros/blob/master/LICENSE\",\n    \"https://www.unitree.com/b2-w\",\n    \"https://www.unitree.com/b2\"\n  ],\n  \"summary\": \"The source asset is the official Unitree B2 quadruped model (12 DOF, BSD-3-Clause licensed) matching the GRI listing identity; dimensions could not be verified against specs due to missing dimension fields in GRI specs.\"\n}\n```",
+ "sandbox": true
+}

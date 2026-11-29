@@ -1,0 +1,94 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "0316eab244d0",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda30a043ffe6wuSDEXxVZ5Ixj",
+ "started": "2026-11-29T05:37:57Z",
+ "seconds": 48,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-m0609-20261129-133757-8356ea/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.doosanrobotics.com/en/product-solutions/product/m-series/m0609/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m0609.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file m0609.urdf from official Doosan Robotics repo matches GRI listing 'Doosan Robotics M0609' in name, model class (M-Series cobot), and all specs (6 DOF, 6 kg payload, 900 mm reach, ±0.03 mm repeatability). Manufacturer page confirms identical specs."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'M0609' matches the robot name in the source file and the file name itself. No options shown are unrepresented."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 at repo root covers all files in the repository; no separate restrictive mesh license or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display on a commercial site, conversion to another format (Object form), and redistribution with attribution only — no NC/ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach 901 mm vs spec 900 mm (<1% diff, within 15% tolerance). Height 1.08 m is plausible for a 900 mm-reach arm."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF contains exactly 6 revolute moving joints (joint_1–joint_6), matching the GRI spec of 6 DOF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source describes only the standard arm kinematic chain. No internal hardware or capabilities claimed that exceed the source."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m0609.urdf",
+   "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "https://www.doosanrobotics.com/en/product-solutions/product/m-series/m0609/",
+   "facts.json"
+  ],
+  "summary": "The Doosan Robotics M0609 model passes all criteria: identity, licence, dimensions, and DOF all match the GRI listing and manufacturer specs, with no fabrication or licensing concerns."
+ },
+ "raw": "All sources have been checked. Here is my evaluation:\n\n**identity**: The GRI listing says \"Doosan Robotics M0609\", M-Series, 6 DOF, 6 kg payload, 900 mm reach. The source file `m0609.urdf` from the official Doosan Robotics GitHub repo (`doosan-robot2`) has `<robot name=\"m0609\">`. The manufacturer product page confirms all specs: 6kg payload, 900mm reach, ±0.03mm repeatability. Perfect match.\n\n**variant_label**: Label is \"M0609\" with no options shown. File name and robot name both say \"m0609\". Consistent.\n\n**licence_covers_asset**: Apache-2.0 at the repo root, copyright 2025 Doosan Robotics Inc. No separate mesh-specific license or exclusion found. The license covers all work in the repository.\n\n**licence_permits_use**: Apache-2.0 explicitly permits public display, conversion to Object form (e.g., converted mesh format), and redistribution, requiring only attribution. No NC or ND restrictions.\n\n**dimensions_vs_specs**: Measured reach from joint2 = 0.901 m (901 mm) vs GRI spec of 900 mm — within ~1% difference, well inside the 15% tolerance. Height 1.08 m is reasonable for a 900 mm-reach cobot.\n\n**dof_vs_specs**: URDF has exactly 6 revolute joints (joint_1 through joint_6) and 2 fixed joints. GRI spec says 6 axes. Matches.\n\n**no_fabrication**: Source URDF describes only the standard arm structure. No internal hardware claims contradict what the source supports. Listing options (Navy color, DC Controller, etc.) are external add-ons, not fabrication claims.\n\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file m0609.urdf from official Doosan Robotics repo matches GRI listing 'Doosan Robotics M0609' in name, model class (M-Series cobot), and all specs (6 DOF, 6 kg payload, 900 mm reach, ±0.03 mm repeatability). Manufacturer page confirms identical specs.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'M0609' matches the robot name in the source file and the file name itself. No options shown are unrepresented.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 at repo root covers all files in the repository; no separate restrictive mesh license or exclusion notice found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 permits public display on a commercial site, conversion to another format (Object form), and redistribution with attribution only — no NC/ND restrictions.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured reach 901 mm vs spec 900 mm (<1% diff, within 15% tolerance). Height 1.08 m is plausible for a 900 mm-reach arm.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"URDF contains exactly 6 revolute moving joints (joint_1–joint_6), matching the GRI spec of 6 DOF.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source describes only the standard arm kinematic chain. No internal hardware or capabilities claimed that exceed the source.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE\", \"https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m0609.urdf\", \"https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md\", \"https://www.doosanrobotics.com/en/product-solutions/product/m-series/m0609/\", \"facts.json\"], \"summary\": \"The Doosan Robotics M0609 model passes all criteria: identity, licence, dimensions, and DOF all match the GRI listing and manufacturer specs, with no fabrication or licensing concerns.\"}",
+ "sandbox": true
+}

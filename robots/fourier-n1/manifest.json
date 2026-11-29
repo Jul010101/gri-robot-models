@@ -13,9 +13,9 @@
   "units": "m",
   "up": "+y",
   "ground": "y=0",
-  "nodes": 29,
+  "nodes": 30,
   "faces": 220000,
-  "bytes": 1132560
+  "bytes": 1133340
  },
  "height_m": 1.241,
  "size_m": [
@@ -24,7 +24,7 @@
   1.241
  ],
  "faces": 220000,
- "bytes": 1132560,
+ "bytes": 1133340,
  "fidelity": {
   "level": 3,
   "key": "engineering-description",
@@ -298,16 +298,33 @@
    "part": "torso",
    "parent": "b15",
    "ex": [
-    0.0107,
-    0.2914,
-    -0.0015
+    0.0108,
+    0.2687,
+    -0.0018
    ],
    "c": [
-    -0.0663,
-    0.9536,
-    -0.0016
+    -0.0662,
+    0.9309,
+    -0.0019
    ],
-   "faces": 104930
+   "faces": 93940
+  },
+  {
+   "node": "n16",
+   "name": "torso_link (head shell)",
+   "part": "head",
+   "parent": "b16",
+   "ex": [
+    0.0095,
+    0.4835,
+    0.0013
+   ],
+   "c": [
+    -0.0676,
+    1.1457,
+    0.0012
+   ],
+   "faces": 10990
   },
   {
    "node": "b17",
@@ -595,12 +612,13 @@
   {
    "part": "head",
    "nodes": [
+    "n16",
     "b17"
    ],
    "anchor": [
-    0.0028,
-    1.1568,
-    0.0068
+    -0.0676,
+    1.1457,
+    0.0012
    ],
    "fields": [
     "compute"
@@ -989,7 +1007,8 @@
     "b21",
     "b22",
     "b23",
-    "b17"
+    "b17",
+    "n16"
    ]
   },
   {
@@ -1265,12 +1284,14 @@
   "origin": "lab",
   "converted": {
    "tool": "gri-models 0.1.0",
-   "at": "2026-11-29T02:55:24Z"
+   "at": "2026-11-29T04:18:17Z"
   },
   "ai": {
    "used": false
   },
-  "import_notes": []
+  "import_notes": [
+   "split 2 separate shell(s) of torso_link into 'torso_link (head shell)' (connected components above 0.055 m in the link frame)"
+  ]
  },
  "license_info": {
   "spdx": "Apache-2.0",
@@ -1286,7 +1307,7 @@
     "id": "component-boundaries",
     "ok": true,
     "level": "block",
-    "detail": "29 nodes in GLB, 29 in manifest"
+    "detail": "30 nodes in GLB, 30 in manifest"
    },
    {
     "id": "parts",
@@ -1322,7 +1343,7 @@
     "id": "meshes-complete",
     "ok": true,
     "level": "block",
-    "detail": ""
+    "detail": "split 2 separate shell(s) of torso_link into 'torso_link (head shell)' (connected components above 0.055 m in the link frame)"
    },
    {
     "id": "plausible-scale",

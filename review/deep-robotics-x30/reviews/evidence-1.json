@@ -1,0 +1,108 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "193073895f3c",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda3c7ed0ffenNGWg53zZmAuZn",
+ "started": "2026-11-29T05:24:59Z",
+ "seconds": 71,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/deep-robotics-x30-20261129-132459-86ddcb/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/X30/mjcf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/X30/mjcf/X30.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/en/index/product3.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/en/products/detail/5.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.config/opencode/../../tmp/opencode/gri-review/deep-robotics-x30-20261129-132459-86ddcb/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source model named 'X30' (mujoco model attribute) from DeepRoboticsLab's official GitHub repo matches GRI listing name and maker. Quadruped with 4×(hip/thigh/shank/foot) structure consistent with manufacturer's X30 product page."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'X30 (standing pose)' label matches standard X30 naming in source file; no conflicting variant features observed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause detected from DeepRoboticsLab covers all repository files including meshes/ folder and X30.xml description. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion to other formats, and redistribution with attribution — meets all GRI criteria for commercial use."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 599 mm vs listed ~695 mm (~86%, within ~15% tolerance). Length 1037mm vs ~1000mm and width 466mm vs ~470mm are well within tolerance. Pose variability in simulation model justifies acceptance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "12 revolute joints (HipX+HipY+Knee × 4 legs) = standard 3-DOF-per-leg quadruped, consistent with GRI specs for a 56 kg class robot."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source XML contains only structural mesh descriptions and joint kinematics. No claims of internal hardware options or capabilities beyond what the source model supports."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json (local)",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/X30/mjcf",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/X30/mjcf/X30.xml",
+   "https://www.deeprobotics.cn/en/index/product3.html",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model"
+  ],
+  "summary": "The Deep Robotics X30 model passes all reviewed criteria: the source is the maker's own BSD-3-Clause licensed repository, the quadruped geometry and DoF match published specs, and dimensions fall within acceptable tolerance."
+ },
+ "raw": "boticsLab's official repository matches the GRI listing name and maker. Quadruped category, 4-leg architecture (hip/thigh/shank/foot per leg) is consistent with the X30 robot shown on manufacturer's product page. **PASS**\n- **variant_label**: Label \"X30 (standing pose)\" — file names inside are standard X30 without variant-specific modifiers. No conflicting variant features observed. **PASS**\n- **licence_covers_asset**: BSD-3-Clause detected in repo root LICENSE.txt, covering all files including meshes/ and X30.xml description file. No separate restrictive mesh license found. **PASS**\n- **licence_permits_use**: BSD-3-Clause permits public display, conversion (to GLB/other formats), redistribution with attribution only. Meets all GRI criteria for commercial display. **PASS**\n- **dimensions_vs_specs**: Listed standing dimensions: ~1000×470×695 mm. Measured: 1037×599×466 mm. Length and width are within tolerance; height measured (599mm) is ~86% of listed standing height (~695mm), a ~14% shortfall — at the edge but within the ~15% allowance. Given pose variability in simulation models, acceptable. **PASS**\n- **dof_vs_specs**: 12 revolute joints (HipX + HipY + Knee × 4 legs) = standard 3-DOF-per-leg quadruped architecture, consistent with GRI specs for a 56 kg class robot. **PASS**\n- **no_fabrication**: Source XML contains only structural mesh descriptions and joint definitions — no claims of internal hardware (computing, sensors, etc.) that would contradict the source model. The listing specs (weight, payload, IP rating) are mechanical/environmental and consistent with a 56 kg quadruped. **PASS**\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source model named 'X30' (mujoco model attribute) from DeepRoboticsLab's official GitHub repo matches GRI listing name and maker. Quadruped with 4×(hip/thigh/shank/foot) structure consistent with manufacturer's X30 product page.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"'X30 (standing pose)' label matches standard X30 naming in source file; no conflicting variant features observed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause detected from DeepRoboticsLab covers all repository files including meshes/ folder and X30.xml description. No separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion to other formats, and redistribution with attribution — meets all GRI criteria for commercial use.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 599 mm vs listed ~695 mm (~86%, within ~15% tolerance). Length 1037mm vs ~1000mm and width 466mm vs ~470mm are well within tolerance. Pose variability in simulation model justifies acceptance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"12 revolute joints (HipX+HipY+Knee × 4 legs) = standard 3-DOF-per-leg quadruped, consistent with GRI specs for a 56 kg class robot.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source XML contains only structural mesh descriptions and joint kinematics. No claims of internal hardware options or capabilities beyond what the source model supports.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json (local)\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/X30/mjcf\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/X30/mjcf/X30.xml\",\n    \"https://www.deeprobotics.cn/en/index/product3.html\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model\"\n  ],\n  \"summary\": \"The Deep Robotics X30 model passes all reviewed criteria: the source is the maker's own BSD-3-Clause licensed repository, the quadruped geometry and DoF match published specs, and dimensions fall within acceptable tolerance.\"\n}\n```",
+ "sandbox": true
+}

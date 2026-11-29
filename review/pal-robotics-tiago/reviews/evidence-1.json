@@ -1,0 +1,109 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f1ac2046cfcd",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda657340ffegLO1pNYdK6XAp1",
+ "started": "2026-11-29T04:40:15Z",
+ "seconds": 105,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pal-robotics-tiago-20261129-124015-ab5c82/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/tiago.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pal-robotics.com/robot/tiago/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pal-robotics-tiago-20261129-124015-ab5c82/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing identifies the robot as 'TIAGo' by PAL Robotics. Source file tiago.xml has <mujoco model=\"tiago\">, and README explicitly states: 'This package contains a simplified robot description (MJCF) of the TIAGo Robot by PAL Robotics', derived from pal-robotics/tiago_robot URDF. Same maker, same model name, same size/payload class (mobile manipulator, 3 kg arm payload). No generation mismatch."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'TIAGo' with empty options_shown matches the base model in tiago.xml: a single-arm differential-drive mobile manipulator without special variants (e.g. not TIAGo Pro, TIAGo++, or dual-arm variant). No misleading specific options claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE file is present in pal_tiago/ directory root. README states 'This model is released under an Apache-2.0 License.' No separate restrictive mesh licence or exclusion notice found. All files in the pal_tiago directory (tiago.xml, meshes, assets) are covered by this single license."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 grants: perpetual worldwide non-exclusive royalty-free license to reproduce, publicly display, and distribute the Work and Derivative Works in Source or Object form (Section 2). No NC or ND restrictions. Attribution required (Section 4), which is satisfied by listing the source. Permits conversion to another format, public display on a commercial website, and redistribution with attribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.112 m (111.2 cm) falls within manufacturer's published spec range of 110–145 cm (low end, well within 15% tolerance). Base width 53.4 cm matches 'ø 54 cm' circular footprint spec for the mobile base. The longer dimension (~130 cm) reflects full robot extent including the articulated arm in its bounding box, not base size—consistent with a mobile manipulator."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "22 moving joints measured (7 arm + torso lift + 2 head + 2 wheel drives + 8 casters + 2 gripper fingers) is consistent with the TIAGo as described: a mobile manipulator with 7-DoF arm, lifting torso, dual-head camera, differential base, and parallel gripper. No conflicting DOF spec in GRI data; manufacturer states '7 DoD arms' which matches."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "GRI listing claims payload 3 kg (manufacturer: 'Arm Payload: 3 Kg') and runtime 4–5 h (manufacturer: 'Battery autonomy: 4–5h (1 battery)'). No additional hardware, options, or capabilities claimed beyond what the source model represents. Variant label 'TIAGo' has no options listed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/tiago.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/README.md",
+   "https://pal-robotics.com/robot/tiago/",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pal-robotics-tiago-20261129-124015-ab5c82/facts.json"
+  ],
+  "summary": "The TIAGo source model from Google DeepMind's MuJoCo Menagerie is an authentic PAL Robotics mobile manipulator representation with Apache-2.0 license covering all assets, dimensions matching manufacturer specs within tolerance, and no fabricated claims."
+ },
+ "raw": "All evidence reviewed. Here is the complete evaluation:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing identifies the robot as 'TIAGo' by PAL Robotics. Source file tiago.xml has <mujoco model=\\\"tiago\\\">, and README explicitly states: 'This package contains a simplified robot description (MJCF) of the TIAGo Robot by PAL Robotics', derived from pal-robotics/tiago_robot URDF. Same maker, same model name, same size/payload class (mobile manipulator, 3 kg arm payload). No generation mismatch.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'TIAGo' with empty options_shown matches the base model in tiago.xml: a single-arm differential-drive mobile manipulator without special variants (e.g. not TIAGo Pro, TIAGo++, or dual-arm variant). No misleading specific options claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 LICENSE file is present in pal_tiago/ directory root. README states 'This model is released under an Apache-2.0 License.' No separate restrictive mesh licence or exclusion notice found. All files in the pal_tiago directory (tiago.xml, meshes, assets) are covered by this single license.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 grants: perpetual worldwide non-exclusive royalty-free license to reproduce, publicly display, and distribute the Work and Derivative Works in Source or Object form (Section 2). No NC or ND restrictions. Attribution required (Section 4), which is satisfied by listing the source. Permits conversion to another format, public display on a commercial website, and redistribution with attribution.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.112 m (111.2 cm) falls within manufacturer's published spec range of 110–145 cm (low end, well within 15% tolerance). Base width 53.4 cm matches 'ø 54 cm' circular footprint spec for the mobile base. The longer dimension (~130 cm) reflects full robot extent including the articulated arm in its bounding box, not base size—consistent with a mobile manipulator.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"22 moving joints measured (7 arm + torso lift + 2 head + 2 wheel drives + 8 casters + 2 gripper fingers) is consistent with the TIAGo as described: a mobile manipulator with 7-DoF arm, lifting torso, dual-head camera, differential base, and parallel gripper. No conflicting DOF spec in GRI data; manufacturer states '7 DoD arms' which matches.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing claims payload 3 kg (manufacturer: 'Arm Payload: 3 Kg') and runtime 4–5 h (manufacturer: 'Battery autonomy: 4–5h (1 battery)'). No additional hardware, options, or capabilities claimed beyond what the source model represents. Variant label 'TIAGo' has no options listed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/tiago.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/LICENSE\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/README.md\",\n    \"https://pal-robotics.com/robot/tiago/\",\n    \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pal-robotics-tiago-20261129-124015-ab5c82/facts.json\"\n  ],\n  \"summary\": \"The TIAGo source model from Google DeepMind's MuJoCo Menagerie is an authentic PAL Robotics mobile manipulator representation with Apache-2.0 license covering all assets, dimensions matching manufacturer specs within tolerance, and no fabricated claims.\"\n}\n```",
+ "sandbox": true
+}

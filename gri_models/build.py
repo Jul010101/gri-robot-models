@@ -56,6 +56,12 @@ def build(entry: dict, render: bool = True) -> dict:
     opts = {**entry.get('opts', {}), '_slug': slug}
     res = resolve(entry['src'])
     ir = load_ir(res, opts)
+    if opts.get('drop'):
+        from .processing import split
+        split.drop(ir, opts['drop'])
+    if opts.get('split'):
+        from .processing import split
+        opts['parts'] = {**split.split(ir, opts['split']), **(opts.get('parts') or {})}
     n = normalize.normalize(ir, upright=opts.get('upright', False), yaw_deg=opts.get('yaw_deg', 0.0),
                             scale=opts.get('scale', 1.0))
     meshes, xpos = n['meshes'], n['xpos']
@@ -63,7 +69,8 @@ def build(entry: dict, render: bool = True) -> dict:
     names = {b.key: b.name for b in ir.bodies}
     gparent = explode.geo_parent_map(parent, set(meshes))
     gdepth = explode.geo_depth(gparent)
-    part_of = segmentation.assign(cat, {k: names[k] for k in meshes}, gdepth, opts.get('parts'), gparent)
+    sizes = {k: float(np.ptp(v, 0).max()) for k, (v, _, _) in meshes.items()}
+    part_of = segmentation.assign(cat, {k: names[k] for k in meshes}, gdepth, opts.get('parts'), gparent, sizes)
     cent = {k: v.mean(0) for k, (v, _, _) in meshes.items()}
     ex = explode.vectors(gparent, cent, xpos, opts.get('explode', 1.0))
     keys = list(meshes)
@@ -143,6 +150,8 @@ def build(entry: dict, render: bool = True) -> dict:
         'license_info': {'spdx': spdx, 'status': lic_status, 'file': 'LICENSE' if res.license_file else None,
                          'attribution': attribution},
         'explode_note': 'Visual separation of the documented links; not a disassembly procedure.',
+        # known differences from the real product, shown to visitors next to the viewer
+        'limitations': list(entry.get('limits', [])),
     }
     manifest['verification'] = validate.run(manifest, glb, opts, gri_height(entry['gri']))
     (out_dir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1))

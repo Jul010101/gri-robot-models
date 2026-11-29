@@ -13,9 +13,9 @@
   "units": "m",
   "up": "+y",
   "ground": "y=0",
-  "nodes": 27,
+  "nodes": 29,
   "faces": 220000,
-  "bytes": 1116808
+  "bytes": 1117888
  },
  "height_m": 1.323,
  "size_m": [
@@ -24,7 +24,7 @@
   1.323
  ],
  "faces": 220000,
- "bytes": 1116808,
+ "bytes": 1117888,
  "fidelity": {
   "level": 3,
   "key": "engineering-description",
@@ -397,22 +397,39 @@
   {
    "node": "n21",
    "name": "left_wrist_roll_rubber_hand",
-   "part": "hand",
+   "part": "arm",
    "parent": "n20",
    "ex": [
-    0.3111,
-    0.1536,
-    -0.1481
+    0.1794,
+    0.1451,
+    -0.1525
    ],
    "c": [
-    0.167,
-    0.8944,
-    -0.1426
+    0.0305,
+    0.8858,
+    -0.1472
    ],
-   "faces": 69696
+   "faces": 1917
   },
   {
    "node": "n22",
+   "name": "left_wrist_roll_rubber_hand (rubber hand)",
+   "part": "hand",
+   "parent": "n21",
+   "ex": [
+    0.3198,
+    0.1539,
+    -0.1477
+   ],
+   "c": [
+    0.1709,
+    0.8946,
+    -0.1424
+   ],
+   "faces": 67779
+  },
+  {
+   "node": "n23",
    "name": "right_shoulder_pitch_link",
    "part": "arm",
    "parent": "n14",
@@ -429,10 +446,10 @@
    "faces": 3534
   },
   {
-   "node": "n23",
+   "node": "n24",
    "name": "right_shoulder_roll_link",
    "part": "arm",
-   "parent": "n22",
+   "parent": "n23",
    "ex": [
     0.0029,
     0.317,
@@ -446,10 +463,10 @@
    "faces": 8036
   },
   {
-   "node": "n24",
+   "node": "n25",
    "name": "right_shoulder_yaw_link",
    "part": "arm",
-   "parent": "n23",
+   "parent": "n24",
    "ex": [
     0.0089,
     0.1831,
@@ -463,10 +480,10 @@
    "faces": 4998
   },
   {
-   "node": "n25",
+   "node": "n26",
    "name": "right_elbow_link",
    "part": "arm",
-   "parent": "n24",
+   "parent": "n25",
    "ex": [
     0.0616,
     0.1492,
@@ -480,21 +497,38 @@
    "faces": 1774
   },
   {
-   "node": "n26",
+   "node": "n27",
    "name": "right_wrist_roll_rubber_hand",
-   "part": "hand",
-   "parent": "n25",
+   "part": "arm",
+   "parent": "n26",
    "ex": [
-    0.311,
-    0.1536,
-    0.1555
+    0.1794,
+    0.1452,
+    0.1598
    ],
    "c": [
-    0.1671,
-    0.8943,
-    0.1426
+    0.0306,
+    0.8858,
+    0.1472
    ],
-   "faces": 69630
+   "faces": 1909
+  },
+  {
+   "node": "n28",
+   "name": "right_wrist_roll_rubber_hand (rubber hand)",
+   "part": "hand",
+   "parent": "n27",
+   "ex": [
+    0.3197,
+    0.1539,
+    0.155
+   ],
+   "c": [
+    0.1709,
+    0.8946,
+    0.1424
+   ],
+   "faces": 67721
   }
  ],
  "parts": [
@@ -579,10 +613,12 @@
     "n18",
     "n19",
     "n20",
-    "n22",
+    "n21",
     "n23",
     "n24",
-    "n25"
+    "n25",
+    "n26",
+    "n27"
    ],
    "anchor": [
     -0.14,
@@ -598,13 +634,13 @@
   {
    "part": "hand",
    "nodes": [
-    "n21",
-    "n26"
+    "n22",
+    "n28"
    ],
    "anchor": [
-    0.167,
-    0.8944,
-    -0.1426
+    0.1709,
+    0.8946,
+    -0.1424
    ],
    "fields": [
     "dof_hand",
@@ -940,16 +976,18 @@
    "child": "n14",
    "moves": [
     "n14",
-    "n22",
     "n23",
     "n24",
     "n25",
     "n26",
+    "n27",
+    "n28",
     "n17",
     "n18",
     "n19",
     "n20",
     "n21",
+    "n22",
     "n16",
     "n15"
    ]
@@ -978,7 +1016,8 @@
     "n18",
     "n19",
     "n20",
-    "n21"
+    "n21",
+    "n22"
    ]
   },
   {
@@ -1004,7 +1043,8 @@
     "n18",
     "n19",
     "n20",
-    "n21"
+    "n21",
+    "n22"
    ]
   },
   {
@@ -1029,7 +1069,8 @@
    "moves": [
     "n19",
     "n20",
-    "n21"
+    "n21",
+    "n22"
    ]
   },
   {
@@ -1053,7 +1094,8 @@
    "child": "n20",
    "moves": [
     "n20",
-    "n21"
+    "n21",
+    "n22"
    ]
   },
   {
@@ -1076,7 +1118,8 @@
    "depth": 6,
    "child": "n21",
    "moves": [
-    "n21"
+    "n21",
+    "n22"
    ]
   },
   {
@@ -1097,13 +1140,14 @@
     2.6704
    ],
    "depth": 2,
-   "child": "n22",
+   "child": "n23",
    "moves": [
-    "n22",
     "n23",
     "n24",
     "n25",
-    "n26"
+    "n26",
+    "n27",
+    "n28"
    ]
   },
   {
@@ -1124,12 +1168,13 @@
     1.5882
    ],
    "depth": 3,
-   "child": "n23",
+   "child": "n24",
    "moves": [
-    "n23",
     "n24",
     "n25",
-    "n26"
+    "n26",
+    "n27",
+    "n28"
    ]
   },
   {
@@ -1150,11 +1195,12 @@
     2.618
    ],
    "depth": 4,
-   "child": "n24",
+   "child": "n25",
    "moves": [
-    "n24",
     "n25",
-    "n26"
+    "n26",
+    "n27",
+    "n28"
    ]
   },
   {
@@ -1175,10 +1221,11 @@
     2.0944
    ],
    "depth": 5,
-   "child": "n25",
+   "child": "n26",
    "moves": [
-    "n25",
-    "n26"
+    "n26",
+    "n27",
+    "n28"
    ]
   },
   {
@@ -1199,9 +1246,10 @@
     1.9722
    ],
    "depth": 6,
-   "child": "n26",
+   "child": "n27",
    "moves": [
-    "n26"
+    "n27",
+    "n28"
    ]
   }
  ],
@@ -1217,12 +1265,15 @@
   "origin": "maker",
   "converted": {
    "tool": "gri-models 0.1.0",
-   "at": "2026-11-29T03:41:15Z"
+   "at": "2026-11-29T04:41:59Z"
   },
   "ai": {
    "used": false
   },
-  "import_notes": []
+  "import_notes": [
+   "split 1 piece(s) of left_wrist_roll_rubber_hand into 'left_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of left_wrist_roll_joint): forearm cover and rubber hand exported as one mesh",
+   "split 1 piece(s) of right_wrist_roll_rubber_hand into 'right_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of right_wrist_roll_joint): forearm cover and rubber hand exported as one mesh"
+  ]
  },
  "license_info": {
   "spdx": "BSD-3-Clause",
@@ -1231,6 +1282,12 @@
   "attribution": "BSD 3-Clause License"
  },
  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "The dark face visor is not part of the published model, so the face area appears open.",
+   "zh": "公开的模型不包含深色面罩，因此面部区域显示为镂空。"
+  }
+ ],
  "verification": {
   "status": "auto-checked",
   "checks": [
@@ -1238,7 +1295,7 @@
     "id": "component-boundaries",
     "ok": true,
     "level": "block",
-    "detail": "27 nodes in GLB, 27 in manifest"
+    "detail": "29 nodes in GLB, 29 in manifest"
    },
    {
     "id": "parts",
@@ -1262,7 +1319,7 @@
     "id": "size",
     "ok": true,
     "level": "block",
-    "detail": "1090 KB"
+    "detail": "1091 KB"
    },
    {
     "id": "licence",
@@ -1274,7 +1331,7 @@
     "id": "meshes-complete",
     "ok": true,
     "level": "block",
-    "detail": ""
+    "detail": "split 1 piece(s) of left_wrist_roll_rubber_hand into 'left_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of left_wrist_roll_joint): forearm cover and rubber hand exported as one mesh; split 1 piece(s) of right_wrist_roll_rubber_hand into 'right_wrist_roll_rubber_hand (rubber hand)' (triangles beyond 0.12 m along the axis of right_wrist_roll_joint): forearm cover and rubber hand exported as one mesh"
    },
    {
     "id": "plausible-scale",

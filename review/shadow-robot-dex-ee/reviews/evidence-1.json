@@ -1,0 +1,114 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "88d681ab6aab",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda63d81dffeZAJdxLE150rbSM",
+ "started": "2026-11-29T04:42:00Z",
+ "seconds": 135,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/shadow-robot-dex-ee-20261129-124200-963b53/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/shadow_dexee/shadow_dexee.xml",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/google-deepmind/mujoco_menagerie/blob/main/shadow_dexee/shadow_dexee.xml)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://shadowrobot.com/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/raw/main/shadow_dexee/shadow_dexee.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://shadowrobot.com/dex-ee/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/shadow_dexee/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/raw/main/shadow_dexee/LICENSE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source XML declares model 'shadow_dexee' with 3 fingers × 4 joints (12 DoF) = Shadow Robot DEX-EE. README confirms 'SHADOW-DEX-EE-HAND'. Manufacturer page lists 4.1 kg, 350 mm, 12 DoF — all match GRI specs exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'DEX-EE' with no options correctly represents the standard symmetric hand modelled in the source. The Chiral variant is a separate product on the manufacturer site."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 license covers all assets in the shadow_dexee package including meshes. README confirms original assets from Shadow Robot Company were released under Apache 2.0 with no separate mesh licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 is fully permissive: allows public display, format conversion, and redistribution with attribution. No NC/ND clauses. Explicitly permits commercial use."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 341 mm vs spec 350 mm — only 2.6% difference, well within the 15% tolerance. Footprint (161×176 mm) is consistent for a 3-fingered hand of this class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Exactly 12 moving joints (J0–J3 per finger × 3 fingers) matches the published 12 DoF spec exactly. All joints are revolute with no unexplained extras."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source is a simplified simulation model (MuJoCo MJCF). No unsupported hardware options or capabilities are claimed by the GRI listing beyond the source's structural description. Tactile sensing spec is a manufacturer claim, not a source assertion."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee (source repo)",
+   "https://github.com/google-deepmind/mujoco_menagerie/blob/main/shadow_dexee/README.md (source README)",
+   "https://github.com/google-deepmind/mujoco_menagerie/raw/main/shadow_dexee/LICENSE (license text)",
+   "https://shadowrobot.com/dex-ee/ (manufacturer DEX-EE product page)"
+  ],
+  "summary": "The Shadow Robot DEX-EE source model from MuJoCo Menagerie is correctly identified, properly licensed under Apache-2.0, and consistent with GRI specs in DoF, dimensions, and capabilities."
+ },
+ "raw": "is \"DEX-EE\" with no options. This represents the standard 3-finger DEX-EE (not the \"Chiral\" variant). Consistent with source which models the base symmetric hand.\n\n**Licence covers asset:** Apache-2.0 with copyright \"© 2022 Shadow Robot Company Ltd\". README states \"The original assets were provided directly by Shadow Robot Company under the Apache 2.0 License.\" No separate restrictive mesh licence or exclusion found. The license covers meshes in the `assets/` folder.\n\n**Licence permits use:** Apache-2.0 is permissive — allows public display, format conversion, and redistribution with attribution (attribution notice required). No NC or ND clauses. Explicitly permits commercial use.\n\n**Dimensions vs Specs:** Measured height 0.341 m ≈ 341 mm vs spec 350 mm — difference ~2.6%, well within the 15% tolerance for pose and measurement definition differences. Footprint ~161×176 mm is reasonable for a hand of this class.\n\n**DoF vs Specs:** Exactly 12 moving joints (J0–J3 × 3 fingers) matches GRI's 12 DoF spec exactly. No mimic/jointing discrepancies found.\n\n**No fabrication:** Source is a \"simplified robot description\" for MuJoCo simulation, with only joint position actuators. The README notes this release \"matches the hardware version at release (without tactile sensors)\" — the GRI spec about tactile sensing references manufacturer claims, not the source model. No unsupported hardware or options are claimed by the listing beyond what the source supports structurally.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source XML declares model 'shadow_dexee' with 3 fingers × 4 joints (12 DoF) = Shadow Robot DEX-EE. README confirms 'SHADOW-DEX-EE-HAND'. Manufacturer page lists 4.1 kg, 350 mm, 12 DoF — all match GRI specs exactly.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'DEX-EE' with no options correctly represents the standard symmetric hand modelled in the source. The Chiral variant is a separate product on the manufacturer site.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 license covers all assets in the shadow_dexee package including meshes. README confirms original assets from Shadow Robot Company were released under Apache 2.0 with no separate mesh licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 is fully permissive: allows public display, format conversion, and redistribution with attribution. No NC/ND clauses. Explicitly permits commercial use.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 341 mm vs spec 350 mm — only 2.6% difference, well within the 15% tolerance. Footprint (161×176 mm) is consistent for a 3-fingered hand of this class.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Exactly 12 moving joints (J0–J3 per finger × 3 fingers) matches the published 12 DoF spec exactly. All joints are revolute with no unexplained extras.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source is a simplified simulation model (MuJoCo MJCF). No unsupported hardware options or capabilities are claimed by the GRI listing beyond the source's structural description. Tactile sensing spec is a manufacturer claim, not a source assertion.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee (source repo)\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/blob/main/shadow_dexee/README.md (source README)\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/raw/main/shadow_dexee/LICENSE (license text)\",\n    \"https://shadowrobot.com/dex-ee/ (manufacturer DEX-EE product page)\"\n  ],\n  \"summary\": \"The Shadow Robot DEX-EE source model from MuJoCo Menagerie is correctly identified, properly licensed under Apache-2.0, and consistent with GRI specs in DoF, dimensions, and capabilities.\"\n}\n```",
+ "sandbox": true
+}

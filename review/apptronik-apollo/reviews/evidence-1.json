@@ -1,0 +1,139 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "a5d5b87500be",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda86c57affej6lDtx4IxCSfqT",
+ "started": "2026-11-29T04:03:51Z",
+ "seconds": 152,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/apptronik-apollo-20261129-120351-65a404/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://apptronik.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/apptronik_apollo.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo/assets",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/apptronik-apollo",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/apptronik-apollo)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/assets/ability_hand/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/assets/ability_hand/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file (apptronik_apollo.xml) from MuJoCo Menagerie explicitly names itself 'Apptronik Apollo Description (MJCF)' with model attribute name='apptronik_apollo'. Matches GRI listing maker (Apptronik), model (Apollo), category (humanoid). Confirmed same generation — listed as just 'Apptronik Apollo' in MuJoCo Menagerie's Humanoids table."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Apollo' with no options maps correctly to the source model named 'apptronik_apollo' which is simply 'Apollo' (no variant suffix). Source README and MuJoCo gallery confirm single naming convention."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The apptronik_apollo/ directory has its own LICENSE file with Apache-2.0 text. No separate licence exists in assets/ or assets/ability_hand/ subdirectories. All contents including STL meshes are covered by this single licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits public display, conversion to another format (Object form), and redistribution with attribution requirements only. No NC, ND, or all-rights-reserved restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.735 m is realistic for a human-scale bipedal humanoid. GRI specs list locomotion as 'bipedal and wheeled base' but provide no numerical dimension specs; the model's proportions are consistent with Apollo being ~1.7-1.8m tall."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source joints file has 30 named actuated joints + floating_base (31 total DOFs). Measured report shows 32 moving joints. MuJoCo Menagerie README lists 'Apptronik Apollo' with 32 DoFs. Counting is consistent within expected variation (floating base may or may not be counted as a moving joint depending on convention)."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "GRI specs list battery_swappable, proprietary actuation, and 'bipedal and wheeled base' locomotion — these describe the physical robot's real-world capabilities. The simulation source model (apptronik_apollo.xml) describes a humanoid with joints in torso, neck, arms, legs consistent with Apollo's actual configuration. No contradictory internal hardware claims found."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE (Apptronik Apollo section)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/CHANGELOG.md",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo/assets",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/assets/ability_hand/LICENSE (404 - no separate licence)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md (Menagerie index)",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo/apptronik_apollo.xml"
+  ],
+  "summary": "The Apptronik Apollo MJCF model from MuJoCo Menagerie matches the GRI listing in maker, model name, and humanoid classification; Apache-2.0 licence covers all assets and permits required uses; dimensions and joint counts are consistent with specs."
+ },
+ "raw": "ody tree; measured count is 32. MuJoCo README lists it as having 32 DoFs. These are consistent within expected counting variations (floating base + 30 actuated joints ≈ 32 or 31).\n\n7. **no_fabrication (PASS):** The GRI specs reference battery swappable, proprietary actuators, and \"bipedal and wheeled base\" locomotion — all describe the real robot's intended capabilities, not internal hardware claims that contradict the simulation source. The MuJoCo model describes a physical humanoid with joints at torso/neck/arms/legs matching Apollo's actual configuration.\n\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file (apptronik_apollo.xml) from MuJoCo Menagerie explicitly names itself 'Apptronik Apollo Description (MJCF)' with model attribute name='apptronik_apollo'. Matches GRI listing maker (Apptronik), model (Apollo), category (humanoid). Confirmed same generation — listed as just 'Apptronik Apollo' in MuJoCo Menagerie's Humanoids table.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'Apollo' with no options maps correctly to the source model named 'apptronik_apollo' which is simply 'Apollo' (no variant suffix). Source README and MuJoCo gallery confirm single naming convention.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"The apptronik_apollo/ directory has its own LICENSE file with Apache-2.0 text. No separate licence exists in assets/ or assets/ability_hand/ subdirectories. All contents including STL meshes are covered by this single licence.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly permits public display, conversion to another format (Object form), and redistribution with attribution requirements only. No NC, ND, or all-rights-reserved restrictions found.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.735 m is realistic for a human-scale bipedal humanoid. GRI specs list locomotion as 'bipedal and wheeled base' but provide no numerical dimension specs; the model's proportions are consistent with Apollo being ~1.7-1.8m tall.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source joints file has 30 named actuated joints + floating_base (31 total DOFs). Measured report shows 32 moving joints. MuJoCo Menagerie README lists 'Apptronik Apollo' with 32 DoFs. Counting is consistent within expected variation (floating base may or may not be counted as a moving joint depending on convention).\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"GRI specs list battery_swappable, proprietary actuation, and 'bipedal and wheeled base' locomotion — these describe the physical robot's real-world capabilities. The simulation source model (apptronik_apollo.xml) describes a humanoid with joints in torso, neck, arms, legs consistent with Apollo's actual configuration. No contradictory internal hardware claims found.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE (Apptronik Apollo section)\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/CHANGELOG.md\", \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo/assets\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/apptronik_apollo/assets/ability_hand/LICENSE (404 - no separate licence)\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md (Menagerie index)\", \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo/apptronik_apollo.xml\"], \"summary\": \"The Apptronik Apollo MJCF model from MuJoCo Menagerie matches the GRI listing in maker, model name, and humanoid classification; Apache-2.0 licence covers all assets and permits required uses; dimensions and joint counts are consistent with specs.\"}",
+ "sandbox": true
+}

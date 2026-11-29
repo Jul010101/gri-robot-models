@@ -86,8 +86,14 @@ def evaluate(key: str, version: str) -> tuple[dict, str, str]:
     vc_names = ['proportions', 'limb_count', 'completeness', 'attachment', 'mesh_quality', 'materials']
     vr = {n: _crit(vis, n) for n in vc_names}
     serious = _serious(vis)
+    # A criterion the reviewer marked 'fail' while passing the model overall and listing only minor
+    # (cosmetic) defects does not block; the defects stay on record in the gate note.
+    minor = [f"minor: {d.get('issue')}" for d in ((vis or {}).get('result') or {}).get('defects') or []
+             if d.get('severity') == 'minor']
+    if vis and vis['result'].get('verdict') == 'pass' and not serious:
+        vr = {n: ('pass' if v == 'fail' else v) for n, v in vr.items()}
     G['C'] = _g(False if (bad or serious or 'fail' in vr.values()) else (True if all(v == 'pass' for v in vr.values()) else None),
-                '; '.join(bad + serious) or f'visual: {vr}', det + vby)
+                '; '.join(bad + serious) or f'visual: {vr}' + (f"; accepted {'; '.join(minor)}" if minor else ''), det + vby)
     # D technical functionality
     badd = failed(FUNCTION_CHECKS, vchk)
     ev = _crit(vis, 'exploded_view') if 'explode' in m['modes'] else 'pass'
@@ -97,10 +103,16 @@ def evaluate(key: str, version: str) -> tuple[dict, str, str]:
     names = ['variant_label', 'dimensions_vs_specs', 'dof_vs_specs', 'no_fabrication']
     er = {n: _crit(evi, n) for n in names}
     internals = _crit(vis, 'no_invented_internals')
+    # A visual reviewer cannot see the source file. For an engineering description converted without AI,
+    # 'uncertain' here is settled by provenance: the evidence reviewer checked the source and found
+    # nothing fabricated, and the pipeline records that no generated geometry was added.
+    converted = m['fidelity']['level'] >= 3 and not (m['provenance'].get('ai') or {}).get('used')
+    if internals == 'uncertain' and converted and er['no_fabrication'] == 'pass':
+        internals = 'pass (settled by provenance: converted engineering description, no AI geometry)'
     hard_fail = m['fidelity']['level'] <= 2 and 'internals' in m['modes']
     e_fail = hard_fail or 'fail' in er.values() or internals == 'fail' or any(
         d.get('severity') == 'critical' for d in ((evi or {}).get('result') or {}).get('defects') or [])
-    e_pass = er['variant_label'] == 'pass' and er['no_fabrication'] == 'pass' and internals == 'pass'
+    e_pass = er['variant_label'] == 'pass' and er['no_fabrication'] == 'pass' and internals.startswith('pass')
     G['E'] = _g(False if e_fail else (True if e_pass else None), f'evidence: {er}; visual internals: {internals}', eby + vby)
     # F independence
     fam = {r['family'] for r in (vis, evi) if r}

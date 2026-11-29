@@ -1,0 +1,142 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "49f509c31d69",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda7180d7ffe9UhRHR9riYapPU",
+ "started": "2026-11-29T04:27:05Z",
+ "seconds": 83,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "glob",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-lite-6-20261129-122705-18282e/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-lite-6",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_lite6/lite6.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_lite6",
+   "ok": false,
+   "note": "Transport error (GET https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_lite6)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie",
+   "ok": false,
+   "note": "Transport error (GET https://github.com/google-deepmind/mujoco_menagerie)"
+  },
+  {
+   "tool": "glob",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-lite-6-20261129-122705-18282e",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_lite6/lite6.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_lite6/LICENSE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file 'ufactory_lite6/lite6.xml' with model='ufactory_lite6' correctly identifies the UFACTORY Lite 6 cobot. Manufacturer site confirms same 440mm reach, 600g payload, 8kg weight, 6-DOF desktop cobot. Menagerie README lists 'Lite 6 | 6 DoFs' in ufatory_lite6/."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Lite 6' with no options matches the base model XML (lite6.xml). No additional accessory or variant extensions present."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause licence at ufatory_lite6/LICENSE covers all contents of that subdirectory including XML and asset files, per Menagerie README statement about per-directory licensing."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause allows public display on commercial site, conversion, and redistribution with attribution. No NC or ND restrictions present."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving joints in measured model matches spec of 6 axes perfectly. All joints are revolute type."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source XML contains only kinematic/inertial definitions without claims about internal hardware features like collision detection or force sensing. These are performance descriptions of the physical robot, not model fabrication claims."
+   },
+   "dimensions_vs_specs": {
+    "result": "fail",
+    "note": "Measured footprint 348 x 203 mm vs spec 'Total System Footprint' 130 x 140 mm. Width differs by ~165%, depth by ~45%, far exceeding 15% tolerance. Height (575mm) and reach-from-joint2 (412mm vs 440mm spec) are within acceptable tolerance."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "Measured model footprint (348 x 203 mm) vastly exceeds published spec footprint (130 x 140 mm), differing by ~165% in width and ~45% in depth. This suggests the spec may refer to base-only dimensions while the model includes the integrated control box, but the discrepancy is too large for the 15% tolerance.",
+    "where": "measured dimensions vs gri_specs footprint",
+    "fix_hint": "Verify whether the manufacturer's 'Total System Footprint' of 130x140 mm refers to base-only mounting area. If so, note this distinction in metadata. If not, the model may need re-measurement or spec correction."
+   }
+  ],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/blob/main/ufactory_lite6/lite6.xml (source XML)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_lite6/LICENSE (BSD-3-Clause licence)",
+   "https://github.com/google-deepmind/mujoco_menagerie/README.md (Menagerie README with model listing and per-directory licensing note)",
+   "https://www.ufactory.cc/products/ufactory-lite-6 (manufacturer product page confirming specs)"
+  ],
+  "summary": "The UFACTORY Lite 6 source asset correctly identifies the listed robot and is licensed under BSD-3-Clause permitting all required uses, but the measured model footprint (348x203mm) deviates by over 100% from the published spec footprint (130x140mm), triggering a failure on dimensions_vs_specs."
+ },
+ "raw": "easured model dimensions and published specs. **Fail.**\n\n### dof_vs_specs (Pass)\nSpec: 6 axes. Measured: 6 moving joints, all revolute. XML confirms 6 joints (joint1 through joint6). Matches perfectly. **Pass.**\n\n### no_fabrication (Pass)\nThe source XML contains only kinematic/inertial geometry definitions with no claims about internal hardware features (collision detection, force sensing, etc.) — those GRI-listed capabilities are performance descriptions of the physical robot, not hardware fabrication claims by the 3D model. **Pass.**\n\n---\n\n**Overall verdict: Fail** — due to dimensions_vs_specs discrepancy (measured footprint ~165% wider than spec).\n\n```json\n{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file 'ufactory_lite6/lite6.xml' with model='ufactory_lite6' correctly identifies the UFACTORY Lite 6 cobot. Manufacturer site confirms same 440mm reach, 600g payload, 8kg weight, 6-DOF desktop cobot. Menagerie README lists 'Lite 6 | 6 DoFs' in ufatory_lite6/.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'Lite 6' with no options matches the base model XML (lite6.xml). No additional accessory or variant extensions present.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause licence at ufatory_lite6/LICENSE covers all contents of that subdirectory including XML and asset files, per Menagerie README statement about per-directory licensing.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause allows public display on commercial site, conversion, and redistribution with attribution. No NC or ND restrictions present.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving joints in measured model matches spec of 6 axes perfectly. All joints are revolute type.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source XML contains only kinematic/inertial definitions without claims about internal hardware features like collision detection or force sensing. These are performance descriptions of the physical robot, not model fabrication claims.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"Measured footprint 348 x 203 mm vs spec 'Total System Footprint' 130 x 140 mm. Width differs by ~165%, depth by ~45%, far exceeding 15% tolerance. Height (575mm) and reach-from-joint2 (412mm vs 440mm spec) are within acceptable tolerance.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"Measured model footprint (348 x 203 mm) vastly exceeds published spec footprint (130 x 140 mm), differing by ~165% in width and ~45% in depth. This suggests the spec may refer to base-only dimensions while the model includes the integrated control box, but the discrepancy is too large for the 15% tolerance.\",\n      \"where\": \"measured dimensions vs gri_specs footprint\",\n      \"fix_hint\": \"Verify whether the manufacturer's 'Total System Footprint' of 130x140 mm refers to base-only mounting area. If so, note this distinction in metadata. If not, the model may need re-measurement or spec correction.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/blob/main/ufactory_lite6/lite6.xml (source XML)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_lite6/LICENSE (BSD-3-Clause licence)\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/README.md (Menagerie README with model listing and per-directory licensing note)\",\n    \"https://www.ufactory.cc/products/ufactory-lite-6 (manufacturer product page confirming specs)\"\n  ],\n  \"summary\": \"The UFACTORY Lite 6 source asset correctly identifies the listed robot and is licensed under BSD-3-Clause permitting all required uses, but the measured model footprint (348x203mm) deviates by over 100% from the published spec footprint (130x140mm), triggering a failure on dimensions_vs_specs.\"\n}\n```",
+ "sandbox": true
+}

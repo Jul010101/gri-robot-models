@@ -1,0 +1,116 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "362efa925b64",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda316d4dffeacRxTkraLq19pl",
+ "started": "2026-11-29T05:37:04Z",
+ "seconds": 52,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-m1509-20261129-133704-9df046/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.doosanrobotics.com/en/product-solutions/product/m-series/m1509/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m1509.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/meshes/m1509_white",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file m1509.urdf with <robot name=\"m1509\">, mesh dirs m1509_white/m1509_collision, and all MF1509_* filenames match exactly the GRI listing M1509 (Doosan Robotics, 15kg payload, 900mm reach). Repository is official DoosanRobotics doosan-robot2. Manufacturer page confirms identical specs."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "variant_label \"M1509\" matches the URDF robot name and filename. options_shown is empty; white meshes are the default variant, not an extra option claimed in the listing."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 at repo root with copyright 'Copyright 2025 Doosan Robotics Inc.' covers all files including .urdf and .dae meshes. No separate restrictive mesh licence or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 Section 2 explicitly permits public display, reproduction, derivative works, and redistribution (including commercial use) with attribution required. No NC/ND restrictions detected."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach_from_joint2 = 0.899m vs spec reach = 900mm (0.9m). Difference is 0.1% — well within the 15% tolerance. Height and footprint have no direct GRI spec to compare but are reasonable for a 6-axis cobot with ~900mm reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source URDF defines exactly 6 revolute joints (joint_1 through joint_6) + 1 fixed joint. Measured moving_joints = 6. Matches M1509's known 6-axis configuration. No conflicting DOF spec."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The URDF describes a standard 6-axis arm with basic visual/collision meshes only. No claims of internal hardware, special end-effectors, or unsupported options in the listing data beyond what the source supports."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m1509.urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/meshes/m1509_white",
+   "https://www.doosanrobotics.com/en/product-solutions/product/m-series/m1509/",
+   "facts.json"
+  ],
+  "summary": "The Doosan Robotics M1509 model passes all seven criteria: identity is confirmed by matching names and specs across the URDF, repository, and manufacturer page; the Apache-2.0 licence covers and permits all required uses; dimensions align with published specs within tolerance; DOF matches at 6 axes; and no unsupported fabrication claims are present."
+ },
+ "raw": "icence Permits Use**: Apache-2.0 Section 2 grants perpetual, worldwide permission to publicly display, reproduce, create derivatives, and distribute — with attribution. No NC or ND restrictions. All three permissions (public display, conversion, redistribution with attribution) are met.\n\n**Dimensions vs Specs**: Measured reach_from_joint2 = 0.899m vs spec reach = 0.900m. Difference is 0.1% — well within 15% tolerance. Measured height (1.097m) and footprint have no directly comparable GRI spec but are reasonable for a 6-axis cobot.\n\n**DOF vs Specs**: Source has exactly 6 revolute joints + 1 fixed joint. Measured moving_joints = 6. Consistent with M1509's known 6-axis design. No conflicting DOF in specs.\n\n**No Fabrication**: The URDF describes a clean 6-axis arm with no extra hardware claims. Manufacturer options (DC Controller, Cockpit, navy colour) are external add-ons — not overclaimed in the base listing.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file m1509.urdf with <robot name=\\\"m1509\\\">, mesh dirs m1509_white/m1509_collision, and all MF1509_* filenames match exactly the GRI listing M1509 (Doosan Robotics, 15kg payload, 900mm reach). Repository is official DoosanRobotics doosan-robot2. Manufacturer page confirms identical specs.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"variant_label \\\"M1509\\\" matches the URDF robot name and filename. options_shown is empty; white meshes are the default variant, not an extra option claimed in the listing.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 at repo root with copyright 'Copyright 2025 Doosan Robotics Inc.' covers all files including .urdf and .dae meshes. No separate restrictive mesh licence or exclusion notice found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 Section 2 explicitly permits public display, reproduction, derivative works, and redistribution (including commercial use) with attribution required. No NC/ND restrictions detected.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured reach_from_joint2 = 0.899m vs spec reach = 900mm (0.9m). Difference is 0.1% — well within the 15% tolerance. Height and footprint have no direct GRI spec to compare but are reasonable for a 6-axis cobot with ~900mm reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF defines exactly 6 revolute joints (joint_1 through joint_6) + 1 fixed joint. Measured moving_joints = 6. Matches M1509's known 6-axis configuration. No conflicting DOF spec.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF describes a standard 6-axis arm with basic visual/collision meshes only. No claims of internal hardware, special end-effectors, or unsupported options in the listing data beyond what the source supports.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf\",\n    \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/m1509.urdf\",\n    \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE\",\n    \"https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/meshes/m1509_white\",\n    \"https://www.doosanrobotics.com/en/product-solutions/product/m-series/m1509/\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Doosan Robotics M1509 model passes all seven criteria: identity is confirmed by matching names and specs across the URDF, repository, and manufacturer page; the Apache-2.0 licence covers and permits all required uses; dimensions align with published specs within tolerance; DOF matches at 6 axes; and no unsupported fabrication claims are present.\"\n}\n```",
+ "sandbox": true
+}

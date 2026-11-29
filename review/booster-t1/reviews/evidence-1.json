@@ -1,0 +1,116 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "9fd030754996",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda7e60bffferxd9JT1XDo3ekd",
+ "started": "2026-11-29T04:13:01Z",
+ "seconds": 102,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/booster-t1-20261129-121301-9e20d5/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.booster.tech/zh/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/t1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/booster-t1-20261129-121301-9e20d5/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing name 'T1' by 'Booster Robotics' matches the source exactly. Source file t1.xml has <mujoco model='T1'>. README.md confirms 'Booster T1 Humanoid Robot developed by Booster Robotics'. CHANGELOG.md title is 'Changelog – Booster T1 Description'. All consistent."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'T1' with no options matches the source file's model name and directory name 'booster_t1' consistently throughout."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE file in the booster_t1/ directory covers the entire package. No separate restrictive mesh license found; meshes are plain .stl files with no embedded licensing terms."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, format conversion, and redistribution with attribution. No NC or ND clauses present. Verified full license text from the repository."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "gri_specs is an empty array [] — no published specs exist to compare against. Measured height 1.16m, footprint [0.234, 0.505]m cannot be validated against any published specification."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No published gri_specs to compare against. Source has 23 named joints (AAHead_yaw through Right_Ankle_Roll) matching measured 23 moving joints, but without specs the comparison is inconclusive."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source model only describes basic humanoid with listed revolute joints (head, waist, shoulders, elbows, hips, knees, ankles). No claims of hands or additional hardware. GRI listing component groups are consistent with the source description."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1 (directory listing)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/t1.xml (source model file)",
+   "https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/README.md",
+   "https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/LICENSE",
+   "https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/CHANGELOG.md",
+   "facts.json (GRI listing identity, specs, measurements)"
+  ],
+  "summary": "The Booster T1 model passes identity, license, and no-fabrication checks; two criteria are uncertain due to empty gri_specs providing no baseline for comparison, but no critical defects exist."
+ },
+ "raw": "Based on my thorough evidence review from multiple primary sources, here is my assessment:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing name 'T1' by 'Booster Robotics' matches the source exactly. Source file t1.xml has <mujoco model='T1'>. README.md confirms 'Booster T1 Humanoid Robot developed by Booster Robotics'. CHANGELOG.md title is 'Changelog – Booster T1 Description'. All consistent.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'T1' with no options matches the source file's model name and directory name 'booster_t1' consistently throughout.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 LICENSE file in the booster_t1/ directory covers the entire package. No separate restrictive mesh license found; meshes are plain .stl files with no embedded licensing terms.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display, format conversion, and redistribution with attribution. No NC or ND clauses present. Verified full license text from the repository.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"gri_specs is an empty array [] — no published specs exist to compare against. Measured height 1.16m, footprint [0.234, 0.505]m cannot be validated against any published specification.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"No published gri_specs to compare against. Source has 23 named joints (AAHead_yaw through Right_Ankle_Roll) matching measured 23 moving joints, but without specs the comparison is inconclusive.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source model only describes basic humanoid with listed revolute joints (head, waist, shoulders, elbows, hips, knees, ankles). No claims of hands or additional hardware. GRI listing component groups are consistent with the source description.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1 (directory listing)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/t1.xml (source model file)\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/README.md\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/LICENSE\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/blob/main/booster_t1/CHANGELOG.md\",\n    \"facts.json (GRI listing identity, specs, measurements)\"\n  ],\n  \"summary\": \"The Booster T1 model passes identity, license, and no-fabrication checks; two criteria are uncertain due to empty gri_specs providing no baseline for comparison, but no critical defects exist.\"\n}\n```",
+ "sandbox": true
+}

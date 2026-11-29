@@ -1,0 +1,462 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "universal-robots-ur12e",
+ "robot": "universal-robots-ur12e",
+ "asset": false,
+ "options": [],
+ "category": "cobot",
+ "variant": "UR12e",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 129621,
+  "bytes": 658500
+ },
+ "height_m": 0.853,
+ "size_m": [
+  0.364,
+  0.837,
+  0.853
+ ],
+ "faces": 129621,
+ "bytes": 658500,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link_inertia",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0871,
+    0.0659,
+    -0.3242
+   ],
+   "faces": 5002
+  },
+  {
+   "node": "n1",
+   "name": "shoulder_link",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0186,
+    0.1693,
+    0.0003
+   ],
+   "c": [
+    -0.0685,
+    0.2352,
+    -0.3239
+   ],
+   "faces": 30093
+  },
+  {
+   "node": "n2",
+   "name": "upper_arm_link",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.1883,
+    0.3528,
+    0.0004
+   ],
+   "c": [
+    0.1327,
+    0.4529,
+    -0.3238
+   ],
+   "faces": 41143
+  },
+  {
+   "node": "n3",
+   "name": "forearm_link",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.11,
+    0.4851,
+    0.1976
+   ],
+   "c": [
+    -0.0689,
+    0.7935,
+    0.1839
+   ],
+   "faces": 17929
+  },
+  {
+   "node": "n4",
+   "name": "wrist_1_link",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.2645,
+    0.4852,
+    0.2372
+   ],
+   "c": [
+    0.0856,
+    0.7936,
+    0.2235
+   ],
+   "faces": 16053
+  },
+  {
+   "node": "n5",
+   "name": "wrist_2_link",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.2656,
+    0.5036,
+    0.3794
+   ],
+   "c": [
+    0.0867,
+    0.812,
+    0.3657
+   ],
+   "faces": 18423
+  },
+  {
+   "node": "n6",
+   "name": "wrist_3_link",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.2657,
+    0.3811,
+    0.3916
+   ],
+   "c": [
+    0.0869,
+    0.6895,
+    0.3779
+   ],
+   "faces": 978
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0871,
+    0.0659,
+    -0.3242
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    0.1327,
+    0.4529,
+    -0.3238
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    0.0856,
+    0.7936,
+    0.2235
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    0.0869,
+    0.6895,
+    0.3779
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "shoulder_pan_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0872,
+    0.1807,
+    -0.3238
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 3,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "shoulder_lift_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0872,
+    0.1807,
+    -0.3238
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 4,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "elbow_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0872,
+    0.7934,
+    -0.3238
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "limit": [
+    -3.1416,
+    3.1416
+   ],
+   "depth": 5,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "wrist_1_joint",
+   "type": "revolute",
+   "origin": [
+    0.0869,
+    0.7934,
+    0.2478
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 6,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "wrist_2_joint",
+   "type": "revolute",
+   "origin": [
+    0.0869,
+    0.7934,
+    0.3676
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 7,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "wrist_3_joint",
+   "type": "revolute",
+   "origin": [
+    0.0869,
+    0.6769,
+    0.3676
+   ],
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 8,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "UniversalRobots/Universal_Robots_ROS2_Description / ur",
+ "source_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/urdf",
+ "license": "BSD-3-Clause: Redistribution and use in source and binary forms, with or without",
+ "provenance": {
+  "repository": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description",
+  "commit": "22f055da2fa7e2158254426107d1f257fd56aebb",
+  "file": "urdf/ur.urdf.xacro",
+  "format": "xacro",
+  "author": "Universal Robots (ROS2 description)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T04:08:03Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "BSD-3-Clause",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Redistribution and use in source and binary forms, with or without"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "643 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.853 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

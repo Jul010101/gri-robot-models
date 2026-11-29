@@ -1,0 +1,150 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4369e7e16a08",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda7cd10fffeeAvm3SChCNKEW2",
+ "started": "2026-11-29T04:14:43Z",
+ "seconds": 57,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fourier-n1-20261129-121443-65f0f2/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://fftai.com/ecosystem/n1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fourier_n1/n1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/fourier_n1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fftai.cn/open-source/18",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fourier_n1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://fftai.com/ecosystem/n1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fftai.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://fftai.cn/ecosystem/n1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FFTAI/Wiki-GRx-Models",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FFTAI/wiki-mjcf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source repo README.md (google-deepmind/mujoco_menagerie/fourier_n1) explicitly names 'Fourier N1 Humanoid Robot' developed by Fourier (fftai.com). File n1.xml has model='N1'. GRI listing: maker='Fourier', name='N1', category='humanoid'. All match."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'N1' with no options matches the single fourier_n1/ directory and N1 model name in n1.xml. No additional variants documented."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The fourier_n1/LICENSE file is Apache-2.0, applied to the entire MJCF model package including meshes in assets/. README.md confirms 'This model is released under an Apache-2.0 License.' No separate mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, conversion to other formats, and redistribution with attribution (sections 2-4). No NC/ND restrictions. Verified against full license text."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI listing has empty gri_specs []. No height, footprint, or reach specs published to compare against measured values (1.241 m height, 0.31 × 0.441 m footprint)."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No specs in gri_specs []. Measured 23 moving joints match the 23 joint definitions in n1.xml (6 per leg × 2 + waist yaw + 5 per arm × 2). Cannot verify against published specs."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "README describes model as 'simplified robot description' derived from FFTAI URDF. No claims of unsupported internal hardware, options, or fabricated capabilities."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1 (repo README and file listing)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fourier_n1/n1.xml (full MJCF source)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fourier_n1/LICENSE (Apache-2.0 license text)",
+   "https://github.com/FFTAI/Wiki-GRx-Models (upstream URDF source, confirmed N1 in GRx family)",
+   "https://github.com/FFTAI/wiki-mjcf (Fourier MJCF conversion repo, confirms N1 as Fourier robot)"
+  ],
+  "summary": "The Fourier N1 model from MuJoCo Menagerie is correctly identified, licensed under Apache-2.0 which permits the intended use, and has no fabricated claims; dimensions/DOF are uncertain only because no GRI specs were provided."
+ },
+ "raw": "iant. **Pass.**\n\n**licence_covers_asset**: The fourier_n1/ subdirectory has its own LICENSE file (Apache-2.0). README.md states \"This model is released under an Apache-2.0 License.\" No separate restrictive mesh licence; meshes in assets/ are part of the model package under Apache-2.0. **Pass.**\n\n**licence_permits_use**: Apache-2.0 permits public display, format conversion (to Object form), redistribution with attribution. No NC or ND restrictions found. Verified against full text of LICENSE at `github.com/google-deepmind/mujoco_menagerie/blob/main/fourier_n1/LICENSE`. **Pass.**\n\n**dimensions_vs_specs**: The GRI listing has empty `gri_specs: []` — no height, footprint, reach, payload, or size specs are published. Cannot compare measured values (height 1.241 m, footprint 0.31 × 0.441 m) against any published specs. **Uncertain.**\n\n**dof_vs_specs**: No specs published (`gri_specs: []`). Measured 23 moving joints match the 23 joint entries in n1.xml (6 per leg + 1 waist + 6 per arm = 23). Cannot verify against specs that don't exist. **Uncertain.**\n\n**no_fabrication**: The README describes this as a \"simplified robot description (MJCF)\" derived from FFTAI's URDF. No claims of internal hardware, options, or unsupported capabilities. The model is explicitly noted as simplified. **Pass.**\n\n---\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source repo README.md (google-deepmind/mujoco_menagerie/fourier_n1) explicitly names 'Fourier N1 Humanoid Robot' developed by Fourier (fftai.com). File n1.xml has model='N1'. GRI listing: maker='Fourier', name='N1', category='humanoid'. All match.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'N1' with no options matches the single fourier_n1/ directory and N1 model name in n1.xml. No additional variants documented.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The fourier_n1/LICENSE file is Apache-2.0, applied to the entire MJCF model package including meshes in assets/. README.md confirms 'This model is released under an Apache-2.0 License.' No separate mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display, conversion to other formats, and redistribution with attribution (sections 2-4). No NC/ND restrictions. Verified against full license text.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI listing has empty gri_specs []. No height, footprint, or reach specs published to compare against measured values (1.241 m height, 0.31 × 0.441 m footprint).\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"No specs in gri_specs []. Measured 23 moving joints match the 23 joint definitions in n1.xml (6 per leg × 2 + waist yaw + 5 per arm × 2). Cannot verify against published specs.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"README describes model as 'simplified robot description' derived from FFTAI URDF. No claims of unsupported internal hardware, options, or fabricated capabilities.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1 (repo README and file listing)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fourier_n1/n1.xml (full MJCF source)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fourier_n1/LICENSE (Apache-2.0 license text)\",\n    \"https://github.com/FFTAI/Wiki-GRx-Models (upstream URDF source, confirmed N1 in GRx family)\",\n    \"https://github.com/FFTAI/wiki-mjcf (Fourier MJCF conversion repo, confirms N1 as Fourier robot)\"\n  ],\n  \"summary\": \"The Fourier N1 model from MuJoCo Menagerie is correctly identified, licensed under Apache-2.0 which permits the intended use, and has no fabricated claims; dimensions/DOF are uncertain only because no GRI specs were provided.\"\n}\n```",
+ "sandbox": true
+}

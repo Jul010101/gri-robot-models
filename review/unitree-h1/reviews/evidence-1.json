@@ -1,0 +1,121 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f98eeba76c05",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda8833d6ffecQ703s8xQL6P8d",
+ "started": "2026-11-29T04:02:17Z",
+ "seconds": 94,
+ "tools_used": [
+  "read",
+  "glob",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "glob",
+   "target": "**/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-h1-20261129-120217-9ba98c/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/h1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/h1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-h1-20261129-120217-9ba98c/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing 'Unitree H1' matches source exactly: repo dir 'unitree_h1/', README states 'H1 Humanoid Robot developed by Unitree Robotics', model='h1' in h1.xml. Manufacturer page (unitree.com/h1) confirms H1 specs match GRI listing: ~180cm height, ~47kg weight, 360N·m peak torque, 3.3m/s walking speed."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'H1' matches source file name (h1.xml) and model attribute ('h1'). No options listed; no variant variants in source."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause LICENSE in unitree_h1/ subdirectory explicitly covers all contents per README: 'This package contains a simplified robot description (MJCF) ... under a BSD-3-Clause License.' Applies to h1.xml and assets/ meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause allows public display, conversion to other formats, redistribution with attribution. No NC or ND restrictions. Attributable to Unitree Robotics."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.798m vs GRI spec 180cm (1.80m) = 0.2% difference, well within 15% tolerance. Spec verified against manufacturer page (unitree.com/h1)."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source h1.xml has exactly 19 moving joints: freejoint (base) + left/right hip yaw, roll, pitch, knee, ankle (5 each × 2 = 10) + torso (1) + left/right shoulder pitch, roll, yaw, elbow (4 each × 2 = 8). Matches measured 19 moving joints. Manufacturer specifies 5 DOF per leg + 4 per arm = 19 total."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "GRI specs only list standard parameters (height, weight, walking speed, peak torque) consistent with manufacturer claims. Source MJCF is a kinematic/mass description without internal hardware capability claims contradicting the listing."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/h1.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/LICENSE",
+   "https://www.unitree.com/h1"
+  ],
+  "summary": "The Unitree H1 MJCF model in MuJoCo Menagerie correctly matches the GRI listing: identity confirmed via repo README and manufacturer specs, BSD-3-Clause licence permits all required uses with attribution, measured dimensions (1.798m) and DOF (19) align with published specs (180cm, 19 joints)."
+ },
+ "raw": "The evidence is complete and internally consistent across all sources:\n\n- **GRI listing**: Unitree H1, 180cm height, 47kg, 3.3m/s walking speed, 360N·m peak torque\n- **Manufacturer page (unitree.com/h1)**: Confirms H1 at ~180cm, ~47kg, 360N·m knee torque, 3.3m/s walking speed — exactly matches GRI specs\n- **Source repo (google-deepmind/mujoco_menagerie, unitree_h1/)**: README explicitly states \"the H1 Humanoid Robot developed by Unitree Robotics\" with BSD-3-Clause license covering all contents including meshes\n- **h1.xml**: model=\"h1\", 19 moving joints (freejoint base + 5 DOF legs ×2 + torso + 4 DOF arms ×2), assets/ directory with STL meshes\n- **Measured**: Height 1.798m (vs spec 1.80m = 0.2% diff, well within 15%), 19 moving joints\n\nAll criteria are satisfied. The source model correctly corresponds to the GRI-listed Unitree H1, the BSD-3-Clause licence permits all required uses, dimensions and DOF match specs, and no fabrication claims exist.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing 'Unitree H1' matches source exactly: repo dir 'unitree_h1/', README states 'H1 Humanoid Robot developed by Unitree Robotics', model='h1' in h1.xml. Manufacturer page (unitree.com/h1) confirms H1 specs match GRI listing: ~180cm height, ~47kg weight, 360N·m peak torque, 3.3m/s walking speed.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'H1' matches source file name (h1.xml) and model attribute ('h1'). No options listed; no variant variants in source.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause LICENSE in unitree_h1/ subdirectory explicitly covers all contents per README: 'This package contains a simplified robot description (MJCF) ... under a BSD-3-Clause License.' Applies to h1.xml and assets/ meshes.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause allows public display, conversion to other formats, redistribution with attribution. No NC or ND restrictions. Attributable to Unitree Robotics.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.798m vs GRI spec 180cm (1.80m) = 0.2% difference, well within 15% tolerance. Spec verified against manufacturer page (unitree.com/h1).\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source h1.xml has exactly 19 moving joints: freejoint (base) + left/right hip yaw, roll, pitch, knee, ankle (5 each × 2 = 10) + torso (1) + left/right shoulder pitch, roll, yaw, elbow (4 each × 2 = 8). Matches measured 19 moving joints. Manufacturer specifies 5 DOF per leg + 4 per arm = 19 total.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI specs only list standard parameters (height, weight, walking speed, peak torque) consistent with manufacturer claims. Source MJCF is a kinematic/mass description without internal hardware capability claims contradicting the listing.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/h1.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/LICENSE\",\n    \"https://www.unitree.com/h1\"\n  ],\n  \"summary\": \"The Unitree H1 MJCF model in MuJoCo Menagerie correctly matches the GRI listing: identity confirmed via repo README and manufacturer specs, BSD-3-Clause licence permits all required uses with attribution, measured dimensions (1.798m) and DOF (19) align with published specs (180cm, 19 joints).\"\n}\n```",
+ "sandbox": true
+}

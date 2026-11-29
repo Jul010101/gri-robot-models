@@ -18,17 +18,23 @@ Fields
 
 MJ = 'Google DeepMind (MJCF, from maker CAD)'
 
+# known differences from the real product, shown next to the viewer (en, zh)
+G1_VISOR = (dict(en='The dark face visor is not part of the published model, so the face area appears open.',
+                 zh='公开的模型不包含深色面罩，因此面部区域显示为镂空。'),)
+
 UR_HOME = dict(shoulder_pan_joint=-1.5708, shoulder_lift_joint=-1.5708, elbow_joint=1.5708, wrist_1_joint=-1.5708, wrist_2_joint=-1.5708, wrist_3_joint=0.0)  # Menagerie UR5e 'home' keyframe
 
 CATALOG = [
     # --- MuJoCo Menagerie (the original 20) ---
     dict(gri='unitree-g1', cat='humanoid', src='menagerie:unitree_g1/g1_with_hands.xml', variant='G1 29-DoF with 3-finger hands', author=MJ, origin='lab',
-         options=['dex3-1', 'waist-3dof', 'wrist-2dof']),  # robot_options keys this geometry shows
+         options=['dex3-1', 'waist-3dof', 'wrist-2dof'], limits=G1_VISOR),  # robot_options keys this geometry shows
     dict(gri='unitree-h1', cat='humanoid', src='menagerie:unitree_h1/h1.xml', variant='H1', author=MJ, origin='lab'),
     dict(gri='apptronik-apollo', cat='humanoid', src='menagerie:apptronik_apollo/apptronik_apollo.xml', variant='Apollo', author='Apptronik / Google DeepMind', origin='lab',
-         opts={'max_error': 0.004}),  # keeps the thin rod on the torso from collapsing into a needle
-    dict(gri='booster-t1', cat='humanoid', src='menagerie:booster_t1/t1.xml', variant='T1', author='Booster Robotics / Google DeepMind', origin='lab'),
-    dict(gri='fourier-n1', cat='humanoid', src='menagerie:fourier_n1/n1.xml', variant='N1', author='Fourier / Google DeepMind', origin='lab'),
+         opts={'max_error': 0.005}),  # keeps the thin rod on the torso from collapsing into a needle and stays under the 250k-face budget
+    dict(gri='booster-t1', cat='humanoid', src='menagerie:booster_t1/t1.xml', variant='T1', author='Booster Robotics / Google DeepMind', origin='lab',
+         opts=dict(parts={r'^(left|right)_hand_link$': 'arm'})),  # forearm link with a rounded end, no hand (visual review)
+    dict(gri='fourier-n1', cat='humanoid', src='menagerie:fourier_n1/n1.xml', variant='N1', author='Fourier / Google DeepMind', origin='lab',
+         opts=dict(split=[dict(body='torso_link', name='head shell', part='head', above=0.055)])),  # head shell is inside the torso mesh
     dict(gri='unitree-go2', cat='quadruped', src='menagerie:unitree_go2/go2.xml', variant='Go2', author=MJ, origin='lab'),
     dict(gri='boston-dynamics-spot', cat='quadruped', src='menagerie:boston_dynamics_spot/spot.xml', variant='Spot (no arm)', author=MJ, origin='lab'),
     dict(gri='anybotics-anymal', cat='quadruped', src='menagerie:anybotics_anymal_c/anymal_c.xml', variant='ANYmal C', author='ANYbotics / Google DeepMind', origin='lab'),
@@ -39,14 +45,19 @@ CATALOG = [
     dict(gri='ufactory-xarm-7', cat='cobot', src='menagerie:ufactory_xarm7/xarm7.xml', variant='xArm 7 with gripper', author=MJ, origin='lab'),
     dict(gri='ufactory-lite-6', cat='cobot', src='menagerie:ufactory_lite6/lite6.xml', variant='Lite 6', author=MJ, origin='lab'),
     dict(gri='flexiv-rizon-4', cat='cobot', src='menagerie:flexiv_rizon4/flexiv_rizon4.xml', variant='Rizon 4', author='Flexiv / Google DeepMind', origin='lab'),
-    dict(gri='kinova-gen3', cat='cobot', src='menagerie:kinova_gen3/gen3.xml', variant='Gen3 7-DoF', author=MJ, origin='lab'),
+    dict(gri='kinova-gen3', cat='cobot', src='menagerie:kinova_gen3/gen3.xml', variant='Gen3 7-DoF', author=MJ, origin='lab',
+         ref_images=[dict(url='https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/b2aa46b29ae8fadd5b293c57e3500925c61eb8e8/doc/resources/kinova-gen3-7dof-robotiq-2f-85.jpg',
+                          page='https://github.com/Kinovarobotics/ros2_kortex',
+                          note="photo from Kinova's own ros2_kortex README: Gen3 7DoF with the vision module and a Robotiq 2F-85 gripper "
+                               "(the gripper is an accessory, not part of the arm)")]),  # kinovarobotics.com renders its product pages with JavaScript
     dict(gri='unitree-z1', cat='cobot', src='menagerie:unitree_z1/z1.xml', variant='Z1', author=MJ, origin='lab'),
     dict(gri='hello-robot-stretch-3', cat='mobile-manipulator', src='menagerie:hello_robot_stretch_3/stretch.xml', variant='Stretch 3', author='Hello Robot / Google DeepMind', origin='lab'),
     dict(gri='pal-robotics-tiago', cat='mobile-manipulator', src='menagerie:pal_tiago/tiago.xml', variant='TIAGo', author='PAL Robotics / Google DeepMind', origin='lab'),
     dict(gri='shadow-robot-shadow-dexterous-hand', cat='dexterous-hand', src='menagerie:shadow_hand/right_hand.xml', variant='Shadow Dexterous Hand (right)', author=MJ, origin='lab', opts=dict(upright=True)),
 
     # --- MuJoCo Menagerie, added with the universal pipeline ---
-    dict(gri='shadow-robot-dex-ee', cat='dexterous-hand', src='menagerie:shadow_dexee/shadow_dexee.xml', variant='DEX-EE', author='Shadow Robot / Google DeepMind', origin='lab', opts=dict(upright=True)),
+    dict(gri='shadow-robot-dex-ee', cat='dexterous-hand', src='menagerie:shadow_dexee/shadow_dexee.xml', variant='DEX-EE', author='Shadow Robot / Google DeepMind', origin='lab', opts=dict(upright=True),
+         ref_pages=['https://shadowrobot.com/dex-ee_series/']),  # the maker's DEX-EE page (home page shows the five-finger hand)
     dict(gri='franka-robotics-franka-research-3', cat='cobot', src='menagerie:franka_fr3/fr3.xml', variant='FR3', author='Franka Robotics / Google DeepMind', origin='lab'),
 
     # --- Maker-published descriptions (robot_descriptions.py index) ---
@@ -59,6 +70,9 @@ CATALOG = [
     dict(gri='psyonic-ability-hand', cat='dexterous-hand', src='rd:ability_hand_mj_description', variant='Ability Hand', author='PSYONIC (ability-hand-api)', origin='maker', opts=dict(upright=True)),
     dict(gri='universal-robots-ur3e', cat='cobot', src='rd:ur3e_description', variant='UR3e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
     dict(gri='universal-robots-ur16e', cat='cobot', src='rd:ur16e_description', variant='UR16e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
+    # UR's own description reuses the UR5e / UR10e meshes for these (config/<type>/visual_parameters.yaml)
+    dict(gri='universal-robots-ur7e', cat='cobot', src='rd:ur7e_description', variant='UR7e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
+    dict(gri='universal-robots-ur12e', cat='cobot', src='rd:ur12e_description', variant='UR12e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
 
     # --- Community descriptions (third-party conversions; flagged as such) ---
     dict(gri='kuka-lbr-iiwa-7-r800', cat='cobot', src='rd:iiwa7_description', variant='LBR iiwa 7 R800', author='facebookresearch/differentiable-robot-model', origin='community',
@@ -95,23 +109,27 @@ CATALOG += [
     dict(gri='unitree-a2', cat='quadruped', src=UMJ + 'a2/a2.xml', variant='A2 (standing pose)', author='Unitree Robotics (unitree_mujoco)', origin='maker',
          opts=dict(cfg=GO2_STAND)),
     dict(gri='unitree-h2', cat='humanoid', src=UROS + 'h2_description/H2.urdf', variant='H2', author='Unitree Robotics (unitree_ros)', origin='maker'),
-    dict(gri='unitree-r1', cat='humanoid', src=UROS + 'r1_description/R1.urdf', variant='R1', author='Unitree Robotics (unitree_ros)', origin='maker'),
+    # camera_link.STL also contains two flat 6-triangle planes 16 cm wide in front of the face (CAD
+    # construction geometry, not hardware; flagged by the independent visual review)
+    dict(gri='unitree-r1', cat='humanoid', src=UROS + 'r1_description/R1.urdf', variant='R1', author='Unitree Robotics (unitree_ros)', origin='maker',
+         opts=dict(drop=[dict(body='camera_link', max_faces=8, why='flat CAD construction planes in front of the face, not hardware')])),
     dict(gri='unitree-dex3-1', cat='dexterous-hand', src=UROS + 'dexterous_hand_description/dex3_1/dex3_1_r.urdf', variant='Dex3-1 (right)',
          author='Unitree Robotics (unitree_ros)', origin='maker', opts=dict(upright=True)),
     dict(gri='unitree-dex5-1', cat='dexterous-hand', src=UROS + 'dexterous_hand_description/dex5_1/Dex5-URDF-R/Dex5-URDF-R.urdf', variant='Dex5-1 (right)',
          author='Unitree Robotics (unitree_ros)', origin='maker',
          opts=dict(upright=True, parts={r'^base_link': 'palm', r'^Link_1': 'thumb', r'^Link_[2-5]': 'fingers'})),  # finger 1 = yaw/roll base (thumb)
     # Deep Robotics (deep_robotics_model, BSD-3-Clause)
-    dict(gri='deep-robotics-lite3', cat='quadruped', src=DEEP + 'Lite3/mjcf/Lite3.xml', variant='Lite3 (standing pose)', author='Deep Robotics (deep_robotics_model)', origin='maker',
+    dict(gri='deep-robotics-lite3', cat='quadruped', src=DEEP + 'Lite3/mjcf/Lite3.xml', variant='Lite3 (standing pose)', author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/LITE3-stance.png'],
          opts=dict(cfg=DEEP_STAND)),
-    dict(gri='deep-robotics-x30', cat='quadruped', src=DEEP + 'X30/mjcf/X30.xml', variant='X30 (standing pose)', author='Deep Robotics (deep_robotics_model)', origin='maker',
+    dict(gri='deep-robotics-x30', cat='quadruped', src=DEEP + 'X30/mjcf/X30.xml', variant='X30 (standing pose)', author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/X30-stance.png'],
          opts=dict(cfg=DEEP_STAND)),
-    dict(gri='deep-robotics-dr02', cat='humanoid', src=DEEP + 'DR02/mjcf/standard/DR02_std.xml', variant='DR02 (standard)', author='Deep Robotics (deep_robotics_model)', origin='maker'),
+    dict(gri='deep-robotics-dr02', cat='humanoid', src=DEEP + 'DR02/mjcf/standard/DR02_std.xml', variant='DR02 standard edition (arms end in caps; hands come with the DR02 Pro)',
+         author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/DR02D.png']),
     # Booster Robotics (booster_assets, BSD-3-Clause)
     dict(gri='booster-k1', cat='humanoid', src=BOOSTER + 'K1/K1_22dof.xml', variant='K1 (22 DoF)', author='Booster Robotics (booster_assets)', origin='maker'),
     # LinkerBot (linkerhand-urdf, Apache-2.0)
     *[dict(gri=f'linkerbot-linker-hand-{g}', cat='dexterous-hand', src=LINKER + p, variant=f'Linker Hand {v} (right)', author='LinkerBot (linkerhand-urdf)',
-           origin='maker', opts=dict(upright=True))
+           origin='maker', opts=dict(upright=True), ref_pages=[f"https://www.linkerbot.cn/details/LinkerHand{v.replace(' ', '')}/"])
       for g, v, p in (('l6', 'L6', 'L6/right/linkerhand_l6v3.1_right.urdf'), ('l20', 'L20', 'L20/right/linkerhand_l20_right.urdf'),
                       ('l20-lite', 'L20 Lite', 'L20lite/right/linkerhand_l20lite_right.urdf'), ('o6', 'O6', 'O6/right/linkerhand_o6_right.urdf'),
                       ('o20', 'O20', 'O20/right/linkerhand_o20_right.urdf'))],
@@ -140,10 +158,31 @@ CATALOG += [
 G1 = UROS + 'g1_description/'
 CATALOG += [
     dict(gri='unitree-g1', asset='unitree-g1-23dof', cat='humanoid', src=G1 + 'g1_23dof_rev_1_0.urdf', variant='G1 23-DoF (rev 1.0)',
-         author='Unitree Robotics (unitree_ros)', origin='maker', options=[]),
+         author='Unitree Robotics (unitree_ros)', origin='maker', options=[], limits=G1_VISOR,
+         # the wrist-roll forearm and the rubber hand are one mesh; Unitree's separate left_rubber_hand.STL is 0.132 m
+         # long and the combined mesh 0.253 m, and the detailed hand geometry starts 0.12 m from the wrist-roll joint
+         opts={'split': [dict(body=f'{s}_wrist_roll_rubber_hand', name='rubber hand', part='hand', beyond=0.12,
+                              why='forearm cover and rubber hand exported as one mesh') for s in ('left', 'right')],
+               'parts': {r'^(left|right)_wrist_roll_rubber_hand$': 'arm'}}),
     dict(gri='unitree-g1', asset='unitree-g1-29dof', cat='humanoid', src=G1 + 'g1_29dof_rev_1_0.urdf', variant='G1 29-DoF (rev 1.0)',
-         author='Unitree Robotics (unitree_ros)', origin='maker', options=['waist-3dof', 'wrist-2dof']),
+         author='Unitree Robotics (unitree_ros)', origin='maker', options=['waist-3dof', 'wrist-2dof'], limits=G1_VISOR),
 ]
 # Not used: g1_29dof_lock_waist*.urdf keep the 3-axis waist hardware with roll/pitch locked, so they are not the
 # 1-DoF waist of the standard G1 (independent config review, 30 Nov 2026). No Unitree file combines Dex3-1 hands
 # with the 1-DoF waist or the 5-DoF arm; those selections show the closest assembly and the caption says so.
+
+# (candidate, GRI slug) pairs that the inventory name-matches but that are a different product
+# (identity decisions; the coverage monitor does not file jobs for them again).
+_ATLAS = 'hydraulic Atlas (DRC / v4); GRI lists the electric Atlas'
+_ANYMAL = 'ANYmal B/C/D are earlier models; GRI lists the explosion-proof ANYmal X'
+_TIAGO = 'TIAGo / TIAGo++ (built separately as pal-robotics-tiago); GRI lists the TIAGo Pro arm here'
+REJECTED = {
+    ('rd:atlas_drc_description', 'boston-dynamics-atlas'): _ATLAS,
+    ('rd:atlas_v4_description', 'boston-dynamics-atlas'): _ATLAS,
+    ('rd:fr3_description', 'fairino-fr3'): 'Franka Research 3, not the FAIRINO FR3',
+    ('rd:fr3_mj_description', 'fairino-fr3'): 'Franka Research 3, not the FAIRINO FR3',
+    ('menagerie:realsense_d435i', 'intel-realsense-d435'): 'sensor model; folder licence not established',
+    **{(f'rd:anymal_{v}{s}_description', 'anybotics-anymal-x'): _ANYMAL for v in 'bcd' for s in ('', '_mj')},
+    **{(c, 'pal-robotics-tiago-pro-arm'): _TIAGO for c in ('rd:tiago++_mj_description', 'rd:tiago_description',
+                                                            'rd:tiago_official_description', 'menagerie:pal_tiago_dual')},
+}

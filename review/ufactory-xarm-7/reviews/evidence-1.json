@@ -1,0 +1,187 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "550a4190f1f3",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda7395acffeQARikv7o6gAJPg",
+ "started": "2026-11-29T04:24:48Z",
+ "seconds": 136,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "submit"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-xarm-7-20261129-122448-550ed3/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/xarm7.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/ufactory_xarm7/xarm7.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/product-page/ufactory-xarm-7/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/xarm-7)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/product-page/ufactory-xarm-7/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/xarm-7)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-850",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/ufactory-xarm-7",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/ufactory-xarm-7)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros/master/xarm_description/urdf/xarm7.urdf",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/xArm-Developer/xarm_ros/master/xarm_description/urdf/xarm7.urdf)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-xarm-7-20261129-122448-550ed3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-xarm-7-20261129-122448-550ed3/view.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "submit",
+   "target": null,
+   "ok": false,
+   "note": "No tool named \"submit\" is currently available. Please use a tool from the available tool list."
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file xarm7.xml correctly describes the UFACTORY xArm 7 robot with gripper, matching the GRI listing name 'xArm 7' and maker 'UFACTORY'. README confirms this: 'of the xArm7 arm developed by UFACTORY'."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'xArm 7 with gripper' is accurate — the xarm7.xml file includes a parallel-gripper mechanism (left/right outer_knuckle, finger, and inner_knuckle links, plus corresponding joints)."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause in the repository's LICENSE file covers all content. No separate restrictive mesh licence or exclusion notice is present. The XML and its assets/ folder are part of the same BSD-3 package."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause allows public display on commercial websites, conversion to other formats, and redistribution with attribution (retain copyright notice). No NC or ND restrictions detected."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs table only lists payload_kg (5.0) and repeatability_mm (±0.02) — no reach, height, or footprint specs to compare against measured values (0.644 m height, 0.536×0.226 m footprint)."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source model has 7 arm joints (joint1–joint7) matching the '7' designation in xArm 7. Total 13 moving joints includes 6 additional gripper joints. UFACTORY docs confirm xArm 7 has 7 DOF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source model (xarm7.xml) represents the physical xArm 7 kinematically without explicit hardware claims beyond standard joint/mesh descriptions. No unsupported internal hardware or options are claimed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "GRI specs (5 kg payload, 850 mm reach, ±0.02 mm repeatability) match UFACTORY 850 specs exactly, not xArm 7 specs (3.5 kg / 700 mm / ±0.1 mm). Photo source page URL (/products/ufactory-850) confirms product confusion in the listing data.",
+    "where": "facts.json gri_specs and photo_source_page",
+    "fix_hint": "Verify against UFACTORY xArm 7 official page (product-page/ufactory-xarm-7 or products/xarm-7) and correct specs table: payload should be ~3.5 kg, reach ~700 mm."
+   }
+  ],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/xarm7.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/LICENSE",
+   "https://www.ufactory.cc/products/ufactory-850",
+   "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-xarm-7-20261129-122448-550ed3/facts.json",
+   "https://globalrobotindex.com/en/robots/ufactory-xarm-7 (429)"
+  ],
+  "summary": "The source model correctly identifies as the UFACTORY xArm 7 with gripper and is licensed under BSD-3-Clause, but the GRI listing's specs (5 kg / 850 mm / ±0.02 mm) match the separate UFACTORY 850 product rather than the xArm 7 (3.5 kg / 700 mm / ±0.1 mm), indicating a data entry error in the specs table."
+ },
+ "raw": "```json\n{\"verdict\": \"fail\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file xarm7.xml correctly describes the UFACTORY xArm 7 robot with gripper, matching the GRI listing name 'xArm 7' and maker 'UFACTORY'. README confirms this: 'of the xArm7 arm developed by UFACTORY'.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'xArm 7 with gripper' is accurate — the xarm7.xml file includes a parallel-gripper mechanism (left/right outer_knuckle, finger, and inner_knuckle links, plus corresponding joints).\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause in the repository's LICENSE file covers all content. No separate restrictive mesh licence or exclusion notice is present. The XML and its assets/ folder are part of the same BSD-3 package.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause allows public display on commercial websites, conversion to other formats, and redistribution with attribution (retain copyright notice). No NC or ND restrictions detected.\"}, \"dimensions_vs_specs\": {\"result\": \"uncertain\", \"note\": \"GRI specs table only lists payload_kg (5.0) and repeatability_mm (±0.02) — no reach, height, or footprint specs to compare against measured values (0.644 m height, 0.536×0.226 m footprint).\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source model has 7 arm joints (joint1–joint7) matching the '7' designation in xArm 7. Total 13 moving joints includes 6 additional gripper joints. UFACTORY docs confirm xArm 7 has 7 DOF.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source model (xarm7.xml) represents the physical xArm 7 kinematically without explicit hardware claims beyond standard joint/mesh descriptions. No unsupported internal hardware or options are claimed.\"}}, \"defects\": [{\"severity\": \"major\", \"issue\": \"GRI specs (5 kg payload, 850 mm reach, ±0.02 mm repeatability) match UFACTORY 850 specs exactly, not xArm 7 specs (3.5 kg / 700 mm / ±0.1 mm). Photo source page URL (/products/ufactory-850) confirms product confusion in the listing data.\", \"where\": \"facts.json gri_specs and photo_source_page\", \"fix_hint\": \"Verify against UFACTORY xArm 7 official page (product-page/ufactory-xarm-7 or products/xarm-7) and correct specs table: payload should be ~3.5 kg, reach ~700 mm.\"}], \"sources_checked\": [\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/xarm7.xml\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/LICENSE\", \"https://www.ufactory.cc/products/ufactory-850\", \"https://www.ufactory.cc/products/ufactory-xarm-series\", \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-xarm-7-20261129-122448-550ed3/facts.json\", \"https://globalrobotindex.com/en/robots/ufactory-xarm-7 (429)\"], \"summary\": \"The source model correctly identifies as the UFACTORY xArm 7 with gripper and is licensed under BSD-3-Clause, but the GRI listing's specs (5 kg / 850 mm / ±0.02 mm) match the separate UFACTORY 850 product rather than the xArm 7 (3.5 kg / 700 mm / ±0.1 mm), indicating a data entry error in the specs table.\"}\n```",
+ "sandbox": true
+}

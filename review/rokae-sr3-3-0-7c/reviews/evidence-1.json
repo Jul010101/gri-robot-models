@@ -1,0 +1,117 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "e8d4c48c72e4",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dda0fae16ffeKfy6epE4ueRSu6",
+ "started": "2026-11-29T06:13:56Z",
+ "seconds": 58,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/rokae-sr3-3-0-7c-20261129-141356-bcb31d/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateSR3.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.rokae.com/cn/product/1/xMateCobots.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/blob/d6a508c38513d4c39b2f10f14275d0e26df7fb43/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.rokae.com/cn/product/show/544/xMateSR.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/blob/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing 'SR3-3/0.7C' by Rokae matches source file 'xMateSR3.urdf.xacro' (robot name: xMateSR3). Manufacturer's product page confirms SR3-3/0.7C is an xMate SR Series cobot with identical specs: 3kg payload, 705mm reach, 6 axes, IP54, ~13.8kg weight. The 'xMateSR3' naming in the source = xMate SR Series model 3."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'xMate SR3' accurately describes the model's product line (xMate) and series designation (SR). Matches the source file name xMateSR3.urdf.xacro exactly."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 license found at repository root (LICENSE file, 169 lines full text confirmed via raw.githubusercontent.com). No separate restrictive mesh licence or notice excluding meshes from the license terms."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits: public display (Section 2), conversion to other formats and redistribution (Sections 2, 4), with attribution required (Section 4c). No NC or ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach from joint2: 0.704m vs published spec 0.705m = 0.1% difference, well within 15% tolerance. Measured height 1.017m and footprint 0.299x0.332m are reasonable for this arm class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file defines exactly 6 revolute joints (joint1 through joint6), matching the published 6 dof spec precisely. No additional finger or mimic joints present."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source describes a standard 6-axis articulated cobot arm with no unsupported hardware, options, or capabilities. Manufacturer specs confirm identical baseline features (IP54, any-angle mounting, 3kg payload, 705mm reach)."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateSR3.urdf.xacro",
+   "https://github.com/RokaeRobot/rokae_ros2/blob/d6a508c38513d4c39b2f10f14275d0e26df7fb43/README.md",
+   "https://www.rokae.com/cn/product/1/xMateCobots.html",
+   "https://www.rokae.com/cn/product/show/544/xMateSR.html",
+   "facts.json"
+  ],
+  "summary": "The SR3-3/0.7C listing is fully consistent with the source xMateSR3 URDF from Rokae's official GitHub repository: identity, dimensions, DOF, and specs all match, and Apache-2.0 licence permits all required uses."
+ },
+ "raw": "All evidence gathered and verified. Here is my final review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing 'SR3-3/0.7C' by Rokae matches source file 'xMateSR3.urdf.xacro' (robot name: xMateSR3). Manufacturer's product page confirms SR3-3/0.7C is an xMate SR Series cobot with identical specs: 3kg payload, 705mm reach, 6 axes, IP54, ~13.8kg weight. The 'xMateSR3' naming in the source = xMate SR Series model 3.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'xMate SR3' accurately describes the model's product line (xMate) and series designation (SR). Matches the source file name xMateSR3.urdf.xacro exactly.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 license found at repository root (LICENSE file, 169 lines full text confirmed via raw.githubusercontent.com). No separate restrictive mesh licence or notice excluding meshes from the license terms.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 explicitly permits: public display (Section 2), conversion to other formats and redistribution (Sections 2, 4), with attribution required (Section 4c). No NC or ND restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured reach from joint2: 0.704m vs published spec 0.705m = 0.1% difference, well within 15% tolerance. Measured height 1.017m and footprint 0.299x0.332m are reasonable for this arm class.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file defines exactly 6 revolute joints (joint1 through joint6), matching the published 6 dof spec precisely. No additional finger or mimic joints present.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source describes a standard 6-axis articulated cobot arm with no unsupported hardware, options, or capabilities. Manufacturer specs confirm identical baseline features (IP54, any-angle mounting, 3kg payload, 705mm reach).\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf\",\n    \"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE\",\n    \"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateSR3.urdf.xacro\",\n    \"https://github.com/RokaeRobot/rokae_ros2/blob/d6a508c38513d4c39b2f10f14275d0e26df7fb43/README.md\",\n    \"https://www.rokae.com/cn/product/1/xMateCobots.html\",\n    \"https://www.rokae.com/cn/product/show/544/xMateSR.html\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The SR3-3/0.7C listing is fully consistent with the source xMateSR3 URDF from Rokae's official GitHub repository: identity, dimensions, DOF, and specs all match, and Apache-2.0 licence permits all required uses.\"\n}\n```",
+ "sandbox": true
+}
