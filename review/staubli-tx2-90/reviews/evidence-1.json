@@ -1,0 +1,144 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "a44665afd1c5",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd75efd54ffeQZ7Lb1xyNb0XIT",
+ "started": "2026-11-29T18:46:10Z",
+ "seconds": 116,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "grep",
+  "grep",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/staubli-tx2-90-20261130-024610-f83a08/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/staubli_experimental/256a71acea2161b64e12af1a6b925a7f26695007/staubli_tx2_90_support/urdf/tx2_90.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/staubli_experimental/256a71acea21/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/staubli_experimental/blob/256a71acea21/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/ros-industrial/staubli_experimental/blob/256a71acea21/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/staubli_experimental/256a71acea2161b64e12af1a6b925a7f26695007/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-90.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-90.html",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-90.html)"
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228a16b88001dY1d20SAqlxBQ3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/staubli_experimental/256a71acea2161b64e12af1a6b925a7f26695007/staubli_tx2_90_support/urdf/tx2_90_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228a16b88001dY1d20SAqlxBQ3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228a16b88001dY1d20SAqlxBQ3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/staubli_experimental/256a71acea2161b64e12af1a6b925a7f26695007/staubli_tx2_90_support/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/ros-industrial/staubli_experimental/256a71acea2161b64e12af1a6b925a7f26695007/staubli_tx2_90_support/README.md)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file declares <robot name=\"staubli_tx2_90\">; manufacturer page confirms TX2-90 specs: 14 kg payload, 1000 mm reach at wrist, 6 DOF. Matches GRI listing exactly. No confusion with TX2-90L (12 kg) or TX2-90XL (7 kg / 1450 mm)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "\"TX2-90 (ROS-Industrial model file tx2_90)\" correctly identifies the source file staubli_tx2_90_support/urdf/tx2_90.xacro and its robot name.\""
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 in repo root applies to all repository content including URDF/mesh files; no exclusion notice for meshes found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits public display, conversion to other formats, and redistribution with attribution (Sections 2 and 4). No NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach from joint 2 = 953 mm vs GRI spec (manufacturer) 1000 mm at wrist; 4.7% variance well within 15% tolerance. Height ~1.43 m is plausible for this payload/reach class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file has exactly 6 revolute joints (joint_1 through joint_6) matching the 6 axes listed in GRI specs and manufacturer datasheet."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "7 mesh components map directly to the 6 serial links + base from source URDF. No optional equipment, hidden joints, or fabricated internal hardware shown beyond what the source file defines. No claims_to_verify field present in facts.json."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/ros-industrial/staubli_experimental/blob/256a71acea21/staubli_tx2_90_support/urdf/tx2_90.xacro (raw)",
+   "https://github.com/ros-industrial/staubli_experimental/blob/256a71acea21/README.md",
+   "https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-90.html (HTML source, grep for specs table)",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/staubli-tx2-90-20261130-024610-f83a08/facts.json"
+  ],
+  "summary": "The TX2-90 source asset matches the GRI listing in identity, specs, and DOF; Apache-2.0 license permits all required uses."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file declares <robot name=\\\"staubli_tx2_90\\\">; manufacturer page confirms TX2-90 specs: 14 kg payload, 1000 mm reach at wrist, 6 DOF. Matches GRI listing exactly. No confusion with TX2-90L (12 kg) or TX2-90XL (7 kg / 1450 mm).\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"\\\"TX2-90 (ROS-Industrial model file tx2_90)\\\" correctly identifies the source file staubli_tx2_90_support/urdf/tx2_90.xacro and its robot name.\\\"\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 in repo root applies to all repository content including URDF/mesh files; no exclusion notice for meshes found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly permits public display, conversion to other formats, and redistribution with attribution (Sections 2 and 4). No NC or ND restrictions.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured reach from joint 2 = 953 mm vs GRI spec (manufacturer) 1000 mm at wrist; 4.7% variance well within 15% tolerance. Height ~1.43 m is plausible for this payload/reach class.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source file has exactly 6 revolute joints (joint_1 through joint_6) matching the 6 axes listed in GRI specs and manufacturer datasheet.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"7 mesh components map directly to the 6 serial links + base from source URDF. No optional equipment, hidden joints, or fabricated internal hardware shown beyond what the source file defines. No claims_to_verify field present in facts.json.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/ros-industrial/staubli_experimental/blob/256a71acea21/staubli_tx2_90_support/urdf/tx2_90.xacro (raw)\", \"https://github.com/ros-industrial/staubli_experimental/blob/256a71acea21/README.md\", \"https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-90.html (HTML source, grep for specs table)\", \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/staubli-tx2-90-20261130-024610-f83a08/facts.json\"], \"summary\": \"The TX2-90 source asset matches the GRI listing in identity, specs, and DOF; Apache-2.0 license permits all required uses.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "967857876609",
+ "evidence_basis": "ba35ef783d20"
+}

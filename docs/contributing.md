@@ -33,9 +33,11 @@ GRI never depends on acceptance upstream: the catalog points at pinned commits a
    link (review dashboard row) and must approve before go-live.
 5. **Configurator data**: editions, options and prices come only from the maker's documents
    (see the website's `docs/configurator.md`); a 3D file never creates an option.
-6. **Embeddable viewer** (next): `/embed/<slug>` page showing the same viewer, allowed in iframes
-   only for that page (`frame-ancestors *` on that route), with a link back to GRI. Requires a
-   security header exception, so it waits for approval.
+6. **Embeddable viewer** (live 30 Nov 2026): `/embed/<locale>/<slug>/3d` shows the same viewer,
+   model, source and licence notice as the robot page, in a bare noindex page that any site may
+   frame (the `/embed/*` frame-ancestors exception already used by the spec card). The snippet is
+   offered as "Embed 3D model" in the robot page's "Cite this page" box, with a plain link to the
+   robot page under the iframe. On phones and Data Saver it shows the still image until tapped.
 
 ## Reviewer checklist
 
