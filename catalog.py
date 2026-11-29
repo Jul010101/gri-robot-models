@@ -155,6 +155,8 @@ STAUBLI = 'git:https://github.com/ros-industrial/staubli_experimental@256a71acea
 STAUBLI_RES = {'staubli_resources': 'git:https://github.com/ros-industrial/staubli@367d92ec7432867d9ba87c3399d49a940c4afc67:staubli_resources'}
 TX2_90_PHOTO = 'https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/staubli-tx2-90.png'
 DENSO = 'git:https://github.com/DENSORobot/denso_robot_ros2@2805694999b0375861e632426b5abc484d9a9936:'
+PAL_SEA = 'git:https://github.com/pal-robotics/pal_sea_arm@47558dd9cb16b7783a83b8d57acbefb4811facbd:'
+PAL_UTILS = {'pal_urdf_utils': 'git:https://github.com/pal-robotics/pal_urdf_utils@f5871001173e140b48d7a41debf04cc76babf1d2:'}
 ABB = 'git:https://github.com/ros-industrial/abb@45f4769d826cf3ac62a65495f2db67b78b0c81df:'
 ABB_LICENCE = dict(spdx='Apache-2.0', where=[
     'README.md of ros-industrial/abb (branch noetic-devel) shows licence badges for Apache-2.0 and BSD-3-Clause',
@@ -494,6 +496,23 @@ CATALOG += [
          limits=(dict(en='DENSO builds the HSR in 480, 550 and 650 mm reach versions; this model shows the 650 mm HSR065A1-N32.',
                       zh='电装HSR有480、550和650毫米三种臂展版本；此模型展示的是650毫米的HSR065A1-N32。'),),
          ref_pages=['https://www.densorobotics.com/products/hsr-series/']),
+    # PAL Robotics (pal_sea_arm, Apache-2.0): the series-elastic arm of TIAGo Pro, built as PAL's standalone arm
+    # ("pal-sea-arm-standalone") with PAL's default spherical wrist, shown without gripper, force sensor or quick tool changer (PAL models the tool changer with its end effectors).
+    dict(gri='pal-robotics-tiago-pro-arm', cat='cobot', src=PAL_SEA + 'pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro',
+         variant='TIAGo Pro Arm, spherical wrist, without end effector (PAL model "pal_sea_arm", standalone version)',
+         author='PAL Robotics (pal_sea_arm)', origin='maker',
+         opts=dict(packages=PAL_UTILS, xacro_args={'arm_type': 'pal-sea-arm-standalone', 'wrist_model': 'spherical-wrist',
+                                                    'end_effector': 'no-end-effector', 'ft_sensor': 'no-ft-sensor',
+                                                    'tool_changer': 'False'}),
+         ref_pages=['https://pal-robotics.com/robot/arm/'],
+         limits=(dict(en="The quick tool changer at the flange is not part of PAL's arm model, so the flange is shown bare.",
+                      zh='PAL的机械臂模型不包含法兰处的快换装置，因此法兰显示为裸露状态。'),),
+         claims=['PAL Robotics page https://pal-robotics.com/robot/arm/ (TIAGo Pro Arm) lists "Total DoF 7" and '
+                 '"Joint 1, 3, 5: ±∞ Joint 2, 4: -139.8°, +63.03° Joint 6: -98.0°, +172.0"; the same limits are in '
+                 'https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/'
+                 'pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro (joints 2 and 4) and '
+                 '.../pal-sea-arm-standalone/spherical-wrist.limits.xacro (joint 6: 172 / -98), and joints 1, 3 and 5 '
+                 'are continuous in the model.']),
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---

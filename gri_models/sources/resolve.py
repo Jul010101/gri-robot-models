@@ -85,7 +85,7 @@ def resolve(src: str) -> Resolved:
                         lic.read_text(errors='ignore') if lic else '', Path(getattr(m, 'PACKAGE_PATH', repo)),
                         dict(getattr(m, 'XACRO_ARGS', None) or {}), dict(getattr(m, 'XACRO_PACKAGE_PATHS', None) or {}))
     if kind == 'git':
-        m = re.match(r'(.+?)@([^:]+):(.+)$', rest)
+        m = re.match(r'(.+?)@([^:]+):(.*)$', rest)  # empty path = repository root (e.g. a package at the root)
         url, ref, sub = m.groups()
         d = CACHE / 'git' / re.sub(r'[^a-z0-9]+', '-', url.lower()).strip('-')
         if not d.exists():

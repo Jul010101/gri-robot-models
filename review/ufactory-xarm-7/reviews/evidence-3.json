@@ -1,0 +1,153 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "1ddfcd6336a5",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd786ebe0ffeapAHr7SkuO2FqG",
+ "started": "2026-11-29T18:02:33Z",
+ "seconds": 216,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "glob"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-xarm-7-20261130-020233-4f4674/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/xarm7.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.us/product/ufactory-xarm-7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/product-page/ufactory-xarm-7/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://www.shop.ufactory.cc/products/xarm-7)"
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22879f4a50015804j3A7Ag5NbW",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/ufactory_xarm7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://cdn.prod.website-files.com/66b66709c877007daff3afa9/66ccdf83887cb94e34d0bfe2_xarm%207.png",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/png"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://cdn.prod.website-files.com/66b64592c985adcf598f1ee1/66db0cb0c274f7227247da99_Mask%20group2.avif",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/avif"
+  },
+  {
+   "tool": "glob",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ufactory-xarm-7-20261130-020233-4f4674",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file xarm7.xml (mujoco_menagerie/ufactory_xarm7/) has <mujoco model=\"xarm7\">. README.md header reads \"xArm7 Description (MJCF)\" for \"the xArm7 arm developed by UFACTORY\" with link to ufactory.cc. GRI listing: \"xArm 7\" by UFACTORY — same maker, model name, size/payload class confirmed."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label \"xArm 7 with gripper\" matches source: xarm7.xml includes full gripper model (xarm_gripper_base_link + 6 finger/knuckle links). The gripper is integral to the mesh file, not an add-on."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause LICENSE in repository covers all files; no separate restrictive licence or mesh exclusion found. README states \"This model is released under a BSD-3-Clause License\" without exceptions."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion (MJCF→GLB), and redistribution with attribution only. No NC (non-commercial) or ND (no-derivatives) clauses detected in the license text."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 644mm for a 700mm-reach arm is physically consistent (height ≠ reach; arm extends outward). Reach spec matches GRI listing. No conflicting height from UFACTORY manufacturer specs."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "13 moving joints = 7 arm revolute joints (joint1–joint7) + 6 gripper finger joints. GRI lists 7 axes, standard practice counting only main arm DOF excluding end-effector fingers."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base:1, arm:7, gripper:7 = 15 total) match source model structure exactly. No internal hardware or optional extras fabricated beyond what xarm7.xml provides."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/xarm7.xml",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/LICENSE",
+   "https://www.ufactory.us/product/ufactory-xarm-7"
+  ],
+  "summary": "The UFACTORY xArm 7 model passes all checks: source identity confirmed against manufacturer, BSD-3-Clause licence is permissive and covers the mesh assets, dimensions are consistent with published specs, DOF count matches convention, and no hardware was fabricated beyond source content."
+ },
+ "raw": "I have now completed a thorough review of all available evidence. Here is the final verdict:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file xarm7.xml (mujoco_menagerie/ufactory_xarm7/) has <mujoco model=\\\"xarm7\\\">. README.md header reads \\\"xArm7 Description (MJCF)\\\" for \\\"the xArm7 arm developed by UFACTORY\\\" with link to ufactory.cc. GRI listing: \\\"xArm 7\\\" by UFACTORY — same maker, model name, size/payload class confirmed.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label \\\"xArm 7 with gripper\\\" matches source: xarm7.xml includes full gripper model (xarm_gripper_base_link + 6 finger/knuckle links). The gripper is integral to the mesh file, not an add-on.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause LICENSE in repository covers all files; no separate restrictive licence or mesh exclusion found. README states \\\"This model is released under a BSD-3-Clause License\\\" without exceptions.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, format conversion (MJCF→GLB), and redistribution with attribution only. No NC (non-commercial) or ND (no-derivatives) clauses detected in the license text.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 644mm for a 700mm-reach arm is physically consistent (height ≠ reach; arm extends outward). Reach spec matches GRI listing. No conflicting height from UFACTORY manufacturer specs.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"13 moving joints = 7 arm revolute joints (joint1–joint7) + 6 gripper finger joints. GRI lists 7 axes, standard practice counting only main arm DOF excluding end-effector fingers.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Component groups (base:1, arm:7, gripper:7 = 15 total) match source model structure exactly. No internal hardware or optional extras fabricated beyond what xarm7.xml provides.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/xarm7.xml\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/LICENSE\",\n    \"https://www.ufactory.us/product/ufactory-xarm-7\"\n  ],\n  \"summary\": \"The UFACTORY xArm 7 model passes all checks: source identity confirmed against manufacturer, BSD-3-Clause licence is permissive and covers the mesh assets, dimensions are consistent with published specs, DOF count matches convention, and no hardware was fabricated beyond source content.\"\n}\n```",
+ "invalid": "left the sandbox: /Users/julieng/.local/share/opencode/tool-output/tool_22879f4a50015804j3A7Ag5NbW",
+ "sandbox": true,
+ "listing_sha": "128feeb5feca",
+ "evidence_basis": "1eb46a03b459"
+}
