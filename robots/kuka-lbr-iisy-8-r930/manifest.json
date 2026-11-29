@@ -1,0 +1,465 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "kuka-lbr-iisy-8-r930",
+ "robot": "kuka-lbr-iisy-8-r930",
+ "asset": false,
+ "options": [],
+ "category": "cobot",
+ "variant": "LBR iisy 8 R930",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 220000,
+  "bytes": 1140076
+ },
+ "height_m": 0.772,
+ "size_m": [
+  0.88,
+  0.399,
+  0.772
+ ],
+ "faces": 220000,
+ "bytes": 1140076,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.1972,
+    0.0643,
+    -0.0568
+   ],
+   "faces": 84863
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0452,
+    0.21,
+    0.0245
+   ],
+   "c": [
+    -0.152,
+    0.2743,
+    -0.0323
+   ],
+   "faces": 22244
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.088,
+    0.4018,
+    0.1789
+   ],
+   "c": [
+    -0.1041,
+    0.489,
+    0.1405
+   ],
+   "faces": 26376
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.1081,
+    0.5903,
+    0.0159
+   ],
+   "c": [
+    -0.083,
+    0.6869,
+    -0.0305
+   ],
+   "faces": 24034
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.3342,
+    0.5753,
+    -0.0897
+   ],
+   "c": [
+    0.1537,
+    0.6712,
+    -0.1411
+   ],
+   "faces": 22650
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.4597,
+    0.6147,
+    -0.0139
+   ],
+   "c": [
+    0.2791,
+    0.7105,
+    -0.0653
+   ],
+   "faces": 16744
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.5849,
+    0.5912,
+    -0.0323
+   ],
+   "c": [
+    0.4044,
+    0.687,
+    -0.0837
+   ],
+   "faces": 40416
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.1972,
+    0.0643,
+    -0.0568
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    -0.1041,
+    0.489,
+    0.1405
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    0.2791,
+    0.7105,
+    -0.0653
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    0.4044,
+    0.687,
+    -0.0837
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    -0.105,
+    0.1845,
+    -0.0529
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -3.2289,
+    3.2289
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    -0.105,
+    0.3,
+    0.0482
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -4.0143,
+    0.8727
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    -0.105,
+    0.685,
+    0.0245
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.618,
+    2.618
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0089,
+    0.685,
+    -0.0529
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "limit": [
+    -3.1416,
+    3.1416
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.262,
+    0.685,
+    -0.1036
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.9199,
+    1.9199
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.3457,
+    0.685,
+    -0.0529
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "limit": [
+    -3.8397,
+    3.8397
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "kuka-ros/kuka_robot_descriptions / lbr_iisy8_r930",
+ "source_url": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/kuka-ros/kuka_robot_descriptions",
+  "commit": "5ddbc41ce8726fd680bcc19562d78bcabfbdf96d",
+  "file": "kuka_lbr_iisy_support/urdf/lbr_iisy8_r930.urdf.xacro",
+  "format": "xacro",
+  "author": "KUKA (kuka_robot_descriptions)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T14:29:01Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "pose: initial joint positions from the ros2_control block of the source files joint_2=-1.5708, joint_3=1.5708"
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1113 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "pose: initial joint positions from the ros2_control block of the source files joint_2=-1.5708, joint_3=1.5708"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.772 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

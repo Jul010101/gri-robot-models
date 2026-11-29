@@ -43,8 +43,13 @@ def main():
         'Conversion (format, simplification, compression) by Global Robot Index (gri-models).',
         '',
     ]
+    # modification notice (e.g. Apache-2.0 4(b), OpenAtom Open Hardware Licence 3.1(3))
+    changes = ('Changes: modified by Global Robot Index - converted to glTF (GLB), meshes simplified and '
+               'compressed, colours taken from the source materials, shown in a documented joint pose, '
+               'links grouped (and in a few models split, or tiny construction shapes removed) for the 3D viewer.')
     for (source, url, text), slugs in sections().items():
-        parts += [BAR, f'{source}  ({url})', 'Used for: ' + ', '.join(slugs), BAR, text or '(licence text not found)', '']
+        parts += [BAR, f'{source}  ({url})', 'Used for: ' + ', '.join(slugs), changes, BAR,
+                  text or '(licence text not found)', '']
     out.write_text('\n'.join(parts) + '\n')
     print(f'{out}: {len(sections())} sections')
 

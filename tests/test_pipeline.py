@@ -133,6 +133,8 @@ def test_detect_spdx():
     assert policy.detect_spdx('Redistribution and use in source and binary forms ... Neither the name') == 'BSD-3-Clause'
     assert policy.detect_spdx('木兰宽松许可证， 第2版\n木兰宽松许可证， 第2版') == 'MulanPSL-2.0'
     assert policy.license_status('MulanPSL-2.0') == 'allowed'
+    assert policy.detect_spdx('开放原子开放硬件许可证 第一版\nOpenAtom Open Hardware License, Version 1.0') == 'OpenAtom-OHL-1.0'
+    assert policy.license_status('OpenAtom-OHL-1.0') == 'allowed'
 
 
 def test_modes_by_fidelity():

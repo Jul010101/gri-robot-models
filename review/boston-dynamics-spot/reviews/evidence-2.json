@@ -1,0 +1,118 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "a5df8d6eb871",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd83cec96ffe2AzBETrBPJLVwu",
+ "started": "2026-11-29T14:43:45Z",
+ "seconds": 77,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/boston-dynamics-spot-20261129-224345-9c6102/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/spot.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://bostondynamics.com/products/spot/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/spot_arm.xml",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file spot.xml from google-deepmind/mujoco_menagerie is explicitly the Boston Dynamics Spot quadruped. Model name 'spot', 4 legs (FL/FR/HL/HR), body links all match GRI listing identity."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'Spot (no arm)' variant is correct: spot.xml has only body + 4 legs; a separate spot_arm.xml exists for the armed version with 7 additional actuated joints."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Per-model LICENSE in boston_dynamics_spot/ is BSD-3-Clause, applying to all files including spot.xml and assets. No separate mesh licence or exclusion found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion, redistribution with attribution; no NC/ND restrictions present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured 0.556 m (556 mm) fits within Boston Dynamics spec range of 520–700 mm (min–max height). Default walking height is 610 mm; 556 mm is 8.9% below default, within 15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "12 revolute moving joints (3 per leg × 4 legs: hip yaw, hip pitch, knee) match the standard Spot quadruped configuration exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model contains only base body + 4 legs with basic position actuators; no fabricated claims of arm, sensors, payloads or special hardware not in source."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/spot.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/spot_arm.xml",
+   "https://bostondynamics.com/products/spot/ (spec sheet: Default H=610mm, Min=520mm, Max=700mm, Weight=33.8kg)"
+  ],
+  "summary": "The Boston Dynamics Spot base quadruped model from MuJoCo Menagerie correctly matches the GRI listing identity as a no-arm variant, is BSD-3-Clause licensed permitting commercial use, and all measured dimensions and DoF fall within published specifications."
+ },
+ "raw": "p/uleg/lleg, hr_hip/uleg/lleg — consistent with a 4-legged quadruped. Matches the GRI listing \"Spot\" by Boston Dynamics.\n\n**Variant label check:** The variant is \"Spot (no arm).\" The `spot.xml` contains only the body + 4 legs with no arm structures. I confirmed that a separate `spot_arm.xml` exists in the same directory with full arm kinematic chain (arm_link_sh0 through arm_link_fngr, 7 additional joints). The listing's variant label is accurate.\n\n**Licence covers asset:** The per-model LICENSE at `boston_dynamics_spot/LICENSE` states BSD-3-Clause, copyright Clearpath Robotics Inc. (2021). It applies to the entire model directory including `spot.xml` and its assets. No separate restrictive mesh licence found.\n\n**Licence permits use:** BSD-3-Clause allows public display on commercial websites, conversion/derivation, redistribution with attribution. No NC or ND restrictions present.\n\n**Dimensions vs specs:** Measured height 0.556 m (556 mm). Boston Dynamics spec sheet states: Default Height (Walking) = 610 mm, Min Height (Walking) = 520 mm, Max Height = 700 mm. 556 mm falls within the [520–700] mm range and is ~8.9% below the default, well within the 15% tolerance.\n\n**DoF vs specs:** 12 moving revolute joints (fl_hx/hy/kn, fr_hx/hy/kn, hl_hx/hy/kn, hr_hx/hy/kn) = 3 per leg × 4 legs. Matches the standard Spot quadruped configuration exactly.\n\n**No fabrication:** The model only has body + 4 legs with position actuators for locomotion. No claims of arm, payload sensors, or special hardware not present in the source. The `spot.xml` is a clean base robot description.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file spot.xml from google-deepmind/mujoco_menagerie is explicitly the Boston Dynamics Spot quadruped. Model name 'spot', 4 legs (FL/FR/HL/HR), body links all match GRI listing identity.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"'Spot (no arm)' variant is correct: spot.xml has only body + 4 legs; a separate spot_arm.xml exists for the armed version with 7 additional actuated joints.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Per-model LICENSE in boston_dynamics_spot/ is BSD-3-Clause, applying to all files including spot.xml and assets. No separate mesh licence or exclusion found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause permits public display, conversion, redistribution with attribution; no NC/ND restrictions present.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured 0.556 m (556 mm) fits within Boston Dynamics spec range of 520–700 mm (min–max height). Default walking height is 610 mm; 556 mm is 8.9% below default, within 15% tolerance.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"12 revolute moving joints (3 per leg × 4 legs: hip yaw, hip pitch, knee) match the standard Spot quadruped configuration exactly.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Model contains only base body + 4 legs with basic position actuators; no fabricated claims of arm, sensors, payloads or special hardware not in source.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/spot.xml\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/LICENSE\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/spot_arm.xml\", \"https://bostondynamics.com/products/spot/ (spec sheet: Default H=610mm, Min=520mm, Max=700mm, Weight=33.8kg)\"], \"summary\": \"The Boston Dynamics Spot base quadruped model from MuJoCo Menagerie correctly matches the GRI listing identity as a no-arm variant, is BSD-3-Clause licensed permitting commercial use, and all measured dimensions and DoF fall within published specifications.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "201815438c17",
+ "evidence_basis": "dee7ce1f6052"
+}

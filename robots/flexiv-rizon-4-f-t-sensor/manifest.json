@@ -1,0 +1,510 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "flexiv-rizon-4-f-t-sensor",
+ "robot": "flexiv-rizon-4-f-t-sensor",
+ "asset": false,
+ "options": [],
+ "category": "cobot",
+ "variant": "Rizon 4 + F/T Sensor (model files \"Rizon4s\", flange 43 mm longer than on Rizon 4)",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 44605,
+  "bytes": 226572
+ },
+ "height_m": 0.886,
+ "size_m": [
+  0.648,
+  0.246,
+  0.886
+ ],
+ "faces": 44605,
+ "bytes": 226572,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2446,
+    0.0253,
+    -0.0453
+   ],
+   "faces": 6018
+  },
+  {
+   "node": "n1",
+   "name": "link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0027,
+    0.2486,
+    -0.0265
+   ],
+   "c": [
+    -0.2414,
+    0.3203,
+    -0.0767
+   ],
+   "faces": 5100
+  },
+  {
+   "node": "n2",
+   "name": "link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0024,
+    0.318,
+    0.1016
+   ],
+   "c": [
+    -0.2417,
+    0.3897,
+    0.0513
+   ],
+   "faces": 4864
+  },
+  {
+   "node": "n3",
+   "name": "link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0133,
+    0.5678,
+    0.1055
+   ],
+   "c": [
+    -0.2272,
+    0.7208,
+    0.0566
+   ],
+   "faces": 5058
+  },
+  {
+   "node": "n4",
+   "name": "link4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.0471,
+    0.6113,
+    -0.0111
+   ],
+   "c": [
+    -0.1934,
+    0.7643,
+    -0.0601
+   ],
+   "faces": 5060
+  },
+  {
+   "node": "n5",
+   "name": "link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.2968,
+    0.6236,
+    -0.0126
+   ],
+   "c": [
+    0.1232,
+    0.7799,
+    -0.062
+   ],
+   "faces": 4913
+  },
+  {
+   "node": "n6",
+   "name": "link6",
+   "part": "wrist",
+   "parent": "n5",
+   "ex": [
+    0.3793,
+    0.6464,
+    0.1197
+   ],
+   "c": [
+    0.2057,
+    0.8027,
+    0.0703
+   ],
+   "faces": 7383
+  },
+  {
+   "node": "n7",
+   "name": "link7",
+   "part": "flange",
+   "parent": "n6",
+   "ex": [
+    0.4469,
+    0.5386,
+    0.1212
+   ],
+   "c": [
+    0.2733,
+    0.6949,
+    0.0718
+   ],
+   "faces": 6209
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.2446,
+    0.0253,
+    -0.0453
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    -0.2417,
+    0.3897,
+    0.0513
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    0.2057,
+    0.8027,
+    0.0703
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    0.2733,
+    0.6949,
+    0.0718
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "revolute",
+   "origin": [
+    -0.2418,
+    0.155,
+    -0.0408
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.8798,
+    2.8798
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    -0.2418,
+    0.365,
+    -0.0108
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -2.3562,
+    2.3562
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    -0.2418,
+    0.57,
+    0.0242
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.0543,
+    3.0543
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    -0.2218,
+    0.76,
+    -0.0058
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.9548,
+    2.7751
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint5",
+   "type": "revolute",
+   "origin": [
+    -0.0268,
+    0.7802,
+    -0.0308
+   ],
+   "axis": [
+    1.0,
+    0.0008,
+    0.0
+   ],
+   "limit": [
+    -3.0543,
+    3.0543
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint6",
+   "type": "revolute",
+   "origin": [
+    0.1632,
+    0.7803,
+    -0.0008
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -1.4835,
+    4.6251
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint7",
+   "type": "revolute",
+   "origin": [
+    0.2732,
+    0.7654,
+    0.0722
+   ],
+   "axis": [
+    0.0008,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -3.0543,
+    3.0543
+   ],
+   "depth": 8,
+   "child": "n7",
+   "moves": [
+    "n7"
+   ]
+  }
+ ],
+ "source": "flexivrobotics/flexiv_description / flexiv",
+ "source_url": "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/flexivrobotics/flexiv_description",
+  "commit": "2fc4f62329fa95e0280b7a1e45c4392397b401fb",
+  "file": "urdf/flexiv.urdf.xacro",
+  "format": "xacro",
+  "author": "Flexiv (flexiv_description)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T14:22:42Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "221 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.886 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

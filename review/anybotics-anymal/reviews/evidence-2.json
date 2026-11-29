@@ -1,0 +1,116 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "8a12ad935e5e",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd83bc0aaffezocEdvBcwz71tL",
+ "started": "2026-11-29T14:45:02Z",
+ "seconds": 64,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/anybotics-anymal-20261129-224502-3b79e2/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.anybotics.com/product-overview/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://www.anybotics.com/product-overview/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/anybotics_anymal_c",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/anybotics_anymal_c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/anybotics_anymal_c/anymal_c.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/anybotics_anymal_c",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.anybotics.com/anymal/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://www.anybotics.com/anymal/)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file anymal_c.xml describes 'ANYmal C robot developed by ANYbotics'; variant label 'ANYmal C' matches. Same maker, model family, and hardware generation as GRI listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'ANYmal C' is confirmed by folder name (anybotics_anymal_c), filename (anymal_c.xml), and README title ('ANYmal C Description (MJCF)')."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause in anybotics_anymal_c/LICENSE covers all model files including assets/ meshes and textures. No separate restrictive mesh licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion to another format, and redistribution with attribution (Copyright 2020, ANYbotics AG). No NC/ND clauses."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "12 revolute joints (HAA+HFE+KFE × 4 legs) in source file match 12 measured moving joints. No contradiction found."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source model is a simplified geometry-only MJCF description. No claims of internal hardware, options, or capabilities beyond the robot's physical form."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs only list runtime_h (3h), max_slope_deg (45°), and payload_kg (10kg). No height/footprint/reach specifications are published, so no comparison is possible."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/anybotics_anymal_c (README confirming 'ANYmal C robot developed by ANYbotics')",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/anybotics_anymal_c/LICENSE (BSD-3-Clause, Copyright 2020 ANYbotics AG)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/anybotics_anymal_c/anymal_c.xml (MJCF model with 12 revolute joints, 4 legs × HAA+HFE+KFE)",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/anybotics-anymal-20261129-224502-3b79e2/facts.json (GRI listing specs: no physical dimensions)"
+  ],
+  "summary": "The ANYmal C source model from Google DeepMind's MuJoCo Menagerie correctly matches the GRI listing identity and is licensed under BSD-3-Clause which permits all required uses; physical dimensions could not be verified against published specs because the GRI listing contains only performance specs (runtime, slope, payload) with no height or footprint data."
+ },
+ "raw": " GRI listing says \"ANYmal\" by ANYbotics. Source file `anymal_c.xml` (in directory `anybotics_anymal_c`) explicitly describes the \"ANYmal C robot developed by ANYbotics\" per README. Variant label \"ANYmal C\" matches precisely. ✓ Pass.\n\n**Variant label**: The variant \"ANYmal C\" is confirmed by the folder name, filename, and README title (\"ANYmal C Description (MJCF)\"). ✓ Pass.\n\n**Licence covers asset**: `anybotics_anymal_c/LICENSE` = BSD-3-Clause, copyright 2020 ANYbotics AG. The license applies to the model's XML + assets/ meshes+textures. No separate restrictive mesh licence found. ✓ Pass.\n\n**Licence permits use**: BSD-3-Clause allows public display, conversion, redistribution with attribution; no NC or ND clauses. ✓ Pass.\n\n**Dimensions vs specs**: GRI specs only contain runtime_h (3h), max_slope_deg (45°), payload_kg (10kg) — no physical dimensions listed. Measured height 0.916m, footprint ~1.05 × 0.65 m have nothing to compare against → uncertain.\n\n**DOF vs specs**: 12 revolute joints (HAA+HFE+KFE × 4 legs) in source matches 12 measured moving joints → consistent (uncertain as no GRI DOF spec exists, but no contradiction).\n\n**No fabrication**: Source is a simplified MJCF description of robot geometry only. No internal hardware, options, or capabilities are claimed beyond the robot's physical form → ✓ Pass.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file anymal_c.xml describes 'ANYmal C robot developed by ANYbotics'; variant label 'ANYmal C' matches. Same maker, model family, and hardware generation as GRI listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"'ANYmal C' is confirmed by folder name (anybotics_anymal_c), filename (anymal_c.xml), and README title ('ANYmal C Description (MJCF)').\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause in anybotics_anymal_c/LICENSE covers all model files including assets/ meshes and textures. No separate restrictive mesh licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion to another format, and redistribution with attribution (Copyright 2020, ANYbotics AG). No NC/ND clauses.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"12 revolute joints (HAA+HFE+KFE × 4 legs) in source file match 12 measured moving joints. No contradiction found.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source model is a simplified geometry-only MJCF description. No claims of internal hardware, options, or capabilities beyond the robot's physical form.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI specs only list runtime_h (3h), max_slope_deg (45°), and payload_kg (10kg). No height/footprint/reach specifications are published, so no comparison is possible.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/anybotics_anymal_c (README confirming 'ANYmal C robot developed by ANYbotics')\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/anybotics_anymal_c/LICENSE (BSD-3-Clause, Copyright 2020 ANYbotics AG)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/anybotics_anymal_c/anymal_c.xml (MJCF model with 12 revolute joints, 4 legs × HAA+HFE+KFE)\",\n    \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/anybotics-anymal-20261129-224502-3b79e2/facts.json (GRI listing specs: no physical dimensions)\"\n  ],\n  \"summary\": \"The ANYmal C source model from Google DeepMind's MuJoCo Menagerie correctly matches the GRI listing identity and is licensed under BSD-3-Clause which permits all required uses; physical dimensions could not be verified against published specs because the GRI listing contains only performance specs (runtime, slope, payload) with no height or footprint data.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "23438e1abde7",
+ "evidence_basis": "57e44ed9a3a5"
+}

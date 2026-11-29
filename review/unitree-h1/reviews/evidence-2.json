@@ -1,0 +1,139 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "35e45cc3a41d",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd84049c9ffet2szJTTVkJU7oF",
+ "started": "2026-11-29T14:40:05Z",
+ "seconds": 124,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-h1-20261129-224005-b478c0/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/app/h1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/h1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/h1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-h1-20261129-224005-b478c0/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-h1-20261129-224005-b478c0/refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-h1-20261129-224005-b478c0/refs/05-upstream.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file h1.xml is explicitly the Unitree H1 humanoid robot per README.md (\"H1 Humanoid Robot developed by Unitree Robotics\"). Model name in XML is 'h1'. GRI listing name 'H1' and maker 'Unitree Robotics' match. Reference photos confirm identity: 01-photo.jpg shows the Unitree H1; upstream render 05-upstream.jpg labeled 'Unitree H1'. Specs align: ~180 cm, ~47 kg, 360 N·m peak torque, 3.3 m/s walking speed."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'H1' matches the source file name (h1.xml) and model name attribute ('h1') in the MJCF. The listing is for H1, not H1-2."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause license detected in facts.json (spdx: BSD-3-Clause) applies to the unitree_h1/ directory. README.md on GitHub confirms: 'The original URDF and assets were provided directly by Unitree Robotics under a BSD-3-Clause License'. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display on a commercial website, conversion to another format (GLB), and redistribution of the converted file, provided attribution is retained (copyright notice preserved). No NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.798 m vs GRI spec 180 cm (1.800 m) — difference is only 0.2 cm (0.1%), well within the 15% allowance. The model's total height range in stats confirms [0.437, 1.798, 0.524] m."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "19 moving joints confirmed: left_hip_yaw, left_hip_roll, left_hip_pitch, left_knee, left_ankle (5) + right_hip_yaw, right_hip_roll, right_hip_pitch, right_knee, right_ankle (5) + torso (1) + left_shoulder_pitch, left_shoulder_roll, left_shoulder_yaw, left_elbow (4) + right_shoulder_pitch, right_shoulder_roll, right_shoulder_yaw, right_elbow (4). This matches H1 specs: 5 DOF/leg × 2 + 1 torso + 4 arm/limb × 2 = 19."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Listing specs (height 180 cm, weight 47 kg, 3.3 m/s speed, 360 N·m peak torque) are consistent with the source model's description and Unitree's published specs. No listing claims for internal hardware or optional capabilities not supported by the source."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/h1.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "https://www.unitree.com/app/h1",
+   "https://www.unitree.com/h1"
+  ],
+  "summary": "The Unitree H1 MJCF model from Google DeepMind's MuJoCo Menagerie passes all identity, licence, dimensional, and DOF checks against the GRI listing specifications."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file h1.xml is explicitly the Unitree H1 humanoid robot per README.md (\\\"H1 Humanoid Robot developed by Unitree Robotics\\\"). Model name in XML is 'h1'. GRI listing name 'H1' and maker 'Unitree Robotics' match. Reference photos confirm identity: 01-photo.jpg shows the Unitree H1; upstream render 05-upstream.jpg labeled 'Unitree H1'. Specs align: ~180 cm, ~47 kg, 360 N·m peak torque, 3.3 m/s walking speed.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'H1' matches the source file name (h1.xml) and model name attribute ('h1') in the MJCF. The listing is for H1, not H1-2.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause license detected in facts.json (spdx: BSD-3-Clause) applies to the unitree_h1/ directory. README.md on GitHub confirms: 'The original URDF and assets were provided directly by Unitree Robotics under a BSD-3-Clause License'. No separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display on a commercial website, conversion to another format (GLB), and redistribution of the converted file, provided attribution is retained (copyright notice preserved). No NC or ND restrictions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.798 m vs GRI spec 180 cm (1.800 m) — difference is only 0.2 cm (0.1%), well within the 15% allowance. The model's total height range in stats confirms [0.437, 1.798, 0.524] m.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"19 moving joints confirmed: left_hip_yaw, left_hip_roll, left_hip_pitch, left_knee, left_ankle (5) + right_hip_yaw, right_hip_roll, right_hip_pitch, right_knee, right_ankle (5) + torso (1) + left_shoulder_pitch, left_shoulder_roll, left_shoulder_yaw, left_elbow (4) + right_shoulder_pitch, right_shoulder_roll, right_shoulder_yaw, right_elbow (4). This matches H1 specs: 5 DOF/leg × 2 + 1 torso + 4 arm/limb × 2 = 19.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Listing specs (height 180 cm, weight 47 kg, 3.3 m/s speed, 360 N·m peak torque) are consistent with the source model's description and Unitree's published specs. No listing claims for internal hardware or optional capabilities not supported by the source.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/h1.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_h1/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE\",\n    \"https://www.unitree.com/app/h1\",\n    \"https://www.unitree.com/h1\"\n  ],\n  \"summary\": \"The Unitree H1 MJCF model from Google DeepMind's MuJoCo Menagerie passes all identity, licence, dimensional, and DOF checks against the GRI listing specifications.\"\n}",
+ "sandbox": true,
+ "listing_sha": "0b67956988bb",
+ "evidence_basis": "ca714308d1a6"
+}

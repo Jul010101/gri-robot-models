@@ -9,7 +9,8 @@ import re
 
 ALLOWED = {'Apache-2.0', 'MIT', 'BSD', 'BSD-2-Clause', 'BSD-3-Clause', 'BSD-3-Clause-Clear', 'Clear BSD',
            'CC-BY-4.0', 'CC0-1.0', 'Zlib', 'BSL-1.0', 'ISC', 'MPL-2.0',
-           'MulanPSL-2.0'}  # permissive; keep the licence text and the notices (section 4)
+           'MulanPSL-2.0',    # permissive; keep the licence text and the notices (section 4)
+           'OpenAtom-OHL-1.0'}  # no SPDX id; permissive: licence copy or URL, notices, modification notice (3.1)
 SHARE_ALIKE = {'CC-BY-SA-4.0', 'CC-BY-SA-3.0'}          # ok, but our GLB is then shared under the same licence
 REVIEW = {'GPL-2.0', 'GPL-3.0', 'LGPL-2.1', 'LGPL-3.0', 'NASA-1.3',
           'Universal Robots Terms for Graphical Documentation'}  # needs a human reading of the terms
@@ -52,6 +53,7 @@ def detect_spdx(text: str) -> str | None:
         (r'Mozilla Public License,? v(ersion)? 2\.0', 'MPL-2.0'),
         (r'Universal Robots', 'Universal Robots Terms for Graphical Documentation'),
         (r'木兰宽松许可证[，,]\s*第2版|Mulan Permissive Software License[，,]\s*Version 2', 'MulanPSL-2.0'),
+        (r'开放原子开放硬件许可证\s*第一版|OpenAtom Open Hardware License,?\s*Version 1\.0', 'OpenAtom-OHL-1.0'),
     ]
     for rx, spdx in rules:
         if re.search(rx, t, re.S | re.I):

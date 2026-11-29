@@ -148,7 +148,9 @@ def build(entry: dict, render: bool = True) -> dict:
     w, h, d = n['size']
     src_name = 'MuJoCo Menagerie' if entry['src'].startswith('menagerie:') else res.repo_url.split('github.com/')[-1]
     folder = entry['src'].split(':', 1)[1].split('/')[0] if entry['src'].startswith('menagerie:') else res.path.parent.name
-    if folder.lower() in GENERIC_DIRS:  # '.../urdf/m1013.urdf' -> 'm1013', not 'urdf'
+    if folder.lower() == 'xacro':  # '<pkg>/xacro/robot.xacro' -> '<pkg>'
+        folder = res.path.parent.parent.name
+    elif folder.lower() in GENERIC_DIRS:  # '.../urdf/m1013.urdf' -> 'm1013', not 'urdf'
         folder = res.path.name.split('.')[0]
     attribution = (res.license_text.strip().splitlines() or [''])[0][:160]
     if res.license_file:

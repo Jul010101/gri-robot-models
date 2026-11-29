@@ -120,6 +120,8 @@ FANUC_ALL = 'git:https://github.com/FANUC-CORPORATION/fanuc_description@fb40c980
 FANUC = FANUC_ALL + 'fanuc_crx_description/robot/'
 ROKAE = 'git:https://github.com/RokaeRobot/rokae_ros2@d6a508c38513d4c39b2f10f14275d0e26df7fb43:rokae_description/urdf/'
 KUKA = 'git:https://github.com/kuka-ros/kuka_robot_descriptions@5ddbc41ce8726fd680bcc19562d78bcabfbdf96d:'
+CYBERDOG = 'git:https://github.com/MiRoboticsLab/cyberdog_simulator@da6383903b9591e15432284e9356d840fd334c66:cyberdog_robot/cyberdog_description/'
+UBTECH = 'git:https://github.com/UBTECH-Robot/Walker_TienKung_URDF@6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e:'
 
 
 def _legs(names, values):
@@ -160,6 +162,31 @@ CATALOG += [
          ref_pages=['https://www.deeprobotics.cn/en/index/lynx.html'],
          # knees-out stance as in Deep Robotics' render; gives the 570 mm standing height on the maker page
          opts=dict(cfg={f'{l}_{j}_joint': v * (1 if l[0] == 'f' else -1) for l in ('fl', 'fr', 'hl', 'hr') for j, v in (('hipy', 0.3), ('knee', -1.2))})),
+    # Xiaomi (cyberdog_simulator, Apache-2.0). Xiaomi's simulator runs its cyberdog_locomotion controller,
+    # whose README says it was fully tested only on CyberDog 2 (铁蛋2代); 12 leg joints = the 12 motors in
+    # the listing. Zero pose = straight legs outside the knee limits (-145..-30 degrees), so a standing pose.
+    dict(gri='xiaomi-cyberdog-2', cat='quadruped', src=CYBERDOG + 'xacro/robot.xacro', variant='CyberDog 2 (standing pose)',
+         author='Xiaomi (cyberdog_simulator)', origin='maker', ref_pages=['https://www.mi.com/cyberdog2'],
+         claims=['https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_locomotion/master/README.md: '
+                 "'**警告**：该运动控制代码只在铁蛋2代上进行了充分测试。对于铁蛋1代，仅支持1代APP中除作揖和打滚之外的功能' "
+                 '(the controller is fully tested only on CyberDog 2; CyberDog 1 only partly supported).',
+                 'https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/ReadMe.md line 4: '
+                 "'该仿真平台需和cyberdog_locomotion仓通信进行使用' (the simulator works together with cyberdog_locomotion).",
+                 'https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b9591e15432284e9356d840fd334c66/'
+                 'cyberdog_robot/cyberdog_description/xacro/const.xacro: body_mass 4.03, abad 0.354, hip 0.482, knee 0.116, rotor 0.0567 kg '
+                 '(4 legs x 3 links + 12 rotors: about 8.5 kg in total); compare with the weight Xiaomi publishes for CyberDog 2.'],
+         opts=dict(cfg=_legs(('FL', 'FR', 'RL', 'RR'), (('hip_joint', 0.8), ('knee_joint', -1.5))))),
+    # UBTECH (Walker_TienKung_URDF, OpenAtom Open Hardware Licence 1.0). The 'with hands' file has 42 active
+    # joints (54 revolute, 12 of them mimic finger joints): legs 6x2, waist 1, head 3, arms 7x2, hands 6x2 =
+    # the joint breakdown of the 'Embodied Intelligence' Walker TienKung listing (TK2301), not the TK2101
+    # Walker TienKung with 4-DoF arms and no hands.
+    dict(gri='ubtech-walker-tienkung-embodied', cat='humanoid', src=UBTECH + 'urdf/tiangong2.0_pro_with_hands.urdf',
+         variant='Walker TienKung with 6-DoF hands, 42 active joints (UBTECH model file "tiangong2.0_pro_with_hands")',
+         author='UBTECH (Walker_TienKung_URDF)', origin='maker',
+         claims=['https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/README_en.md: '
+                 "'Walker TienKung is a full-size humanoid robot under UBTECH.'",
+                 'urdf/tiangong2.0_pro_with_hands.urdf at the same commit: 54 revolute joints, 12 of them with a <mimic> '
+                 'element (coupled finger joints), so 42 independently driven joints; links sum to about 69 kg.']),
     # Booster Robotics (booster_assets, BSD-3-Clause)
     dict(gri='booster-k1', cat='humanoid', src=BOOSTER + 'K1/K1_22dof.xml', variant='K1 (22 DoF)', author='Booster Robotics (booster_assets)', origin='maker'),
     # AgiBot (agibot_x2_urdf, Mulan PSL v2). The repo has two X2 Ultra revisions; v1.4.0 is the current one

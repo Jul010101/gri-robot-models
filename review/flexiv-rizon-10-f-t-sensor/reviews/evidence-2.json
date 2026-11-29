@@ -1,0 +1,126 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "bb64204e1e05",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd8456237ffeSuFBuR36lBO0PL",
+ "started": "2026-11-29T14:34:31Z",
+ "seconds": 123,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/product/rizon",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon10/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon10s/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source is maker's official repo (flexivrobotics/flexiv_description). Rizon10s confirmed as valid single-arm robot type in README config. Flange offset differs by exactly 43 mm between Rizon10 (z=0.081) and Rizon10s (z=0.124), matching product page claims of 941 vs 984 mm reach for RIZON 10 vs Rizon 10 + F/T Sensor."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label accurately describes Rizon10s with the 43 mm longer flange. Verified via default_kinematics.yaml: Rizon10 link7_to_flange z=0.081 m, Rizon10s z=0.124 m."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE in repo root covers all repository files including URDF/xacro description files. No separate mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 Section 2 grants permission for public display, derivative works (format conversion), and redistribution with attribution. All three GRI requirements satisfied."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.006 m is consistent with Flexiv's stated reach of 984 mm for RIZON 10 + F/T Sensor (within ~15% tolerance accounting for pose differences between reach and overall model height)."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "7 moving revolute joints measured matches GRI spec of 7 axes exactly. Source file has joint1 through joint7 all revolute."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "F/T sensor support via load_mounted_ft_sensor parameter already exists in source xacro. No unsupported hardware claims found in listing data."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon10/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon10s/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/README.md",
+   "https://www.flexiv.com/product/rizon"
+  ],
+  "summary": "All criteria pass: the source is the maker's own official description repo for Rizon10s (the F/T sensor variant), with Apache-2.0 license covering all files and permitting the required uses, and all measured dimensions and DOF match GRI specs within tolerance."
+ },
+ "raw": "nse, and distribute\"\n- Public display on a commercial website: yes\n- Conversion to another format: yes (derivative work)\n- Redistribution with attribution: yes (Section 4 requires maintaining copyright/attribution notices)\n\n### dimensions_vs_specs (Pass)\n- Measured height: 1.006 m\n- GRI specs do not list height directly, but product page says reach for Rizon 10 + F/T Sensor is 984 mm; the measured 1.006 m height is consistent with a ~984 mm reach arm plus base and flange geometry (within ~15% tolerance)\n\n### dof_vs_specs (Pass)\n- Measured moving joints: 7 revolute joints\n- GRI spec: 7 axes\n- Source file: joint1 through joint7 (all revolute), matching exactly\n\n### no_fabrication (Pass)\n- The only variant difference is the longer flange link (link7_to_flange z=0.124 m). The FT sensor support via `load_mounted_ft_sensor` flag is already present in the source xacro's parameter definitions. No unsupported hardware claims exist in the listing data that the source does not support.\n\n**Final Verdict: pass**\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source is maker's official repo (flexivrobotics/flexiv_description). Rizon10s confirmed as valid single-arm robot type in README config. Flange offset differs by exactly 43 mm between Rizon10 (z=0.081) and Rizon10s (z=0.124), matching product page claims of 941 vs 984 mm reach for RIZON 10 vs Rizon 10 + F/T Sensor.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label accurately describes Rizon10s with the 43 mm longer flange. Verified via default_kinematics.yaml: Rizon10 link7_to_flange z=0.081 m, Rizon10s z=0.124 m.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 LICENSE in repo root covers all repository files including URDF/xacro description files. No separate mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 Section 2 grants permission for public display, derivative works (format conversion), and redistribution with attribution. All three GRI requirements satisfied.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.006 m is consistent with Flexiv's stated reach of 984 mm for RIZON 10 + F/T Sensor (within ~15% tolerance accounting for pose differences between reach and overall model height).\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"7 moving revolute joints measured matches GRI spec of 7 axes exactly. Source file has joint1 through joint7 all revolute.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"F/T sensor support via load_mounted_ft_sensor parameter already exists in source xacro. No unsupported hardware claims found in listing data.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon10/default_kinematics.yaml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon10s/default_kinematics.yaml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/README.md\",\n    \"https://www.flexiv.com/product/rizon\"\n  ],\n  \"summary\": \"All criteria pass: the source is the maker's own official description repo for Rizon10s (the F/T sensor variant), with Apache-2.0 license covering all files and permitting the required uses, and all measured dimensions and DOF match GRI specs within tolerance.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "f3fddf54b6aa",
+ "evidence_basis": "7cc78cbd6a33"
+}

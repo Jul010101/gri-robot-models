@@ -35,7 +35,7 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | Xiaomi | MiRoboticsLab/cyberdog_ros2 | Apache-2.0 | held: repo has no usable meshes |
 | AgiBot | AgibotTech/agibot_x2_urdf | Mulan PSL v2 (root LICENSE covers the repo, incl. meshes) | used: X2 Ultra (v1.4.0 files, nameplate "X2 Ultra -N"); X2 EDU and the OmniHand/OmniPicker variants are in the same repo |
 | Fourier | FFTAI/Wiki-GRx-Models | GPL-3.0 | held: copyleft, needs a decision |
-| UBTECH | UBTECH-Robot Walker_TienKung | OpenAtom OpenHW 1.0 | held: licence review |
+| UBTECH | UBTECH-Robot Walker_TienKung_URDF | OpenAtom OpenHW 1.0 (permissive) | used: Walker TienKung Embodied Intelligence (42 joints with hands) |
 | Yaskawa | Yaskawa-Global/motoman_ros2_support_packages | Apache/BSD | held: HC10 vs HC10DTP variant |
 | Leju | LejuRobotics/kuavo-ros-opensource | MIT | held: Kuavo version ambiguous |
 | Elite | Elite-Robots CS description | Apache-2.0 | GRI lists only Elite mobile manipulators |
