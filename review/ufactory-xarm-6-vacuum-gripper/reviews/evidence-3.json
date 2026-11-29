@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "10e81b052d86",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd727f65bffeX8QSaFSAUBAX3m",
+ "started": "2026-11-29T19:46:16Z",
+ "seconds": 37,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.us/product/ufactory-xarm-6",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/xArm-Developer/xarm_ros2/git/trees/ac736c92b02de7ca7e0be6f737d77d46707464d8?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The configured arguments in facts.json select robot_type=xarm and dof=6; the source macro loads the XArm6 robot for those arguments. UFACTORY identifies xArm 6 as a 6-axis, 5 kg-payload, 700 mm-reach arm."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source macro loads the xArm vacuum-gripper description when add_vacuum_gripper is enabled and the other grippers are disabled. The reported expanded links include xarm_vacuum_gripper_link; UFACTORY lists the Vacuum Gripper as an xArm-compatible accessory."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository root contains UFACTORY's BSD-3-Clause licence, and the robot description and meshes are in the repository's xarm_description directory. No separate restrictive mesh licence or mesh exclusion was identified. The package.xml licence field is an unfilled TODO, not a conflicting restriction."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository licence permits redistribution and use in source and binary forms, with or without modification, subject to notice preservation and non-endorsement. These terms permit the requested commercial display, conversion and redistribution with attribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "UFACTORY specifies a Ø126 mm footprint; the reported root-link bounds are 155 × 126 mm. The wider bound is about 23% above the nominal diameter and may include protruding geometry, but the evidence does not establish a like-for-like measurement. The 371 mm zero-pose reach is not comparable to the 700 mm maximum reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "facts.json reports six moving revolute joints, matching UFACTORY's six degrees of freedom for xArm 6."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported groups correspond to the arm and fixed vacuum-gripper link; the source supports that accessory and six arm joints. The explode note describes visual link separation rather than internal disassembly, and the missing control box is disclosed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "https://api.github.com/repos/xArm-Developer/xarm_ros2/git/trees/ac736c92b02de7ca7e0be6f737d77d46707464d8?recursive=1",
+   "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "https://www.ufactory.us/product/ufactory-xarm-6"
+  ],
+  "summary": "The source and licence support publication of the configured xArm 6 with vacuum gripper, although the reported base bounds and zero-pose reach do not conclusively verify the published dimensions."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The configured arguments in facts.json select robot_type=xarm and dof=6; the source macro loads the XArm6 robot for those arguments. UFACTORY identifies xArm 6 as a 6-axis, 5 kg-payload, 700 mm-reach arm.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The source macro loads the xArm vacuum-gripper description when add_vacuum_gripper is enabled and the other grippers are disabled. The reported expanded links include xarm_vacuum_gripper_link; UFACTORY lists the Vacuum Gripper as an xArm-compatible accessory.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The repository root contains UFACTORY's BSD-3-Clause licence, and the robot description and meshes are in the repository's xarm_description directory. No separate restrictive mesh licence or mesh exclusion was identified. The package.xml licence field is an unfilled TODO, not a conflicting restriction.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository licence permits redistribution and use in source and binary forms, with or without modification, subject to notice preservation and non-endorsement. These terms permit the requested commercial display, conversion and redistribution with attribution.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"UFACTORY specifies a Ø126 mm footprint; the reported root-link bounds are 155 × 126 mm. The wider bound is about 23% above the nominal diameter and may include protruding geometry, but the evidence does not establish a like-for-like measurement. The 371 mm zero-pose reach is not comparable to the 700 mm maximum reach.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"facts.json reports six moving revolute joints, matching UFACTORY's six degrees of freedom for xArm 6.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The reported groups correspond to the arm and fixed vacuum-gripper link; the source supports that accessory and six arm joints. The explode note describes visual link separation rather than internal disassembly, and the missing control box is disclosed.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro\",\"https://api.github.com/repos/xArm-Developer/xarm_ros2/git/trees/ac736c92b02de7ca7e0be6f737d77d46707464d8?recursive=1\",\"https://www.ufactory.cc/products/ufactory-xarm-series\",\"https://www.ufactory.us/product/ufactory-xarm-6\"],\"summary\":\"The source and licence support publication of the configured xArm 6 with vacuum gripper, although the reported base bounds and zero-pose reach do not conclusively verify the published dimensions.\"}",
+ "sandbox": true,
+ "listing_sha": "42cdcb3474b8",
+ "evidence_basis": "661e7744f563"
+}

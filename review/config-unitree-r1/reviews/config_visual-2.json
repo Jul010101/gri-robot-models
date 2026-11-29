@@ -1,0 +1,100 @@
+{
+ "role": "config_visual",
+ "protocol": 3,
+ "version": "b5cc98191840",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7209cb6ffezKECGV3mXYNzzH",
+ "started": "2026-11-29T19:54:18Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "assemblies.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/R1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/R1_AIR.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "assembly_geometry_matches": {
+    "result": "pass",
+    "note": "The renders show ordinary fixed hands, not dexterous hands. The joint lists and committed Unitree URDFs support the 20-joint AIR body and 26-joint R1 body; these match Unitree's published edition specifications."
+   },
+   "selection_mapping": {
+    "result": "pass",
+    "note": "AIR maps to its own model; R1 and EDU map to the 26-joint body. For EDU with dexterous hands, the same body is the closest available assembly and the missing hands are identified."
+   },
+   "captions_honest": {
+    "result": "pass",
+    "note": "The EDU dexterous-hands selection explicitly says the model is not an exact match and names the hands as not shown. The other captions identify the models displayed."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "Both assemblies depict R1 bodies and cite Unitree's R1 and R1 AIR model files at the specified commit."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "assemblies.png",
+   "https://www.unitree.com/R1",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/R1_AIR.urdf"
+  ],
+  "summary": "The available assemblies and selection captions are consistent with Unitree's documented R1 editions and optional dexterous hands."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"assembly_geometry_matches\":{\"result\":\"pass\",\"note\":\"The renders show ordinary fixed hands, not dexterous hands. The joint lists and committed Unitree URDFs support the 20-joint AIR body and 26-joint R1 body; these match Unitree's published edition specifications.\"},\"selection_mapping\":{\"result\":\"pass\",\"note\":\"AIR maps to its own model; R1 and EDU map to the 26-joint body. For EDU with dexterous hands, the same body is the closest available assembly and the missing hands are identified.\"},\"captions_honest\":{\"result\":\"pass\",\"note\":\"The EDU dexterous-hands selection explicitly says the model is not an exact match and names the hands as not shown. The other captions identify the models displayed.\"},\"identity\":{\"result\":\"pass\",\"note\":\"Both assemblies depict R1 bodies and cite Unitree's R1 and R1 AIR model files at the specified commit.\"}},\"defects\":[],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"assemblies.png\",\"https://www.unitree.com/R1\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_description/R1.urdf\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/robots/r1_air_description/R1_AIR.urdf\"],\"summary\":\"The available assemblies and selection captions are consistent with Unitree's documented R1 editions and optional dexterous hands.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "c17379ddd2e4"
+}
