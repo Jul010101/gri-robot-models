@@ -1,0 +1,152 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "9df602244ac0",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd715c481ffevyKtTFyRydLfpw",
+ "started": "2026-11-29T20:06:08Z",
+ "seconds": 40,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/robots/fr3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de/accessories",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de/franka-research-3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/NOTICE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/end_effectors",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/end_effectors/cobot_pump",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/end_effectors/cobot_pump/cobot_pump.urdf.xacro",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository identifies its models as official and maps fr3 to Arm3R; the source xacro names the robot fr3. Franka's Research 3 page specifies a 3 kg payload, 855 mm reach and seven axes, matching the listing. The visitor limitation identifies the particular fr3 revision."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The expanded names and arguments in facts.json identify fr3 with cobot_pump. The repository supports cobot_pump as an end effector, and Franka's accessories page describes the Schmalz Cobot Pump as integrated with Franka robots."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository README describes its 3D models as part of the project and licenses the project under Apache-2.0. No separate restrictive mesh licence or mesh exclusion was found in the sources checked."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including conversions. Section 4 requires licence and applicable notice preservation and change notices. The repository NOTICE identifies Franka Robotics GmbH."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 749 mm maximum geometry distance from joint 2 in the shipped pose is about 12.4% below the maker's 855 mm reach, within the stated tolerance, though the measurement definitions differ. No comparable height or footprint spec was supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The converted model has seven moving revolute joints, consistent with the seven degrees of freedom on Franka's product page."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The expanded source names include seven revolute arm joints and fixed Cobot Pump links. The stated link-based explode note and component groups do not claim internal hardware; the revision limitation is consistent with the repository README."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/robots/fr3",
+   "https://github.com/frankarobotics/franka_description",
+   "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/end_effectors",
+   "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/end_effectors/cobot_pump",
+   "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/meshes",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/end_effectors/cobot_pump/cobot_pump.urdf.xacro",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/NOTICE",
+   "https://franka.de/accessories",
+   "https://franka.de/franka-research-3"
+  ],
+  "summary": "The evidence supports the FR3 Cobot Pump assembly, its joint count and approximate scale, and the repository licence permits the intended uses subject to its notice conditions."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository identifies its models as official and maps fr3 to Arm3R; the source xacro names the robot fr3. Franka's Research 3 page specifies a 3 kg payload, 855 mm reach and seven axes, matching the listing. The visitor limitation identifies the particular fr3 revision.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The expanded names and arguments in facts.json identify fr3 with cobot_pump. The repository supports cobot_pump as an end effector, and Franka's accessories page describes the Schmalz Cobot Pump as integrated with Franka robots.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository README describes its 3D models as part of the project and licenses the project under Apache-2.0. No separate restrictive mesh licence or mesh exclusion was found in the sources checked.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including conversions. Section 4 requires licence and applicable notice preservation and change notices. The repository NOTICE identifies Franka Robotics GmbH.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 749 mm maximum geometry distance from joint 2 in the shipped pose is about 12.4% below the maker's 855 mm reach, within the stated tolerance, though the measurement definitions differ. No comparable height or footprint spec was supplied.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The converted model has seven moving revolute joints, consistent with the seven degrees of freedom on Franka's product page.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The expanded source names include seven revolute arm joints and fixed Cobot Pump links. The stated link-based explode note and component groups do not claim internal hardware; the revision limitation is consistent with the repository README.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/robots/fr3\",\n    \"https://github.com/frankarobotics/franka_description\",\n    \"https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/end_effectors\",\n    \"https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/end_effectors/cobot_pump\",\n    \"https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/meshes\",\n    \"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro\",\n    \"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/end_effectors/cobot_pump/cobot_pump.urdf.xacro\",\n    \"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE\",\n    \"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/NOTICE\",\n    \"https://franka.de/accessories\",\n    \"https://franka.de/franka-research-3\"\n  ],\n  \"summary\": \"The evidence supports the FR3 Cobot Pump assembly, its joint count and approximate scale, and the repository licence permits the intended uses subject to its notice conditions.\"\n}",
+ "sandbox": true,
+ "listing_sha": "fc6006a821ca",
+ "evidence_basis": "62528b9c5f5e"
+}

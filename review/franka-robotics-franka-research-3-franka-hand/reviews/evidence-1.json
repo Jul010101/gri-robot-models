@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "8eb1dee03059",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7164f8dffeSQSlvfxo50tBkX",
+ "started": "2026-11-29T20:05:33Z",
+ "seconds": 36,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de/accessories",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/frankarobotics/franka_description/blob/7aeeddc449edf8d62b594f9e36a81da53e7796f9/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/robots/fr3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de/franka-research-3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/NOTICE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository identifies fr3 as an FR3 arm model, distinct from the older fer/Panda model. The source xacro names the robot fr3; Franka's product page identifies Research 3 as a 3 kg, 855 mm, seven-axis arm. The listing discloses the specific fr3 revision."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source xacro defaults to robot_type fr3, hand true and ee_id franka_hand, matching the stated expansion and configurator label. Franka describes the Hand as its electrical two-finger parallel gripper."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository README says the project is Apache-2.0 licensed and describes its 3D models; package.xml explicitly describes URDF files and meshes and declares Apache 2.0. No mesh exclusion was found in the sources checked."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including media conversions. Section 4 requires licence and applicable notices and change notices; the repository also has a NOTICE file. Retention of those notices in the published distribution should be verified."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 749 mm distance from joint 2 to the farthest geometry in the shipped pose is about 12.4% below the maker's 855 mm maximum reach, consistent within the allowed tolerance despite different measurement definitions. No comparable height or footprint specification was provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The maker specifies seven arm degrees of freedom; facts.json records seven revolute arm joints plus two prismatic finger joints, accounting for the nine moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported groups and joint modes correspond to the expanded arm and Hand links and joints in facts.json. The explode note calls the view visual separation, not disassembly, and the revision limitation matches the repository README's warning that fr3, fr3v2 and fr3v2_1 have subtle differences."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/robots/fr3",
+   "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+   "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/package.xml",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/NOTICE",
+   "https://franka.de/franka-research-3",
+   "https://franka.de/accessories"
+  ],
+  "summary": "The maker's FR3 model and Franka Hand match the configurator assembly, with compatible dimensions, joints and permissive repository licensing."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker's repository identifies fr3 as an FR3 arm model, distinct from the older fer/Panda model. The source xacro names the robot fr3; Franka's product page identifies Research 3 as a 3 kg, 855 mm, seven-axis arm. The listing discloses the specific fr3 revision.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The source xacro defaults to robot_type fr3, hand true and ee_id franka_hand, matching the stated expansion and configurator label. Franka describes the Hand as its electrical two-finger parallel gripper.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository README says the project is Apache-2.0 licensed and describes its 3D models; package.xml explicitly describes URDF files and meshes and declares Apache 2.0. No mesh exclusion was found in the sources checked.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including media conversions. Section 4 requires licence and applicable notices and change notices; the repository also has a NOTICE file. Retention of those notices in the published distribution should be verified.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 749 mm distance from joint 2 to the farthest geometry in the shipped pose is about 12.4% below the maker's 855 mm maximum reach, consistent within the allowed tolerance despite different measurement definitions. No comparable height or footprint specification was provided.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The maker specifies seven arm degrees of freedom; facts.json records seven revolute arm joints plus two prismatic finger joints, accounting for the nine moving joints.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The reported groups and joint modes correspond to the expanded arm and Hand links and joints in facts.json. The explode note calls the view visual separation, not disassembly, and the revision limitation matches the repository README's warning that fr3, fr3v2 and fr3v2_1 have subtle differences.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/robots/fr3\",\"https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9\",\"https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes\",\"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro\",\"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/package.xml\",\"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/LICENSE\",\"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/NOTICE\",\"https://franka.de/franka-research-3\",\"https://franka.de/accessories\"],\"summary\":\"The maker's FR3 model and Franka Hand match the configurator assembly, with compatible dimensions, joints and permissive repository licensing.\"}",
+ "sandbox": true,
+ "listing_sha": "fc6006a821ca",
+ "evidence_basis": "2daa7e265579"
+}

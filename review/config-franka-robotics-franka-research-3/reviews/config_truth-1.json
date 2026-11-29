@@ -1,0 +1,128 @@
+{
+ "role": "config_truth",
+ "protocol": 3,
+ "version": "4ca37e471a9e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7125a94ffeOOwpkwqHdbHQCy",
+ "started": "2026-11-29T20:09:52Z",
+ "seconds": 24,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/franka_fr3/fr3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de/franka-research-3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://franka.de/accessories",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/common/franka_robot.xacro",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Franka identifies Franka Research 3 as its robot system on the cited product page."
+   },
+   "editions_supported": {
+    "result": "pass",
+    "note": "The fr3 name and summary match Franka's 7 degrees of freedom, seven joint torque sensors, 3 kg payload and 855 mm reach; the page requests a quote."
+   },
+   "options_supported": {
+    "result": "pass",
+    "note": "The cited accessories page contains the quoted descriptions of Franka Hand, Cobot Pump, Robotiq 2F-85 and RealSense D405."
+   },
+   "availability_by_edition": {
+    "result": "pass",
+    "note": "The FR3 product page links to Franka's accessories catalogue, which presents the four products as compatible accessories or recommendations; none is claimed as standard."
+   },
+   "rules_supported": {
+    "result": "pass",
+    "note": "config.json contains no explicit requires or excludes rules."
+   },
+   "prices_supported": {
+    "result": "pass",
+    "note": "No numerical prices are shown. Franka's FR3 page asks customers to request a tailored quote."
+   },
+   "nothing_invented": {
+    "result": "pass",
+    "note": "Franka documents the listed accessories and does not state a restriction contradicting the reachable combinations. The pinned model files identify the FR3 arm and support the specified hand and pump arguments; selections without a matching accessory model disclose that it is not shown."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "https://franka.de",
+   "https://franka.de/franka-research-3",
+   "https://franka.de/accessories",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/franka_fr3/fr3.xml",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro",
+   "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/common/franka_robot.xacro"
+  ],
+  "summary": "The reviewed edition, options, prices and reachable combinations are supported by Franka's documentation, with no concrete defect found."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Franka identifies Franka Research 3 as its robot system on the cited product page.\"},\"editions_supported\":{\"result\":\"pass\",\"note\":\"The fr3 name and summary match Franka's 7 degrees of freedom, seven joint torque sensors, 3 kg payload and 855 mm reach; the page requests a quote.\"},\"options_supported\":{\"result\":\"pass\",\"note\":\"The cited accessories page contains the quoted descriptions of Franka Hand, Cobot Pump, Robotiq 2F-85 and RealSense D405.\"},\"availability_by_edition\":{\"result\":\"pass\",\"note\":\"The FR3 product page links to Franka's accessories catalogue, which presents the four products as compatible accessories or recommendations; none is claimed as standard.\"},\"rules_supported\":{\"result\":\"pass\",\"note\":\"config.json contains no explicit requires or excludes rules.\"},\"prices_supported\":{\"result\":\"pass\",\"note\":\"No numerical prices are shown. Franka's FR3 page asks customers to request a tailored quote.\"},\"nothing_invented\":{\"result\":\"pass\",\"note\":\"Franka documents the listed accessories and does not state a restriction contradicting the reachable combinations. The pinned model files identify the FR3 arm and support the specified hand and pump arguments; selections without a matching accessory model disclose that it is not shown.\"}},\"defects\":[],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"https://franka.de\",\"https://franka.de/franka-research-3\",\"https://franka.de/accessories\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/franka_fr3/fr3.xml\",\"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/fr3/fr3.urdf.xacro\",\"https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/common/franka_robot.xacro\"],\"summary\":\"The reviewed edition, options, prices and reachable combinations are supported by Franka's documentation, with no concrete defect found.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "01c1248f01c7"
+}
