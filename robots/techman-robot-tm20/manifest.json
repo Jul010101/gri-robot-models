@@ -1,0 +1,459 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "techman-robot-tm20",
+ "category": "cobot",
+ "variant": "TM20",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 209300,
+  "bytes": 1064596
+ },
+ "height_m": 1.57,
+ "size_m": [
+  0.203,
+  0.423,
+  1.57
+ ],
+ "faces": 209300,
+ "bytes": 1064596,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "link_0",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0133,
+    0.0274,
+    -0.1114
+   ],
+   "faces": 11112
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "joint",
+   "parent": "n0",
+   "ex": [
+    0.013,
+    0.1603,
+    0.0138
+   ],
+   "c": [
+    -0.0003,
+    0.1877,
+    -0.0976
+   ],
+   "faces": 30962
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "joint",
+   "parent": "n1",
+   "ex": [
+    0.0141,
+    0.372,
+    0.1468
+   ],
+   "c": [
+    0.0013,
+    0.4865,
+    0.0901
+   ],
+   "faces": 36720
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "joint",
+   "parent": "n2",
+   "ex": [
+    0.0138,
+    0.6166,
+    0.0952
+   ],
+   "c": [
+    0.0002,
+    1.2561,
+    -0.072
+   ],
+   "faces": 21254
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.0145,
+    0.699,
+    0.2116
+   ],
+   "c": [
+    0.0009,
+    1.3385,
+    0.0443
+   ],
+   "faces": 36302
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0127,
+    0.8238,
+    0.1927
+   ],
+   "c": [
+    -0.0009,
+    1.4633,
+    0.0255
+   ],
+   "faces": 36302
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.0118,
+    0.8753,
+    0.3144
+   ],
+   "c": [
+    -0.0018,
+    1.5148,
+    0.1472
+   ],
+   "faces": 36648
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0133,
+    0.0274,
+    -0.1114
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    0.0013,
+    0.4865,
+    0.0901
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    0.0009,
+    1.3385,
+    0.0443
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    -0.0018,
+    1.5148,
+    0.1472
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.1652,
+    -0.1101
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -4.7124,
+    4.7124
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.1652,
+    -0.1101
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.1416,
+    3.1416
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.8013,
+    -0.1101
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.8972,
+    2.8972
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    1.3592,
+    0.0462
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.1416,
+    3.1416
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    1.4652,
+    0.0462
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.1416,
+    3.1416
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    1.4652,
+    0.1593
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -4.7124,
+    4.7124
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "TechmanRobotInc/tmr_ros2 / urdf",
+ "source_url": "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+ "license": "BSD-3-Clause: BSD 3-Clause License",
+ "provenance": {
+  "repository": "https://github.com/TechmanRobotInc/tmr_ros2",
+  "commit": "c40bfc0d296337311f311c837861fd6318b00407",
+  "file": "tm_description/urdf/tm20-nominal.urdf",
+  "format": "urdf",
+  "author": "Techman Robot (tmr_ros2)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T01:21:54Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "BSD-3-Clause",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "BSD 3-Clause License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1039 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.57 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

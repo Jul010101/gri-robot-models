@@ -1,0 +1,140 @@
+"""URDF importer (also used for Xacro once expanded): links, visuals and joints at the zero pose."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import trimesh
+import yourdfpy
+
+from ..ir import Body, Joint, Piece, RobotIR
+
+GREY = np.array([0.7, 0.7, 0.72, 1.0])
+
+
+def _mesh_color(geom) -> np.ndarray | None:
+    vis = getattr(geom, 'visual', None)
+    try:
+        if vis is not None and vis.kind == 'vertex':
+            return np.asarray(vis.vertex_colors, float).mean(0) / 255
+        mat = getattr(vis, 'material', None)
+        if mat is not None:
+            c = getattr(mat, 'main_color', None)
+            if c is None and hasattr(mat, 'baseColorFactor'):
+                c = mat.baseColorFactor
+            if c is not None:
+                c = np.asarray(c, float)
+                return c / 255 if c.max() > 1 else c
+    except Exception:
+        pass
+    return None
+
+
+def _primitive(g):
+    if g.box is not None:
+        return trimesh.creation.box(extents=g.box.size)
+    if g.cylinder is not None:
+        return trimesh.creation.cylinder(radius=g.cylinder.radius, height=g.cylinder.length, sections=24)
+    if g.sphere is not None:
+        return trimesh.creation.icosphere(subdivisions=2, radius=g.sphere.radius)
+    return None
+
+
+def _resolve(fname: str, base: Path, mesh_dir: Path | None) -> Path | None:
+    cands = []
+    if fname.startswith('package://'):
+        rel = fname[len('package://'):]
+        pkg, _, rest = rel.partition('/')
+        roots = [mesh_dir] if mesh_dir else []
+        roots += list(base.parents)[:6]
+        for r in roots:
+            cands += [r / rel, r / rest, r / pkg / rest]
+    elif fname.startswith('file://'):
+        cands.append(Path(fname[7:]))
+    else:
+        # relative paths: next to the URDF, then the package root (some repos write them that way)
+        cands += [base / fname, base.parent / fname, *([mesh_dir / fname] if mesh_dir else []), Path(fname)]
+    return next((c for c in cands if c and c.is_file()), None)
+
+
+def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None = None) -> RobotIR:
+    path = Path(path)
+    mesh_dir = Path(mesh_dir) if mesh_dir else None
+    u = yourdfpy.URDF.load(str(path), build_scene_graph=True, load_meshes=False,
+                           build_collision_scene_graph=False, load_collision_meshes=False)
+    if cfg:
+        u.update_cfg([cfg.get(n, 0.0) for n in u.actuated_joint_names])
+    mats = {m.name: m for m in (u.robot.materials or [])}
+    parent_of = {j.child: j.parent for j in u.robot.joints}
+    T = {l.name: u.get_transform(l.name) for l in u.robot.links}
+    notes, cache = [], {}
+
+    bodies = []
+    for link in u.robot.links:
+        pieces = []
+        for vis in link.visuals:
+            Tv = T[link.name] @ (vis.origin if vis.origin is not None else np.eye(4))
+            col = None
+            if vis.material is not None:
+                m = vis.material if vis.material.color is not None else mats.get(vis.material.name, vis.material)
+                if m.color is not None:
+                    col = np.asarray(m.color.rgba, float)
+            g = vis.geometry
+            parts = []
+            if g.mesh is not None:
+                p = _resolve(g.mesh.filename, path.parent, mesh_dir)
+                if p is None:
+                    notes.append(f'missing mesh {g.mesh.filename}')
+                    continue
+                if p not in cache:
+                    try:
+                        try:
+                            loaded = trimesh.load(str(p), force=None)
+                        except Exception:
+                            if p.suffix.lower() != '.dae':
+                                raise
+                            # some exported COLLADA files start with a blank line before the XML declaration
+                            import io
+                            loaded = trimesh.load(io.BytesIO(p.read_bytes().lstrip()), file_type='dae', force=None)
+                            notes.append(f'repaired mesh {p.name}: leading whitespace before XML declaration')
+                    except Exception as e:  # unreadable mesh: skip, but record
+                        notes.append(f'unreadable mesh {p.name}: {type(e).__name__}')
+                        cache[p] = []
+                        continue
+                    if isinstance(loaded, trimesh.Scene):
+                        cache[p] = [(gm, Tm) for gm, Tm in _scene_items(loaded)]
+                    else:
+                        cache[p] = [(loaded, np.eye(4))]
+                scale = np.asarray(g.mesh.scale if g.mesh.scale is not None else [1, 1, 1], float) * np.ones(3)
+                S = np.diag([*scale, 1.0])
+                parts = [(gm, Tv @ S @ Tm) for gm, Tm in cache[p]]
+            else:
+                tm = _primitive(g)
+                if tm is not None:
+                    parts = [(tm, Tv)]
+            for gm, Tw in parts:
+                if not len(getattr(gm, 'faces', [])):
+                    continue
+                v = trimesh.transform_points(np.asarray(gm.vertices, float), Tw)
+                c = col if col is not None else _mesh_color(gm)
+                pieces.append(Piece(v, np.asarray(gm.faces, np.int64), np.clip(c if c is not None else GREY, 0, 1)))
+        bodies.append(Body(key=link.name, name=link.name, parent=parent_of.get(link.name),
+                           origin=T[link.name][:3, 3].copy(), pieces=pieces))
+
+    joints = []
+    for j in u.robot.joints:
+        Tc = T[j.child]
+        ax = np.asarray(j.axis if j.axis is not None else [1, 0, 0], float)
+        ax = Tc[:3, :3] @ ax
+        lim = None
+        if j.limit is not None and j.type in ('revolute', 'prismatic') and j.limit.lower is not None:
+            lim = (float(j.limit.lower), float(j.limit.upper))
+        joints.append(Joint(name=j.name, type=j.type, parent=j.parent, child=j.child,
+                            origin=Tc[:3, 3].copy(), axis=ax / (np.linalg.norm(ax) or 1), limit=lim))
+    return RobotIR(bodies=bodies, joints=joints, up='z', source_format='urdf', notes=notes)
+
+
+def _scene_items(scene: trimesh.Scene):
+    for node in scene.graph.nodes_geometry:
+        Tm, gname = scene.graph[node]
+        yield scene.geometry[gname], np.asarray(Tm, float)

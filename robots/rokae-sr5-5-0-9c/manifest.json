@@ -1,0 +1,459 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "rokae-sr5-5-0-9c",
+ "category": "cobot",
+ "variant": "xMate SR5",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 159636,
+  "bytes": 801648
+ },
+ "height_m": 1.232,
+ "size_m": [
+  0.273,
+  0.334,
+  1.232
+ ],
+ "faces": 159636,
+ "bytes": 801648,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "xMateSR5_base",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0213,
+    0.0402,
+    0.0121
+   ],
+   "faces": 23964
+  },
+  {
+   "node": "n1",
+   "name": "xMateSR5_link1",
+   "part": "joint",
+   "parent": "n0",
+   "ex": [
+    0.0114,
+    0.2428,
+    -0.0145
+   ],
+   "c": [
+    0.0327,
+    0.2831,
+    -0.0024
+   ],
+   "faces": 21026
+  },
+  {
+   "node": "n2",
+   "name": "xMateSR5_link2",
+   "part": "joint",
+   "parent": "n1",
+   "ex": [
+    0.0248,
+    0.4673,
+    0.0948
+   ],
+   "c": [
+    0.0481,
+    0.5398,
+    0.1226
+   ],
+   "faces": 41718
+  },
+  {
+   "node": "n3",
+   "name": "xMateSR5_link3",
+   "part": "joint",
+   "parent": "n2",
+   "ex": [
+    0.031,
+    0.696,
+    -0.0061
+   ],
+   "c": [
+    0.0552,
+    0.7999,
+    0.0079
+   ],
+   "faces": 23836
+  },
+  {
+   "node": "n4",
+   "name": "xMateSR5_link4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.0096,
+    0.944,
+    0.0168
+   ],
+   "c": [
+    0.0299,
+    1.093,
+    0.0349
+   ],
+   "faces": 14966
+  },
+  {
+   "node": "n5",
+   "name": "xMateSR5_link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.01,
+    0.9452,
+    -0.1293
+   ],
+   "c": [
+    0.0302,
+    1.0942,
+    -0.1112
+   ],
+   "faces": 21896
+  },
+  {
+   "node": "n6",
+   "name": "xMateSR5_link6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    -0.019,
+    1.0619,
+    -0.1359
+   ],
+   "c": [
+    0.0012,
+    1.211,
+    -0.1178
+   ],
+   "faces": 12230
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    0.0213,
+    0.0402,
+    0.0121
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    0.0481,
+    0.5398,
+    0.1226
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    0.0299,
+    1.093,
+    0.0349
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    0.0012,
+    1.211,
+    -0.1178
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "revolute",
+   "origin": [
+    0.0301,
+    0.328,
+    0.0138
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    0.0301,
+    0.328,
+    0.0138
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.7925,
+    2.618
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    0.0801,
+    0.728,
+    0.0138
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -2.9671,
+    2.4435
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    0.0301,
+    1.128,
+    0.0138
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint5",
+   "type": "revolute",
+   "origin": [
+    0.0301,
+    1.128,
+    -0.1222
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint6",
+   "type": "revolute",
+   "origin": [
+    0.0301,
+    1.2315,
+    -0.1222
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "RokaeRobot/rokae_ros2 / urdf",
+ "source_url": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/RokaeRobot/rokae_ros2",
+  "commit": "d6a508c38513d4c39b2f10f14275d0e26df7fb43",
+  "file": "rokae_description/urdf/xMateSR5.urdf.xacro",
+  "format": "xacro",
+  "author": "ROKAE (rokae_ros2)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T01:23:07Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "782 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.232 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

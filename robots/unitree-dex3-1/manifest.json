@@ -1,0 +1,480 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "unitree-dex3-1",
+ "robot": "unitree-dex3-1",
+ "asset": false,
+ "options": [],
+ "category": "dexterous-hand",
+ "variant": "Dex3-1 (right)",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 162834,
+  "bytes": 822328
+ },
+ "height_m": 0.148,
+ "size_m": [
+  0.088,
+  0.193,
+  0.148
+ ],
+ "faces": 162834,
+ "bytes": 822328,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "right_hand_palm_link",
+   "part": "palm",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0001,
+    0.0555,
+    0.0126
+   ],
+   "faces": 42802
+  },
+  {
+   "node": "n1",
+   "name": "right_hand_thumb_0_link",
+   "part": "thumb",
+   "parent": "n0",
+   "ex": [
+    0.0001,
+    -0.028,
+    -0.0415
+   ],
+   "c": [
+    -0.0,
+    0.0392,
+    -0.0115
+   ],
+   "faces": 176
+  },
+  {
+   "node": "n2",
+   "name": "right_hand_thumb_1_link",
+   "part": "thumb",
+   "parent": "n1",
+   "ex": [
+    -0.0006,
+    0.0119,
+    -0.0716
+   ],
+   "c": [
+    -0.0006,
+    0.0691,
+    -0.0341
+   ],
+   "faces": 9518
+  },
+  {
+   "node": "n3",
+   "name": "right_hand_thumb_2_link",
+   "part": "thumb",
+   "parent": "n2",
+   "ex": [
+    -0.0001,
+    0.0332,
+    -0.1179
+   ],
+   "c": [
+    -0.0,
+    0.0903,
+    -0.0804
+   ],
+   "faces": 30434
+  },
+  {
+   "node": "n4",
+   "name": "right_hand_middle_0_link",
+   "part": "fingers",
+   "parent": "n0",
+   "ex": [
+    0.0292,
+    0.0475,
+    0.0304
+   ],
+   "c": [
+    0.0291,
+    0.103,
+    0.043
+   ],
+   "faces": 9518
+  },
+  {
+   "node": "n5",
+   "name": "right_hand_middle_1_link",
+   "part": "fingers",
+   "parent": "n4",
+   "ex": [
+    0.0287,
+    0.0796,
+    0.0699
+   ],
+   "c": [
+    0.0286,
+    0.1351,
+    0.0825
+   ],
+   "faces": 30434
+  },
+  {
+   "node": "n6",
+   "name": "right_hand_index_0_link",
+   "part": "fingers",
+   "parent": "n0",
+   "ex": [
+    -0.0278,
+    0.0475,
+    0.0304
+   ],
+   "c": [
+    -0.0279,
+    0.103,
+    0.043
+   ],
+   "faces": 9518
+  },
+  {
+   "node": "n7",
+   "name": "right_hand_index_1_link",
+   "part": "fingers",
+   "parent": "n6",
+   "ex": [
+    -0.0283,
+    0.0797,
+    0.0699
+   ],
+   "c": [
+    -0.0284,
+    0.1352,
+    0.0825
+   ],
+   "faces": 30434
+  }
+ ],
+ "parts": [
+  {
+   "part": "palm",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0001,
+    0.0555,
+    0.0126
+   ],
+   "fields": [
+    "grip_force_n",
+    "payload_kg",
+    "tactile_sensing"
+   ]
+  },
+  {
+   "part": "thumb",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    -0.0006,
+    0.0691,
+    -0.0341
+   ],
+   "fields": [
+    "active_dof",
+    "fingertip_force_n"
+   ]
+  },
+  {
+   "part": "fingers",
+   "nodes": [
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "anchor": [
+    0.0286,
+    0.1351,
+    0.0825
+   ],
+   "fields": [
+    "dof",
+    "fingertip_force_n",
+    "tactile_sensing"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "right_hand_thumb_0_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0,
+    0.0306,
+    0.0001
+   ],
+   "axis": [
+    0.0003,
+    0.6121,
+    -0.7908
+   ],
+   "limit": [
+    -1.0472,
+    1.0472
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "name": "right_hand_thumb_1_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0,
+    0.0404,
+    -0.0167
+   ],
+   "axis": [
+    -1.0,
+    0.001,
+    0.0003
+   ],
+   "limit": [
+    -1.0472,
+    0.6109
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "name": "right_hand_thumb_2_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0,
+    0.0684,
+    -0.0529
+   ],
+   "axis": [
+    -1.0,
+    0.001,
+    0.0003
+   ],
+   "limit": [
+    -1.7453,
+    0.0
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3"
+   ]
+  },
+  {
+   "name": "right_hand_middle_0_joint",
+   "type": "revolute",
+   "origin": [
+    0.0285,
+    0.0708,
+    0.0333
+   ],
+   "axis": [
+    -1.0,
+    0.001,
+    0.0003
+   ],
+   "limit": [
+    0.0,
+    1.5708
+   ],
+   "depth": 1,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5"
+   ]
+  },
+  {
+   "name": "right_hand_middle_1_joint",
+   "type": "revolute",
+   "origin": [
+    0.0286,
+    0.107,
+    0.0613
+   ],
+   "axis": [
+    -1.0,
+    0.001,
+    0.0003
+   ],
+   "limit": [
+    0.0,
+    1.7453
+   ],
+   "depth": 2,
+   "child": "n5",
+   "moves": [
+    "n5"
+   ]
+  },
+  {
+   "name": "right_hand_index_0_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0285,
+    0.0709,
+    0.0333
+   ],
+   "axis": [
+    -1.0,
+    0.001,
+    0.0003
+   ],
+   "limit": [
+    0.0,
+    1.5708
+   ],
+   "depth": 1,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "right_hand_index_1_joint",
+   "type": "revolute",
+   "origin": [
+    -0.0284,
+    0.1071,
+    0.0614
+   ],
+   "axis": [
+    -1.0,
+    0.001,
+    0.0003
+   ],
+   "limit": [
+    0.0,
+    1.7453
+   ],
+   "depth": 2,
+   "child": "n7",
+   "moves": [
+    "n7"
+   ]
+  }
+ ],
+ "source": "unitreerobotics/unitree_ros / dex3_1",
+ "source_url": "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b26/robots/dexterous_hand_description/dex3_1",
+ "license": "BSD-3-Clause: BSD 3-Clause License",
+ "provenance": {
+  "repository": "https://github.com/unitreerobotics/unitree_ros",
+  "commit": "ed3803887b2690d445b534084df0c50d7507d76a",
+  "file": "robots/dexterous_hand_description/dex3_1/dex3_1_r.urdf",
+  "format": "urdf",
+  "author": "Unitree Robotics (unitree_ros)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T01:25:56Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "BSD-3-Clause",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "BSD 3-Clause License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "3 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "803 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.148 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "fanuc-crx-5ia",
+ "category": "cobot",
+ "variant": "CRX-5iA",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 91448,
+  "bytes": 453920
+ },
+ "height_m": 0.656,
+ "size_m": [
+  0.761,
+  0.305,
+  0.656
+ ],
+ "faces": 91448,
+ "bytes": 453920,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "b1",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2718,
+    0.0257,
+    -0.0713
+   ],
+   "faces": 14312
+  },
+  {
+   "node": "b2",
+   "name": "J1_link",
+   "part": "joint",
+   "parent": "b1",
+   "ex": [
+    0.0775,
+    0.1429,
+    -0.0028
+   ],
+   "c": [
+    -0.1943,
+    0.1686,
+    -0.0741
+   ],
+   "faces": 7852
+  },
+  {
+   "node": "b3",
+   "name": "J2_link",
+   "part": "joint",
+   "parent": "b2",
+   "ex": [
+    0.0774,
+    0.347,
+    0.1417
+   ],
+   "c": [
+    -0.1944,
+    0.4045,
+    0.0929
+   ],
+   "faces": 25550
+  },
+  {
+   "node": "b4",
+   "name": "J3_link",
+   "part": "joint",
+   "parent": "b3",
+   "ex": [
+    0.1029,
+    0.5254,
+    -0.0315
+   ],
+   "c": [
+    -0.1672,
+    0.595,
+    -0.092
+   ],
+   "faces": 8164
+  },
+  {
+   "node": "b5",
+   "name": "J4_link",
+   "part": "wrist",
+   "parent": "b4",
+   "ex": [
+    0.3526,
+    0.5254,
+    -0.0193
+   ],
+   "c": [
+    0.1023,
+    0.595,
+    -0.0788
+   ],
+   "faces": 22648
+  },
+  {
+   "node": "b6",
+   "name": "J5_link",
+   "part": "wrist",
+   "parent": "b5",
+   "ex": [
+    0.4866,
+    0.5256,
+    0.1073
+   ],
+   "c": [
+    0.2364,
+    0.5951,
+    0.0478
+   ],
+   "faces": 9448
+  },
+  {
+   "node": "b7",
+   "name": "J6_link",
+   "part": "flange",
+   "parent": "b6",
+   "ex": [
+    0.6105,
+    0.5256,
+    0.0866
+   ],
+   "c": [
+    0.3602,
+    0.5951,
+    0.0271
+   ],
+   "faces": 3474
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "b1"
+   ],
+   "anchor": [
+    -0.2718,
+    0.0257,
+    -0.0713
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "anchor": [
+    -0.1944,
+    0.4045,
+    0.0929
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "b5",
+    "b6"
+   ],
+   "anchor": [
+    0.1023,
+    0.595,
+    -0.0788
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "b7"
+   ],
+   "anchor": [
+    0.3602,
+    0.5951,
+    0.0271
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "J1",
+   "type": "revolute",
+   "origin": [
+    -0.1944,
+    0.185,
+    -0.078
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.4907,
+    3.4907
+   ],
+   "depth": 1,
+   "child": "b2",
+   "moves": [
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "J2",
+   "type": "revolute",
+   "origin": [
+    -0.1944,
+    0.185,
+    -0.078
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.1398,
+    3.1398
+   ],
+   "depth": 2,
+   "child": "b3",
+   "moves": [
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "J3",
+   "type": "revolute",
+   "origin": [
+    -0.1944,
+    0.595,
+    -0.078
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -1.1868,
+    4.3284
+   ],
+   "depth": 3,
+   "child": "b4",
+   "moves": [
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "J4",
+   "type": "revolute",
+   "origin": [
+    -0.1944,
+    0.595,
+    -0.078
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "limit": [
+    -3.3161,
+    3.3161
+   ],
+   "depth": 4,
+   "child": "b5",
+   "moves": [
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "J5",
+   "type": "revolute",
+   "origin": [
+    0.2356,
+    0.595,
+    -0.078
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -3.1398,
+    3.1398
+   ],
+   "depth": 5,
+   "child": "b6",
+   "moves": [
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "J6",
+   "type": "revolute",
+   "origin": [
+    0.2356,
+    0.595,
+    0.052
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "limit": [
+    -3.927,
+    3.927
+   ],
+   "depth": 6,
+   "child": "b7",
+   "moves": [
+    "b7"
+   ]
+  }
+ ],
+ "source": "MuJoCo Menagerie / fanuc_crx5ia",
+ "source_url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fanuc_crx5ia",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "file": "fanuc_crx5ia/crx5ia.xml",
+  "format": "mjcf",
+  "author": "Google DeepMind (MJCF, from maker CAD)",
+  "origin": "lab",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T00:30:35Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "443 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.656 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

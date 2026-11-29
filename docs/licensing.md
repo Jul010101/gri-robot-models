@@ -1,0 +1,42 @@
+# Licensing and provenance
+
+## Policy (`gri_models/policy.py`)
+
+| Status | Licences | What happens |
+|---|---|---|
+| allowed | Apache-2.0, MIT, BSD-2/3-Clause, Clear BSD, CC-BY-4.0, CC0, Zlib, BSL-1.0, ISC, MPL-2.0 | build + host with attribution |
+| share-alike | CC-BY-SA | host, the derived GLB carries the same licence |
+| review | GPL/LGPL, NASA, "UR Terms for Graphical Documentation", Mulan PSL, OpenAtom, unknown, **no licence file** | build stops; a person decides (no licence = held until the owner gives written permission) |
+| blocked | anything NC (non-commercial), ND (no derivatives), proprietary | never hosted |
+
+Rules:
+
+- The licence must cover the **meshes**. Many ROS repos are BSD for code while the meshes come
+  from a maker's CAD under other terms; when a repo has REUSE-style `LICENSES/`, the catalog
+  names the exact file (`license_file`).
+- A repository without a licence file is "all rights reserved", even when public.
+- Community copies of a maker's model (e.g. a lab re-upload) inherit the maker's terms; if those
+  are unknown, the package is held.
+- Converting to GLB, simplifying and recolouring is an adaptation: the package keeps the original
+  licence text (`robots/<slug>/LICENSE`) and attribution; the website lists every source licence
+  at `/licenses/3d-models.txt` and on each robot page.
+
+## Provenance in every manifest
+
+```json
+"provenance": {
+  "repository": "https://github.com/unitreerobotics/unitree_ros",
+  "commit": "ed3803887b2690d445b534084df0c50d7507d76a",
+  "file": "robots/g1_description/g1_29dof_rev_1_0.urdf",
+  "format": "urdf", "author": "Unitree Robotics", "origin": "maker",
+  "converted": {"tool": "gri-models 0.1.0", "at": "…"},
+  "ai": {"used": false},
+  "import_notes": []
+},
+"license_info": {"spdx": "BSD-3-Clause", "status": "allowed", "file": "LICENSE", "attribution": "…"},
+"verification": {"status": "auto-checked", "checks": […], "reviewed_by": null, "reviewed_at": null}
+```
+
+`origin`: `maker` (published by the manufacturer), `lab` (curated engineering model, e.g.
+Menagerie), `community` (third party). The website shows the origin and whether a person
+reviewed the model ("Reviewed by GRI" vs "Automatically checked, not yet reviewed").

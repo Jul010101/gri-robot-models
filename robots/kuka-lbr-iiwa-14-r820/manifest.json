@@ -1,0 +1,506 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "kuka-lbr-iiwa-14-r820",
+ "category": "cobot",
+ "variant": "LBR iiwa 14 R820",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 74819,
+  "bytes": 409128
+ },
+ "height_m": 0.726,
+ "size_m": [
+  0.828,
+  0.253,
+  0.726
+ ],
+ "faces": 74819,
+ "bytes": 409128,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "b1",
+   "name": "base",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2883,
+    0.0385,
+    0.0056
+   ],
+   "faces": 9484
+  },
+  {
+   "node": "b2",
+   "name": "link1",
+   "part": "joint",
+   "parent": "b1",
+   "ex": [
+    0.0106,
+    0.2466,
+    0.0246
+   ],
+   "c": [
+    -0.2777,
+    0.2851,
+    0.0301
+   ],
+   "faces": 9924
+  },
+  {
+   "node": "b3",
+   "name": "link2",
+   "part": "joint",
+   "parent": "b2",
+   "ex": [
+    0.05,
+    0.3617,
+    -0.0403
+   ],
+   "c": [
+    -0.2383,
+    0.4002,
+    -0.0348
+   ],
+   "faces": 11086
+  },
+  {
+   "node": "b4",
+   "name": "link3",
+   "part": "joint",
+   "parent": "b3",
+   "ex": [
+    0.2265,
+    0.5379,
+    -0.0228
+   ],
+   "c": [
+    -0.0445,
+    0.5937,
+    -0.0156
+   ],
+   "faces": 9599
+  },
+  {
+   "node": "b5",
+   "name": "link4",
+   "part": "joint",
+   "parent": "b4",
+   "ex": [
+    0.3299,
+    0.5612,
+    0.0329
+   ],
+   "c": [
+    0.0589,
+    0.617,
+    0.0402
+   ],
+   "faces": 10480
+  },
+  {
+   "node": "b6",
+   "name": "link5",
+   "part": "wrist",
+   "parent": "b5",
+   "ex": [
+    0.4974,
+    0.3932,
+    0.0341
+   ],
+   "c": [
+    0.2264,
+    0.449,
+    0.0414
+   ],
+   "faces": 5060
+  },
+  {
+   "node": "b7",
+   "name": "link6",
+   "part": "wrist",
+   "parent": "b6",
+   "ex": [
+    0.5747,
+    0.3146,
+    -0.0001
+   ],
+   "c": [
+    0.3036,
+    0.3704,
+    0.0072
+   ],
+   "faces": 7846
+  },
+  {
+   "node": "b8",
+   "name": "link7",
+   "part": "flange",
+   "parent": "b7",
+   "ex": [
+    0.6488,
+    0.2423,
+    -0.0019
+   ],
+   "c": [
+    0.3778,
+    0.2981,
+    0.0054
+   ],
+   "faces": 11340
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "b1"
+   ],
+   "anchor": [
+    -0.2883,
+    0.0385,
+    0.0056
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+   ],
+   "anchor": [
+    -0.2383,
+    0.4002,
+    -0.0348
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "b6",
+    "b7"
+   ],
+   "anchor": [
+    0.3036,
+    0.3704,
+    0.0072
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "b8"
+   ],
+   "anchor": [
+    0.3778,
+    0.2981,
+    0.0054
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "revolute",
+   "origin": [
+    -0.2781,
+    0.1575,
+    0.0054
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 1,
+   "child": "b2",
+   "moves": [
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    -0.2781,
+    0.36,
+    0.0054
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 2,
+   "child": "b3",
+   "moves": [
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    -0.1334,
+    0.5046,
+    0.0054
+   ],
+   "axis": [
+    0.7071,
+    0.7071,
+    -0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 3,
+   "child": "b4",
+   "moves": [
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    0.0189,
+    0.657,
+    0.0054
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 4,
+   "child": "b5",
+   "moves": [
+    "b5",
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "joint5",
+   "type": "revolute",
+   "origin": [
+    0.1494,
+    0.5265,
+    0.0054
+   ],
+   "axis": [
+    0.7071,
+    -0.7071,
+    -0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 5,
+   "child": "b6",
+   "moves": [
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "joint6",
+   "type": "revolute",
+   "origin": [
+    0.3018,
+    0.3741,
+    0.0054
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 6,
+   "child": "b7",
+   "moves": [
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "joint7",
+   "type": "revolute",
+   "origin": [
+    0.3591,
+    0.3169,
+    0.0054
+   ],
+   "axis": [
+    0.7071,
+    -0.7071,
+    0.0
+   ],
+   "limit": [
+    -3.0543,
+    3.0543
+   ],
+   "depth": 7,
+   "child": "b8",
+   "moves": [
+    "b8"
+   ]
+  }
+ ],
+ "source": "MuJoCo Menagerie / kuka_iiwa_14",
+ "source_url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kuka_iiwa_14",
+ "license": "BSD-3-Clause: All components of Drake are licensed under the BSD 3-Clause License",
+ "provenance": {
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "file": "kuka_iiwa_14/iiwa14.xml",
+  "format": "mjcf",
+  "author": "Google DeepMind (MJCF, from maker CAD)",
+  "origin": "lab",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T00:30:39Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "BSD-3-Clause",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "All components of Drake are licensed under the BSD 3-Clause License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "399 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.726 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

@@ -1,0 +1,35 @@
+"""Xacro -> URDF without a ROS install: `$(find pkg)` resolves to package.xml folders inside the source repo."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import xacro
+from xacro import substitution_args as sa
+
+
+def packages(repo_dir: Path) -> dict[str, Path]:
+    out = {}
+    for px in Path(repo_dir).rglob('package.xml'):
+        m = re.search(r'<name>\s*([^<\s]+)\s*</name>', px.read_text(errors='ignore'))
+        if m:
+            out.setdefault(m.group(1), px.parent)
+    return out
+
+
+def expand(path: Path, repo_dir: Path, args: dict | None = None, out: Path | None = None,
+           extra: dict | None = None) -> Path:
+    pkgs = {**packages(repo_dir), **{k: Path(v) for k, v in (extra or {}).items()}}
+
+    def find(pkg):
+        if pkg not in pkgs:
+            raise sa.SubstitutionException(f'package {pkg!r} not in {repo_dir}')
+        return str(pkgs[pkg])
+
+    sa._eval_find = find
+    sa._eval_dict['find'] = find
+    sa._find.__globals__['_eval_find'] = find
+    doc = xacro.process_file(str(path), mappings={k: str(v) for k, v in (args or {}).items()})
+    out = out or Path(path).with_suffix('').with_suffix('.gri.urdf')
+    out.write_text(doc.toprettyxml(indent=' '))
+    return out

@@ -1,0 +1,172 @@
+"""Build GRI robot packages: source model -> robots/<slug>/{model.glb, manifest.json, LICENSE, preview.png}.
+
+Usage: .venv/bin/python -m gri_models.build [slug-filter] [--no-render]
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from . import __version__
+from .importers import mesh as mesh_imp, mjcf, urdf
+from .policy import FIDELITY, license_status, modes
+from .processing import explode, export, normalize, segmentation, validate
+from .sources.resolve import resolve, spdx_of
+
+ROOT = Path(__file__).resolve().parents[1]
+ROBOTS = ROOT / 'robots'
+FACE_BUDGET = 220_000
+r4 = lambda a: [round(float(x), 4) for x in a]
+
+
+def gri_height(slug: str) -> float | None:
+    try:
+        from .sources import gri_db
+        r = gri_db.robot_by_slug(slug)
+        return gri_db.height_spec(r['id']) if r else None
+    except Exception:  # offline builds still work; the check is skipped
+        return None
+
+
+def load_ir(res, opts):
+    if res.fmt == 'mjcf':
+        return mjcf.load(res.path, keyframe=opts.get('keyframe', 0), cfg=opts.get('cfg'))
+    if res.fmt == 'urdf':
+        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=opts.get('cfg'))
+    if res.fmt == 'xacro':
+        from .importers import xacro
+        args = {**(res.xacro_args or {}), **(opts.get('xacro_args') or {})}
+        out = ROOT / 'cache' / 'xacro' / f"{opts.get('_slug', res.path.stem)}.urdf"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        return urdf.load(xacro.expand(res.path, res.repo_dir, args, out, res.packages), mesh_dir=res.mesh_dir, cfg=opts.get('cfg'))
+    return mesh_imp.load(res.path, up=opts.get('up', 'y'), unit_scale=opts.get('unit_scale', 1.0))
+
+
+def build(entry: dict, render: bool = True) -> dict:
+    # 'asset' entries are extra assemblies of one GRI robot (e.g. G1 with Dex3-1 hands), stored under their own key
+    slug, cat = entry.get('asset') or entry['gri'], entry['cat']
+    opts = {**entry.get('opts', {}), '_slug': slug}
+    res = resolve(entry['src'])
+    ir = load_ir(res, opts)
+    n = normalize.normalize(ir, upright=opts.get('upright', False), yaw_deg=opts.get('yaw_deg', 0.0),
+                            scale=opts.get('scale', 1.0))
+    meshes, xpos = n['meshes'], n['xpos']
+    parent = {b.key: b.parent for b in ir.bodies}
+    names = {b.key: b.name for b in ir.bodies}
+    gparent = explode.geo_parent_map(parent, set(meshes))
+    gdepth = explode.geo_depth(gparent)
+    part_of = segmentation.assign(cat, {k: names[k] for k in meshes}, gdepth, opts.get('parts'))
+    cent = {k: v.mean(0) for k, (v, _, _) in meshes.items()}
+    ex = explode.vectors(gparent, cent, xpos, opts.get('explode', 1.0))
+    keys = list(meshes)
+    node_of = {k: (k if re.fullmatch(r'b\d+', k) else f'n{i}') for i, k in enumerate(keys)}
+
+    out_dir = ROBOTS / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    glb = out_dir / 'model.glb'
+    faces = export.write_glb(meshes, node_of, ROOT / 'cache' / 'raw' / f'{slug}.glb', glb, opts.get('faces', FACE_BUDGET))
+
+    bodies = [{'node': node_of[k], 'name': names[k], 'part': part_of[k], 'parent': node_of.get(gparent[k]),
+               'ex': r4(ex[k]), 'c': r4(cent[k]), 'faces': int(len(meshes[k][1]))} for k in keys]
+    groups: dict[str, list[str]] = {}
+    for k in keys:
+        groups.setdefault(part_of[k], []).append(k)
+    fields = segmentation.FIELDS.get(segmentation.scheme(cat), {})
+    parts = []
+    for p, ks in groups.items():
+        pts = np.array([cent[k] for k in ks])
+        anchor = pts[np.argmin(np.linalg.norm(pts - pts.mean(0), axis=1))]  # a label sits on real geometry
+        parts.append({'part': p, 'nodes': [node_of[k] for k in ks], 'anchor': r4(anchor), 'fields': fields.get(p, [])})
+
+    children: dict[str | None, list[str]] = {}
+    for k, p in parent.items():
+        children.setdefault(p, []).append(k)
+    def subtree(k):
+        out, st = [], [k]
+        while st:
+            c = st.pop(); out.append(c); st += children.get(c, [])
+        return out
+    depth = {}
+    for k in parent:
+        d, p = 0, parent[k]
+        while p is not None:
+            d += 1; p = parent[p]
+        depth[k] = d
+    joints = []
+    for j in n['joints']:
+        moves = [node_of[k] for k in subtree(j['child']) if k in meshes]
+        if not moves:
+            continue
+        joints.append({'name': j['name'], 'type': j['type'], 'origin': r4(j['origin']), 'axis': r4(j['axis']),
+                       'limit': [round(x, 4) for x in j['limit']] if j['limit'] else None,
+                       'depth': depth[j['child']], 'child': node_of.get(j['child']), 'moves': moves})
+
+    if entry.get('license_file'):  # e.g. REUSE-style repos with a LICENSES/ folder instead of one LICENSE
+        res.license_file = res.repo_dir / entry['license_file']
+        res.license_text = res.license_file.read_text(errors='ignore')
+    spdx = spdx_of(res, entry.get('license'))
+    lic_status = license_status(spdx)
+    fid = entry.get('fidelity', 3)
+    w, h, d = n['size']
+    src_name = 'MuJoCo Menagerie' if entry['src'].startswith('menagerie:') else res.repo_url.split('github.com/')[-1]
+    folder = entry['src'].split(':', 1)[1].split('/')[0] if entry['src'].startswith('menagerie:') else res.path.parent.name
+    attribution = (res.license_text.strip().splitlines() or [''])[0][:160]
+    if res.license_file:
+        shutil.copy(res.license_file, out_dir / 'LICENSE')
+    manifest = {
+        'schema': 'gri-robot-package/1',
+        'slug': slug, 'robot': entry['gri'], 'asset': bool(entry.get('asset')), 'options': sorted(entry.get('options', [])),
+        'category': cat, 'variant': entry.get('variant', ''),
+        'model': {'file': 'model.glb', 'format': 'glb', 'compression': 'EXT_meshopt_compression', 'units': 'm',
+                  'up': '+y', 'ground': 'y=0', 'nodes': len(bodies), 'faces': faces, 'bytes': glb.stat().st_size},
+        'height_m': round(h, 3), 'size_m': [round(w, 3), round(d, 3), round(h, 3)],
+        'faces': faces, 'bytes': glb.stat().st_size,
+        'fidelity': {'level': fid, 'key': FIDELITY[fid][0], 'label': FIDELITY[fid][1]},
+        'modes': modes(fid, len(parts), len(joints), opts.get('internals', False)),
+        'bodies': bodies, 'parts': parts, 'joints': joints,
+        'source': f'{src_name} / {folder}', 'source_url': res.page_url, 'license': f'{spdx or "unknown"}: {attribution}',
+        'provenance': {'repository': res.repo_url, 'commit': res.commit, 'file': str(res.path.relative_to(res.repo_dir)) if res.repo_dir in res.path.parents else res.path.name,
+                       'format': res.fmt, 'author': entry.get('author', ''), 'origin': entry.get('origin', 'lab'),
+                       'converted': {'tool': f'gri-models {__version__}', 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())},
+                       'ai': {'used': False}, 'import_notes': ir.notes[:20]},
+        'license_info': {'spdx': spdx, 'status': lic_status, 'file': 'LICENSE' if res.license_file else None,
+                         'attribution': attribution},
+        'explode_note': 'Visual separation of the documented links; not a disassembly procedure.',
+    }
+    manifest['verification'] = validate.run(manifest, glb, opts, gri_height(entry['gri']))
+    (out_dir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
+    if render:
+        from .processing import render as rnd
+        rnd.preview(meshes, ex, out_dir / 'preview.png', title=f"{slug} - {manifest['variant']}")
+    return manifest
+
+
+def main(argv):
+    from catalog import CATALOG
+    flt = next((a for a in argv if not a.startswith('--')), '')
+    render = '--no-render' not in argv
+    for e in CATALOG:
+        key = e.get('asset') or e['gri']
+        if flt and not any(f in key or f in e['src'] for f in flt.split(',')):
+            continue
+        t = time.time()
+        try:
+            m = build(e, render)
+            v = m['verification']
+            print(f"{key}: {m['model']['nodes']} bodies, {len(m['joints'])} joints, {m['faces']} faces, "
+                  f"{m['bytes'] // 1024} KB, h={m['height_m']} m, parts={[p['part'] for p in m['parts']]}, "
+                  f"licence={m['license_info']['spdx']}({m['license_info']['status']}), checks={v['status']} "
+                  f"{[c['id'] for c in v['checks'] if not c['ok']]} [{time.time() - t:.0f}s]", flush=True)
+        except Exception as ex:
+            print(f"{key}: ERROR {type(ex).__name__}: {ex}", flush=True)
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
+    main(sys.argv[1:])

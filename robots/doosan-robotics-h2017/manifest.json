@@ -1,0 +1,461 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "doosan-robotics-h2017",
+ "category": "cobot",
+ "variant": "H2017",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 89394,
+  "bytes": 464376
+ },
+ "height_m": 2.044,
+ "size_m": [
+  0.248,
+  0.538,
+  2.044
+ ],
+ "faces": 89394,
+ "bytes": 464376,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0001,
+    0.0614,
+    0.1539
+   ],
+   "faces": 5758
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "joint",
+   "parent": "n0",
+   "ex": [
+    0.0009,
+    0.2491,
+    -0.0214
+   ],
+   "c": [
+    0.0012,
+    0.377,
+    0.1269
+   ],
+   "faces": 9412
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "joint",
+   "parent": "n1",
+   "ex": [
+    -0.0108,
+    0.4681,
+    -0.1413
+   ],
+   "c": [
+    -0.0219,
+    0.8102,
+    -0.1103
+   ],
+   "faces": 36460
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "joint",
+   "parent": "n2",
+   "ex": [
+    0.0019,
+    0.6841,
+    -0.016
+   ],
+   "c": [
+    -0.0005,
+    1.1753,
+    0.1016
+   ],
+   "faces": 10084
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.0026,
+    0.9269,
+    -0.0753
+   ],
+   "c": [
+    0.0015,
+    1.778,
+    -0.0458
+   ],
+   "faces": 12486
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0009,
+    1.0225,
+    0.0939
+   ],
+   "c": [
+    -0.0003,
+    1.8736,
+    0.1235
+   ],
+   "faces": 13198
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    -0.0016,
+    1.1645,
+    0.1077
+   ],
+   "c": [
+    -0.0028,
+    2.0156,
+    0.1373
+   ],
+   "faces": 1996
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    0.0001,
+    0.0614,
+    0.1539
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    -0.0219,
+    0.8102,
+    -0.1103
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    -0.0003,
+    1.8736,
+    0.1235
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    -0.0028,
+    2.0156,
+    0.1373
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.3443,
+    0.1448
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.3443,
+    0.1349
+   ],
+   "axis": [
+    0.0002,
+    -0.0002,
+    -1.0
+   ],
+   "limit": [
+    -2.1817,
+    2.1817
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    1.1893,
+    0.1347
+   ],
+   "axis": [
+    0.0002,
+    -0.0002,
+    -1.0
+   ],
+   "limit": [
+    -2.7925,
+    2.7925
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0001,
+    1.9233,
+    0.1346
+   ],
+   "axis": [
+    0.0002,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.0001,
+    1.9233,
+    0.1346
+   ],
+   "axis": [
+    0.0002,
+    -0.0002,
+    -1.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.0002,
+    2.0443,
+    0.1346
+   ],
+   "axis": [
+    0.0002,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "DoosanRobotics/doosan-robot2 / urdf",
+ "source_url": "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071/dsr_description2/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/DoosanRobotics/doosan-robot2",
+  "commit": "243af5d1a071f030818bbcd6e9e5ee23d9edacae",
+  "file": "dsr_description2/urdf/h2017.urdf",
+  "format": "urdf",
+  "author": "Doosan Robotics (doosan-robot2)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T01:20:43Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "repaired mesh H2017_2_2.dae: leading whitespace before XML declaration"
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "453 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "repaired mesh H2017_2_2.dae: leading whitespace before XML declaration"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "2.044 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

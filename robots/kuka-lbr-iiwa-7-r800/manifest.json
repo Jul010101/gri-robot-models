@@ -1,0 +1,506 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "kuka-lbr-iiwa-7-r800",
+ "category": "cobot",
+ "variant": "LBR iiwa 7 R800",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 189134,
+  "bytes": 971356
+ },
+ "height_m": 1.265,
+ "size_m": [
+  0.217,
+  0.229,
+  1.265
+ ],
+ "faces": 189134,
+ "bytes": 971356,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "iiwa_link_0",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0024,
+    0.0303,
+    -0.0003
+   ],
+   "faces": 35644
+  },
+  {
+   "node": "n1",
+   "name": "iiwa_link_1",
+   "part": "joint",
+   "parent": "n0",
+   "ex": [
+    0.002,
+    0.2396,
+    0.0248
+   ],
+   "c": [
+    0.0044,
+    0.27,
+    0.0245
+   ],
+   "faces": 9318
+  },
+  {
+   "node": "n2",
+   "name": "iiwa_link_2",
+   "part": "joint",
+   "parent": "n1",
+   "ex": [
+    0.003,
+    0.3486,
+    -0.0482
+   ],
+   "c": [
+    0.0055,
+    0.3789,
+    -0.0486
+   ],
+   "faces": 26558
+  },
+  {
+   "node": "n3",
+   "name": "iiwa_link_3",
+   "part": "joint",
+   "parent": "n2",
+   "ex": [
+    0.0022,
+    0.5973,
+    -0.0227
+   ],
+   "c": [
+    0.0045,
+    0.6486,
+    -0.0208
+   ],
+   "faces": 10564
+  },
+  {
+   "node": "n4",
+   "name": "iiwa_link_4",
+   "part": "joint",
+   "parent": "n3",
+   "ex": [
+    0.0013,
+    0.7275,
+    0.0467
+   ],
+   "c": [
+    0.0036,
+    0.7789,
+    0.0486
+   ],
+   "faces": 26556
+  },
+  {
+   "node": "n5",
+   "name": "iiwa_link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0021,
+    0.9775,
+    0.0437
+   ],
+   "c": [
+    0.0045,
+    1.0514,
+    0.0453
+   ],
+   "faces": 11612
+  },
+  {
+   "node": "n6",
+   "name": "iiwa_link_6",
+   "part": "wrist",
+   "parent": "n5",
+   "ex": [
+    0.0021,
+    1.0679,
+    0.002
+   ],
+   "c": [
+    0.0045,
+    1.1419,
+    0.0035
+   ],
+   "faces": 26266
+  },
+  {
+   "node": "n7",
+   "name": "iiwa_link_7",
+   "part": "flange",
+   "parent": "n6",
+   "ex": [
+    0.0022,
+    1.1733,
+    -0.0016
+   ],
+   "c": [
+    0.0046,
+    1.2472,
+    0.0
+   ],
+   "faces": 42616
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    0.0024,
+    0.0303,
+    -0.0003
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    0.0045,
+    0.6486,
+    -0.0208
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    0.0045,
+    1.0514,
+    0.0453
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    0.0046,
+    1.2472,
+    0.0
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "iiwa_joint_1",
+   "type": "revolute",
+   "origin": [
+    0.0046,
+    0.15,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "iiwa_joint_2",
+   "type": "revolute",
+   "origin": [
+    0.0046,
+    0.34,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "iiwa_joint_3",
+   "type": "revolute",
+   "origin": [
+    0.0046,
+    0.55,
+    0.0
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "iiwa_joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0046,
+    0.74,
+    0.0
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "iiwa_joint_5",
+   "type": "revolute",
+   "origin": [
+    0.0046,
+    0.95,
+    -0.0
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "iiwa_joint_6",
+   "type": "revolute",
+   "origin": [
+    0.0046,
+    1.14,
+    0.0607
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "iiwa_joint_7",
+   "type": "revolute",
+   "origin": [
+    0.0046,
+    1.221,
+    -0.0
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.0543,
+    3.0543
+   ],
+   "depth": 7,
+   "child": "n7",
+   "moves": [
+    "n7"
+   ]
+  }
+ ],
+ "source": "facebookresearch/differentiable-robot-model / urdf",
+ "source_url": "https://github.com/facebookresearch/differentiable-robot-model/tree/d7bd1b3b8ef1/diff_robot_data/kuka_iiwa/urdf",
+ "license": "MIT: MIT License",
+ "provenance": {
+  "repository": "https://github.com/facebookresearch/differentiable-robot-model",
+  "commit": "d7bd1b3b8ef1d6dabe9b68474a622185c510e112",
+  "file": "diff_robot_data/kuka_iiwa/urdf/iiwa7.urdf",
+  "format": "urdf",
+  "author": "facebookresearch/differentiable-robot-model",
+  "origin": "community",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T00:38:15Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "MIT",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "MIT License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "948 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "MIT -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.265 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

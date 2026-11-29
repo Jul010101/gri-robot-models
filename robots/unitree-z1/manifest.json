@@ -1,0 +1,459 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "unitree-z1",
+ "category": "cobot",
+ "variant": "Z1",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 177936,
+  "bytes": 889620
+ },
+ "height_m": 0.391,
+ "size_m": [
+  0.42,
+  0.132,
+  0.391
+ ],
+ "faces": 177936,
+ "bytes": 889620,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "b1",
+   "name": "link00",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0576,
+    0.0174,
+    0.0
+   ],
+   "faces": 16372
+  },
+  {
+   "node": "b2",
+   "name": "link01",
+   "part": "joint",
+   "parent": "b1",
+   "ex": [
+    0.0126,
+    0.0583,
+    -0.0001
+   ],
+   "c": [
+    0.0703,
+    0.0758,
+    -0.0
+   ],
+   "faces": 56264
+  },
+  {
+   "node": "b3",
+   "name": "link02",
+   "part": "joint",
+   "parent": "b2",
+   "ex": [
+    -0.1382,
+    0.2367,
+    -0.0111
+   ],
+   "c": [
+    -0.0806,
+    0.2541,
+    -0.011
+   ],
+   "faces": 26124
+  },
+  {
+   "node": "b4",
+   "name": "link03",
+   "part": "joint",
+   "parent": "b3",
+   "ex": [
+    -0.1223,
+    0.316,
+    0.0169
+   ],
+   "c": [
+    -0.0647,
+    0.3335,
+    0.0169
+   ],
+   "faces": 33580
+  },
+  {
+   "node": "b5",
+   "name": "link04",
+   "part": "wrist",
+   "parent": "b4",
+   "ex": [
+    0.0169,
+    0.2602,
+    -0.018
+   ],
+   "c": [
+    0.0746,
+    0.2776,
+    -0.018
+   ],
+   "faces": 25276
+  },
+  {
+   "node": "b6",
+   "name": "link05",
+   "part": "wrist",
+   "parent": "b5",
+   "ex": [
+    0.0631,
+    0.3017,
+    -0.0003
+   ],
+   "c": [
+    0.1207,
+    0.3191,
+    -0.0003
+   ],
+   "faces": 18030
+  },
+  {
+   "node": "b7",
+   "name": "link06",
+   "part": "flange",
+   "parent": "b6",
+   "ex": [
+    0.1336,
+    0.2749,
+    -0.0033
+   ],
+   "c": [
+    0.1913,
+    0.2923,
+    -0.0032
+   ],
+   "faces": 2290
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "b1"
+   ],
+   "anchor": [
+    0.0576,
+    0.0174,
+    0.0
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "anchor": [
+    -0.0806,
+    0.2541,
+    -0.011
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "b5",
+    "b6"
+   ],
+   "anchor": [
+    0.0746,
+    0.2776,
+    -0.018
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "b7"
+   ],
+   "anchor": [
+    0.1913,
+    0.2923,
+    -0.0032
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "revolute",
+   "origin": [
+    0.0703,
+    0.0585,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.618,
+    2.618
+   ],
+   "depth": 1,
+   "child": "b2",
+   "moves": [
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    0.0703,
+    0.1035,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    0.0,
+    2.9671
+   ],
+   "depth": 2,
+   "child": "b3",
+   "moves": [
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    -0.1773,
+    0.3509,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.8798,
+    0.0
+   ],
+   "depth": 3,
+   "child": "b4",
+   "moves": [
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    0.04,
+    0.2912,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.5184,
+    1.5184
+   ],
+   "depth": 4,
+   "child": "b5",
+   "moves": [
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "joint5",
+   "type": "revolute",
+   "origin": [
+    0.11,
+    0.2911,
+    0.0
+   ],
+   "axis": [
+    0.001,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -1.3439,
+    1.3439
+   ],
+   "depth": 5,
+   "child": "b6",
+   "moves": [
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "name": "joint6",
+   "type": "revolute",
+   "origin": [
+    0.1592,
+    0.291,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    -0.001,
+    0.0
+   ],
+   "limit": [
+    -2.7925,
+    2.7925
+   ],
+   "depth": 6,
+   "child": "b7",
+   "moves": [
+    "b7"
+   ]
+  }
+ ],
+ "source": "MuJoCo Menagerie / unitree_z1",
+ "source_url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_z1",
+ "license": "BSD-3-Clause: BSD 3-Clause License",
+ "provenance": {
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "file": "unitree_z1/z1.xml",
+  "format": "mjcf",
+  "author": "Google DeepMind (MJCF, from maker CAD)",
+  "origin": "lab",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T00:30:54Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "BSD-3-Clause",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "BSD 3-Clause License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "868 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.391 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

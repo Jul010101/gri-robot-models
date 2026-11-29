@@ -1,0 +1,459 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "dobot-nova-2",
+ "category": "cobot",
+ "variant": "Nova 2",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 71756,
+  "bytes": 384776
+ },
+ "height_m": 0.884,
+ "size_m": [
+  0.12,
+  0.266,
+  0.884
+ ],
+ "faces": 71756,
+ "bytes": 384776,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0009,
+    0.029,
+    -0.0785
+   ],
+   "faces": 6162
+  },
+  {
+   "node": "n1",
+   "name": "Link1",
+   "part": "joint",
+   "parent": "n0",
+   "ex": [
+    0.001,
+    0.1878,
+    -0.0002
+   ],
+   "c": [
+    0.0001,
+    0.2168,
+    -0.0787
+   ],
+   "faces": 9408
+  },
+  {
+   "node": "n2",
+   "name": "Link2",
+   "part": "joint",
+   "parent": "n1",
+   "ex": [
+    0.0012,
+    0.3401,
+    0.1196
+   ],
+   "c": [
+    0.0003,
+    0.3691,
+    0.0411
+   ],
+   "faces": 11568
+  },
+  {
+   "node": "n3",
+   "name": "Link3",
+   "part": "joint",
+   "parent": "n2",
+   "ex": [
+    0.0009,
+    0.5635,
+    0.0074
+   ],
+   "c": [
+    -0.0,
+    0.61,
+    -0.0799
+   ],
+   "faces": 11604
+  },
+  {
+   "node": "n4",
+   "name": "Link4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.0017,
+    0.6818,
+    0.1307
+   ],
+   "c": [
+    0.0007,
+    0.7283,
+    0.0434
+   ],
+   "faces": 13950
+  },
+  {
+   "node": "n5",
+   "name": "Link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0014,
+    0.7974,
+    0.1044
+   ],
+   "c": [
+    0.0004,
+    0.8439,
+    0.0172
+   ],
+   "faces": 14550
+  },
+  {
+   "node": "n6",
+   "name": "Link6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.0007,
+    0.8012,
+    0.2143
+   ],
+   "c": [
+    -0.0003,
+    0.8477,
+    0.127
+   ],
+   "faces": 4514
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0009,
+    0.029,
+    -0.0785
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    0.0003,
+    0.3691,
+    0.0411
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    0.0007,
+    0.7283,
+    0.0434
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    -0.0003,
+    0.8477,
+    0.127
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "revolute",
+   "origin": [
+    -0.0,
+    0.2234,
+    -0.0728
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.28,
+    6.28
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    -0.0,
+    0.2234,
+    -0.0728
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.5034,
+    -0.0728
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -2.79,
+    2.79
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.7284,
+    0.0447
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -6.28,
+    6.28
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint5",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.8484,
+    0.0447
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -6.28,
+    6.28
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint6",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.8484,
+    0.1328
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -6.28,
+    6.28
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "Dobot-Arm/DOBOT_6Axis_ROS2_V4 / urdf",
+ "source_url": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+ "license": "MIT: MIT License",
+ "provenance": {
+  "repository": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4",
+  "commit": "7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
+  "file": "dobot_rviz/urdf/nova2_robot.urdf",
+  "format": "urdf",
+  "author": "Dobot (DOBOT_6Axis_ROS2_V4)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T01:22:35Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "MIT",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "MIT License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "375 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "MIT -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.884 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

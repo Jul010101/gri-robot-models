@@ -1,0 +1,44 @@
+# Contribution strategy and manufacturer workflow
+
+## Open registry
+
+- This toolkit becomes the public repo `global-robot-index/robot-models` (Apache-2.0 for our
+  code; every package keeps its source licence). Built binaries are release assets, manifests
+  and `catalog.py` are versioned.
+- Anyone can propose a package with a pull request that adds one `catalog.py` entry pointing to
+  a pinned public source. CI runs `build` + `pytest` + validation; a GRI reviewer checks identity,
+  variant, licence and the preview before merging; the site still publishes as review first.
+- `registry/inventory.json` is regenerated weekly so people can see which robots still lack a
+  model.
+
+## Upstream contributions (only with Julien's approval)
+
+| Target | What we could give back | Status |
+|---|---|---|
+| MuJoCo Menagerie | MJCF for maker descriptions we already import (e.g. Doosan, Techman, Dobot, Booster K1) with tuned visuals | not submitted |
+| robot_descriptions.py | new entries for official maker repos (Deep Robotics, LinkerBot, Booster, Dobot, Techman, Rokae, FANUC CRX) | not submitted |
+| maker repos | issues/PRs: missing LICENSE files (FAIR Innovation, JAKA, AUBO, EngineAI), broken DAE headers (Doosan H2017), relative `meshdir` in Doosan MJCF | not submitted |
+
+GRI never depends on acceptance upstream: the catalog points at pinned commits and keeps working.
+
+## Manufacturer workflow
+
+1. **Entry points** (to build): "Add or improve your 3D model" on `/for-manufacturers` and on
+   every robot page without a model; the existing lead form records maker, robot, contact.
+2. **What we ask for**, in order of preference: public URDF/MJCF repo link; STEP of the external
+   shell + kinematic description; photos for a Level 1–2 model as last resort.
+3. **Rights**: a short written grant (licence choice: an open licence, or a "display on GRI +
+   embed" licence that we record as `license_info` with the signed grant stored privately).
+4. **Pipeline**: same 14 steps; origin `maker`, fidelity 3 or 4; the maker gets a private preview
+   link (review dashboard row) and must approve before go-live.
+5. **Configurator data**: editions, options and prices come only from the maker's documents
+   (see the website's `docs/configurator.md`); a 3D file never creates an option.
+6. **Embeddable viewer** (next): `/embed/<slug>` page showing the same viewer, allowed in iframes
+   only for that page (`frame-ancestors *` on that route), with a link back to GRI. Requires a
+   security header exception, so it waits for approval.
+
+## Reviewer checklist
+
+Identity and variant · scale and height vs spec · colours plausible · component groups right ·
+explode only separates real links · joints move the right way within limits · licence covers
+meshes · source pinned · no AI used (or labelled).

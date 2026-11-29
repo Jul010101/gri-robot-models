@@ -1,0 +1,506 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "franka-robotics-franka-research-3",
+ "category": "cobot",
+ "variant": "FR3",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 220000,
+  "bytes": 1091796
+ },
+ "height_m": 0.813,
+ "size_m": [
+  0.797,
+  0.259,
+  0.813
+ ],
+ "faces": 220000,
+ "bytes": 1091796,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "b2",
+   "name": "fr3_link0",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2892,
+    0.0806,
+    -0.0007
+   ],
+   "faces": 63170
+  },
+  {
+   "node": "b3",
+   "name": "fr3_link1",
+   "part": "joint",
+   "parent": "b2",
+   "ex": [
+    0.0446,
+    0.1932,
+    0.0369
+   ],
+   "c": [
+    -0.2447,
+    0.2738,
+    0.0362
+   ],
+   "faces": 8028
+  },
+  {
+   "node": "b4",
+   "name": "fr3_link2",
+   "part": "joint",
+   "parent": "b3",
+   "ex": [
+    0.0446,
+    0.3127,
+    -0.035
+   ],
+   "c": [
+    -0.2447,
+    0.3932,
+    -0.0357
+   ],
+   "faces": 8028
+  },
+  {
+   "node": "b5",
+   "name": "fr3_link3",
+   "part": "joint",
+   "parent": "b4",
+   "ex": [
+    0.0961,
+    0.5419,
+    -0.0552
+   ],
+   "c": [
+    -0.1931,
+    0.6225,
+    -0.0559
+   ],
+   "faces": 21566
+  },
+  {
+   "node": "b6",
+   "name": "fr3_link4",
+   "part": "joint",
+   "parent": "b5",
+   "ex": [
+    0.156,
+    0.5998,
+    0.0571
+   ],
+   "c": [
+    -0.1333,
+    0.6804,
+    0.0564
+   ],
+   "faces": 21566
+  },
+  {
+   "node": "b7",
+   "name": "fr3_link5",
+   "part": "wrist",
+   "parent": "b6",
+   "ex": [
+    0.3698,
+    0.6451,
+    -0.0643
+   ],
+   "c": [
+    0.1122,
+    0.7324,
+    -0.083
+   ],
+   "faces": 27145
+  },
+  {
+   "node": "b8",
+   "name": "fr3_link6",
+   "part": "wrist",
+   "parent": "b7",
+   "ex": [
+    0.5513,
+    0.6906,
+    0.0258
+   ],
+   "c": [
+    0.2937,
+    0.7779,
+    0.0071
+   ],
+   "faces": 44837
+  },
+  {
+   "node": "b9",
+   "name": "fr3_link7",
+   "part": "flange",
+   "parent": "b8",
+   "ex": [
+    0.5977,
+    0.5587,
+    0.0176
+   ],
+   "c": [
+    0.3401,
+    0.646,
+    -0.001
+   ],
+   "faces": 37958
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "b2"
+   ],
+   "anchor": [
+    -0.2892,
+    0.0806,
+    -0.0007
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "joint",
+   "nodes": [
+    "b3",
+    "b4",
+    "b5",
+    "b6"
+   ],
+   "anchor": [
+    -0.2447,
+    0.3932,
+    -0.0357
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "b7",
+    "b8"
+   ],
+   "anchor": [
+    0.1122,
+    0.7324,
+    -0.083
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "b9"
+   ],
+   "anchor": [
+    0.3401,
+    0.646,
+    -0.001
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "fr3_joint1",
+   "type": "revolute",
+   "origin": [
+    -0.2442,
+    0.333,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9007,
+    2.9007
+   ],
+   "depth": 2,
+   "child": "b3",
+   "moves": [
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9"
+   ]
+  },
+  {
+   "name": "fr3_joint2",
+   "type": "revolute",
+   "origin": [
+    -0.2442,
+    0.333,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.8361,
+    1.8361
+   ],
+   "depth": 3,
+   "child": "b4",
+   "moves": [
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9"
+   ]
+  },
+  {
+   "name": "fr3_joint3",
+   "type": "revolute",
+   "origin": [
+    -0.2442,
+    0.649,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9007,
+    2.9007
+   ],
+   "depth": 4,
+   "child": "b5",
+   "moves": [
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9"
+   ]
+  },
+  {
+   "name": "fr3_joint4",
+   "type": "revolute",
+   "origin": [
+    -0.1617,
+    0.649,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -3.077,
+    -0.1169
+   ],
+   "depth": 5,
+   "child": "b6",
+   "moves": [
+    "b6",
+    "b7",
+    "b8",
+    "b9"
+   ]
+  },
+  {
+   "name": "fr3_joint5",
+   "type": "revolute",
+   "origin": [
+    0.2223,
+    0.7315,
+    0.0003
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limit": [
+    -2.8763,
+    2.8763
+   ],
+   "depth": 6,
+   "child": "b7",
+   "moves": [
+    "b7",
+    "b8",
+    "b9"
+   ]
+  },
+  {
+   "name": "fr3_joint6",
+   "type": "revolute",
+   "origin": [
+    0.2223,
+    0.7315,
+    0.0003
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    0.4398,
+    4.6216
+   ],
+   "depth": 7,
+   "child": "b8",
+   "moves": [
+    "b8",
+    "b9"
+   ]
+  },
+  {
+   "name": "fr3_joint7",
+   "type": "revolute",
+   "origin": [
+    0.3103,
+    0.7315,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.0508,
+    3.0508
+   ],
+   "depth": 8,
+   "child": "b9",
+   "moves": [
+    "b9"
+   ]
+  }
+ ],
+ "source": "MuJoCo Menagerie / franka_fr3",
+ "source_url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_fr3",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "file": "franka_fr3/fr3.xml",
+  "format": "mjcf",
+  "author": "Franka Robotics / Google DeepMind",
+  "origin": "lab",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T00:32:10Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1066 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.813 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

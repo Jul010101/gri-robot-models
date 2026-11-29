@@ -1,0 +1,156 @@
+"""Offline tests: no network, no robot_descriptions clones. Run: .venv/bin/python -m pytest -q"""
+from __future__ import annotations
+
+import json
+import textwrap
+from pathlib import Path
+
+import numpy as np
+import pytest
+import trimesh
+
+from gri_models import policy
+from gri_models.importers import mjcf, urdf
+from gri_models.processing import explode, normalize, segmentation
+
+ARM_MJCF = """
+<mujoco model="arm">
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="base_link">
+      <geom type="cylinder" size="0.06 0.05" pos="0 0 0.05" rgba="0.2 0.2 0.2 1"/>
+      <body name="shoulder_link" pos="0 0 0.1">
+        <joint name="j1" type="hinge" axis="0 0 1" range="-3 3"/>
+        <geom type="box" size="0.04 0.04 0.1" pos="0 0 0.1" rgba="0.8 0.8 0.8 1"/>
+        <body name="forearm_link" pos="0 0 0.2">
+          <joint name="j2" type="hinge" axis="0 1 0" range="-2 2"/>
+          <geom type="box" size="0.03 0.03 0.1" pos="0 0 0.1"/>
+          <body name="wrist_link" pos="0 0 0.2">
+            <joint name="j3" type="hinge" axis="0 0 1"/>
+            <geom type="sphere" size="0.03"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
+"""
+
+ARM_URDF = """<?xml version="1.0"?>
+<robot name="arm">
+  <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+  <link name="base_link"><visual><origin xyz="0 0 0.05"/><geometry><cylinder radius="0.06" length="0.1"/></geometry><material name="grey"/></visual></link>
+  <link name="shoulder_link"><visual><origin xyz="0 0 0.1"/><geometry><mesh filename="package://arm_description/meshes/box.stl"/></geometry></visual></link>
+  <link name="forearm_link"><visual><origin xyz="0 0 0.1"/><geometry><box size="0.06 0.06 0.2"/></geometry></visual></link>
+  <joint name="j1" type="revolute"><parent link="base_link"/><child link="shoulder_link"/><origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-3" upper="3" effort="1" velocity="1"/></joint>
+  <joint name="j2" type="revolute"><parent link="shoulder_link"/><child link="forearm_link"/><origin xyz="0 0 0.2"/><axis xyz="0 1 0"/><limit lower="-2" upper="2" effort="1" velocity="1"/></joint>
+</robot>
+"""
+
+
+@pytest.fixture
+def arm_urdf(tmp_path: Path) -> Path:
+    d = tmp_path / 'arm_description'
+    (d / 'meshes').mkdir(parents=True)
+    (d / 'urdf').mkdir()
+    trimesh.creation.box(extents=[0.08, 0.08, 0.2]).export(d / 'meshes' / 'box.stl')
+    p = d / 'urdf' / 'arm.urdf'
+    p.write_text(ARM_URDF)
+    return p
+
+
+def test_mjcf_import_bodies_and_joints(tmp_path):
+    p = tmp_path / 'arm.xml'
+    p.write_text(ARM_MJCF)
+    ir = mjcf.load(p)
+    named = {b.name for b in ir.bodies if b.pieces}
+    assert {'base_link', 'shoulder_link', 'forearm_link', 'wrist_link'} <= named
+    j = {x.name: x for x in ir.joints}
+    assert j['j1'].limit == pytest.approx((-3, 3))
+    assert j['j3'].type == 'continuous'  # hinge without range
+    assert j['j2'].origin == pytest.approx([0, 0, 0.3])
+
+
+def test_urdf_import_resolves_package_paths(arm_urdf):
+    ir = urdf.load(arm_urdf)
+    assert not [n for n in ir.notes if n.startswith('missing')]
+    b = {x.name: x for x in ir.bodies}
+    assert len(b['shoulder_link'].pieces) == 1
+    v = b['forearm_link'].pieces[0].v
+    assert v[:, 2].max() == pytest.approx(0.5, abs=1e-6)  # 0.1 + 0.2 joint + 0.1 + 0.1 half box
+    assert {j.name for j in ir.joints} == {'j1', 'j2'}
+
+
+def test_urdf_cfg_moves_child(arm_urdf):
+    rest = urdf.load(arm_urdf)
+    bent = urdf.load(arm_urdf, cfg={'j2': 1.0})
+    a = {x.name: x for x in rest.bodies}['forearm_link'].pieces[0].v.mean(0)
+    b = {x.name: x for x in bent.bodies}['forearm_link'].pieces[0].v.mean(0)
+    assert np.linalg.norm(a - b) > 0.05
+
+
+def test_normalize_y_up_ground_and_centre(arm_urdf):
+    n = normalize.normalize(urdf.load(arm_urdf), upright=False, yaw_deg=0, scale=1)
+    allv = np.vstack([v for v, _, _ in n['meshes'].values()])
+    assert allv[:, 1].min() == pytest.approx(0, abs=1e-6)  # feet on y=0
+    assert n['size'][1] == pytest.approx(0.5, abs=1e-3)  # height along +y
+    assert abs(allv[:, 0].min() + allv[:, 0].max()) < 1e-6
+    j = {x['name']: x for x in n['joints']}
+    assert j['j1']['axis'] == pytest.approx([0, 1, 0], abs=1e-6)  # z-up axis became y-up
+
+
+def test_explode_vectors_follow_chain():
+    parent = {'a': None, 'b': 'a', 'c': 'b'}
+    gp = explode.geo_parent_map(parent, {'a', 'b', 'c'})
+    cent = {'a': np.zeros(3), 'b': np.array([0, .2, 0]), 'c': np.array([0, .4, 0])}
+    ex = explode.vectors(gp, cent, cent, 1.0)
+    assert np.allclose(ex['a'], 0)
+    assert ex['c'][1] > ex['b'][1] > 0  # deeper links travel further, along the chain
+
+
+def test_segmentation_humanoid_and_overrides():
+    names = {'k1': 'pelvis', 'k2': 'left_knee_link', 'k3': 'head_link', 'k4': 'right_wrist_yaw_link'}
+    depth = {'k1': 0, 'k2': 2, 'k3': 1, 'k4': 4}
+    parts = segmentation.assign('humanoid', names, depth, None)
+    assert parts['k2'] == 'leg' and parts['k3'] == 'head'
+    parts = segmentation.assign('humanoid', names, depth, {'pelvis': 'body'})
+    assert parts['k1'] == 'body'
+    assert set(parts.values()) <= set(segmentation.FIELDS['humanoid']) | {'body', 'torso', 'joint'}
+
+
+@pytest.mark.parametrize('spdx,status', [
+    ('Apache-2.0', 'allowed'), ('BSD-3-Clause', 'allowed'), ('MIT', 'allowed'), ('CC-BY-4.0', 'allowed'),
+    ('CC-BY-SA-4.0', 'share-alike'), ('GPL-3.0', 'review'), (None, 'review'),
+    ('CC-BY-NC-4.0', 'blocked'), ('CC-BY-NC-ND-4.0', 'blocked'),
+])
+def test_licence_policy(spdx, status):
+    assert policy.license_status(spdx) == status
+
+
+def test_detect_spdx():
+    assert policy.detect_spdx('Apache License\nVersion 2.0, January 2004') == 'Apache-2.0'
+    assert policy.detect_spdx('Permission is hereby granted, free of charge, to any person') == 'MIT'
+    assert policy.detect_spdx('Redistribution and use in source and binary forms ... Neither the name') == 'BSD-3-Clause'
+
+
+def test_modes_by_fidelity():
+    assert 'joints' in policy.modes(3, 5, 6, False)
+    assert 'joints' not in policy.modes(1, 1, 0, False)
+    assert 'explode' not in policy.modes(1, 1, 0, False)  # a single reconstructed shell cannot explode
+    assert 'internals' not in policy.modes(2, 4, 0, True)  # never for AI / reconstructed models
+
+
+def test_built_packages_follow_schema():
+    root = Path(__file__).resolve().parents[1] / 'robots'
+    manifests = sorted(root.glob('*/manifest.json'))
+    if not manifests:
+        pytest.skip('no packages built')
+    for p in manifests:
+        m = json.loads(p.read_text())
+        assert m['schema'] == 'gri-robot-package/1'
+        nodes = {b['node'] for b in m['bodies']}
+        assert all(n in nodes for part in m['parts'] for n in part['nodes'])
+        assert all(n in nodes for j in m['joints'] for n in j['moves'])
+        assert m['provenance']['ai']['used'] is False or m['fidelity']['level'] <= 2
+        assert m['license_info']['status'] in ('allowed', 'share-alike', 'review', 'blocked')
+        assert m['explode_note']

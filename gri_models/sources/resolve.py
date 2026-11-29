@@ -1,0 +1,110 @@
+"""Turn a catalog source string into a local file + provenance.
+
+  menagerie:<folder>/<file.xml>        google-deepmind/mujoco_menagerie (sparse clone in ../menagerie)
+  rd:<module>[:<file relative to repo>] robot_descriptions.py module (cloned to ~/.cache/robot_descriptions)
+  git:<url>@<ref>:<path>               any public git repo (cloned to cache/git/)
+  file:<path>                          local file (maker submissions, CAD exports, reconstructions)
+"""
+from __future__ import annotations
+
+import importlib
+import re
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+from ..policy import detect_spdx
+
+ROOT = Path(__file__).resolve().parents[2]
+MEN = ROOT.parent / 'menagerie'
+CACHE = ROOT / 'cache'
+
+
+@dataclass
+class Resolved:
+    path: Path              # model file (xml / urdf / glb ...)
+    fmt: str                # mjcf | urdf | xacro | mesh
+    repo_url: str
+    repo_dir: Path
+    commit: str
+    page_url: str           # human-readable link to the source folder
+    license_file: Path | None
+    license_text: str
+    mesh_dir: Path | None = None
+    xacro_args: dict | None = None      # defaults published with the source (robot_descriptions XACRO_ARGS)
+    packages: dict | None = None        # extra ROS package name -> folder for $(find) / package://
+
+
+def _git(args, cwd):
+    return subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def _license(start: Path, stop: Path) -> Path | None:
+    d = start if start.is_dir() else start.parent
+    while True:
+        for n in ('LICENSE', 'LICENSE.txt', 'LICENSE.md', 'LICENCE', 'COPYING', 'license.txt'):
+            if (d / n).is_file():
+                return d / n
+        if d == stop or d == d.parent:
+            return None
+        d = d.parent
+
+
+def _fmt(p: Path) -> str:
+    s = p.suffix.lower()
+    if s == '.xml':
+        return 'mjcf'
+    if s == '.urdf':
+        return 'urdf'
+    if s == '.xacro' or p.name.endswith('.urdf.xacro'):
+        return 'xacro'
+    return 'mesh'
+
+
+def resolve(src: str) -> Resolved:
+    kind, _, rest = src.partition(':')
+    if kind == 'menagerie':
+        folder = rest.split('/')[0]
+        if not (MEN / folder).is_dir():
+            _git(['sparse-checkout', 'add', folder], MEN)
+        p = MEN / rest
+        lic = _license(p, MEN)
+        return Resolved(p, 'mjcf', 'https://github.com/google-deepmind/mujoco_menagerie', MEN, _git(['rev-parse', 'HEAD'], MEN),
+                        f'https://github.com/google-deepmind/mujoco_menagerie/tree/main/{folder}', lic,
+                        lic.read_text(errors='ignore') if lic else '')
+    if kind == 'rd':
+        mod, _, sub = rest.partition(':')
+        m = importlib.import_module(f'robot_descriptions.{mod}')
+        repo = Path(m.REPOSITORY_PATH)
+        p = repo / sub if sub else Path(getattr(m, 'MJCF_PATH', None) or getattr(m, 'URDF_PATH', None) or m.XACRO_PATH)
+        url = _git(['remote', 'get-url', 'origin'], repo).removesuffix('.git')
+        commit = _git(['rev-parse', 'HEAD'], repo)
+        lic = _license(p, repo)
+        rel = p.parent.relative_to(repo)
+        return Resolved(p, _fmt(p), url, repo, commit, f'{url}/tree/{commit[:12]}/{rel}', lic,
+                        lic.read_text(errors='ignore') if lic else '', Path(getattr(m, 'PACKAGE_PATH', repo)),
+                        dict(getattr(m, 'XACRO_ARGS', None) or {}), dict(getattr(m, 'XACRO_PACKAGE_PATHS', None) or {}))
+    if kind == 'git':
+        m = re.match(r'(.+?)@([^:]+):(.+)$', rest)
+        url, ref, sub = m.groups()
+        d = CACHE / 'git' / re.sub(r'[^a-z0-9]+', '-', url.lower()).strip('-')
+        if not d.exists():
+            d.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(['git', 'clone', '--filter=blob:none', '-q', url, str(d)], check=True)
+        _git(['checkout', '-q', ref], d)
+        p = d / sub
+        lic = _license(p, d)
+        commit = _git(['rev-parse', 'HEAD'], d)
+        return Resolved(p, _fmt(p), url.removesuffix('.git'), d, commit,
+                        f"{url.removesuffix('.git')}/tree/{commit[:12]}/{Path(sub).parent}", lic,
+                        lic.read_text(errors='ignore') if lic else '', d)
+    if kind == 'file':
+        p = Path(rest).expanduser()
+        lic = _license(p, p.parent)
+        return Resolved(p, _fmt(p), '', p.parent, '', '', lic, lic.read_text(errors='ignore') if lic else '')
+    raise ValueError(f'unknown source {src}')
+
+
+def spdx_of(r: Resolved, declared: str | None = None) -> str | None:
+    """Licence read from the file next to the model; the catalog's declared value wins when given."""
+    return declared or detect_spdx(r.license_text)
