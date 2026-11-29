@@ -91,8 +91,9 @@ def publish(slug: str, dry: bool = False) -> str:
 
 def main(argv):
     flt = next((a for a in argv if not a.startswith('--')), '')
+    want = [f for f in flt.split(',') if f] or ['']
     for d in sorted((ROOT / 'robots').iterdir()):
-        if (d / 'manifest.json').exists() and flt in d.name:
+        if (d / 'manifest.json').exists() and any(f in d.name for f in want):
             print(f'{d.name}: {publish(d.name, "--dry-run" in argv)}', flush=True)
 
 
