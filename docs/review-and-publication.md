@@ -52,6 +52,12 @@ Each review is a fresh `opencode run --agent reviewer` session in the packet fol
 read and web-fetch tools only (no edit, no shell, no delegation). The record keeps model,
 session id, seconds, every tool call with its target, and the JSON verdict. A review that
 did not actually open the required renders or `facts.json` is marked invalid.
+The session works in a throw-away copy of the packet; any tool call outside it marks the
+record invalid ("left the sandbox"). One exception: when a fetched page is too long, OpenCode
+saves its full text under `~/.local/share/opencode/tool-output/` and names the file; the
+reviewer may read or search the files its own fetches produced (the AgiBot X2 page keeps its
+specifications in collapsed sections that only appear in that saved text), never other files
+of that folder.
 `reviewers.PROTOCOL` is bumped when criteria change; older records stop counting.
 
 Verdicts: `pass`, `fail` or `uncertain` per criterion, defects with severity

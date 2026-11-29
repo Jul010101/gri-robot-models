@@ -62,22 +62,25 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | FAIR Innovation, JAKA, AUBO, EngineAI | official repos | **no licence file** | not hosted (no licence = no permission); requests drafted in `permission-requests.md` |
 | Kepler, Galbot, Hanwha, Inspire, ABB | — | only third-party copies | not hosted |
 
-## Coverage (published GRI robots that have a 3D package, 29 Nov 2026 23:00)
+## Coverage (published GRI robots with a live 3D model, 30 Nov 2026 00:50)
 
-| Category | Published GRI robots | With a 3D package | Coverage |
+| Category | Published GRI robots | With live 3D | Coverage |
 |---|---|---|---|
-| Cobot | 139 | 61 | 44% |
-| Quadruped | 29 | 11 | 38% |
-| Dexterous hand | 60 | 11 | 18% |
-| Humanoid | 71 | 11 | 15% |
-| Mobile manipulator | 14 | 1 | 7% |
+| Cobot | 143 | 62 | 43% |
+| Quadruped | 31 | 11 | 35% |
+| Dexterous hand | 60 | 14 | 23% |
+| Humanoid | 67 | 15 | 22% |
+| Mobile manipulator | 14 | 2 | 14% |
 | Industrial arm | 230 | 7 | 3% |
+| Service | 33 | 0 | 0% |
 
-Total: 115 catalog entries = 111 robot packages + 4 configurator assemblies (G1 23-DoF and
-29-DoF, AgiBot X2 Ultra with OmniHand / OmniPicker). 102 of the 1,071 published GRI robots
-have a package; the others in the catalog belong to listings still in review (they are
-published automatically when the listing goes live). Held: ABB YuMi (community copy without a
-licence). Live status per model: `python -m gri_models.review.run status`.
+111 of the 1,064 published GRI robots have a live, independently reviewed 3D model, plus 4
+configurator assemblies (G1 23-DoF and 29-DoF, AgiBot X2 Ultra with OmniHand / OmniPicker) and 2
+official configurators (Unitree G1, AgiBot X2 Ultra). Waiting: 7 models whose GRI listing is still
+in review (TIAGo, Dobot CR10/CR12/CR16, KUKA LBR iisy 8/11/15; published automatically when the
+listing goes live), 2 with insufficient evidence (LinkerBot O30 licence, KUKA KR 16 identity), 2
+licence-blocked (ABB YuMi community copy, Reachy Mini CC BY-NC-SA hardware files). Live status per
+model: `python -m gri_models.review.run status`.
 
 ## Gaps and next sources (in order of value)
 

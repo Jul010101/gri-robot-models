@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 AGENT = ROOT / '.opencode' / 'agents' / 'reviewer.md'
 SANDBOX = Path(os.environ.get('GRI_REVIEW_SANDBOX') or Path(tempfile.gettempdir()) / 'opencode' / 'gri-review')
 TOOLS = {'read', 'glob', 'grep', 'webfetch'}
+FETCHED = re.compile(r'/[^\s"\'()<>]*/opencode/tool-output/[A-Za-z0-9_.-]+')  # full text of a long fetched page
 
 # role -> reviewer models in order of preference; all zero-additional-cost (ChatGPT subscription,
 # OpenCode free tier, local Ollama). The production agent is Anthropic Claude: never used here.
@@ -209,8 +210,12 @@ def run(role: str, key: str, prompt: str, files: list[Path], model: str | None =
     opened = {Path(str(t['target'])).as_posix().removeprefix('./') for t in tool_log if t['ok'] and t['tool'] == 'read' and t['target']}
     missing = [r for r in required if not any(o == r or o.endswith('/' + r) for o in opened)]
     foreign = sorted({t['tool'] for t in tool_log if t['ok'] and t['tool'] not in TOOLS})
+    # long pages: the fetch tool saves the full text to a file and names it; reading those files is allowed
+    own = {m for c in calls if c.get('tool') == 'webfetch'
+           for m in FETCHED.findall(json.dumps(c.get('state') or {}, ensure_ascii=False))}
     outside = [t['target'] for t in tool_log if t['ok'] and t['tool'] in ('read', 'glob', 'grep')
-               and t['target'] and str(t['target']).startswith('/') and f'/gri-review/{box.name}' not in str(t['target'])]
+               and t['target'] and str(t['target']).startswith('/') and f'/gri-review/{box.name}' not in str(t['target'])
+               and not (t['tool'] in ('read', 'grep') and str(t['target']) in own)]
     if missing:
         rec['invalid'] = 'required files not opened: ' + ', '.join(missing)
     elif foreign or outside:

@@ -2,7 +2,9 @@
 visitor sees for each selection.
 
     python -m gri_models.review.config packet <robot-slug>
-    python -m gri_models.review.config review <robot-slug> [--model M]     both roles, fresh sessions
+    python -m gri_models.review.config review <robot-slug> [--model M] [--retry-uncertain]
+                                       both roles, fresh sessions; --retry-uncertain asks again when the
+                                       last review of this version could not decide (never after a fail)
     python -m gri_models.review.config decide <robot-slug> [--publish]
 
 review/config-<slug>/
@@ -198,11 +200,12 @@ def _prompt(role: str, facts: dict) -> str:
             "check the sources; otherwise pass.\n\nReply with only this JSON:\n" + reviewers._schema(crit))
 
 
-def review(slug: str, model: str | None = None) -> None:
+def review(slug: str, model: str | None = None, retry_uncertain: bool = False) -> None:
     out = folder(slug)
     facts = json.loads((out / 'facts.json').read_text())
     for role in ('config_truth', 'config_visual'):
-        if gates.latest(f'config-{slug}', role, facts['version']):
+        last = gates.latest(f'config-{slug}', role, facts['version'])
+        if last and not (retry_uncertain and (last.get('result') or {}).get('verdict') == 'uncertain'):
             continue
         files = [out / 'assemblies.png'] if role == 'config_visual' else []
         rec = reviewers.run(role, f'config-{slug}', _prompt(role, facts), files, model, version=facts['version'], folder=out)
@@ -285,7 +288,7 @@ def main(argv: list[str]) -> None:
         f = packet(slug)
         print(json.dumps({'version': f['version'], 'checks': f['technical_checks']}, indent=1))
     elif cmd == 'review':
-        review(slug, argv[argv.index('--model') + 1] if '--model' in argv else None)
+        review(slug, argv[argv.index('--model') + 1] if '--model' in argv else None, '--retry-uncertain' in argv)
     elif cmd == 'decide':
         decide(slug, '--publish' in argv)
 
