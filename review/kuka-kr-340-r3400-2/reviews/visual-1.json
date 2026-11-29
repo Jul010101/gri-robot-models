@@ -1,0 +1,115 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "3aeae184a3d6",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd8157295ffeHQj2bUF1vvTFEn",
+ "started": "2026-11-29T15:26:52Z",
+ "seconds": 17,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The curved main link, shoulder housing, long forearm and pedestal match the KR FORTEC family shown in refs/01-maker.jpg; the poses differ."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The relative lengths of the main link and forearm and the size of the pedestal are plausible against the maker family image."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One articulated industrial arm is visible, with no duplicated limb."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The pedestal, main links, wrist and tool flange are present in perspective.png. No end effector is required."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The links and flange appear connected at the expected joints in front.png and perspective.png."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the assembled views."
+   },
+   "materials": {
+    "result": "fail",
+    "note": "The arm is saturated red in perspective.png, whereas the maker image shows orange arms. The dark pedestal is consistent with the reference."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In parts.png, base, arm, wrist and flange colours correspond sensibly to those regions."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "In exploded-perspective.png the pedestal, arm links, wrist and flange remain recognisable and ordered along the assembly."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The exposed pieces in exploded-perspective.png look like link surfaces rather than added internal hardware."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The model's red arm colour differs visibly from the maker's orange finish.",
+    "where": "renders/perspective.png compared with refs/01-maker.jpg",
+    "fix_hint": "Use an orange arm material closer to the maker reference, or a neutral engineering colour."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/01-maker.jpg"
+  ],
+  "summary": "The model visually matches the KR FORTEC family and appears complete, with a minor arm-colour discrepancy."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The curved main link, shoulder housing, long forearm and pedestal match the KR FORTEC family shown in refs/01-maker.jpg; the poses differ.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The relative lengths of the main link and forearm and the size of the pedestal are plausible against the maker family image.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One articulated industrial arm is visible, with no duplicated limb.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The pedestal, main links, wrist and tool flange are present in perspective.png. No end effector is required.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The links and flange appear connected at the expected joints in front.png and perspective.png.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the assembled views.\"},\"materials\":{\"result\":\"fail\",\"note\":\"The arm is saturated red in perspective.png, whereas the maker image shows orange arms. The dark pedestal is consistent with the reference.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In parts.png, base, arm, wrist and flange colours correspond sensibly to those regions.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"In exploded-perspective.png the pedestal, arm links, wrist and flange remain recognisable and ordered along the assembly.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The exposed pieces in exploded-perspective.png look like link surfaces rather than added internal hardware.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The model's red arm colour differs visibly from the maker's orange finish.\",\"where\":\"renders/perspective.png compared with refs/01-maker.jpg\",\"fix_hint\":\"Use an orange arm material closer to the maker reference, or a neutral engineering colour.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/01-maker.jpg\"],\"summary\":\"The model visually matches the KR FORTEC family and appears complete, with a minor arm-colour discrepancy.\"}",
+ "sandbox": true,
+ "listing_sha": "64363e109bcd",
+ "evidence_basis": "305765b5af01"
+}

@@ -1,0 +1,111 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "651453ad3d4b",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd81323e6ffeSTnzmAj1Roeu4X",
+ "started": "2026-11-29T15:29:23Z",
+ "seconds": 94,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-a0912-20261129-232923-e1f848/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.doosanrobotics.com/en/product-solutions/product/a-series/a0912/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/a0912.urdf",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/a0912.urdf)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071/dsr_description2/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/a0912.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source URDF (a0912.urdf) in Doosan Robotics' official repo confirms robot name 'a0912'. Manufacturer product page (doosanrobotics.com) lists A0912 with 9kg payload, 1200mm reach — fully consistent with GRI listing. No different generation/variant naming conflict."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'A0912' matches the base URDF filename (a0912.urdf, no color suffix). The file is the white/base variant which GRI lists without options."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE at repo root is Apache-2.0 covering all files. No separate mesh licence or exclusion notice found. Copyright: Doosan Robotics Inc. meshes and URDF are part of the licensed work."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display (sec. 2), format conversion to Object form (sec. 2/4), redistribution with attribution (sec. 4). No NC or ND restrictions. Attribution-only requirement is satisfied for GRI."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach_from_joint2 = 1.20 m matches GRI spec reach 1200 mm exactly. Measured height 1.395 m is physically plausible for this class; no explicit height spec on product page but reach match confirms scale fidelity."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF has exactly 6 revolute joints (joint_1 through joint_6) plus 1 fixed joint. Moving joint count = 6, consistent with a standard 6-axis articulated cobot."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source file describes a clean 6-axis serial-link arm with link meshes only. No listing claims of integrated grippers, vision systems, or other internal hardware not represented in the source mesh/data."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071/dsr_description2/urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/a0912.urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "https://www.doosanrobotics.com/en/product-solutions/product/a-series/a0912/",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-a0912-20261129-232923-e1f848/facts.json"
+  ],
+  "summary": "The Doosan Robotics A0912 source model in the manufacturer's official repository passes all identity, licence, and specification checks; the URDF confirms the correct robot name, 6 revolute joints match the class, reach measures exactly to spec (1.2 m), and Apache-2.0 provides full commercial-use rights."
+ },
+ "raw": "satisfied for commercial use on GRI\n\n### dimensions_vs_specs — PASS\n- Reach: Measured \"reach_from_joint2_m\" = 1.20 m; GRI spec reach = 1200 mm → exact match (within tolerance)\n- Height: Measured 1.395 m. The manufacturer page does not publish an explicit height spec, but the measured reach matches exactly and dimensions are physically plausible for a 9 kg/1200 mm cobot\n\n### dof_vs_specs — PASS\n- URDF defines: 6 revolute joints (joint_1 through joint_6) + 1 fixed joint (base_link-base)\n- Moving joints = 6, matching the standard A-Series 6-axis articulated cobot design\n- All joints are revolute, consistent with a serial-link manipulator\n\n### no_fabrication — PASS\n- The source file describes only a standard 6-axis articulated arm structure with meshes for each link\n- No claims in the listing or source of internal hardware/options/capabilities that contradict the physical URDF model (e.g. no \"gripper included\" or \"integrated vision\" claims unsupported by the asset)\n\n---\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF (a0912.urdf) in Doosan Robotics' official repo confirms robot name 'a0912'. Manufacturer product page (doosanrobotics.com) lists A0912 with 9kg payload, 1200mm reach — fully consistent with GRI listing. No different generation/variant naming conflict.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'A0912' matches the base URDF filename (a0912.urdf, no color suffix). The file is the white/base variant which GRI lists without options.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"LICENSE at repo root is Apache-2.0 covering all files. No separate mesh licence or exclusion notice found. Copyright: Doosan Robotics Inc. meshes and URDF are part of the licensed work.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display (sec. 2), format conversion to Object form (sec. 2/4), redistribution with attribution (sec. 4). No NC or ND restrictions. Attribution-only requirement is satisfied for GRI.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured reach_from_joint2 = 1.20 m matches GRI spec reach 1200 mm exactly. Measured height 1.395 m is physically plausible for this class; no explicit height spec on product page but reach match confirms scale fidelity.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF has exactly 6 revolute joints (joint_1 through joint_6) plus 1 fixed joint. Moving joint count = 6, consistent with a standard 6-axis articulated cobot.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file describes a clean 6-axis serial-link arm with link meshes only. No listing claims of integrated grippers, vision systems, or other internal hardware not represented in the source mesh/data.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071/dsr_description2/urdf\",\n    \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/a0912.urdf\",\n    \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE\",\n    \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md\",\n    \"https://www.doosanrobotics.com/en/product-solutions/product/a-series/a0912/\",\n    \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-a0912-20261129-232923-e1f848/facts.json\"\n  ],\n  \"summary\": \"The Doosan Robotics A0912 source model in the manufacturer's official repository passes all identity, licence, and specification checks; the URDF confirms the correct robot name, 6 revolute joints match the class, reach measures exactly to spec (1.2 m), and Apache-2.0 provides full commercial-use rights.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "a6e791706cf0",
+ "evidence_basis": "af79de2bcb53"
+}

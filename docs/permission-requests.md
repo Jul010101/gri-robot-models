@@ -14,6 +14,9 @@ conversation with the manufacturer.
 | EngineAI | PM01, SE01, SA01 (3) | engineai-robotics/engineai_robotics_description | No licence file | Same |
 | Fourier | GR-1, GR-2, GR-3 (3) | FFTAI/Wiki-GRx-Models | GPL-3.0 | Permission to show converted models without GPL source obligations, or owner decision to comply (see below) |
 | UBTECH | (none: resolved) | UBTECH-Robot Walker_TienKung_URDF | OpenAtom Open Hardware Licence v1.0, read: permissive | Nothing (see below) |
+| Kawasaki | RS007N, RS013N, RS020N, CL105N... | Kawasaki-Robotics/khi_robot | Code BSD; mesh data under the "KHI CAD license" / CAD Data Disclaimer, whose page could not be loaded (SSL error, no archived copy) | The terms of the KHI CAD data, or written permission to show the converted meshes |
+| Galaxea | R1 | userguide-galaxea/robot_descriptions | No licence file | Add an open licence, or written permission |
+| AUBO (note) | | AuboRobot/aubo_description | package.xml says only "BSD" (no version, no licence text) | Which BSD licence applies, ideally a LICENSE file |
 
 ## Universal Robots: reading of the Terms (v1.01, 2023-09-12)
 

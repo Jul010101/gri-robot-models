@@ -213,17 +213,28 @@ SETTLE = 90        # seconds between batches, so page regeneration never piles u
 
 
 def healthy(site: str) -> str | None:
-    """None when the site answers fast enough to take more work; else the problem (circuit breaker)."""
+    """None when the site answers fast enough to take more work; else the problem (circuit breaker).
+
+    Measures the time to the response headers (server work), not the download: a 0.5 MB page
+    over a slow office connection must not stop publication while the server answers in 1 s."""
+    h = {}
+    bypass = _secret('gri-fw-bypass', 'GRI_FW_BYPASS')
+    if bypass:
+        h['x-gri-bypass'] = bypass
     for path in ('/en', '/en/robots/unitree-g1'):
         t = time.time()
         try:
-            code, _ = _http('GET', f'{site}{path}', timeout=25)
+            with urllib.request.urlopen(urllib.request.Request(f'{site}{path}', headers=h), timeout=25) as r:
+                code, wait = r.status, time.time() - t
+                r.read()
+        except urllib.error.HTTPError as x:
+            return f'{path}: HTTP {x.code}'
         except Exception as x:  # timeout, reset
             return f'{path}: {type(x).__name__}'
         if code != 200:
             return f'{path}: HTTP {code}'
-        if time.time() - t > 12:
-            return f'{path}: slow ({time.time() - t:.0f} s)'
+        if wait > 8:
+            return f'{path}: slow ({wait:.0f} s to first byte)'
     return None
 
 

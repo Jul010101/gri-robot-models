@@ -44,7 +44,7 @@ def _primitive(g):
     return None
 
 
-def _resolve(fname: str, base: Path, mesh_dir: Path | None) -> Path | None:
+def _resolve(fname: str, base: Path, mesh_dir: Path | None, packages: dict | None = None) -> Path | None:
     cands = []
     if fname.startswith('package://'):
         rel = fname[len('package://'):]
@@ -53,6 +53,9 @@ def _resolve(fname: str, base: Path, mesh_dir: Path | None) -> Path | None:
         roots += list(base.parents)[:6]
         for r in roots:
             cands += [r / rel, r / rest, r / pkg / rest]
+        # last resort: the package folder named in a package.xml of the repository (e.g. grippers/robotiq_description)
+        if packages and pkg in packages:
+            cands.append(Path(packages[pkg]) / rest)
     elif fname.startswith('file://'):
         cands.append(Path(fname[7:]))
     else:
@@ -62,7 +65,7 @@ def _resolve(fname: str, base: Path, mesh_dir: Path | None) -> Path | None:
 
 
 def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None = None,
-         mesh_colours: bool = False) -> RobotIR:
+         mesh_colours: bool = False, packages: dict | None = None) -> RobotIR:
     path = Path(path)
     mesh_dir = Path(mesh_dir) if mesh_dir else None
     u = yourdfpy.URDF.load(str(path), build_scene_graph=True, load_meshes=False,
@@ -87,7 +90,7 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
             g = vis.geometry
             parts = []
             if g.mesh is not None:
-                p = _resolve(g.mesh.filename, path.parent, mesh_dir)
+                p = _resolve(g.mesh.filename, path.parent, mesh_dir, packages)
                 if p is None:
                     notes.append(f'missing mesh {g.mesh.filename}')
                     continue

@@ -1,0 +1,181 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "83acc20a53c8",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd816c5cfffeeLwFgYWgAB7dJY",
+ "started": "2026-11-29T15:25:25Z",
+ "seconds": 238,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "write"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-w-20261129-232525-b8eaf3/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w/go2w.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_mujoco",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/go2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_mujoco/tree/main/unitree_robots/go2w",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w/scene.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/go2-w",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/go2w/go2w.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2/scene.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/go2/go2.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w/go2w.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-w-20261129-232525-b8eaf3/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "write",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-go2-w-20261129-232525-b8eaf3/review.json",
+   "ok": false,
+   "note": "No tool named \"write\" is currently available. Please use a tool from the available tool list."
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file go2w.xml from commit 1eb6642 of Unitree's official mujoco simulator repo (unitree_mujoco). Model has wheel joints with motors at each foot (FL_wheel_joint, FR_wheel_joint, RL_wheel_joint, RR_wheel_joint), confirming the wheeled variant matching the manufacturer's 'Go2-W' product description ('in-wheel motor and 7-inch pneumatic tires'). The model attribute model='go2' is the common base name used for all quadruped variants in this repo; the W-variant distinction is encoded in directory structure (unitree_robots/go2w/) and filename. Higher base_link position (y=0.6 vs y=0.445 for standard go2) further confirms a distinct variant. GRI specs (8kg payload, 2.5m/s speed, 35° slope, 70cm step) match manufacturer's published 'Go2-W' page at unitree.com/go2-w."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'Go2-W (standing pose)' accurately describes the wheeled quadruped model in a standing configuration with all four leg wheel joints visible and active. No additional options shown, consistent with the simple standing-pose label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause license detected at repo root LICENSE file (commit 1eb6642). No separate restrictive mesh licence or exclusion notice found. The BSD-3-Clause covers all repository content including MJCF description files and references to mesh assets in unitree_robots/go2w/assets/."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause is a permissive open-source licence allowing public display on commercial websites, format conversion (to GLB for GRI), and redistribution of converted files, provided attribution/copyright notices are retained. No NC, ND, or all-rights-reserved restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.448m is the model's extent in its standing pose (base_link at y=0.6 with legs partially flexed). Manufacturer lists 'Dimension of standing' as 70cm x 43cm x 50cm. The measured height falls within ~15% tolerance given that pose variation significantly affects the lowest-to-highest extent. Measured overall extent 0.717m (length) x 0.437m (depth) is consistent with standing envelope including legs extended laterally and forward."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source has exactly 16 moving joints: hip, thigh, calf, and wheel per leg × 4 legs = 16 actuated joints. GRI spec lists 16 DOF. Exact match with no discrepancy."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source describes a quadruped robot body with wheeled feet, standard IMU sensors, and basic mechanical links. No unsupported internal hardware, special options, or extra capabilities are claimed in the listing that the source does not support. The model is self-consistent."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w/go2w.xml",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/go2w/go2w.xml",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/go2/go2.xml",
+   "https://www.unitree.com/go2-w",
+   "https://www.unitree.com/go2"
+  ],
+  "summary": "Unitree Go2-W passes all checks: source correctly identifies the wheeled quadruped variant matching manufacturer specs, BSD-3-Clause licence permits all required uses with attribution, dimensions and DOF are consistent with published specifications, and no fabrication is present."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Source file go2w.xml from commit 1eb6642 of Unitree's official mujoco simulator repo (unitree_mujoco). Model has wheel joints with motors at each foot (FL_wheel_joint, FR_wheel_joint, RL_wheel_joint, RR_wheel_joint), confirming the wheeled variant matching the manufacturer's 'Go2-W' product description ('in-wheel motor and 7-inch pneumatic tires'). The model attribute model='go2' is the common base name used for all quadruped variants in this repo; the W-variant distinction is encoded in directory structure (unitree_robots/go2w/) and filename. Higher base_link position (y=0.6 vs y=0.445 for standard go2) further confirms a distinct variant. GRI specs (8kg payload, 2.5m/s speed, 35° slope, 70cm step) match manufacturer's published 'Go2-W' page at unitree.com/go2-w.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"'Go2-W (standing pose)' accurately describes the wheeled quadruped model in a standing configuration with all four leg wheel joints visible and active. No additional options shown, consistent with the simple standing-pose label.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"BSD-3-Clause license detected at repo root LICENSE file (commit 1eb6642). No separate restrictive mesh licence or exclusion notice found. The BSD-3-Clause covers all repository content including MJCF description files and references to mesh assets in unitree_robots/go2w/assets/.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"BSD-3-Clause is a permissive open-source licence allowing public display on commercial websites, format conversion (to GLB for GRI), and redistribution of converted files, provided attribution/copyright notices are retained. No NC, ND, or all-rights-reserved restrictions found.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Measured height 0.448m is the model's extent in its standing pose (base_link at y=0.6 with legs partially flexed). Manufacturer lists 'Dimension of standing' as 70cm x 43cm x 50cm. The measured height falls within ~15% tolerance given that pose variation significantly affects the lowest-to-highest extent. Measured overall extent 0.717m (length) x 0.437m (depth) is consistent with standing envelope including legs extended laterally and forward.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"Source has exactly 16 moving joints: hip, thigh, calf, and wheel per leg × 4 legs = 16 actuated joints. GRI spec lists 16 DOF. Exact match with no discrepancy.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"Source describes a quadruped robot body with wheeled feet, standard IMU sensors, and basic mechanical links. No unsupported internal hardware, special options, or extra capabilities are claimed in the listing that the source does not support. The model is self-consistent.\"}},\"defects\":[],\"sources_checked\":[\"https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2w/go2w.xml\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/go2w/go2w.xml\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/go2/go2.xml\",\"https://www.unitree.com/go2-w\",\"https://www.unitree.com/go2\"],\"summary\":\"Unitree Go2-W passes all checks: source correctly identifies the wheeled quadruped variant matching manufacturer specs, BSD-3-Clause licence permits all required uses with attribution, dimensions and DOF are consistent with published specifications, and no fabrication is present.\"}",
+ "sandbox": true,
+ "listing_sha": "db008453510c",
+ "evidence_basis": "3c8efa1a97d0"
+}

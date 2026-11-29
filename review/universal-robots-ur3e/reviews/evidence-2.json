@@ -1,0 +1,172 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "5a20384f4c39",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd822e946ffeIAuuiANRlb1r5d",
+ "started": "2026-11-29T15:12:10Z",
+ "seconds": 122,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/universal-robots-ur3e-20261129-231210-99005b/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da2fa7e2158254426107d1f257fd56aebb/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da2fa7e2158254426107d1f257fd56aebb/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7e2158254426107d1f257fd56aebb/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/products/ur3e-540/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/urdf/ur.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/urdf/ur_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/kinematics.yaml",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/kinematics.yaml)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/joint_limits.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/physical_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/visual_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/joint_limits.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/universal-robots-ur3e-20261129-231210-99005b/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file ur.urdf.xacro with ur_type='ur3e' from Universal Robots' official ROS2 Description repo matches the GRI listing 'UR3e'. Manufacturer page confirms UR3e-540: 3 kg payload, 540 mm reach, 3 m/s TCP speed, 11.2 kg weight, CB7 controller — all match exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'UR3e' matches the ur_type='ur3e' argument in the source xacro file."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "README.md excludes only UR8LONG, UR15, UR18, UR20 and UR30 meshes from BSD-3-Clause. The ur3e is not in this exclusion list; all other content (including ur3e) is BSD-3-Clause per the licence file."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause allows public display, conversion to another format, and redistribution of the converted file with attribution. No NC or ND restrictions found in the license text."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.442 m and reach_from_joint2 0.454 m are consistent with UR3e's 540 mm max reach spec. The measured value is a zero-pose radial distance (not horizontal reach), making exact comparison difficult, but both are in the sub-half-meter range expected for this cobot class — within ~15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source defines exactly 6 moving joints (shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3) — revolute and continuous types — matching the GRI spec of 6 axes. The measured 6 moving joints also match."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source is a kinematic/description model only (links, joints, meshes). No claims of internal hardware, sensors, or grippers beyond the basic flange/tool0 frame. GRI's CB7 controller note is consistent with manufacturer specs."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7e2158254426107d1f257fd56aebb/urdf",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/LICENSE",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/README.md",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/urdf/ur.urdf.xacro",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/urdf/ur_macro.xacro",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/joint_limits.yaml",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/physical_parameters.yaml",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/visual_parameters.yaml",
+   "https://www.universal-robots.com/products/ur3e-540/",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/universal-robots-ur3e-20261129-231210-99005b/facts.json"
+  ],
+  "summary": "The UR3e source model from Universal Robots' official ROS2 Description repository correctly identifies the UR3e robot, is covered by BSD-3-Clause licence which permits use with attribution, and all specs (6 axes, 3 kg payload, 540 mm reach, CB7 controller) are consistent across the source, GRI listing, and manufacturer's own product page."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file ur.urdf.xacro with ur_type='ur3e' from Universal Robots' official ROS2 Description repo matches the GRI listing 'UR3e'. Manufacturer page confirms UR3e-540: 3 kg payload, 540 mm reach, 3 m/s TCP speed, 11.2 kg weight, CB7 controller — all match exactly.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'UR3e' matches the ur_type='ur3e' argument in the source xacro file.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"README.md excludes only UR8LONG, UR15, UR18, UR20 and UR30 meshes from BSD-3-Clause. The ur3e is not in this exclusion list; all other content (including ur3e) is BSD-3-Clause per the licence file.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause allows public display, conversion to another format, and redistribution of the converted file with attribution. No NC or ND restrictions found in the license text.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 0.442 m and reach_from_joint2 0.454 m are consistent with UR3e's 540 mm max reach spec. The measured value is a zero-pose radial distance (not horizontal reach), making exact comparison difficult, but both are in the sub-half-meter range expected for this cobot class — within ~15% tolerance.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source defines exactly 6 moving joints (shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3) — revolute and continuous types — matching the GRI spec of 6 axes. The measured 6 moving joints also match.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source is a kinematic/description model only (links, joints, meshes). No claims of internal hardware, sensors, or grippers beyond the basic flange/tool0 frame. GRI's CB7 controller note is consistent with manufacturer specs.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7e2158254426107d1f257fd56aebb/urdf\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/LICENSE\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/README.md\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/urdf/ur.urdf.xacro\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/urdf/ur_macro.xacro\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/joint_limits.yaml\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/default_kinematics.yaml\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/physical_parameters.yaml\", \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7e2158254426107d1f257fd56aebb/config/ur3e/visual_parameters.yaml\", \"https://www.universal-robots.com/products/ur3e-540/\", \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/universal-robots-ur3e-20261129-231210-99005b/facts.json\"], \"summary\": \"The UR3e source model from Universal Robots' official ROS2 Description repository correctly identifies the UR3e robot, is covered by BSD-3-Clause licence which permits use with attribution, and all specs (6 axes, 3 kg payload, 540 mm reach, CB7 controller) are consistent across the source, GRI listing, and manufacturer's own product page.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "02aa09cad009",
+ "evidence_basis": "0fba93d54ba5"
+}

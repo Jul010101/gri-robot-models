@@ -42,7 +42,15 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | UBTECH | UBTECH-Robot Walker_TienKung_URDF | OpenAtom OpenHW 1.0 (permissive) | used: Walker TienKung Embodied Intelligence (42 joints with hands); the older TK2101 listing has no matching file |
 | Universal Robots | UniversalRobots/Universal_Robots_ROS2_Description | BSD-3, except UR8LONG/15/18/20/30 and G-series meshes ("Graphical Documentation" terms) | used: UR3e/5e/7e/10e/12e/16e; held: UR15/20/30 and G-series until UR answers the permission request |
 | Galaxea | userguide-galaxea/robot_descriptions | **no licence** | not hosted |
-| Yaskawa | Yaskawa-Global/motoman_ros2_support_packages | Apache/BSD | held: HC10 vs HC10DTP variant |
+| Yaskawa | Yaskawa-Global/motoman_ros2_support_packages | BSD-3-Clause declared in 40 package.xml files (no licence file) | used: HC10DTP (`hc10dtp_b00`); ~26 more files match GRI listings still in review |
+| Astribot | Astribot-Dev/astribot_descriptions | Apache-2.0 (release manifest: licence clearance approved) | used: S1 (MJCF, meshes via Git LFS) |
+| RobotEra | roboterax/models | BSD-3-Clause | used: STAR1 with XHAND1 hands (55 joints, upright pose from the README) |
+| Robotiq | robotiq/robotiq-ros | BSD-3-Clause (grippers/LICENSE) | used: Hand-E; duplicate GRI listing `robotiq-hand-e-gripper` carries 2F/vacuum data (data issue) |
+| Hello Robot | hello-robot/stretch4_urdf | Clear BSD | used: Stretch 4 (SE4, SG4 gripper) |
+| Kawasaki | Kawasaki-Robotics/khi_robot | code BSD, meshes under KHI CAD terms (page unreachable) | held: see permission-requests.md |
+| Galbot | GalaxyGeneralRobotics/galbot_s1_description | Apache-2.0 | not used: model is Galbot S1, GRI lists Galbot G1 |
+| AgiBot D1 | AgibotTech/agibot_D1_Edu-Ultra | BSD-3-Clause | not used: repository has no model files |
+| PAL TIAGo Pro | pal-robotics/tiago_pro_robot | Apache-2.0 | later: depends on many PAL xacro packages |
 | Leju | LejuRobotics/kuavo-ros-opensource | MIT | held: many hardware versions (biped_v3_arm_s45..s63, kuavo_v40..v45), mapping to the GRI listings not established |
 | Elite | Elite-Robots CS description | Apache-2.0 | GRI lists only Elite mobile manipulators |
 | FAIR Innovation, JAKA, AUBO, EngineAI | official repos | **no licence file** | not hosted (no licence = no permission); requests drafted in `permission-requests.md` |

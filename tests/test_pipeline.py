@@ -212,6 +212,21 @@ def test_urdf_mesh_colours_win_only_when_asked(tmp_path):
     assert mesh_colour[0] > mesh_colour[2]  # as RViz shows it: the mesh keeps its own colour
 
 
+def test_urdf_package_paths_fall_back_to_known_packages(tmp_path):
+    # the package folder has a different name than the package (e.g. a repo named after the robot)
+    d = tmp_path / 'some_repo_folder'
+    (d / 'meshes').mkdir(parents=True)
+    trimesh.creation.box(extents=[0.1, 0.1, 0.1]).export(d / 'meshes' / 'box.stl')
+    u = tmp_path / 'elsewhere' / 'robot.urdf'
+    u.parent.mkdir()
+    u.write_text('<?xml version="1.0"?><robot name="r"><link name="base_link"><visual><geometry>'
+                 '<mesh filename="package://my_description/meshes/box.stl"/></geometry></visual></link></robot>')
+    assert [n for n in urdf.load(u).notes if n.startswith('missing')]
+    ir = urdf.load(u, packages={'my_description': str(d)})
+    assert not [n for n in ir.notes if n.startswith('missing')]
+    assert len(ir.bodies[0].pieces) == 1
+
+
 def test_declared_license_records_where_it_was_declared(tmp_path, monkeypatch):
     from gri_models import build
     monkeypatch.setattr(build, 'ROOT', tmp_path)

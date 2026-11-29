@@ -129,6 +129,10 @@ RB3_1200_NOTE = (dict(en="Rainbow Robotics notes that its model places the secon
 # Yaskawa's official ROS 2 support packages: no licence file, but the owner declares the licence in the README badges and
 # in every *_support/package.xml (REP 149 licence tag), so `declared_license` writes those statements next to the text.
 YASKAWA = 'git:https://github.com/Yaskawa-Global/motoman_ros2_support_packages@a77f186048bd3c35fc3bb5142f9d9270dbebe69f:'
+ROBOTIQ = 'git:https://github.com/robotiq/robotiq-ros@2aa9724d6f74a24595ae1eadd9eae0176d447966:'
+STRETCH4 = 'git:https://github.com/hello-robot/stretch4_urdf@46aaace1c235d1d828352f5f06593380e4401e9e:'
+ROBOTERA = 'git:https://github.com/roboterax/models@e8660e664e39e5b80ebb1f252e1b77b0e6929cff:'
+ASTRIBOT = 'git:https://github.com/Astribot-Dev/astribot_descriptions@273fbfba177dbc68b2ce197de9b0854223ee733c:'
 YASKAWA_LICENCE = dict(spdx='BSD-3-Clause', where=[
     'README.md of Yaskawa-Global/motoman_ros2_support_packages shows the licence badges "license - Apache-2.0" and "license - BSD-3-Clause".',
     'Every robot package manifest (motoman_<model>_support/package.xml, 40 packages) declares <license>BSD-3-Clause</license>; '
@@ -218,10 +222,16 @@ CATALOG += [
                       ('o20', 'O20', 'O20/right/linkerhand_o20_right.urdf'))],
     # The repository's O30 folder holds files named "O30i" (revision 0803); 20 independent joints, as LinkerBot's
     # O30 page states. L30 is not used: its file has 20 joints, the listed L30 Pro has 17 active + 4 passive.
+    # The file colours its links green, brown and purple and has no thumb-root bellows (independent visual review,
+    # 29 Nov 2026): shown in one light neutral finish, both differences disclosed.
     dict(gri='linkerbot-linker-hand-o30', cat='dexterous-hand',
          src=LINKER + 'O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/linkerhand_O30i_right-0803.urdf',
          variant='Linker Hand O30 (right; model files "linkerhand_O30i", revision 0803)', author='LinkerBot (linkerhand-urdf)',
-         origin='maker', opts=dict(upright=True), ref_pages=['https://www.linkerbot.cn/details/LinkerHandO30/'],
+         origin='maker', opts=dict(upright=True, colour=(0.86, 0.86, 0.86, 1.0)),
+         limits=(dict(en='The rubber bellows around the thumb root is not part of the published model, and the model is '
+                         'shown in one neutral grey instead of the white and silver finish of the product.',
+                      zh='公开的模型不包含拇指根部的橡胶护套，且模型以统一的中性灰色显示，而非产品的白色和银色外观。'),),
+         ref_pages=['https://www.linkerbot.cn/details/LinkerHandO30/'],
          claims=['The file sits in the folder "O30" of LinkerBot\'s linkerhand-urdf repository '
                  '(https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30) and has 20 revolute '
                  'joints without mimic joints; LinkerBot\'s O30 page says "Linker Hand O30采用高自由度直驱设计，全手20个关节均可独立运动" '
@@ -281,6 +291,29 @@ CATALOG += [
          variant='HC10DTP (Yaskawa model file "hc10dtp_b00")', author='Yaskawa (motoman_ros2_support_packages)', origin='maker',
          declared_license=YASKAWA_LICENCE, opts={'mesh_colours': True},
          ref_pages=['https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc10dtp']),
+    # Astribot (official descriptions, Apache-2.0; manifest.json of release v2.1.2: "license_clearance": "approved").
+    # Meshes are Git LFS objects: run `git lfs pull --include "astribot_s1/**"` in the cached clone.
+    dict(gri='astribot-s1', cat='humanoid', src=ASTRIBOT + 'astribot_s1/model/mjcf/robot/s1.xml',
+         variant='Astribot S1 (Astribot model file s1.xml, release v2.1.2)', author='Astribot (astribot_descriptions)', origin='maker',
+         ref_pages=['https://www.astribot.com/']),
+    # Robotiq (robotiq/robotiq-ros, grippers/ BSD-3-Clause). Default stroke 50 mm = the standard Hand-E.
+    dict(gri='robotiq-hand-e', cat='dexterous-hand', src=ROBOTIQ + 'grippers/robotiq_description/urdf/robotiq_hand_e_gripper.urdf.xacro',
+         variant='Hand-E, 50 mm stroke (Robotiq model file "robotiq_hand_e_gripper")', author='Robotiq (robotiq-ros)', origin='maker',
+         license_file='grippers/LICENSE', opts=dict(upright=True), ref_pages=['https://robotiq.com/products/adaptive-grippers']),
+    # Hello Robot (stretch4_urdf, Clear BSD). Model SE4, batch "francis", tool "eoa_wrist_dw4_tool_sg4": the only
+    # supported options listed in the README.
+    dict(gri='hello-robot-stretch-4', cat='mobile-manipulator', src=STRETCH4 + 'stretch4_urdf/SE4.xacro',
+         variant='Stretch 4 with the SG4 gripper (Hello Robot model SE4, batch "francis")', author='Hello Robot (stretch4_urdf)',
+         origin='maker', license_file='LICENSE.md', refs=['.gitbook/assets/stretch4_robot_model.png'],
+         ref_pages=['https://docs.hello-robot.com/stretch4-hardware-guide/stretch-4-hardware-guide'],
+         opts=dict(xacro_args={'batch': 'francis', 'tool': 'eoa_wrist_dw4_tool_sg4', 'pkg_path': '{repo}/stretch4_urdf'})),
+    # RobotEra (roboterax/models, BSD-3-Clause): 55 joints incl. two 12-DoF XHAND1 hands, as in the listing.
+    # Pose: the README's "fully upright" leg angles (hip pitch 30, knee -60, ankle pitch 30 degrees).
+    dict(gri='robotera-star1', cat='humanoid', src=ROBOTERA + 'star1/urdf/l3_with_hand_fixedpin_xml.urdf',
+         variant='STAR1 with XHAND1 hands, upright pose (RobotEra model file "l3_with_hand_fixedpin_xml")',
+         author='RobotEra (roboterax/models)', origin='maker', refs=['images/upright.png'],
+         opts=dict(cfg={f'{s}_{j}': v for s in ('left', 'right')
+                        for j, v in (('hip_pitch_joint', 0.5236), ('knee_joint', -1.0472), ('ankle_pitch_joint', 0.5236))})),
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---

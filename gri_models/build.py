@@ -76,13 +76,16 @@ def load_ir(res, opts):
     if res.fmt == 'xacro':
         from .importers import xacro
         args = {**(res.xacro_args or {}), **(opts.get('xacro_args') or {})}
+        # '{repo}' in an argument stands for the local clone (some xacros want absolute package paths)
+        args = {k: v.replace('{repo}', str(res.repo_dir)) if isinstance(v, str) else v for k, v in args.items()}
         out = ROOT / 'cache' / 'xacro' / f"{opts.get('_slug', res.path.stem)}.urdf"
         out.parent.mkdir(parents=True, exist_ok=True)
         path = xacro.expand(res.path, res.repo_dir, args, out, res.packages)
+        pkgs = {**xacro.packages(res.repo_dir), **{k: Path(v) for k, v in (res.packages or {}).items()}}
         if cfg != 'ros2_control':
-            return urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')))
+            return urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
         cfg = initial_pose(path)
-        ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')))
+        ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
         ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
         return ir
     return mesh_imp.load(res.path, up=opts.get('up', 'y'), unit_scale=opts.get('unit_scale', 1.0))
@@ -100,6 +103,12 @@ def build(entry: dict, render: bool = True) -> dict:
     if opts.get('split'):
         from .processing import split
         opts['parts'] = {**split.split(ir, opts['split']), **(opts.get('parts') or {})}
+    if opts.get('colour'):
+        # one neutral finish when the source colours misrepresent the product (disclosed as a limitation)
+        for b in ir.bodies:
+            for p in b.pieces:
+                p.rgba = np.asarray(opts['colour'], dtype=float)
+        ir.notes.append(f'colours: source colours replaced by one neutral finish {list(opts["colour"])}')
     n = normalize.normalize(ir, upright=opts.get('upright', False), yaw_deg=opts.get('yaw_deg', 0.0),
                             scale=opts.get('scale', 1.0))
     meshes, xpos = n['meshes'], n['xpos']
