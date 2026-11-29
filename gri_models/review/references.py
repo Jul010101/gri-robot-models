@@ -131,8 +131,9 @@ def upstream_renders(entry: dict) -> list[Path]:
     return (same or pics)[:1]
 
 
-def product_links(page: str, toks: list[str], n: int = 2) -> list[str]:
-    """Same-site links whose address names this model (a series page linking to the model's own page)."""
+def product_links(page: str, toks: list[str], n: int = 2, words: list[str] | None = None) -> list[str]:
+    """Same-site links whose address names this model (a series page linking to the model's own page).
+    With `words`, every word of the model name must appear in the address ('reachy-2' is not 'Reachy Mini')."""
     strong = [t for t in toks if re.search(r'\d', t) or len(t) >= 5]
     if not page or not strong:
         return []
@@ -146,7 +147,8 @@ def product_links(page: str, toks: list[str], n: int = 2) -> list[str]:
         u = urllib.parse.urljoin(page, html.unescape(h.strip()))
         pu = urllib.parse.urlparse(u)
         segs = [w for w in re.split(r'[^a-z0-9]+', pu.path.lower()) if w]
-        if pu.netloc == dom and u.rstrip('/') != page.rstrip('/') and u not in out and any(t in segs for t in strong):
+        if (pu.netloc == dom and u.rstrip('/') != page.rstrip('/') and u not in out and any(t in segs for t in strong)
+                and all(w in segs for w in words or [])):
             out.append(u)
     return out[:n]
 
@@ -167,9 +169,12 @@ def maker_pages(robot: dict, extra: list[str] | None = None) -> list[str]:
             if u and u not in pages and (not dom or dom in u.lower()) and not u.lower().endswith('.pdf'):
                 pages.append(u)
     pages = pages[:3 + len(extra or [])]
-    toks = tokens(robot.get('name_en') or '')
+    name = robot.get('name_en') or ''
+    toks = tokens(name)
+    words = [w for w in re.split(r'[^a-z0-9]+', name.lower()) if len(w) >= 2]
+    at = len(extra or [])  # pages named in the catalog stay first
     for pg in pages[:2] + ([site] if site else []):  # one hop: series/home page -> the model's own page
-        pages[:0] = [u for u in product_links(pg, toks) if u not in pages]
+        pages[at:at] = [u for u in product_links(pg, toks, words=words) if u not in pages]
         if len(pages) >= 5:
             break
     if site and site not in pages:
