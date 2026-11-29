@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "af14d8d3aa31",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7db2da0ffej11Mx6f3srf9Jc",
+ "started": "2026-11-29T16:30:31Z",
+ "seconds": 33,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/urdf/kr16_r2010_2.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_cybertech_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/urdf/kr16_r2010_2_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source robot and macro are named kr16_r2010_2; the repository identifies this naming pattern with payload, reach and version. KUKA lists KR 16 R2010-2 with 16 kg load and 2013 mm reach."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the source robot name; no optional equipment is claimed, and the source instantiates the base robot."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The Cybertech package declares Apache-2.0 in package.xml and includes the referenced visual meshes; no separate restriction was found in the checked repository and mesh-directory pages."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form; section 4 requires licence and applicable notice preservation and change notices."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The 1.543 m measurement is from joint 2 to geometry in one pose, not maximum reach from the robot base. It cannot directly establish consistency with the 2.013 m maximum reach; no comparable height or footprint spec is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro defines six revolute joints, matching the six moving joints measured in facts.json and KUKA's six-axis Cybertech specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains seven visual link meshes and six revolute joints, consistent with the reported component groups and joint mode. The explode note explicitly describes visual separation, not disassembly; no optional hardware is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_cybertech_support/urdf",
+   "https://github.com/kuka-ros/kuka_robot_descriptions",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/urdf/kr16_r2010_2.urdf.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/urdf/kr16_r2010_2_macro.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/package.xml",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/meshes",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech"
+  ],
+  "summary": "The source matches the listed robot and has a permissive package licence, although the supplied pose measurement does not independently verify maximum reach."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The source robot and macro are named kr16_r2010_2; the repository identifies this naming pattern with payload, reach and version. KUKA lists KR 16 R2010-2 with 16 kg load and 2013 mm reach.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label matches the source robot name; no optional equipment is claimed, and the source instantiates the base robot.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The Cybertech package declares Apache-2.0 in package.xml and includes the referenced visual meshes; no separate restriction was found in the checked repository and mesh-directory pages.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form; section 4 requires licence and applicable notice preservation and change notices.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The 1.543 m measurement is from joint 2 to geometry in one pose, not maximum reach from the robot base. It cannot directly establish consistency with the 2.013 m maximum reach; no comparable height or footprint spec is supplied.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source macro defines six revolute joints, matching the six moving joints measured in facts.json and KUKA's six-axis Cybertech specification.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source contains seven visual link meshes and six revolute joints, consistent with the reported component groups and joint mode. The explode note explicitly describes visual separation, not disassembly; no optional hardware is claimed.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_cybertech_support/urdf\",\"https://github.com/kuka-ros/kuka_robot_descriptions\",\"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/urdf/kr16_r2010_2.urdf.xacro\",\"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/urdf/kr16_r2010_2_macro.xacro\",\"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/package.xml\",\"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/meshes\",\"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE\",\"https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech\"],\"summary\":\"The source matches the listed robot and has a permissive package licence, although the supplied pose measurement does not independently verify maximum reach.\"}",
+ "sandbox": true,
+ "listing_sha": "3c18c393e1d6",
+ "evidence_basis": "6cfc927c0b0b"
+}

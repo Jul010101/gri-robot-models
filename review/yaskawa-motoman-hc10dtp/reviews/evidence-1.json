@@ -1,0 +1,150 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "54bb7c4da302",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d8e9abffecKkNKF9UvjoVgc",
+ "started": "2026-11-29T16:32:59Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/urdf/hc10dtp_b00.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc10dtp",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/motoman_hc10_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/urdf/hc10dtp_b00_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/meshes/hc10dtp_b00",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source xacro names the robot motoman_hc10dtp_b00; the package manifest identifies HC10DTP-B00 as a DTP variant. Yaskawa's HC10DTP page confirms the listing's 10 kg payload and 1,200 mm reach."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches hc10dtp_b00.xacro. Its macro explicitly reuses HC10DT-B10 meshes except for the DTP-specific link 6; no optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The HC10 package manifest declares BSD-3-Clause and describes the package as containing configuration data and 3D models, including the DTP variant. The inspected package and mesh directories show no separate restrictive notice. The macro uses meshes within that package."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The BSD-3-Clause terms in facts.json permit redistribution and use with or without modification, subject to notice preservation and non-endorsement. However, the packaged LICENSE is described misleadingly as a copy of a repository licence file; see defect."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 1.011 m distance from joint 2 to the farthest geometry point in the shipped pose is not directly comparable to the maker's 1.200 m maximum horizontal reach. No comparable height or footprint specification is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro has six revolute joints, matching the six moving joints measured in facts.json and the maker's description of the HC10DTP as six-axis."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source macro defines seven visual link meshes and six moving joints, consistent with the reported components and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The packaged LICENSE is presented as a copy of the source repository's licence file, but its excerpt is a GRI-authored explanation and reconstructed BSD text, not an identified source licence file. It also says no copyright notice is given, so the original rights-holder attribution remains unresolved.",
+    "where": "LICENSE; facts.json licence.detected and licence.licence_file_excerpt",
+    "fix_hint": "Label the notice accurately as a reconstructed licence notice, preserve any applicable source copyright notices, and confirm attribution with the repository owner before publication."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/urdf",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/meshes",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/meshes/hc10dtp_b00",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/README.md",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/urdf/hc10dtp_b00.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/urdf/hc10dtp_b00_macro.xacro",
+   "https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc10dtp"
+  ],
+  "summary": "The source identifies the correct HC10DTP and declares a permissive package licence, but the packaged licence notice needs correction and the measured dimensions cannot directly verify maximum reach."
+ },
+ "raw": "\"pass\",\n      \"note\": \"The source xacro names the robot motoman_hc10dtp_b00; the package manifest identifies HC10DTP-B00 as a DTP variant. Yaskawa's HC10DTP page confirms the listing's 10 kg payload and 1,200 mm reach.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches hc10dtp_b00.xacro. Its macro explicitly reuses HC10DT-B10 meshes except for the DTP-specific link 6; no optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The HC10 package manifest declares BSD-3-Clause and describes the package as containing configuration data and 3D models, including the DTP variant. The inspected package and mesh directories show no separate restrictive notice. The macro uses meshes within that package.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The BSD-3-Clause terms in facts.json permit redistribution and use with or without modification, subject to notice preservation and non-endorsement. However, the packaged LICENSE is described misleadingly as a copy of a repository licence file; see defect.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured 1.011 m distance from joint 2 to the farthest geometry point in the shipped pose is not directly comparable to the maker's 1.200 m maximum horizontal reach. No comparable height or footprint specification is supplied.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro has six revolute joints, matching the six moving joints measured in facts.json and the maker's description of the HC10DTP as six-axis.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro defines seven visual link meshes and six moving joints, consistent with the reported components and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The packaged LICENSE is presented as a copy of the source repository's licence file, but its excerpt is a GRI-authored explanation and reconstructed BSD text, not an identified source licence file. It also says no copyright notice is given, so the original rights-holder attribution remains unresolved.\",\n      \"where\": \"LICENSE; facts.json licence.detected and licence.licence_file_excerpt\",\n      \"fix_hint\": \"Label the notice accurately as a reconstructed licence notice, preserve any applicable source copyright notices, and confirm attribution with the repository owner before publication.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/urdf\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/meshes\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc10_support/meshes/hc10dtp_b00\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/README.md\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/urdf/hc10dtp_b00.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc10_support/urdf/hc10dtp_b00_macro.xacro\",\n    \"https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc10dtp\"\n  ],\n  \"summary\": \"The source identifies the correct HC10DTP and declares a permissive package licence, but the packaged licence notice needs correction and the measured dimensions cannot directly verify maximum reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "e8fc58b2b905",
+ "evidence_basis": "f6db3e027861"
+}

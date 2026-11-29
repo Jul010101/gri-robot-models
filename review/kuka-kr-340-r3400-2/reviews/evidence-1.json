@@ -1,0 +1,142 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "69012d93c26e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7daad19ffe19N1B2CJwbCUmK",
+ "started": "2026-11-29T16:31:04Z",
+ "seconds": 36,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-fortec",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_fortec_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_fortec_support/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source robot and macro are named kr340_r3400_2. The repository explains its payload/reach/version naming convention, and KUKA lists the KR 340 R3400-2 with 340 kg total load and 3400 mm maximum reach."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the source's kr340_r3400_2 identifier; no optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The FORTEC package declares Apache-2.0 in package.xml; its README describes the package as including URDF and mesh files. The source macro references the matching model's visual meshes. No separate restrictive mesh terms were identified in the sources checked."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 sections 2 and 4 permit public display, derivatives and redistribution in source or object form, subject to licence, change-notice and applicable attribution-notice requirements. The facts say a licence copy ships with the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 2.446 m is the farthest geometry point from joint 2 in the shipped pose, not the manufacturer's 3.4 m maximum reach; they are not directly comparable. No comparable height or base-footprint specification was provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro has six revolute joints, matching both the six measured moving joints and the listing's six axes."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains base and six visual link meshes and six revolute joints, consistent with the seven components and enabled joint and parts views. The explode note describes link separation rather than internal disassembly; no optional equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_fortec_support/urdf",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2_macro.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/package.xml",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_fortec_support/meshes",
+   "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-fortec"
+  ],
+  "summary": "The source matches the listed robot and has a permissive package licence, although the supplied pose-dependent measurements do not independently verify maximum reach."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source robot and macro are named kr340_r3400_2. The repository explains its payload/reach/version naming convention, and KUKA lists the KR 340 R3400-2 with 340 kg total load and 3400 mm maximum reach.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the source's kr340_r3400_2 identifier; no optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The FORTEC package declares Apache-2.0 in package.xml; its README describes the package as including URDF and mesh files. The source macro references the matching model's visual meshes. No separate restrictive mesh terms were identified in the sources checked.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 sections 2 and 4 permit public display, derivatives and redistribution in source or object form, subject to licence, change-notice and applicable attribution-notice requirements. The facts say a licence copy ships with the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured 2.446 m is the farthest geometry point from joint 2 in the shipped pose, not the manufacturer's 3.4 m maximum reach; they are not directly comparable. No comparable height or base-footprint specification was provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro has six revolute joints, matching both the six measured moving joints and the listing's six axes.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains base and six visual link meshes and six revolute joints, consistent with the seven components and enabled joint and parts views. The explode note describes link separation rather than internal disassembly; no optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_fortec_support/urdf\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2_macro.xacro\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/package.xml\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_fortec_support/meshes\",\n    \"https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-fortec\"\n  ],\n  \"summary\": \"The source matches the listed robot and has a permissive package licence, although the supplied pose-dependent measurements do not independently verify maximum reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "64363e109bcd",
+ "evidence_basis": "49a81f3a50d3"
+}

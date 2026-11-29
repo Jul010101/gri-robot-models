@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4d95bc21555b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d683faffetvWzb0rRnY3o4M",
+ "started": "2026-11-29T16:35:37Z",
+ "seconds": 31,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/roboterax/models/e8660e664e39e5b80ebb1f252e1b77b0e6929cff/star1/urdf/l3_with_hand_fixedpin_xml.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/roboterax/models/tree/e8660e664e39/star1/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/roboterax/models/blob/e8660e664e39/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://web.archive.org/web/20250428045806/https://www.robotera.com/en/goods1/3.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/roboterax/models/blob/e8660e664e39/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/roboterax/models/e8660e664e39e5b80ebb1f252e1b77b0e6929cff/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/roboterax/models/tree/e8660e664e39/star1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/roboterax/models/tree/e8660e664e39/star1/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The repository README identifies its URDF as RobotEra STAR1; the URDF uses the internal name l3. The maker's STAR1 page specifies 171 cm, 63 kg and 55 DoF, consistent with the listing and model measurements."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The maker identifies STAR1's dexterous hands as XHAND1; the repository describes two 12-DoF hands, and the source includes hand and finger links. The README documents an upright position, consistent with the stated pose and measured height."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The README says the project is BSD 3-Clause licensed. The referenced URDF and STL meshes are in the same project; the inspected source and mesh directories show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository BSD 3-Clause licence permits redistribution and use with or without modification, including commercial use, subject to preserving copyright, conditions and disclaimer and respecting the non-endorsement clause. The facts identify a copy of that licence in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height is 1.706 m versus the maker and listing's 1.71 m, a difference of approximately 0.2%. No comparable reach or footprint specification is supplied; the reported root-link footprint is not a feet footprint."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The converted model reports 55 moving joints, matching the listing and maker's 55 DoF. The repository README breaks these down as 12 legs, 14 arms, 24 hands, 3 waist and 2 head."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The documented groups correspond to source links, and the explode note explicitly describes visual separation rather than disassembly. The reported 55 moving joints agree with the source README's breakdown; no unsupported optional equipment or internal hardware is claimed in the supplied model description."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/roboterax/models/tree/e8660e664e39/star1/urdf",
+   "https://github.com/roboterax/models/tree/e8660e664e39/star1",
+   "https://github.com/roboterax/models/tree/e8660e664e39/star1/meshes",
+   "https://github.com/roboterax/models/blob/e8660e664e39/README.md",
+   "https://github.com/roboterax/models/blob/e8660e664e39/LICENSE",
+   "https://raw.githubusercontent.com/roboterax/models/e8660e664e39e5b80ebb1f252e1b77b0e6929cff/LICENSE",
+   "https://raw.githubusercontent.com/roboterax/models/e8660e664e39e5b80ebb1f252e1b77b0e6929cff/star1/urdf/l3_with_hand_fixedpin_xml.urdf",
+   "https://web.archive.org/web/20250428045806/https://www.robotera.com/en/goods1/3.html"
+  ],
+  "summary": "The maker's STAR1 source, published specifications, model measurements and BSD licence support publication, with reach and footprint not independently comparable."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The repository README identifies its URDF as RobotEra STAR1; the URDF uses the internal name l3. The maker's STAR1 page specifies 171 cm, 63 kg and 55 DoF, consistent with the listing and model measurements.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The maker identifies STAR1's dexterous hands as XHAND1; the repository describes two 12-DoF hands, and the source includes hand and finger links. The README documents an upright position, consistent with the stated pose and measured height.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The README says the project is BSD 3-Clause licensed. The referenced URDF and STL meshes are in the same project; the inspected source and mesh directories show no separate mesh licence or exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository BSD 3-Clause licence permits redistribution and use with or without modification, including commercial use, subject to preserving copyright, conditions and disclaimer and respecting the non-endorsement clause. The facts identify a copy of that licence in the package.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Measured height is 1.706 m versus the maker and listing's 1.71 m, a difference of approximately 0.2%. No comparable reach or footprint specification is supplied; the reported root-link footprint is not a feet footprint.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The converted model reports 55 moving joints, matching the listing and maker's 55 DoF. The repository README breaks these down as 12 legs, 14 arms, 24 hands, 3 waist and 2 head.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The documented groups correspond to source links, and the explode note explicitly describes visual separation rather than disassembly. The reported 55 moving joints agree with the source README's breakdown; no unsupported optional equipment or internal hardware is claimed in the supplied model description.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/roboterax/models/tree/e8660e664e39/star1/urdf\",\"https://github.com/roboterax/models/tree/e8660e664e39/star1\",\"https://github.com/roboterax/models/tree/e8660e664e39/star1/meshes\",\"https://github.com/roboterax/models/blob/e8660e664e39/README.md\",\"https://github.com/roboterax/models/blob/e8660e664e39/LICENSE\",\"https://raw.githubusercontent.com/roboterax/models/e8660e664e39e5b80ebb1f252e1b77b0e6929cff/LICENSE\",\"https://raw.githubusercontent.com/roboterax/models/e8660e664e39e5b80ebb1f252e1b77b0e6929cff/star1/urdf/l3_with_hand_fixedpin_xml.urdf\",\"https://web.archive.org/web/20250428045806/https://www.robotera.com/en/goods1/3.html\"],\"summary\":\"The maker's STAR1 source, published specifications, model measurements and BSD licence support publication, with reach and footprint not independently comparable.\"}",
+ "sandbox": true,
+ "listing_sha": "7f92dfc9cad1",
+ "evidence_basis": "ba2fc3ec79a6"
+}

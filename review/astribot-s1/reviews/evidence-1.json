@@ -1,0 +1,152 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "df791aa1a1ca",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d852e3ffei46rbTL7Hk7H2f",
+ "started": "2026-11-29T16:33:38Z",
+ "seconds": 43,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.astribot.com/product",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/s1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Astribot-Dev/astribot_descriptions/tree/273fbfba177d/astribot_s1/model/mjcf/robot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba177d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba177d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/kinematic.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/trees/273fbfba177dbc68b2ce197de9b0854223ee733c?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/ref/tags/v2.1.2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/tags/e5d309ee8faf7de52d622ebb3df089f11407ebae",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository README identifies s1.xml as the S1 whole-robot MJCF, and the file names its model astribot_s1. The maker's product page describes S1 as 170 cm tall with a 5 kg single-arm payload; the listing has the same height and payload values."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label names S1, s1.xml and release v2.1.2. The source file and README confirm the model and entry point; the v2.1.2 annotated tag resolves to the stated commit. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The README identifies supporting geometry as part of the repository and states that the repository-level licence is Apache-2.0; the changelog says v2.1.1 distributes standalone S1/T1 model assets under Apache-2.0 and that S1 assets are unchanged in v2.1.2. The README cautions that individual assets or marks may have separate notices; no specific restriction on the used meshes was established in the reviewed evidence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 expressly permits public display, derivative works and distribution in source or object form, including commercially. Section 4 requires a licence copy, change notices and retention of applicable notices."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.706 m versus the listing's and maker's 1.70 m, a difference of approximately 0.4%. The measured pose extent and root-link footprint are not comparable to the maker's 194 cm arm span."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker specifies seven degrees of freedom per arm. The converted model has 36 moving joints overall, but the supplied measurements do not break those joints down by arm, hand or chassis; the total alone cannot verify the arm specification."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "s1.xml includes kinematic.xml, which contains wheels and joints, so the empty direct joint list in facts.json does not mean the complete MJCF has no joints. However, the evidence reviewed does not map the 39 converted components and 36 viewer joints individually to source elements, so the hand grouping and joint presentation cannot be fully verified."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/Astribot-Dev/astribot_descriptions/tree/273fbfba177d/astribot_s1/model/mjcf/robot",
+   "https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba177d/README.md",
+   "https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba177d/LICENSE",
+   "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/LICENSE",
+   "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/CHANGELOG.md",
+   "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/s1.xml",
+   "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/kinematic.xml",
+   "https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/trees/273fbfba177dbc68b2ce197de9b0854223ee733c?recursive=1",
+   "https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/ref/tags/v2.1.2",
+   "https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/tags/e5d309ee8faf7de52d622ebb3df089f11407ebae",
+   "https://www.astribot.com/product"
+  ],
+  "summary": "The source identity and Apache-2.0 licensing pass, while the arm-joint breakdown and complete viewer-to-source component mapping remain unverified."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker's repository README identifies s1.xml as the S1 whole-robot MJCF, and the file names its model astribot_s1. The maker's product page describes S1 as 170 cm tall with a 5 kg single-arm payload; the listing has the same height and payload values.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label names S1, s1.xml and release v2.1.2. The source file and README confirm the model and entry point; the v2.1.2 annotated tag resolves to the stated commit. No options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The README identifies supporting geometry as part of the repository and states that the repository-level licence is Apache-2.0; the changelog says v2.1.1 distributes standalone S1/T1 model assets under Apache-2.0 and that S1 assets are unchanged in v2.1.2. The README cautions that individual assets or marks may have separate notices; no specific restriction on the used meshes was established in the reviewed evidence.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 section 2 expressly permits public display, derivative works and distribution in source or object form, including commercially. Section 4 requires a licence copy, change notices and retention of applicable notices.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured height is 1.706 m versus the listing's and maker's 1.70 m, a difference of approximately 0.4%. The measured pose extent and root-link footprint are not comparable to the maker's 194 cm arm span.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The maker specifies seven degrees of freedom per arm. The converted model has 36 moving joints overall, but the supplied measurements do not break those joints down by arm, hand or chassis; the total alone cannot verify the arm specification.\"},\"no_fabrication\":{\"result\":\"uncertain\",\"note\":\"s1.xml includes kinematic.xml, which contains wheels and joints, so the empty direct joint list in facts.json does not mean the complete MJCF has no joints. However, the evidence reviewed does not map the 39 converted components and 36 viewer joints individually to source elements, so the hand grouping and joint presentation cannot be fully verified.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/Astribot-Dev/astribot_descriptions/tree/273fbfba177d/astribot_s1/model/mjcf/robot\",\"https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba177d/README.md\",\"https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba177d/LICENSE\",\"https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/LICENSE\",\"https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/CHANGELOG.md\",\"https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/s1.xml\",\"https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/kinematic.xml\",\"https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/trees/273fbfba177dbc68b2ce197de9b0854223ee733c?recursive=1\",\"https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/ref/tags/v2.1.2\",\"https://api.github.com/repos/Astribot-Dev/astribot_descriptions/git/tags/e5d309ee8faf7de52d622ebb3df089f11407ebae\",\"https://www.astribot.com/product\"],\"summary\":\"The source identity and Apache-2.0 licensing pass, while the arm-joint breakdown and complete viewer-to-source component mapping remain unverified.\"}",
+ "sandbox": true,
+ "listing_sha": "8a46336c0506",
+ "evidence_basis": "e0ae2c68ce2b"
+}

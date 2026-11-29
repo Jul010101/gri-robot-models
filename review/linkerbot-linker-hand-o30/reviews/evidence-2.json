@@ -1,0 +1,149 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "7fd26a1b049c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7db459bffeQDawWVj5rFPeqf",
+ "started": "2026-11-29T16:30:25Z",
+ "seconds": 41,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandO30/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/linkerhand_O30i_right-0803.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/linker-bot/linkerhand-urdf/git/trees/49f26021b0a91ff5c33150df22970c07bb548672?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository places the right-hand O30i URDF under O30. The maker's O30 page specifies 20 independently moving joints and a 30 kg maximum load, consistent with the listing and the reported model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source folder and URDF identify the asset as linkerhand_O30i_right, with 0803 in the source filename and path; no options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "uncertain",
+    "note": "The repository root has an Apache-2.0 licence, and the mesh directory shows no separate licence file. However, the O30 package.xml explicitly labels the package, including its 3D models, 'BSD'. Its TODO author and maintainer fields suggest incomplete metadata, but do not establish that the BSD declaration is inoperative or which BSD terms apply."
+   },
+   "licence_permits_use": {
+    "result": "uncertain",
+    "note": "Apache-2.0 sections 2 and 4 permit public display, modification and redistribution with licence and notice conditions. The package-specific BSD declaration is unspecified, however, so the applicable terms for this asset cannot be established conclusively."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "facts.json reports a 0.203 m model height, but neither the listing specs nor the opened maker product page supplies a comparable hand dimension."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "facts.json reports 20 revolute moving joints; the maker states that all 20 O30 joints can move independently and lists 20 active DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported palm, four thumb links and sixteen finger links correspond to the source link structure. The explode note describes link separation rather than internal disassembly, and the neutral finish and omitted thumb bellows are disclosed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The asset package declares 'BSD' for a package containing 3D models, while the shipped licence is Apache-2.0; the BSD version and relationship between the two declarations are not established.",
+    "where": "O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml and package LICENSE",
+    "fix_hint": "Obtain the maker's clarification of the applicable licence and any required BSD notice, then ship the correct licence and attribution information."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf",
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30",
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/meshes",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/linkerhand_O30i_right-0803.urdf",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/README.md",
+   "https://www.linkerbot.cn/details/LinkerHandO30/"
+  ],
+  "summary": "The asset and joint count match the O30 listing, but publication clearance is uncertain because the package's BSD declaration conflicts with the repository-level Apache licence."
+ },
+ "raw": "{\n  \"verdict\": \"uncertain\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository places the right-hand O30i URDF under O30. The maker's O30 page specifies 20 independently moving joints and a 30 kg maximum load, consistent with the listing and the reported model.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source folder and URDF identify the asset as linkerhand_O30i_right, with 0803 in the source filename and path; no options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The repository root has an Apache-2.0 licence, and the mesh directory shows no separate licence file. However, the O30 package.xml explicitly labels the package, including its 3D models, 'BSD'. Its TODO author and maintainer fields suggest incomplete metadata, but do not establish that the BSD declaration is inoperative or which BSD terms apply.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"uncertain\",\n      \"note\": \"Apache-2.0 sections 2 and 4 permit public display, modification and redistribution with licence and notice conditions. The package-specific BSD declaration is unspecified, however, so the applicable terms for this asset cannot be established conclusively.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"facts.json reports a 0.203 m model height, but neither the listing specs nor the opened maker product page supplies a comparable hand dimension.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"facts.json reports 20 revolute moving joints; the maker states that all 20 O30 joints can move independently and lists 20 active DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported palm, four thumb links and sixteen finger links correspond to the source link structure. The explode note describes link separation rather than internal disassembly, and the neutral finish and omitted thumb bellows are disclosed.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The asset package declares 'BSD' for a package containing 3D models, while the shipped licence is Apache-2.0; the BSD version and relationship between the two declarations are not established.\",\n      \"where\": \"O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml and package LICENSE\",\n      \"fix_hint\": \"Obtain the maker's clarification of the applicable licence and any required BSD notice, then ship the correct licence and attribution information.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf\",\n    \"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30\",\n    \"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/meshes\",\n    \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/linkerhand_O30i_right-0803.urdf\",\n    \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml\",\n    \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE\",\n    \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/README.md\",\n    \"https://www.linkerbot.cn/details/LinkerHandO30/\"\n  ],\n  \"summary\": \"The asset and joint count match the O30 listing, but publication clearance is uncertain because the package's BSD declaration conflicts with the repository-level Apache licence.\"\n}",
+ "sandbox": true,
+ "listing_sha": "4af453763622",
+ "evidence_basis": "aae47e19c274"
+}

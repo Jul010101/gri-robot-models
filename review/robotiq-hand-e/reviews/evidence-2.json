@@ -1,0 +1,144 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "363ed7d3d0c0",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7cf847bffeQbg5lgko7jslrZ",
+ "started": "2026-11-29T16:43:15Z",
+ "seconds": 37,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_hand_e_gripper.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://robotiq.com/products/adaptive-grippers",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_hand_e_macro.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_gripper.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The Robotiq repository’s wrapper selects hand_e; its macro defaults to the standard 0.050 m Hand-E. Robotiq identifies Hand-E as a parallel gripper available with 50 mm stroke, consistent with the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The wrapper and macro select the 50 mm Hand-E by default, and facts.json records no overriding arguments or options."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The robotiq_description package declares BSD-3-Clause; the grippers directory and repository have BSD-3-Clause licences. The examined description and mesh directories show no separate restrictive mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The BSD-3-Clause licences permit redistribution and use with or without modification, subject to notice and disclaimer preservation and the non-endorsement condition. These terms permit the proposed commercial display, conversion and redistribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured height is 152 mm and overall extent is 75 × 75 mm, but facts.json supplies no comparable height or footprint specification. The listed 50 mm stroke is not a comparable static extent."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No degrees-of-freedom specification is provided in the listing. The source has two prismatic finger joints, with the right joint mimicking the left, so there is one independent joint."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source macro contains a base and two finger links, matching the listed component groups; its two prismatic joints support the joints mode. The explode note describes visual link separation rather than internal disassembly."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/urdf",
+   "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description",
+   "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/meshes",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_hand_e_gripper.urdf.xacro",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_gripper.urdf.xacro",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_hand_e_macro.urdf.xacro",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/package.xml",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/LICENSE",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/LICENSE",
+   "https://robotiq.com/products/adaptive-grippers"
+  ],
+  "summary": "The source matches the 50 mm Hand-E and its BSD licences permit the proposed use, although comparable dimensional and listed DOF specifications were unavailable."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The Robotiq repository’s wrapper selects hand_e; its macro defaults to the standard 0.050 m Hand-E. Robotiq identifies Hand-E as a parallel gripper available with 50 mm stroke, consistent with the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper and macro select the 50 mm Hand-E by default, and facts.json records no overriding arguments or options.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The robotiq_description package declares BSD-3-Clause; the grippers directory and repository have BSD-3-Clause licences. The examined description and mesh directories show no separate restrictive mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The BSD-3-Clause licences permit redistribution and use with or without modification, subject to notice and disclaimer preservation and the non-endorsement condition. These terms permit the proposed commercial display, conversion and redistribution.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured height is 152 mm and overall extent is 75 × 75 mm, but facts.json supplies no comparable height or footprint specification. The listed 50 mm stroke is not a comparable static extent.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"No degrees-of-freedom specification is provided in the listing. The source has two prismatic finger joints, with the right joint mimicking the left, so there is one independent joint.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro contains a base and two finger links, matching the listed component groups; its two prismatic joints support the joints mode. The explode note describes visual link separation rather than internal disassembly.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/urdf\",\n    \"https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description\",\n    \"https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/meshes\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_hand_e_gripper.urdf.xacro\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_gripper.urdf.xacro\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/urdf/robotiq_hand_e_macro.urdf.xacro\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/package.xml\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/LICENSE\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/LICENSE\",\n    \"https://robotiq.com/products/adaptive-grippers\"\n  ],\n  \"summary\": \"The source matches the 50 mm Hand-E and its BSD licences permit the proposed use, although comparable dimensional and listed DOF specifications were unavailable.\"\n}",
+ "sandbox": true,
+ "listing_sha": "71c0666139e7",
+ "evidence_basis": "c9ad3a939edc"
+}

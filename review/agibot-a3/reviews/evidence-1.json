@@ -1,0 +1,135 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f636c8b55995",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7dd820affe2lAtZuHv3Dpl70",
+ "started": "2026-11-29T16:27:58Z",
+ "seconds": 37,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/README_EN.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/a3_t3d0/urdf/model.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/a3_t2d5/urdf/model.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/A3-A3U-robot-model/tree/589f508ff357/a3_t3d0/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/A3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/DOCS/OS/a3/user-manual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/AgibotTech/A3-A3U-robot-model/git/trees/589f508ff357447c610a3f3004419035ddc8f153?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/LICENSE.txt",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository identifies a3_t3d0 as the base A3 T3.0, distinct from A3 Ultra; its URDF names the robot A3T3. The maker's A3 product page specifies 173 cm, consistent with the 172.2 cm model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "README_EN.md identifies a3_t3d0 as 'Base A3 T3.0 model', matching the label. The URDF includes a fixed head stereo-camera link; no additional options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository contains a root LICENSE.txt and describes its contents as model assets, including URDF and STL meshes. The inspected source tree and README show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Mulan PSL v2 grants rights to reproduce, use, modify and distribute contributions with or without modification. Section 4 requires a licence copy and preservation of applicable notices; it imposes no non-commercial or no-derivatives restriction."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height is 1.722 m versus the maker's 1.73 m, a difference of approximately 0.5%. No comparable reach or footprint specification is provided; the reported root-link footprint is not a standing footprint."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The model is reported to have 31 moving joints, but neither the supplied listing specs nor the maker's product page provides a comparable published DoF figure."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The URDF contains the stated fixed stereo-camera link, body links and revolute joints. Hands are fixed links, and the explode note describes visual link separation rather than disassembly. The displayed T3.0 limitation is consistent with the compared source files."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/AgibotTech/A3-A3U-robot-model/tree/589f508ff357/a3_t3d0/urdf",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/README_EN.md",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/LICENSE.txt",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/a3_t3d0/urdf/model.urdf",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/a3_t2d5/urdf/model.urdf",
+   "https://api.github.com/repos/AgibotTech/A3-A3U-robot-model/git/trees/589f508ff357447c610a3f3004419035ddc8f153?recursive=1",
+   "https://www.agibot.com/products/A3",
+   "https://www.agibot.com/DOCS/OS/a3/user-manual"
+  ],
+  "summary": "The source is the maker's base A3 T3.0 model and its licence permits the intended use, although a published DoF comparison was not available."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository identifies a3_t3d0 as the base A3 T3.0, distinct from A3 Ultra; its URDF names the robot A3T3. The maker's A3 product page specifies 173 cm, consistent with the 172.2 cm model.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"README_EN.md identifies a3_t3d0 as 'Base A3 T3.0 model', matching the label. The URDF includes a fixed head stereo-camera link; no additional options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository contains a root LICENSE.txt and describes its contents as model assets, including URDF and STL meshes. The inspected source tree and README show no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Mulan PSL v2 grants rights to reproduce, use, modify and distribute contributions with or without modification. Section 4 requires a licence copy and preservation of applicable notices; it imposes no non-commercial or no-derivatives restriction.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height is 1.722 m versus the maker's 1.73 m, a difference of approximately 0.5%. No comparable reach or footprint specification is provided; the reported root-link footprint is not a standing footprint.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The model is reported to have 31 moving joints, but neither the supplied listing specs nor the maker's product page provides a comparable published DoF figure.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF contains the stated fixed stereo-camera link, body links and revolute joints. Hands are fixed links, and the explode note describes visual link separation rather than disassembly. The displayed T3.0 limitation is consistent with the compared source files.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/AgibotTech/A3-A3U-robot-model/tree/589f508ff357/a3_t3d0/urdf\",\n    \"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/README_EN.md\",\n    \"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/LICENSE.txt\",\n    \"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/a3_t3d0/urdf/model.urdf\",\n    \"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/589f508ff357447c610a3f3004419035ddc8f153/a3_t2d5/urdf/model.urdf\",\n    \"https://api.github.com/repos/AgibotTech/A3-A3U-robot-model/git/trees/589f508ff357447c610a3f3004419035ddc8f153?recursive=1\",\n    \"https://www.agibot.com/products/A3\",\n    \"https://www.agibot.com/DOCS/OS/a3/user-manual\"\n  ],\n  \"summary\": \"The source is the maker's base A3 T3.0 model and its licence permits the intended use, although a published DoF comparison was not available.\"\n}",
+ "sandbox": true,
+ "listing_sha": "a764a167cf64",
+ "evidence_basis": "196ae09588d3"
+}

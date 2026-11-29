@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "20efd4d27a2b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d8fda4ffeIAcLJUTLlWjMUC",
+ "started": "2026-11-29T16:32:54Z",
+ "seconds": 35,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iisy-cobot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/kuka_lbr_iisy_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source names the robot lbr_iisy11_r1300 and references matching meshes. KUKA lists LBR iisy 11 R1300 with 11 kg total load and 1300 mm maximum reach, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the source robot name; no optional equipment is claimed in facts.json."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The iisy support package declares Apache-2.0 in package.xml, and the repository README identifies it as containing URDF, configuration and mesh files. The checked package and mesh directories show no separate restrictive licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and notices of changes."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 0.965 m distance from joint 2 is in the shipped bent pose, not maximum reach, so it cannot be directly compared with KUKA's 1.300 m maximum reach. No comparable height or footprint specification is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "KUKA describes the family as six-axis, the source macro has six revolute joints, and facts.json reports six moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source macro has seven visual link meshes and six revolute joints, consistent with the seven reported components and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/urdf",
+   "https://github.com/kuka-ros/kuka_robot_descriptions",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300.urdf.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300_macro.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/kuka_lbr_iisy_support/package.xml",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/LICENSE",
+   "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iisy-cobot"
+  ],
+  "summary": "The source matches the listed KUKA model and has a permissive package licence; maximum reach cannot be verified from the supplied posed measurement."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source names the robot lbr_iisy11_r1300 and references matching meshes. KUKA lists LBR iisy 11 R1300 with 11 kg total load and 1300 mm maximum reach, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the source robot name; no optional equipment is claimed in facts.json.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The iisy support package declares Apache-2.0 in package.xml, and the repository README identifies it as containing URDF, configuration and mesh files. The checked package and mesh directories show no separate restrictive licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and notices of changes.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured 0.965 m distance from joint 2 is in the shipped bent pose, not maximum reach, so it cannot be directly compared with KUKA's 1.300 m maximum reach. No comparable height or footprint specification is supplied.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"KUKA describes the family as six-axis, the source macro has six revolute joints, and facts.json reports six moving joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro has seven visual link meshes and six revolute joints, consistent with the seven reported components and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/urdf\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300.urdf.xacro\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300_macro.xacro\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/kuka_lbr_iisy_support/package.xml\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce872/LICENSE\",\n    \"https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iisy-cobot\"\n  ],\n  \"summary\": \"The source matches the listed KUKA model and has a permissive package licence; maximum reach cannot be verified from the supplied posed measurement.\"\n}",
+ "sandbox": true,
+ "listing_sha": "d34098a57603",
+ "evidence_basis": "31294d6d5b2f"
+}

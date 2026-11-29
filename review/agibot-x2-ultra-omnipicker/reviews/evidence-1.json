@@ -1,0 +1,133 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "dae5e2b22bf4",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d75d39ffeNNVWeEAu6WAU8Z",
+ "started": "2026-11-29T16:34:41Z",
+ "seconds": 38,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source URDF names the robot X2-Ultra; the repository identifies this file as the X2 Ultra new-version gripper variant. AgiBot's X2 product page identifies the listed 39 kg, 3 kg payload robot as X2 Ultra (New Version). The repository changelog gives a different approximately 45 kg figure for the new version, but identifies it as the same generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source-folder README explicitly calls X2-Ultra_omnipicker.urdf the new-version gripper variant, matching the label and option."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository and source-folder READMEs license the project under Mulan PSL v2 and identify meshes as part of the model. The inspected meshes directory contains no separate licence or mesh-exclusion notice."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Mulan PSL v2 sections 1 and 4 permit use, modification and distribution, including modified copies, without a non-commercial restriction. Redistribution requires a licence copy and preservation of copyright, patent, trademark and disclaimer statements; section 3 does not grant trademark rights."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 1.319 m height is within 1% of the maker's approximately 1.31 m standing height. The reported whole-model extents and pelvis-only footprint are not comparable to the maker's arm reach or standing dimensions."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source and measurements show 31 body revolute joints plus four gripper joints. The maker's 47 total is for a different end-effector configuration: 31 body DoF plus 10 active and six passive dexterous-hand DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The stated gripper variant, body groups and moving joints are supported by the source description; the explode note says it separates documented links rather than showing a disassembly. No unsupported internal hardware or extra option is asserted in the supplied model description."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The listing's 47 DoF figure applies to optional dexterous hands, not the OmniPicker configuration shown; the model has 35 moving joints including four gripper joints.",
+    "where": "GRI listing DoF specification and model view",
+    "fix_hint": "Qualify 47 DoF as the dexterous-hand configuration and explain the gripper model's joint count."
+   },
+   {
+    "severity": "minor",
+    "issue": "The maker's product page states approximately 39 kg for X2 Ultra (New Version), while the source-folder changelog states approximately 45 kg for the new version.",
+    "where": "GRI weight specification and X2_URDF-v1.4.0/README.md",
+    "fix_hint": "Ask AgiBot to clarify the weight discrepancy and configuration or batch assumptions before presenting the figure as applicable to this model."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0",
+   "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/meshes",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf",
+   "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "https://www.agibot.com/products/X2"
+  ],
+  "summary": "The maker's source identifies the correct new-version OmniPicker model and permits the proposed use, although the displayed DoF context and conflicting weight figures warrant clarification."
+ },
+ "raw": "F names the robot X2-Ultra; the repository identifies this file as the X2 Ultra new-version gripper variant. AgiBot's X2 product page identifies the listed 39 kg, 3 kg payload robot as X2 Ultra (New Version). The repository changelog gives a different approximately 45 kg figure for the new version, but identifies it as the same generation.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source-folder README explicitly calls X2-Ultra_omnipicker.urdf the new-version gripper variant, matching the label and option.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository and source-folder READMEs license the project under Mulan PSL v2 and identify meshes as part of the model. The inspected meshes directory contains no separate licence or mesh-exclusion notice.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Mulan PSL v2 sections 1 and 4 permit use, modification and distribution, including modified copies, without a non-commercial restriction. Redistribution requires a licence copy and preservation of copyright, patent, trademark and disclaimer statements; section 3 does not grant trademark rights.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 1.319 m height is within 1% of the maker's approximately 1.31 m standing height. The reported whole-model extents and pelvis-only footprint are not comparable to the maker's arm reach or standing dimensions.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source and measurements show 31 body revolute joints plus four gripper joints. The maker's 47 total is for a different end-effector configuration: 31 body DoF plus 10 active and six passive dexterous-hand DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The stated gripper variant, body groups and moving joints are supported by the source description; the explode note says it separates documented links rather than showing a disassembly. No unsupported internal hardware or extra option is asserted in the supplied model description.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The listing's 47 DoF figure applies to optional dexterous hands, not the OmniPicker configuration shown; the model has 35 moving joints including four gripper joints.\",\n      \"where\": \"GRI listing DoF specification and model view\",\n      \"fix_hint\": \"Qualify 47 DoF as the dexterous-hand configuration and explain the gripper model's joint count.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The maker's product page states approximately 39 kg for X2 Ultra (New Version), while the source-folder changelog states approximately 45 kg for the new version.\",\n      \"where\": \"GRI weight specification and X2_URDF-v1.4.0/README.md\",\n      \"fix_hint\": \"Ask AgiBot to clarify the weight discrepancy and configuration or batch assumptions before presenting the figure as applicable to this model.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/meshes\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE\",\n    \"https://www.agibot.com/products/X2\"\n  ],\n  \"summary\": \"The maker's source identifies the correct new-version OmniPicker model and permits the proposed use, although the displayed DoF context and conflicting weight figures warrant clarification.\"\n}",
+ "sandbox": true,
+ "listing_sha": "b691918e7249",
+ "evidence_basis": "b83ab4257e95"
+}

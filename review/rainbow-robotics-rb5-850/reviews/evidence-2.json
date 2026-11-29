@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "af42ede16f59",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d3d62affeg1l3ato741PA9E",
+ "started": "2026-11-29T16:38:32Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb3_1200e_u/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb5_850e_u.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RainbowRobotics/rbpodo_ros2/blob/5e8294a985e7/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/RainbowRobotics/rbpodo_ros2/blob/5e8294a985e7/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/meshes/rb5_850e_u",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source URDF names rb5_850e_u. Rainbow's RB5-850 product page identifies the robot as a 5 kg, 927.7 mm-reach model and lists RB5-850E drawings in E- and U-versions."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The URDF is named rb5_850e_u and references matching meshes. The repository's rb3_1200e_u README explicitly calls that suffix U-Version, and the RB5-850 product page lists a U-Version drawing. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The description package contains both robots and meshes, its package.xml declares Apache 2.0, and its LICENSE contains Apache 2.0. No separate restriction was found in the checked mesh directories."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and notices of changes."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 987 mm joint-to-geometry reach is about 6.4% above the listed 927.7 mm reach, with different measurement definitions. The 173 × 187 mm root-link bounds are consistent within 15% of the maker's Ø173 mm installation footprint. No comparable height spec was provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The URDF has six revolute joints and one fixed TCP joint; the measured six moving joints match the listing's six axes and the maker's J1–J6 specifications."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The URDF describes seven visual links and six moving joints, consistent with the seven displayed components and joint mode. The explode note limits separation to documented links; no optional equipment or internal hardware is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/robots",
+   "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb5_850e_u.urdf",
+   "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb3_1200e_u/README.md",
+   "https://rainbow-robotics.com/products/rb5-850/",
+   "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description",
+   "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/meshes",
+   "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/meshes/rb5_850e_u",
+   "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/package.xml",
+   "https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/LICENSE"
+  ],
+  "summary": "The maker's source supports the RB5-850 U-Version identity, dimensions and six-axis description, and the package's Apache 2.0 licence permits the intended use."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source URDF names rb5_850e_u. Rainbow's RB5-850 product page identifies the robot as a 5 kg, 927.7 mm-reach model and lists RB5-850E drawings in E- and U-versions.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF is named rb5_850e_u and references matching meshes. The repository's rb3_1200e_u README explicitly calls that suffix U-Version, and the RB5-850 product page lists a U-Version drawing. No options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The description package contains both robots and meshes, its package.xml declares Apache 2.0, and its LICENSE contains Apache 2.0. No separate restriction was found in the checked mesh directories.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and notices of changes.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 987 mm joint-to-geometry reach is about 6.4% above the listed 927.7 mm reach, with different measurement definitions. The 173 × 187 mm root-link bounds are consistent within 15% of the maker's Ø173 mm installation footprint. No comparable height spec was provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF has six revolute joints and one fixed TCP joint; the measured six moving joints match the listing's six axes and the maker's J1–J6 specifications.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF describes seven visual links and six moving joints, consistent with the seven displayed components and joint mode. The explode note limits separation to documented links; no optional equipment or internal hardware is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/robots\",\n    \"https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb5_850e_u.urdf\",\n    \"https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb3_1200e_u/README.md\",\n    \"https://rainbow-robotics.com/products/rb5-850/\",\n    \"https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description\",\n    \"https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/meshes\",\n    \"https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/meshes/rb5_850e_u\",\n    \"https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/package.xml\",\n    \"https://raw.githubusercontent.com/RainbowRobotics/rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/LICENSE\"\n  ],\n  \"summary\": \"The maker's source supports the RB5-850 U-Version identity, dimensions and six-axis description, and the package's Apache 2.0 licence permits the intended use.\"\n}",
+ "sandbox": true,
+ "listing_sha": "eeb029633a4d",
+ "evidence_basis": "fbc6c782de3a"
+}

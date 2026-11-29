@@ -1,0 +1,117 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "fb4478bc2ec1",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7f16e0affeZWxdlrZvAjEzT2",
+ "started": "2026-11-29T16:06:13Z",
+ "seconds": 1249,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-20261130-000613-381e5c/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-20261130-000613-381e5c/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing 'AGIBOT X2 Ultra' matches the manufacturer's product page naming 'AGIBOT X2 Ultra (New Version)'. Source file X2-Ultra.xml has model attribute 'X2-Ultra' in AgiBotTech's repo. Specs cross-check: ~1.31 m height (source 1.319 m), 39 kg weight, humanoid/legged category, low-inertia high-speed inner-rotor PMSMs, 120 N·m knee torque, 2 m/s walking speed — all confirmed on the product page at agibot.com/products/X2."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'X2 Ultra (New Version), 31 body DoF without optional dexterous hands (nameplate X2 Ultra -N, v1.4.0)' matches repo README: nameplate 'X2 Ultra -N' maps to X2-Ultra.xml in folder X2_URDF-v1.4.0. The XML has exactly 31 moving joints with no hand links. Verified against manufacturer page which states '31 body DoF' + '10 active + 6 passive' hands = 47 total."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Mulan PSL v2 (confirmed in raw LICENSE file) covers 'the program and related documents' — the mesh/stl files in the meshes/ directory are part of the project with no exclusion notice. All contributions under this license."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Mulan PSL v2 is a permissive licence: perpetual, worldwide, royalty-free, non-exclusive copyright and patent licenses (sections 1–2). No NC or ND restrictions. Allows public display, conversion, and redistribution with attribution notice (section 4)."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.319 m vs GRI spec ~1.31 m (0.7% difference, within ±15%). Product page confirms standing height '~1.31 m' for X2 Ultra (New Version). Size class consistent as a humanoid robot."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Measured 31 moving joints = '31 body DoF' in GRI specs. Total of 47 includes optional dexterous hands (10 active + 6 passive) per the product page's explicit breakdown: '31 body DOF' + 'Hands: 10 active · 6 passive' = '47 Total DOF'. The model without hands correctly shows 31 joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source file is a standard URDF/MJCF robot description with links, joints, inertias, and mesh references. No claims of internal hardware options or capabilities beyond what the model defines. The variant label correctly excludes dexterous hands."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json (local)",
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b/X2_URDF-v1.4.0 (repo README)",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/LICENSE (licence text)",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/X2_URDF-v1.4.0/X2-Ultra.xml (source model file)",
+   "https://www.agibot.com/products/X2 (manufacturer product page)"
+  ],
+  "summary": "All criteria pass: the source URDF/model correctly represents the AGIBOT X2 Ultra (New Version) from AgiBot, the Mulan PSL v2 licence is permissive and covers all assets, dimensions and DoF match published specs, and no unsupported claims are present."
+ },
+ "raw": "All evidence gathered. Here is my review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI listing 'AGIBOT X2 Ultra' matches the manufacturer's product page naming 'AGIBOT X2 Ultra (New Version)'. Source file X2-Ultra.xml has model attribute 'X2-Ultra' in AgiBotTech's repo. Specs cross-check: ~1.31 m height (source 1.319 m), 39 kg weight, humanoid/legged category, low-inertia high-speed inner-rotor PMSMs, 120 N·m knee torque, 2 m/s walking speed — all confirmed on the product page at agibot.com/products/X2.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label 'X2 Ultra (New Version), 31 body DoF without optional dexterous hands (nameplate X2 Ultra -N, v1.4.0)' matches repo README: nameplate 'X2 Ultra -N' maps to X2-Ultra.xml in folder X2_URDF-v1.4.0. The XML has exactly 31 moving joints with no hand links. Verified against manufacturer page which states '31 body DoF' + '10 active + 6 passive' hands = 47 total.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Mulan PSL v2 (confirmed in raw LICENSE file) covers 'the program and related documents' — the mesh/stl files in the meshes/ directory are part of the project with no exclusion notice. All contributions under this license.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Mulan PSL v2 is a permissive licence: perpetual, worldwide, royalty-free, non-exclusive copyright and patent licenses (sections 1–2). No NC or ND restrictions. Allows public display, conversion, and redistribution with attribution notice (section 4).\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.319 m vs GRI spec ~1.31 m (0.7% difference, within ±15%). Product page confirms standing height '~1.31 m' for X2 Ultra (New Version). Size class consistent as a humanoid robot.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured 31 moving joints = '31 body DoF' in GRI specs. Total of 47 includes optional dexterous hands (10 active + 6 passive) per the product page's explicit breakdown: '31 body DOF' + 'Hands: 10 active · 6 passive' = '47 Total DOF'. The model without hands correctly shows 31 joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file is a standard URDF/MJCF robot description with links, joints, inertias, and mesh references. No claims of internal hardware options or capabilities beyond what the model defines. The variant label correctly excludes dexterous hands.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json (local)\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b/X2_URDF-v1.4.0 (repo README)\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/LICENSE (licence text)\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/X2_URDF-v1.4.0/X2-Ultra.xml (source model file)\",\n    \"https://www.agibot.com/products/X2 (manufacturer product page)\"\n  ],\n  \"summary\": \"All criteria pass: the source URDF/model correctly represents the AGIBOT X2 Ultra (New Version) from AgiBot, the Mulan PSL v2 licence is permissive and covers all assets, dimensions and DoF match published specs, and no unsupported claims are present.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "b691918e7249",
+ "evidence_basis": "0545749cd569"
+}

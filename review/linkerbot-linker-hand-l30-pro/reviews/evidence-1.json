@@ -1,0 +1,144 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "6eddb7f10338",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7dc6221ffeBKwffhFBwzS7t9",
+ "started": "2026-11-29T16:29:12Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandL30/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linker-sim-assets/tree/a2fe2a791839/hands/l30",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linker-sim-assets",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/NOTICE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/linker-bot/linker-sim-assets/git/ref/tags/v1.0.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linker-sim-assets/tree/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/meshes/visual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/linker-bot/linker-sim-assets/git/tags/6c228b637df2716d64581219a32a4f822443554a",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "LinkerBot's pinned README identifies hands/l30 as LinkerHand L30; its product page calls the product Linker Hand L30 Pro. The URDF's 17 independent and four mimic joints, thumb yaw limit of 0.611 rad, and finger flexion limit of 1.518 rad closely match the product page's 17 active plus four passive DoF, 0.61 rad and 1.52 rad. The URDF itself uses the generic name 'hand', not 'Pro'."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source folder contains l30_right.urdf, whose links use the rh_ prefix. The v1.0.0 tag resolves to the stated commit. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README describes the repository as robot files with meshes and states Apache-2.0; the L30 folder and visual mesh directory show no separate licence. The pinned NOTICE identifies separate camera-mesh attribution, not an L30 mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires the licence, change notices and applicable attribution notices to be preserved."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "facts.json reports a 0.394 m height and 0.144 × 0.110 m overall extent, but neither the supplied GRI specs nor the opened maker product page gives a comparable physical dimension."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The opened URDF contains 21 revolute joints, including four finger DIP joints with mimic tags, leaving 17 independent joints. This agrees with the listing's 17 active DoF and the maker page's 17 active plus four passive DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported 22 components and wrist, palm, finger and thumb groups correspond to the URDF's 22 links. The explode note explicitly describes visual link separation rather than disassembly; the stated neutral finish is disclosed. The source README cautions that the L30 has not been simulated and has known data differences."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/linker-bot/linker-sim-assets/tree/a2fe2a791839/hands/l30",
+   "https://github.com/linker-bot/linker-sim-assets/tree/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/meshes/visual",
+   "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf",
+   "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/README.md",
+   "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE",
+   "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/NOTICE",
+   "https://github.com/linker-bot/linker-sim-assets",
+   "https://api.github.com/repos/linker-bot/linker-sim-assets/git/ref/tags/v1.0.0",
+   "https://api.github.com/repos/linker-bot/linker-sim-assets/git/tags/6c228b637df2716d64581219a32a4f822443554a",
+   "https://www.linkerbot.cn/details/LinkerHandL30/"
+  ],
+  "summary": "The maker's L30 source and its joint characteristics support the L30 Pro identification and Apache-2.0 use, although physical dimensions could not be checked against a comparable specification."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"LinkerBot's pinned README identifies hands/l30 as LinkerHand L30; its product page calls the product Linker Hand L30 Pro. The URDF's 17 independent and four mimic joints, thumb yaw limit of 0.611 rad, and finger flexion limit of 1.518 rad closely match the product page's 17 active plus four passive DoF, 0.61 rad and 1.52 rad. The URDF itself uses the generic name 'hand', not 'Pro'.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source folder contains l30_right.urdf, whose links use the rh_ prefix. The v1.0.0 tag resolves to the stated commit. No options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README describes the repository as robot files with meshes and states Apache-2.0; the L30 folder and visual mesh directory show no separate licence. The pinned NOTICE identifies separate camera-mesh attribution, not an L30 mesh exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires the licence, change notices and applicable attribution notices to be preserved.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"facts.json reports a 0.394 m height and 0.144 × 0.110 m overall extent, but neither the supplied GRI specs nor the opened maker product page gives a comparable physical dimension.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The opened URDF contains 21 revolute joints, including four finger DIP joints with mimic tags, leaving 17 independent joints. This agrees with the listing's 17 active DoF and the maker page's 17 active plus four passive DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 22 components and wrist, palm, finger and thumb groups correspond to the URDF's 22 links. The explode note explicitly describes visual link separation rather than disassembly; the stated neutral finish is disclosed. The source README cautions that the L30 has not been simulated and has known data differences.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/linker-bot/linker-sim-assets/tree/a2fe2a791839/hands/l30\",\n    \"https://github.com/linker-bot/linker-sim-assets/tree/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/meshes/visual\",\n    \"https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf\",\n    \"https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/README.md\",\n    \"https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE\",\n    \"https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/NOTICE\",\n    \"https://github.com/linker-bot/linker-sim-assets\",\n    \"https://api.github.com/repos/linker-bot/linker-sim-assets/git/ref/tags/v1.0.0\",\n    \"https://api.github.com/repos/linker-bot/linker-sim-assets/git/tags/6c228b637df2716d64581219a32a4f822443554a\",\n    \"https://www.linkerbot.cn/details/LinkerHandL30/\"\n  ],\n  \"summary\": \"The maker's L30 source and its joint characteristics support the L30 Pro identification and Apache-2.0 use, although physical dimensions could not be checked against a comparable specification.\"\n}",
+ "sandbox": true,
+ "listing_sha": "52e9bf4d28c8",
+ "evidence_basis": "8ce1d79a3cb1"
+}

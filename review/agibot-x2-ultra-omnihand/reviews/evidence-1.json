@@ -1,0 +1,111 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "646a7bbe9259",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d7cbbaffeyic7FfRoAJ4D7e",
+ "started": "2026-11-29T16:34:13Z",
+ "seconds": 28,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnihand.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s X2 page identifies the product as X2 Ultra (New Version), and the pinned repository README assigns the selected v1.4.0 OmniHand file to that same generation. The measured 1.319 m height is consistent with the maker’s approximately 1.31 m specification. The repository’s approximately 45 kg model-mass statement differs from the listing’s 39 kg; see defect."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The pinned source-folder README explicitly calls X2-Ultra_omnihand.urdf the new-version dexterous-hand variant; the URDF names the robot X2-Ultra and contains hand links."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository and source-folder READMEs license the project under Mulan PSL v2 and describe the URDF and STL meshes as project files. No separate mesh exclusion or restrictive mesh licence was identified in the opened sources."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository LICENSE grants reproduction, use, modification and distribution with or without modification, without a commercial-use restriction. Section 4 requires a licence copy and preservation of copyright, patent, trademark and disclaimer statements; section 3 does not grant trademark rights."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 1.319 m height is within 1% of the maker’s approximately 1.31 m standing height. The reported root-link footprint and posed whole-model extents are not directly comparable to the maker’s overall dimensions or 558 mm arm reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The maker specifies 31 body DoF and 16 hand DoF, totaling 47. The source lists 31 body revolute joints; the measured total of 63 moving joints includes additional finger-link joints, which need not correspond one-for-one to independent product DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The selected file is the documented dexterous-hand variant and contains body, sensor and finger links. The listed component groups and enabled modes do not themselves claim undocumented internal hardware, and the explode note limits the view to visual separation of documented links."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The pinned source-folder README states that the new-version model mass changed from approximately 42 kg to approximately 45 kg, whereas the listing and current maker product page state approximately 39 kg. The reason for the discrepancy is not established.",
+    "where": "gri_specs.weight_kg and X2_URDF-v1.4.0/README.md",
+    "fix_hint": "Ask AgiBot to clarify the configuration or mass basis and document the discrepancy before treating the URDF inertial data as representative of the listed product."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnihand.urdf",
+   "https://www.agibot.com/products/X2"
+  ],
+  "summary": "The source identifies the listed new-generation X2 Ultra OmniHand variant and permits the intended use, though its documented model mass conflicts with the product-page weight."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker’s X2 page identifies the product as X2 Ultra (New Version), and the pinned repository README assigns the selected v1.4.0 OmniHand file to that same generation. The measured 1.319 m height is consistent with the maker’s approximately 1.31 m specification. The repository’s approximately 45 kg model-mass statement differs from the listing’s 39 kg; see defect.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The pinned source-folder README explicitly calls X2-Ultra_omnihand.urdf the new-version dexterous-hand variant; the URDF names the robot X2-Ultra and contains hand links.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository and source-folder READMEs license the project under Mulan PSL v2 and describe the URDF and STL meshes as project files. No separate mesh exclusion or restrictive mesh licence was identified in the opened sources.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository LICENSE grants reproduction, use, modification and distribution with or without modification, without a commercial-use restriction. Section 4 requires a licence copy and preservation of copyright, patent, trademark and disclaimer statements; section 3 does not grant trademark rights.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 1.319 m height is within 1% of the maker’s approximately 1.31 m standing height. The reported root-link footprint and posed whole-model extents are not directly comparable to the maker’s overall dimensions or 558 mm arm reach.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The maker specifies 31 body DoF and 16 hand DoF, totaling 47. The source lists 31 body revolute joints; the measured total of 63 moving joints includes additional finger-link joints, which need not correspond one-for-one to independent product DoF.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The selected file is the documented dexterous-hand variant and contains body, sensor and finger links. The listed component groups and enabled modes do not themselves claim undocumented internal hardware, and the explode note limits the view to visual separation of documented links.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The pinned source-folder README states that the new-version model mass changed from approximately 42 kg to approximately 45 kg, whereas the listing and current maker product page state approximately 39 kg. The reason for the discrepancy is not established.\",\"where\":\"gri_specs.weight_kg and X2_URDF-v1.4.0/README.md\",\"fix_hint\":\"Ask AgiBot to clarify the configuration or mass basis and document the discrepancy before treating the URDF inertial data as representative of the listed product.\"}],\"sources_checked\":[\"./facts.json\",\"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0\",\"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md\",\"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE\",\"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnihand.urdf\",\"https://www.agibot.com/products/X2\"],\"summary\":\"The source identifies the listed new-generation X2 Ultra OmniHand variant and permits the intended use, though its documented model mass conflicts with the product-page weight.\"}",
+ "sandbox": true,
+ "listing_sha": "b691918e7249",
+ "evidence_basis": "abccd2e33bc0"
+}

@@ -1,0 +1,152 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f0f70229f688",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7d87688ffeKGXeRlm2LMuBL1",
+ "started": "2026-11-29T16:33:29Z",
+ "seconds": 44,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy15_r930.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iisy-cobot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy15_r930_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes/lbr_iisy15_r930",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes/lbr_iisy15_r930/visual",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source xacro names the robot lbr_iisy15_r930. The repository README explains that these names encode payload and reach; KUKA lists LBR iisy 15 R930 with 15 kg load and 930 mm maximum reach."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the instantiated source model; no optional equipment is claimed in facts.json."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The support package declares Apache-2.0 in package.xml. Its macro references the model's visual meshes, and the inspected mesh directories contain no separate licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form. Section 4 requires a licence copy, change notices and retention of applicable notices."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "KUKA specifies 930 mm maximum reach. The reported 700 mm measurement is to the farthest geometry point from joint 2 in the shipped pose, not maximum reach; the measurements are not directly comparable. The source kinematic offsets of 385, 367 and 178 mm total 930 mm, but converted-model maximum reach was not measured. No comparable height or footprint spec was provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "KUKA describes the LBR iisy as six-axis; the source macro defines six revolute joints and facts.json reports six moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source has seven visual link meshes and six revolute joints, consistent with the reported component count and joint mode. The explode note describes visual link separation rather than internal hardware or a disassembly procedure; no options are claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/urdf",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy15_r930.urdf.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy15_r930_macro.xacro",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/package.xml",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes/lbr_iisy15_r930",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes/lbr_iisy15_r930/visual",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iisy-cobot"
+  ],
+  "summary": "The source matches the listed robot and carries an acceptable licence; the converted model's maximum reach remains unverified because the reported measurement uses a different pose and definition."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source xacro names the robot lbr_iisy15_r930. The repository README explains that these names encode payload and reach; KUKA lists LBR iisy 15 R930 with 15 kg load and 930 mm maximum reach.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the instantiated source model; no optional equipment is claimed in facts.json.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The support package declares Apache-2.0 in package.xml. Its macro references the model's visual meshes, and the inspected mesh directories contain no separate licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form. Section 4 requires a licence copy, change notices and retention of applicable notices.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"KUKA specifies 930 mm maximum reach. The reported 700 mm measurement is to the farthest geometry point from joint 2 in the shipped pose, not maximum reach; the measurements are not directly comparable. The source kinematic offsets of 385, 367 and 178 mm total 930 mm, but converted-model maximum reach was not measured. No comparable height or footprint spec was provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"KUKA describes the LBR iisy as six-axis; the source macro defines six revolute joints and facts.json reports six moving joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source has seven visual link meshes and six revolute joints, consistent with the reported component count and joint mode. The explode note describes visual link separation rather than internal hardware or a disassembly procedure; no options are claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/urdf\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy15_r930.urdf.xacro\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/urdf/lbr_iisy15_r930_macro.xacro\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_lbr_iisy_support/package.xml\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes/lbr_iisy15_r930\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_lbr_iisy_support/meshes/lbr_iisy15_r930/visual\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE\",\n    \"https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iisy-cobot\"\n  ],\n  \"summary\": \"The source matches the listed robot and carries an acceptable licence; the converted model's maximum reach remains unverified because the reported measurement uses a different pose and definition.\"\n}",
+ "sandbox": true,
+ "listing_sha": "bce549e712ec",
+ "evidence_basis": "5f76e392c17a"
+}
