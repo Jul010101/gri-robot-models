@@ -202,8 +202,12 @@ CATALOG += [
          opts=dict(cfg=DEEP_STAND)),
     dict(gri='deep-robotics-x30', cat='quadruped', src=DEEP + 'X30/mjcf/X30.xml', variant='X30 (standing pose)', author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/X30-stance.png'],
          opts=dict(cfg=DEEP_STAND)),
-    dict(gri='deep-robotics-dr02', cat='humanoid', src=DEEP + 'DR02/mjcf/standard/DR02_std.xml', variant='DR02 standard edition (arms end in caps; hands come with the DR02 Pro)',
+    dict(gri='deep-robotics-dr02', cat='humanoid', src=DEEP + 'DR02/mjcf/standard/DR02_std.xml', variant='DR02 standard edition (Deep Robotics model file DR02_std: 21 joints, 4-DoF arms ending in caps)',
          author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/DR02D.png'],
+         # The earlier label said hands come with the Pro; the evidence review (30 Nov 2026) found the maker's page
+         # does not say that (its DR02 arm length only "excludes the end effector"), so the label states the file only.
+         limits=(dict(en="Deep Robotics' model of the standard DR02 ends the arms in round caps; an end effector fitted to the robot is not part of the model.",
+                      zh='云深处标准版DR02模型的手臂末端为圆形端盖；机器人上安装的末端执行器不包含在模型中。'),),
          options=['edition:dr02']),
     # DR02 Pro body for the DR02 configurator: Deep Robotics' page gives the Pro 31 active DoF (arms 7, waist 3,
     # head 2, legs 6), exactly the joints of DR02_pro.xml; its hands are rigid shapes (no finger joints).

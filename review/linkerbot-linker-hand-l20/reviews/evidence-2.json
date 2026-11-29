@@ -1,0 +1,161 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4dc7e833683a",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd775bc5affezj8E4pmx5Z10ri",
+ "started": "2026-11-29T18:21:19Z",
+ "seconds": 151,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L20/right",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/L20/right/linkerhand_l20_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/raw/49f26021b0a91ff5c33150df22970c07bb548672/L20/right/linkerhand_l20_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_2288aa845001DHD5m0LzOkhJg9",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandL20/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_2288aec8f001gA4jryPr3OCoRz",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/raw/49f26021b0a91ff5c33150df22970c07bb548672/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/raw/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Robot name 'linkerhand_l20_right' in URDF matches GRI listing 'Linker Hand L20' by LinkerBot. Repository (linker-bot/linkerhand-urdf) confirms L20 variant in ./L20/right/ folder. Manufacturer page at linkerbot.cn/details/LinkerHandL20/ confirms product name and specs."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Source file is 'linkerhand_l20_right.urdf' in the L20/right/ subdirectory; GRI variant label 'Linker Hand L20 (right)' correctly represents this right-hand variant."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 at repo root with 'Copyright 2025 LinkerHand,Ltd.' covers the entire Work including all URDF and mesh files. No exclusion of meshes or separate restrictive licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 Section 2 grants perpetual, worldwide rights to publicly display, distribute, and create Derivative Works (including conversions). Attribution required but no NC/ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs contain no explicit height/footprint values to compare against; only DoF (21), drive (Linkage Transmission), fingertip/grip force (100N), and payload (20kg) are specified. Measured height of 0.259m is plausible but unverifiable."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF has exactly 21 revolute joints: 4 fingers × 4 each (MCP roll, MCP pitch, PIP, DIP) + 5 thumb joints (CMC yaw, CMC roll, CMC pitch, MCP, DIP). Four DIP joints have mimic tags pointing to PIP joints (passive), yielding 16 active + 5 passive = 21 total DoF matching GRI specs exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model contains only standard mechanical links and revolute joints as defined in the source URDF. No internal hardware, optional equipment, or non-existent joints fabricated. Component grouping (palm: 1, fingers: 16, thumb: 5) reflects actual link structure."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L20/right",
+   "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/L20/right/linkerhand_l20_right.urdf",
+   "https://github.com/linker-bot/linkerhand-urdf/raw/49f26021b0a9/L20/right/linkerhand_l20_right.urdf",
+   "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/LICENSE",
+   "https://github.com/linker-bot/linkerhand-urdf/raw/49f26021b0a9/LICENSE",
+   "https://www.linkerbot.cn/details/LinkerHandL20/",
+   "./facts.json"
+  ],
+  "summary": "The Linker Hand L20 (right) URDF model correctly represents the GRI listing; Apache-2.0 licence from the maker covers all assets and permits display, conversion, and redistribution with attribution; DoF count matches exactly at 21 (16 active + 5 passive); no fabricated hardware or features detected."
+ },
+ "raw": "Based on all evidence gathered from primary sources (URDF file at specified commit, LICENSE at repository root, manufacturer page, README), here is my complete review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Robot name 'linkerhand_l20_right' in URDF matches GRI listing 'Linker Hand L20' by LinkerBot. Repository (linker-bot/linkerhand-urdf) confirms L20 variant in ./L20/right/ folder. Manufacturer page at linkerbot.cn/details/LinkerHandL20/ confirms product name and specs.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file is 'linkerhand_l20_right.urdf' in the L20/right/ subdirectory; GRI variant label 'Linker Hand L20 (right)' correctly represents this right-hand variant.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 at repo root with 'Copyright 2025 LinkerHand,Ltd.' covers the entire Work including all URDF and mesh files. No exclusion of meshes or separate restrictive licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 Section 2 grants perpetual, worldwide rights to publicly display, distribute, and create Derivative Works (including conversions). Attribution required but no NC/ND restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI specs contain no explicit height/footprint values to compare against; only DoF (21), drive (Linkage Transmission), fingertip/grip force (100N), and payload (20kg) are specified. Measured height of 0.259m is plausible but unverifiable.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF has exactly 21 revolute joints: 4 fingers × 4 each (MCP roll, MCP pitch, PIP, DIP) + 5 thumb joints (CMC yaw, CMC roll, CMC pitch, MCP, DIP). Four DIP joints have mimic tags pointing to PIP joints (passive), yielding 16 active + 5 passive = 21 total DoF matching GRI specs exactly.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model contains only standard mechanical links and revolute joints as defined in the source URDF. No internal hardware, optional equipment, or non-existent joints fabricated. Component grouping (palm: 1, fingers: 16, thumb: 5) reflects actual link structure.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L20/right\",\n    \"https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/L20/right/linkerhand_l20_right.urdf\",\n    \"https://github.com/linker-bot/linkerhand-urdf/raw/49f26021b0a9/L20/right/linkerhand_l20_right.urdf\",\n    \"https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/LICENSE\",\n    \"https://github.com/linker-bot/linkerhand-urdf/raw/49f26021b0a9/LICENSE\",\n    \"https://www.linkerbot.cn/details/LinkerHandL20/\",\n    \"./facts.json\"\n  ],\n  \"summary\": \"The Linker Hand L20 (right) URDF model correctly represents the GRI listing; Apache-2.0 licence from the maker covers all assets and permits display, conversion, and redistribution with attribution; DoF count matches exactly at 21 (16 active + 5 passive); no fabricated hardware or features detected.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "fceb1d2745d5",
+ "evidence_basis": "f35d56be46c5"
+}

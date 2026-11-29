@@ -1,0 +1,157 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f688358e4bad",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd76b728fffeYrd2Pi6E02nJpb",
+ "started": "2026-11-29T18:32:33Z",
+ "seconds": 44,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/products/detail/5.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/standard/DR02_std.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/06-upstream.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/git/trees/d1a3900e7faf7eda9e28f20715b42e871dbfd295?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22894c23f001ddTZvG4JIn0LFi",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/contents?ref=d1a3900e7faf7eda9e28f20715b42e871dbfd295",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository identifies the model as DR02 Standard; DR02_std.xml names it DR02_S. Its 21-joint configuration matches the maker's DR02, rather than the 31-DoF DR02 Pro. The maker lists DR02 at approximately 68 kg and 10 kg payload, matching facts.json."
+   },
+   "variant_label": {
+    "result": "fail",
+    "note": "The source render shows capped arms without hands, as labelled, but the wording implies hands are specific to the Pro. The maker's DR02 standard product image also depicts hands; the Pro's listed gripper or dexterous-hand options do not establish that only the Pro has hands."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository's root LICENSE.txt is BSD-3-Clause; the README describes the bundled files as 3D robot models. The source folder contains the XML and meshes, with no separate licence visible in that folder or its mesh directory listing."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned LICENSE.txt permits redistribution and use 'with or without modification', subject to copyright, conditions and disclaimer preservation and non-endorsement. These terms permit the proposed commercial display, conversion and redistribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.794 m agrees with the maker's approximately 1.800 m, and measured width 0.562 m agrees with 0.558 m. The 0.555 m whole-model depth exceeds the maker's 0.400 m standing depth, but includes projecting limbs in a different pose; the root-link footprint is not comparable. No measured arm reach is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source XML has 21 actuated hinge joints, matching both facts.json and the maker's DR02 specification: four per arm, six per leg and one waist joint."
+   },
+   "no_fabrication": {
+    "result": "fail",
+    "note": "The source XML and upstream render support the capped, handless model and its 21 joints, and the explode note limits itself to visual link separation. However, the variant label's implication that hands belong to the Pro is misleading: the maker's standard DR02 image depicts hands."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The variant label misleadingly suggests hands are exclusive to DR02 Pro, although the maker's standard DR02 image shows hands. The source model itself has capped arms.",
+    "where": "asset.variant_label / model viewer",
+    "fix_hint": "Describe only the source model's omission, such as 'DR02 standard model; hands not represented', without claiming that hands are exclusive to Pro."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "refs/06-upstream.jpg",
+   "refs/02-maker.jpg",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/standard/DR02_std.xml",
+   "https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/git/trees/d1a3900e7faf7eda9e28f20715b42e871dbfd295?recursive=1",
+   "https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/contents?ref=d1a3900e7faf7eda9e28f20715b42e871dbfd295",
+   "https://www.deeprobotics.cn/products/detail/5.html"
+  ],
+  "summary": "The model matches DR02 Standard and has a permissible BSD licence, but its label misleadingly implies that hands are exclusive to the Pro."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker's repository identifies the model as DR02 Standard; DR02_std.xml names it DR02_S. Its 21-joint configuration matches the maker's DR02, rather than the 31-DoF DR02 Pro. The maker lists DR02 at approximately 68 kg and 10 kg payload, matching facts.json.\"},\"variant_label\":{\"result\":\"fail\",\"note\":\"The source render shows capped arms without hands, as labelled, but the wording implies hands are specific to the Pro. The maker's DR02 standard product image also depicts hands; the Pro's listed gripper or dexterous-hand options do not establish that only the Pro has hands.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository's root LICENSE.txt is BSD-3-Clause; the README describes the bundled files as 3D robot models. The source folder contains the XML and meshes, with no separate licence visible in that folder or its mesh directory listing.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned LICENSE.txt permits redistribution and use 'with or without modification', subject to copyright, conditions and disclaimer preservation and non-endorsement. These terms permit the proposed commercial display, conversion and redistribution.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Measured height 1.794 m agrees with the maker's approximately 1.800 m, and measured width 0.562 m agrees with 0.558 m. The 0.555 m whole-model depth exceeds the maker's 0.400 m standing depth, but includes projecting limbs in a different pose; the root-link footprint is not comparable. No measured arm reach is supplied.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source XML has 21 actuated hinge joints, matching both facts.json and the maker's DR02 specification: four per arm, six per leg and one waist joint.\"},\"no_fabrication\":{\"result\":\"fail\",\"note\":\"The source XML and upstream render support the capped, handless model and its 21 joints, and the explode note limits itself to visual link separation. However, the variant label's implication that hands belong to the Pro is misleading: the maker's standard DR02 image depicts hands.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The variant label misleadingly suggests hands are exclusive to DR02 Pro, although the maker's standard DR02 image shows hands. The source model itself has capped arms.\",\"where\":\"asset.variant_label / model viewer\",\"fix_hint\":\"Describe only the source model's omission, such as 'DR02 standard model; hands not represented', without claiming that hands are exclusive to Pro.\"}],\"sources_checked\":[\"facts.json\",\"refs/06-upstream.jpg\",\"refs/02-maker.jpg\",\"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard\",\"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md\",\"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt\",\"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/standard/DR02_std.xml\",\"https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/git/trees/d1a3900e7faf7eda9e28f20715b42e871dbfd295?recursive=1\",\"https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/contents?ref=d1a3900e7faf7eda9e28f20715b42e871dbfd295\",\"https://www.deeprobotics.cn/products/detail/5.html\"],\"summary\":\"The model matches DR02 Standard and has a permissible BSD licence, but its label misleadingly implies that hands are exclusive to the Pro.\"}",
+ "sandbox": true,
+ "listing_sha": "62ee4ba5d497",
+ "evidence_basis": "15132ffe4103"
+}

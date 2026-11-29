@@ -1,0 +1,127 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "2b60c47d26c7",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd768c9a8ffez4K6v1v6DxTKsG",
+ "started": "2026-11-29T18:35:28Z",
+ "seconds": 28,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/pro/DR02_pro.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/products/detail/5.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source XML identifies itself as DR02_pro; the maker lists DR02 Pro as an edition of the DR02 family. The model is shown only for that edition in the configurator (facts.json; source XML; maker product page)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The XML contains seven hinge joints per arm, three waist joints and two neck joints, consistent with the DR02 Pro label and configurator edition."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository describes its bundled files as 3D robot models and supplies a root BSD-3-Clause licence. The inspected DR02, Pro and meshes directories show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to preserving the copyright, conditions and disclaimer and not implying endorsement. It permits commercial display and redistribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.792 m versus the maker's approximately 1.800 m standing height for Pro. The whole-model width and depth are pose-dependent and the root-link footprint is not a comparable standing footprint; arm reach was not measured (facts.json; maker product page)."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The measured 31 moving joints match the maker's 31 active DoF for Pro: seven per arm, six per leg, three waist and two head joints. The XML has the corresponding joint structure."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains the named body, limb and rigid hand meshes and corresponding hinge joints. The visitor limitation correctly says the hands lack finger joints, and the explode note describes visual link separation rather than internal disassembly (source XML; facts.json)."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro/meshes",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/pro/DR02_pro.xml",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt",
+   "https://www.deeprobotics.cn/products/detail/5.html"
+  ],
+  "summary": "The maker's DR02 Pro source matches the configurator edition and its documented joint count and height, and the repository licence permits the intended use."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The source XML identifies itself as DR02_pro; the maker lists DR02 Pro as an edition of the DR02 family. The model is shown only for that edition in the configurator (facts.json; source XML; maker product page).\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The XML contains seven hinge joints per arm, three waist joints and two neck joints, consistent with the DR02 Pro label and configurator edition.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The repository describes its bundled files as 3D robot models and supplies a root BSD-3-Clause licence. The inspected DR02, Pro and meshes directories show no separate mesh licence or exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to preserving the copyright, conditions and disclaimer and not implying endorsement. It permits commercial display and redistribution.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured height is 1.792 m versus the maker's approximately 1.800 m standing height for Pro. The whole-model width and depth are pose-dependent and the root-link footprint is not a comparable standing footprint; arm reach was not measured (facts.json; maker product page).\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 31 moving joints match the maker's 31 active DoF for Pro: seven per arm, six per leg, three waist and two head joints. The XML has the corresponding joint structure.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source contains the named body, limb and rigid hand meshes and corresponding hinge joints. The visitor limitation correctly says the hands lack finger joints, and the explode note describes visual link separation rather than internal disassembly (source XML; facts.json).\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro\",\"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro/meshes\",\"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02\",\"https://github.com/DeepRoboticsLab/deep_robotics_model\",\"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/pro/DR02_pro.xml\",\"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt\",\"https://www.deeprobotics.cn/products/detail/5.html\"],\"summary\":\"The maker's DR02 Pro source matches the configurator edition and its documented joint count and height, and the repository licence permits the intended use.\"}",
+ "sandbox": true,
+ "listing_sha": "62ee4ba5d497",
+ "evidence_basis": "7731d2accec0"
+}

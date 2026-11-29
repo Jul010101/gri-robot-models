@@ -1,0 +1,162 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "2b60c47d26c7",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd76ac5bfffexpZ43okUeddABK",
+ "started": "2026-11-29T18:33:18Z",
+ "seconds": 44,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/pro/DR02_pro.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/products/detail/5.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/contents?ref=d1a3900e7faf7eda9e28f20715b42e871dbfd295",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "fail",
+    "note": "The source XML identifies DR02_pro, while the listing's 68 kg and 21 DoF match the maker's DR02 standard specifications, not its 78 kg, 31 DoF DR02 Pro. The maker distinguishes the two configurations; the repository README also lists DR02 Pro and DR02 Standard separately."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "DR02_pro.xml contains seven hinge joints per arm, three at the waist and two at the neck, consistent with the Pro label and option."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root BSD-3-Clause LICENSE.txt, and its README describes the repository as containing 3D models. The inspected DR02, Pro and meshes directories show no separate licence or mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository licence permits redistribution and use in source and binary forms 'with or without modification'. Commercial display and conversion are permitted, subject to preserving the copyright notice, conditions and disclaimer and respecting the non-endorsement clause. The supplied package licence excerpt matches the repository text."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.792 m versus the maker's approximately 1.800 m standing height. The whole-model width and depth of 0.654 × 0.555 m differ from the maker's 0.558 × 0.400 m standing dimensions, but pose and measurement definitions may differ; the root-link extent is not a standing footprint."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "The listing specifies 21 DoF, but the converted model has 31 moving joints. The XML's 31 actuated hinges match the maker's Pro specification, not the standard DR02's 21; the extra joints are not fingers or mimics."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The XML supports the described Pro joint configuration and rigid hand links without finger joints. The maker says the Pro end effector may be a gripper or dexterous hand. The stated explode note describes visual link separation rather than internal disassembly, and no unsupported internal component group is identified in the supplied model description."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The Pro model is attached to a listing whose 68 kg and 21 DoF specifications identify the standard DR02. The maker specifies 78 kg and 31 DoF for Pro.",
+    "where": "DR02 listing and DR02/mjcf/pro/DR02_pro.xml",
+    "fix_hint": "Use the maker's DR02 Standard model for the standard listing, or associate the Pro model with explicitly variant-specific Pro specifications."
+   },
+   {
+    "severity": "major",
+    "issue": "The viewer's 31 moving joints conflict with the listing's 21 DoF; this reflects the standard-versus-Pro configuration difference.",
+    "where": "Listing specifications and joints mode",
+    "fix_hint": "Align the source model and displayed DoF with the selected variant; label variant-specific specifications clearly."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro/meshes",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02",
+   "https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/contents?ref=d1a3900e7faf7eda9e28f20715b42e871dbfd295",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/pro/DR02_pro.xml",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt",
+   "https://www.deeprobotics.cn/products/detail/5.html"
+  ],
+  "summary": "The correctly labelled DR02 Pro asset fails the identity gate because the listing's specifications describe the distinct standard DR02 configuration."
+ },
+ "raw": "ons; the repository README also lists DR02 Pro and DR02 Standard separately.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"DR02_pro.xml contains seven hinge joints per arm, three at the waist and two at the neck, consistent with the Pro label and option.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root BSD-3-Clause LICENSE.txt, and its README describes the repository as containing 3D models. The inspected DR02, Pro and meshes directories show no separate licence or mesh exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository licence permits redistribution and use in source and binary forms 'with or without modification'. Commercial display and conversion are permitted, subject to preserving the copyright notice, conditions and disclaimer and respecting the non-endorsement clause. The supplied package licence excerpt matches the repository text.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured height is 1.792 m versus the maker's approximately 1.800 m standing height. The whole-model width and depth of 0.654 × 0.555 m differ from the maker's 0.558 × 0.400 m standing dimensions, but pose and measurement definitions may differ; the root-link extent is not a standing footprint.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"The listing specifies 21 DoF, but the converted model has 31 moving joints. The XML's 31 actuated hinges match the maker's Pro specification, not the standard DR02's 21; the extra joints are not fingers or mimics.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The XML supports the described Pro joint configuration and rigid hand links without finger joints. The maker says the Pro end effector may be a gripper or dexterous hand. The stated explode note describes visual link separation rather than internal disassembly, and no unsupported internal component group is identified in the supplied model description.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"The Pro model is attached to a listing whose 68 kg and 21 DoF specifications identify the standard DR02. The maker specifies 78 kg and 31 DoF for Pro.\",\n      \"where\": \"DR02 listing and DR02/mjcf/pro/DR02_pro.xml\",\n      \"fix_hint\": \"Use the maker's DR02 Standard model for the standard listing, or associate the Pro model with explicitly variant-specific Pro specifications.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The viewer's 31 moving joints conflict with the listing's 21 DoF; this reflects the standard-versus-Pro configuration difference.\",\n      \"where\": \"Listing specifications and joints mode\",\n      \"fix_hint\": \"Align the source model and displayed DoF with the selected variant; label variant-specific specifications clearly.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/pro/meshes\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02\",\n    \"https://api.github.com/repos/DeepRoboticsLab/deep_robotics_model/contents?ref=d1a3900e7faf7eda9e28f20715b42e871dbfd295\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/DR02/mjcf/pro/DR02_pro.xml\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/LICENSE.txt\",\n    \"https://www.deeprobotics.cn/products/detail/5.html\"\n  ],\n  \"summary\": \"The correctly labelled DR02 Pro asset fails the identity gate because the listing's specifications describe the distinct standard DR02 configuration.\"\n}",
+ "sandbox": true,
+ "listing_sha": "62ee4ba5d497",
+ "evidence_basis": "d8d004f9190a"
+}

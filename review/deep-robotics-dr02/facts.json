@@ -1,6 +1,6 @@
 {
  "key": "deep-robotics-dr02",
- "model_version": "554e1992e7bb",
+ "model_version": "f688358e4bad",
  "gri_listing": {
   "slug": "deep-robotics-dr02",
   "name": "DR02",
@@ -52,11 +52,26 @@
    "value_num": 20.0,
    "unit": "°",
    "grade": "C"
+  },
+  {
+   "field_key": "operating_temp_c",
+   "value_num": -20,
+   "value_max": 55,
+   "unit": "°C",
+   "grade": "C"
+  },
+  {
+   "field_key": "compute",
+   "value_text": "NVIDIA AGX Orin (275 TOPS) standard, AGX Thor (2,070 TOPS) optional",
+   "unit": "",
+   "grade": "C"
   }
  ],
  "asset": {
   "variant_label": "DR02 standard edition (arms end in caps; hands come with the DR02 Pro)",
-  "options_shown": [],
+  "options_shown": [
+   "edition:dr02"
+  ],
   "source_repository": "https://github.com/DeepRoboticsLab/deep_robotics_model",
   "commit": "d1a3900e7faf7eda9e28f20715b42e871dbfd295",
   "file_in_repository": "DR02/mjcf/standard/DR02_std.xml",
@@ -157,7 +172,8 @@
     "components": 4
    }
   ],
-  "explode_note": "Visual separation of the documented links; not a disassembly procedure."
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": []
  },
  "reference_images": [
   {
@@ -165,21 +181,21 @@
    "kind": "photo",
    "image_url": "https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/deep-robotics-dr02.png?v=1795863554",
    "page": "https://www.deeprobotics.cn/products/detail/5.html",
-   "note": "GRI listing photo, cut out from the maker's website; may show another variant or a costume WARNING: the source page address names '5', which may be a different product"
+   "note": "GRI listing photo, cut out from the maker's website; may show another variant or a costume"
   },
   {
    "file": "refs/02-maker.jpg",
    "kind": "maker",
    "image_url": "https://www.deeprobotics.cn/bocupload/2026/10/08/17914546576035r1dw_cp919.webp",
    "page": "https://www.deeprobotics.cn/products/detail/5.html",
-   "note": "image published on the maker's page (product shot, may be a variant or an accessory) WARNING: the source page address names '5', which may be a different product"
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
   },
   {
    "file": "refs/03-maker.jpg",
    "kind": "maker",
    "image_url": "https://www.deeprobotics.cn/bocupload/2026/10/08/17914696422587hgq1n.webp",
    "page": "https://www.deeprobotics.cn/products/detail/5.html",
-   "note": "image published on the maker's page (product shot, may be a variant or an accessory) WARNING: the source page address names '5', which may be a different product"
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
   },
   {
    "file": "refs/04-media.jpg",
@@ -205,15 +221,21 @@
  ],
  "measured": {
   "height_m": 1.794,
-  "footprint_m": [
+  "overall_extent_m": [
    0.562,
    0.555
   ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
   "moving_joints": 21,
   "components": 22,
   "joint_types": [
    "revolute"
-  ]
+  ],
+  "base_footprint_m": [
+   0.186,
+   0.19
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)"
  },
  "technical_checks": {
   "build": [

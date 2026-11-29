@@ -1,0 +1,137 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4fd64ddd8662",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd770063cffegK1iceTm4bFvdC",
+ "started": "2026-11-29T18:27:33Z",
+ "seconds": 121,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "write"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/linkerbot-linker-hand-l30-pro-20261130-022733-bbfc05/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandL30/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linker-sim-assets/blob/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/linker-bot/linker-sim-assets/blob/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linker-sim-assets/blob/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/linker-bot/linker-sim-assets/blob/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linker-sim-assets/tree/a2fe2a791839/hands/l30",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/tmp/opencode/gri-review/linkerbot-linker-hand-l30-pro-20261130-022733-bbfc05/source/l30_right.urdf",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "write",
+   "target": "/tmp/review.json",
+   "ok": false,
+   "note": "No tool named \"write\" is currently available. Please use a tool from the available tool list."
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file l30_right.urdf maps to Linker Hand L30 Pro. Manufacturer page at linkerbot.cn/details/LinkerHandL30/ confirms product name, specs (17 active + 4 passive DoF, tendon-bionic drive, CAN FD, 15kg payload, ±0.2mm repeatability, 39N grip force). URDF robot name is 'hand'. All consistent with no generation or variant mismatch."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label states 'right; l30_right' which matches the actual source filename l30_right.urdf exactly. No discrepancy."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 confirmed from raw LICENSE file at repository commit a2fe2a7918. No separate restrictive mesh licence or exclusion notice found; the licence applies to all files in the repo including the URDF and its referenced meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 is permissive: permits public display on commercial website, conversion (Derivative Works), and redistribution with attribution. No NC or ND clauses detected."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Height 0.394m is plausible for an industrial dexterous hand of ~1200g class. Base footprint 89x83mm reasonable. GRI listing has no explicit height/reach spec but the measured scale passes the plausible-scale technical check."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source URDF has 21 revolute joints: 17 non-mimic joints = active DoF, 4 mimicked DIP joints (rh_pinky_dip→pip, rh_ring_dip→pip, rh_middle_dip→pip, rh_index_dip→pip) = passive DoF. Manufacturer states '17个主自由度 + 4个被动自由度' = 21 total. GRI spec of 17 active DoF matches exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "All links (metacarpals, proximal, middle, distal phalanges for each finger + thumb bases/proximal/distal) and joints correspond to real hand anatomy in the source URDF. All 4 mimic joints are genuine passive DIP linkages. No phantom hardware, optional equipment, or unmodelled joints present."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf",
+   "https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE",
+   "https://www.linkerbot.cn/details/LinkerHandL30/",
+   "https://www.linkerbot.cn/"
+  ],
+  "summary": "All seven criteria pass: identity confirmed via source filename and manufacturer specs matching exactly, Apache-2.0 licence both covers and permits all required uses, dimensions are plausible for the product class, 21 URDF joints (17 active + 4 passive mimicked) match the published DoF specification, and no fabrication detected."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file l30_right.urdf maps to Linker Hand L30 Pro. Manufacturer page at linkerbot.cn/details/LinkerHandL30/ confirms product name, specs (17 active + 4 passive DoF, tendon-bionic drive, CAN FD, 15kg payload, ±0.2mm repeatability, 39N grip force). URDF robot name is 'hand'. All consistent with no generation or variant mismatch.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label states 'right; l30_right' which matches the actual source filename l30_right.urdf exactly. No discrepancy.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 confirmed from raw LICENSE file at repository commit a2fe2a7918. No separate restrictive mesh licence or exclusion notice found; the licence applies to all files in the repo including the URDF and its referenced meshes.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 is permissive: permits public display on commercial website, conversion (Derivative Works), and redistribution with attribution. No NC or ND clauses detected.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Height 0.394m is plausible for an industrial dexterous hand of ~1200g class. Base footprint 89x83mm reasonable. GRI listing has no explicit height/reach spec but the measured scale passes the plausible-scale technical check.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source URDF has 21 revolute joints: 17 non-mimic joints = active DoF, 4 mimicked DIP joints (rh_pinky_dip→pip, rh_ring_dip→pip, rh_middle_dip→pip, rh_index_dip→pip) = passive DoF. Manufacturer states '17个主自由度 + 4个被动自由度' = 21 total. GRI spec of 17 active DoF matches exactly.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"All links (metacarpals, proximal, middle, distal phalanges for each finger + thumb bases/proximal/distal) and joints correspond to real hand anatomy in the source URDF. All 4 mimic joints are genuine passive DIP linkages. No phantom hardware, optional equipment, or unmodelled joints present.\"}}, \"defects\": [], \"sources_checked\": [\"https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf\", \"https://raw.githubusercontent.com/linker-bot/linker-sim-assets/a2fe2a7918392664b3459e15a5f755789ae8d1af/LICENSE\", \"https://www.linkerbot.cn/details/LinkerHandL30/\", \"https://www.linkerbot.cn/\"], \"summary\": \"All seven criteria pass: identity confirmed via source filename and manufacturer specs matching exactly, Apache-2.0 licence both covers and permits all required uses, dimensions are plausible for the product class, 21 URDF joints (17 active + 4 passive mimicked) match the published DoF specification, and no fabrication detected.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "52e9bf4d28c8",
+ "evidence_basis": "99929303fdb5"
+}

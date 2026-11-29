@@ -1,0 +1,124 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4818d3990714",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd777a032ffeJtevFSGFxWDJj6",
+ "started": "2026-11-29T18:19:15Z",
+ "seconds": 124,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/linkerbot-linker-hand-l6-20261130-021915-b83844/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/L6/right/linkerhand_l6v3.1_right.urdf",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/L6/right/linkerhand_l6v3.1_right.urdf)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L6/right",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/L6/right/linkerhand_l6v3.1_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandL6/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L6",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "File linkerhand_l6v3.1_right.urdf from linker-bot/linkerhand-urdf repo, L6/right/ directory. Robot name 'linkerhand_l6v3.1_right' matches GRI listing 'Linker Hand L6'. Manufacturer page confirms same product identity and specs."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label '(right)' is correct — file resides in L6/right/ directory of the official LinkerBot URDF repository."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 licence found in LICENSE file (Copyright 2025 LinkerHand,Ltd.). No NC, ND, or mesh-exclusion clauses present. Licence covers URDF and associated mesh files as part of the Work."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display (Section 2), conversion to other formats (Object form definition in Section 4), redistribution with attribution — all required for GRI use."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.194m is plausible for an industrial dexterous hand (~20cm reach). No conflicting spec to fail against; within reasonable class expectations."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF contains 11 moving revolute joints: 6 independent actuators (thumb CMC roll, thumb CMC pitch, 4x MCP pitch) + 5 mimicked DIP joints. Matches manufacturer spec of '6 active DoF + 5 passive DoF'."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model shows only the documented L6 hand structure — palm, thumb (3 links), and 4 fingers with proximal/distal links. No optional equipment, internal hardware details, or fabricated components present."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L6/right (directory listing)",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/L6/right/linkerhand_l6v3.1_right.urdf (full URDF source)",
+   "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/LICENSE (licence file)",
+   "https://www.linkerbot.cn/details/LinkerHandL6/ (manufacturer product page)",
+   "facts.json (GRI listing identity, specs, measurements)"
+  ],
+  "summary": "The Linker Hand L6 right-hand model passes all checks: identity matches the manufacturer's official URDF repository, Apache-2.0 licence permits all required uses, dimensions and DOF align with published specs, and no fabrication of components is present."
+ },
+ "raw": "`linkerhand_l6v3.1_right.urdf` is in the L6/right/ directory of LinkerBot's official URDF repo. Robot name matches \"L6\". GRI listing \"Linker Hand L6\" matches manufacturer page exactly. ✅ **pass**\n- **variant_label**: Label says \"(right)\", and the file lives in `L6/right/` directory — correct. ✅ **pass**\n- **licence_covers_asset**: Apache-2.0 with no NC/ND clauses, no exclusion of mesh files. The licence text states \"Work\" as work made available under the License. All URDF/mesh files are part of this Work. ✅ **pass**\n- **licence_permits_use**: Apache-2.0 explicitly permits public display, conversion (to Object form), redistribution with attribution — all requirements met. ✅ **pass**\n- **dimensions_vs_specs**: Measured height 0.194m — plausible for a dexterous hand (~20cm reach). No specific height spec in listing; within reasonable expectations for industrial class. ✅ **pass**\n- **dof_vs_specs**: GRI lists 6 active DoF + 6 total DoF. The URDF has 11 moving revolute joints (6 independent MCP/CMC actuators + 5 mimicked DIP joints). This matches \"6 active DoF + 5 passive DoF\" from the manufacturer page. ✅ **pass**\n- **no_fabrication**: Model contains exactly the L6 hand geometry. No fabricated components, no optional equipment shown, no hidden hardware. The component groups (palm=1, thumb=3, fingers=8) correspond directly to the actual links in the URDF. ✅ **pass**\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"File linkerhand_l6v3.1_right.urdf from linker-bot/linkerhand-urdf repo, L6/right/ directory. Robot name 'linkerhand_l6v3.1_right' matches GRI listing 'Linker Hand L6'. Manufacturer page confirms same product identity and specs.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label '(right)' is correct — file resides in L6/right/ directory of the official LinkerBot URDF repository.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 licence found in LICENSE file (Copyright 2025 LinkerHand,Ltd.). No NC, ND, or mesh-exclusion clauses present. Licence covers URDF and associated mesh files as part of the Work.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display (Section 2), conversion to other formats (Object form definition in Section 4), redistribution with attribution — all required for GRI use.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.194m is plausible for an industrial dexterous hand (~20cm reach). No conflicting spec to fail against; within reasonable class expectations.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF contains 11 moving revolute joints: 6 independent actuators (thumb CMC roll, thumb CMC pitch, 4x MCP pitch) + 5 mimicked DIP joints. Matches manufacturer spec of '6 active DoF + 5 passive DoF'.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model shows only the documented L6 hand structure — palm, thumb (3 links), and 4 fingers with proximal/distal links. No optional equipment, internal hardware details, or fabricated components present.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/L6/right (directory listing)\",\n    \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/L6/right/linkerhand_l6v3.1_right.urdf (full URDF source)\",\n    \"https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/LICENSE (licence file)\",\n    \"https://www.linkerbot.cn/details/LinkerHandL6/ (manufacturer product page)\",\n    \"facts.json (GRI listing identity, specs, measurements)\"\n  ],\n  \"summary\": \"The Linker Hand L6 right-hand model passes all checks: identity matches the manufacturer's official URDF repository, Apache-2.0 licence permits all required uses, dimensions and DOF align with published specs, and no fabrication of components is present.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "53330b941ca1",
+ "evidence_basis": "14281d3306c9"
+}

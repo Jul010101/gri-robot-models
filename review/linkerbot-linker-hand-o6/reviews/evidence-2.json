@@ -1,0 +1,118 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "93daa8fa4fcf",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7719f80ffeb3ojcyzWyJKcAq",
+ "started": "2026-11-29T18:25:49Z",
+ "seconds": 105,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/linkerbot-linker-hand-o6-20261130-022549-595551/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O6/right",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a9/O6/right/linkerhand_o6_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn/details/LinkerHandO6/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O6/right/linkerhand_o6_right.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/O6/right/linkerhand_o6_right.urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing 'Linker Hand O6' matches source file robot name 'linkerhand_o6_right' in URDF and manufacturer page at linkerbot.cn/details/LinkerHandO6. Repository README (github.com/linker-bot/linkerhand-urdf) confirms O6 model variant at ./o6/right/. Same maker, model, size class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'Linker Hand O6 (right)' correctly identifies the right-hand variant from filename linkerhand_o6_right.urdf and /O6/right/ path. Consistent with manufacturer naming."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE file confirmed at raw GitHub URL. Copyright: 'LinkerHand,Ltd.' No exclusion of mesh files or other asset types. License applies to the entire repository contents including URDF and mesh files."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, conversion (derivative works), redistribution with attribution. Explicit permissions: 'perpetual, worldwide, non-exclusive, no-charge, royalty-free' copyright license. No NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.175 m and base footprint 0.071 x 0.082 m are consistent with a ~360 g dexterous hand (manufacturer page weight). GRI specs have no explicit linear dimensions to conflict; typical dexterous hands of this class are 150–200 mm tall."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source URDF has 11 total revolute joints: 6 independently actuated (thumb CMC yaw, thumb CMC pitch, index MCP, middle MCP, ring MCP, pinky MCP) and 5 mimicked passive joints (thumb IP, index DIP, middle DIP, ring DIP, pinky DIP). Matches manufacturer spec of '6 active DoF + 5 passive' and GRI listing of 6 active DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "All component groups (palm=1, thumb=3, fingers=8), modes (orbit, explode, parts, joints), and engineering description level derive directly from the URDF's link structure and meshes. No internal hardware, optional equipment, or extra joints presented beyond what the source file contains."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O6/right",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/LICENSE",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/README.md",
+   "https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/O6/right/linkerhand_o6_right.urdf",
+   "https://www.linkerbot.cn/details/LinkerHandO6/",
+   "facts.json"
+  ],
+  "summary": "The Linker Hand O6 right-hand model is correctly identified from a maker-published Apache-2.0 URDF repository; all criteria pass with no defects."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"GRI listing 'Linker Hand O6' matches source file robot name 'linkerhand_o6_right' in URDF and manufacturer page at linkerbot.cn/details/LinkerHandO6. Repository README (github.com/linker-bot/linkerhand-urdf) confirms O6 model variant at ./o6/right/. Same maker, model, size class.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"'Linker Hand O6 (right)' correctly identifies the right-hand variant from filename linkerhand_o6_right.urdf and /O6/right/ path. Consistent with manufacturer naming.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 LICENSE file confirmed at raw GitHub URL. Copyright: 'LinkerHand,Ltd.' No exclusion of mesh files or other asset types. License applies to the entire repository contents including URDF and mesh files.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 permits public display, conversion (derivative works), redistribution with attribution. Explicit permissions: 'perpetual, worldwide, non-exclusive, no-charge, royalty-free' copyright license. No NC or ND restrictions.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 0.175 m and base footprint 0.071 x 0.082 m are consistent with a ~360 g dexterous hand (manufacturer page weight). GRI specs have no explicit linear dimensions to conflict; typical dexterous hands of this class are 150–200 mm tall.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source URDF has 11 total revolute joints: 6 independently actuated (thumb CMC yaw, thumb CMC pitch, index MCP, middle MCP, ring MCP, pinky MCP) and 5 mimicked passive joints (thumb IP, index DIP, middle DIP, ring DIP, pinky DIP). Matches manufacturer spec of '6 active DoF + 5 passive' and GRI listing of 6 active DoF.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"All component groups (palm=1, thumb=3, fingers=8), modes (orbit, explode, parts, joints), and engineering description level derive directly from the URDF's link structure and meshes. No internal hardware, optional equipment, or extra joints presented beyond what the source file contains.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a9/O6/right\", \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/LICENSE\", \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/README.md\", \"https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a9/O6/right/linkerhand_o6_right.urdf\", \"https://www.linkerbot.cn/details/LinkerHandO6/\", \"facts.json\"], \"summary\": \"The Linker Hand O6 right-hand model is correctly identified from a maker-published Apache-2.0 URDF repository; all criteria pass with no defects.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "6563c9829d26",
+ "evidence_basis": "6e4fa18f639f"
+}

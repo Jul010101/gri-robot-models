@@ -1,0 +1,146 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "67c7294e86bf",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd77c57e4ffeDtqThAeB9GTwho",
+ "started": "2026-11-29T18:14:06Z",
+ "seconds": 309,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ubtech-walker-tienkung-embodied-20261130-021406-a7dfc0/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/README_en.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UBTECH-Robot/Walker_TienKung_URDF",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ubtrobot.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.ubtrobot.com/walker-tienkung/en/docs/user-guide/6/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/package.xml",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file 'tiangong2.0_pro_with_hands.urdf' (robot name 'tiangong2pro_urdf_with_hands') describes a Walker TienKung full-size humanoid robot under UBTECH, matching the GRI listing name 'Walker Tienkung · Embodied Intelligence'. Manufacturer docs confirm this variant has 42 integrated joints with dexterous hands and weighs 75 kg at 1730 mm height — all consistent."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'Walker TienKung with 6-DoF hands, 42 active joints (UBTECH model file tiangong2.0_pro_with_hands)' is accurate: source file contains dexterous hand links and 54 revolute joints (12 mimic finger joints → 42 independently driven), matching the manufacturer's 42 DoF spec for this variant."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "OpenAtom-OHL-1.0 defines 'Hardware Source' to include mechanical drawings, design documents, and hardware description files — directly covering the URDF kinematic/description file and STL visual meshes. No exclusion notice for meshes found in LICENSE."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "OpenAtom-OHL-1.0 grants perpetual, worldwide, royalty-free, non-exclusive rights to 'use, reproduce, modify, sublicense and distribute' Hardware Source and Complementary Material — covers public display, format conversion, redistribution with attribution (Section 3.1 conditions). No NC/ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1731 mm vs GRI spec 1730 mm (within ~0.6% / well under 15% tolerance). Overall extent 303×614 mm is consistent with the model's scale and a 600 mm arm span spec. Model link mass sum ~69 kg approximates the 75 kg net weight."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source has exactly 54 revolute joints with 12 mimic (coupled finger) elements, yielding 42 independently driven joints. This matches GRI spec dof_total=42 and dof_hand=6 per hand (6×2=12). Structure verified: 2×6 leg, 7+7 arms, 3 head, 1 waist, 12 hand."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model shows only documented URDF links/joints (pelvis, legs, arms, head, dexterous hands, sensor frames). No internal hardware, optional equipment beyond what source includes, or joints not present in the file. GRI modes (orbit, explode, parts, joints) operate on actual mesh structure."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/README_en.md",
+   "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/LICENSE",
+   "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/package.xml",
+   "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "https://docs.ubtrobot.com/walker-tienkung/en/docs/user-guide/6/",
+   "https://github.com/UBTECH-Robot/Walker_TienKung_URDF"
+  ],
+  "summary": "The Walker TienKung Embodied Intelligence model is a genuine full-size humanoid robot from UBTECH matching all GRI listing specs (42 DoF, 1730 mm height, 75 kg weight); the OpenAtom-OHL-1.0 license covers and permits use of the URDF and mesh assets; no fabrication detected."
+ },
+ "raw": "th_hands\">` — standard humanoid kinematic structure (legs 6-DoF each, arms 7-DoF each, head 3-DoF, waist 1-DoF, dexterous hands)\n4. **LICENSE file**: OpenAtom-OHL-1.0 — perpetual, royalty-free, no-NC, no-ND license covering \"Hardware Source\" (mechanical drawings, design documents) and \"Complementary Material\"\n5. **Measured specs**: Height 1731mm vs spec 1730mm; 54 moving joints with 12 mimic = 42 independently driven\n\nHere is my review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file 'tiangong2.0_pro_with_hands.urdf' (robot name 'tiangong2pro_urdf_with_hands') describes a Walker TienKung full-size humanoid robot under UBTECH, matching the GRI listing name 'Walker Tienkung · Embodied Intelligence'. Manufacturer docs confirm this variant has 42 integrated joints with dexterous hands and weighs 75 kg at 1730 mm height — all consistent.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label 'Walker TienKung with 6-DoF hands, 42 active joints (UBTECH model file tiangong2.0_pro_with_hands)' is accurate: source file contains dexterous hand links and 54 revolute joints (12 mimic finger joints → 42 independently driven), matching the manufacturer's 42 DoF spec for this variant.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"OpenAtom-OHL-1.0 defines 'Hardware Source' to include mechanical drawings, design documents, and hardware description files — directly covering the URDF kinematic/description file and STL visual meshes. No exclusion notice for meshes found in LICENSE.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"OpenAtom-OHL-1.0 grants perpetual, worldwide, royalty-free, non-exclusive rights to 'use, reproduce, modify, sublicense and distribute' Hardware Source and Complementary Material — covers public display, format conversion, redistribution with attribution (Section 3.1 conditions). No NC/ND restrictions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1731 mm vs GRI spec 1730 mm (within ~0.6% / well under 15% tolerance). Overall extent 303×614 mm is consistent with the model's scale and a 600 mm arm span spec. Model link mass sum ~69 kg approximates the 75 kg net weight.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source has exactly 54 revolute joints with 12 mimic (coupled finger) elements, yielding 42 independently driven joints. This matches GRI spec dof_total=42 and dof_hand=6 per hand (6×2=12). Structure verified: 2×6 leg, 7+7 arms, 3 head, 1 waist, 12 hand.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model shows only documented URDF links/joints (pelvis, legs, arms, head, dexterous hands, sensor frames). No internal hardware, optional equipment beyond what source includes, or joints not present in the file. GRI modes (orbit, explode, parts, joints) operate on actual mesh structure.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/README_en.md\",\n    \"https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/LICENSE\",\n    \"https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/package.xml\",\n    \"https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf\",\n    \"https://docs.ubtrobot.com/walker-tienkung/en/docs/user-guide/6/\",\n    \"https://github.com/UBTECH-Robot/Walker_TienKung_URDF\"\n  ],\n  \"summary\": \"The Walker TienKung Embodied Intelligence model is a genuine full-size humanoid robot from UBTECH matching all GRI listing specs (42 DoF, 1730 mm height, 75 kg weight); the OpenAtom-OHL-1.0 license covers and permits use of the URDF and mesh assets; no fabrication detected.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "0e6af37bcae8",
+ "evidence_basis": "d1e0bf6dfc08"
+}

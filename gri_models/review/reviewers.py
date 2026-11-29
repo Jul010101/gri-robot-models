@@ -120,6 +120,7 @@ All facts are in ./facts.json in this folder: read it fully first. It holds the 
 Then verify against primary sources yourself: open the source folder URL (asset.source_folder_url) and, where useful, the repository README / LICENSE pages and the manufacturer's product page (gri_listing.maker_website or photo_source_page). Use webfetch. Do not rely on memory alone for licence terms or model identity.
 licence.detected.file is the copy of the source repository's licence file that ships inside the GRI package (named LICENSE there); licence.licence_file_excerpt shows its text.
 If asset.claims_to_verify is present, it lists checkable statements from the production team (a file with a value, or a page with a quote). They are not evidence until you have opened the file or page and seen the value yourself; a claim you cannot confirm counts for nothing, and a claim that turns out false is a defect.
+If asset.configurator_assembly is present, this model is shown only inside the listing's official configurator for the editions or options it names. Judge identity, variant_label and dimensions/DoF against that edition or option as the maker documents it (check the quoted source page yourself), not against the listing's default-edition specs; the model must still be the same product family as the listing.
 
 Evaluate each criterion with pass, fail or uncertain:
 {_criteria(EVIDENCE_CRITERIA)}

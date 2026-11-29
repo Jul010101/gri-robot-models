@@ -288,7 +288,7 @@ def build(entry: dict) -> Path:
                   'file_in_repository': m['provenance']['file'], 'format': m['provenance']['format'],
                   'source_folder_url': m['source_url'], 'publisher_type': m['provenance']['origin'],
                   'names_inside_file': model_names(entry), 'import_notes': m['provenance'].get('import_notes', []),
-                  **claims(entry)},
+                  **claims(entry), **assembly_facts(entry)},
         'licence': {'detected': m['license_info'], 'licence_file_excerpt': (d / 'LICENSE').read_text(errors='replace')[:2500]
                     if (d / 'LICENSE').exists() else None},
         'model_on_gri': {'fidelity': m['fidelity'], 'modes_enabled': m['modes'],
@@ -342,6 +342,37 @@ def claims(entry: dict) -> dict:
     """Checkable pointers from the catalog (file + value, or URL + quote) on why this file is
     this product. They are claims for the reviewer to verify, never conclusions."""
     return {'claims_to_verify': list(entry['claims'])} if entry.get('claims') else {}
+
+
+CONFIGS = ROOT.parent / 'pipeline' / 'configs'
+
+
+def assembly_facts(entry: dict) -> dict:
+    """For a configurator assembly (catalog `asset`): which editions and options of the listing's
+    official configuration this model is shown for, with the maker's wording from the reviewed
+    configuration file. The listing's specs describe its default edition, not necessarily these."""
+    if not entry.get('asset'):
+        return {}
+    src = CONFIGS / f"{entry['gri']}.json"
+    cfg = json.loads(src.read_text()) if src.exists() else {}
+    sources = cfg.get('sources', {})
+    editions = {e['key']: e for e in cfg.get('editions', [])}
+    options = {o['key']: o for o in cfg.get('options', [])}
+    shown = []
+    for tok in entry.get('options', []):
+        k = tok.split(':', 1)[1] if tok.startswith('edition:') else tok
+        row = editions.get(k) if tok.startswith('edition:') else options.get(k)
+        item = {'token': tok, 'kind': 'edition' if tok.startswith('edition:') else 'option'}
+        if row:
+            item.update({'name': row.get('name_en') or row.get('label_en'),
+                         'maker_description': row.get('summary_en') or row.get('detail_en'),
+                         'quote': row.get('quote'), 'source': (sources.get(row.get('source')) or {}).get('url')})
+        shown.append(item)
+    return {'configurator_assembly': {
+        'note': ("This model is not the listing's main model. It is shown only in the listing's official configurator, "
+                 'when a visitor selects the editions or options below. Their maker wording comes from the configuration '
+                 "file, which is reviewed separately; the listing's specs describe its default edition."),
+        'shown_for': shown}}
 
 
 def refresh_specs(entry: dict) -> bool:

@@ -37,7 +37,12 @@ Built by `python -m gri_models.review.run packets` from the package alone:
   measured height / footprint / reach / joint count, the fidelity and modes the site would
   enable.
 
-The packet holds no opinion of the production agent.
+The packet holds no opinion of the production agent. Two fields carry production-side
+statements on purpose, clearly marked: `asset.claims_to_verify` (file + value or page + quote
+that the reviewer must open itself; unconfirmed claims count for nothing) and, for configurator
+assemblies, `asset.configurator_assembly` (the editions or options the assembly is shown for,
+with the maker's wording from the configuration file). An assembly such as the DR02 Pro body is
+judged against that edition, not against the listing's default-edition specs.
 
 ## Reviewers
 
