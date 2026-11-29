@@ -1,0 +1,148 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "95c850d9b968",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd73e688affenLtdjnB17wtM0C",
+ "started": "2026-11-29T19:21:45Z",
+ "seconds": 157,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "glob",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-cybertech-20261130-032145-af26b0/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_cybertech_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce872/kuka_cybertech_support/urdf/kr35_r1840_3.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/raw/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_cybertech_support/urdf/kr35_r1840_3.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/raw/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "glob",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-cybertech-20261130-032145-af26b0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/raw/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-cybertech-20261130-032145-af26b0/refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-cybertech-20261130-032145-af26b0/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-cybertech-20261130-032145-af26b0/refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file kr35_r1840_3.urdf.xacro (commit 5ddbc41, kuka_cybertech_support/urdf/) is confirmed as a KUKA KR CYBERTECH family robot. The GRI listing name 'KR CYBERTECH' matches KUKA's own product family page (kuka.com). The variant_label correctly specifies 'KR 35 R1840-3', which exists on KUKA's product page as the 35 kg / 1840 mm reach model with 6 axes, KR C5 controller. All sources (file name, robot name attr='kr35_r1840_3', repository directory 'kuka_cybertech_support', KUKA website) agree on maker (KUKA), model family (KR CYBERTECH), and hardware generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label 'KR 35 R1840-3 (one type of the KR CYBERTECH family)' accurately describes the content of kr35_r1840_3.urdf.xacro, which is one specific variant in the cybertech_support package. No optional options are shown (options_shown: []). KUKA's website confirms this variant name and spec."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE file is Apache-2.0, copyright 2025 KUKA Hungaria Kft. The licence text applies to the entire work without excluding mesh files or model descriptions. No separate restrictive mesh licence found in the repository."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 (verified at raw file) grants perpetual, worldwide, royalty-free permissions to reproduce, publicly display, distribute, and create Derivative Works (including conversions to other media types under 'Object form' definition). Attribution is required but no NC, ND, or all-rights-reserved restrictions exist."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured model: height 1.548 m, overall extent ~1.509 x 0.532 m, base footprint ~0.561 x 0.371 m. GRI specs: reach 2013 mm (family max), payload 35 kg. The variant KR 35 R1840-3 has 1840 mm reach per KUKA's website; the measured height and extent are consistent with a ~1.8 m reach industrial arm in typical pose. The difference between this model's 1840 mm reach and the family max of 2013 mm is disclosed in limitations_shown_to_visitors."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file has exactly 6 revolute joints (joint_1 through joint_6). KUKA website states 'KR CYBERTECH (6 axes)' and lists the KR 35 R1840-3 as a 6-axis robot. GRI specs list 6 axes. Measured moving_joints = 6. All consistent."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The model contains only the standard robot links (base, link_1-link_6, flange, tool0) and fixed joints defined in the URDF. Component groups (base: 1, arm: 4, wrist: 1, flange: 1) map to standard robot structure with no extra internal hardware or optional equipment. The 'not a disassembly procedure' note is shown to visitors. No fabrication detected."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_cybertech_support/urdf",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce872/kuka_cybertech_support/urdf/kr35_r1840_3.urdf.xacro",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/raw/5ddbc41ce872/kuka_cybertech_support/urdf/kr35_r1840_3.urdf.xacro",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce872/LICENSE",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/raw/5ddbc41ce872/LICENSE",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce872/README.md",
+   "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech",
+   "refs/01-photo.jpg, refs/02-maker.jpg, refs/03-maker.jpg (KUKA product photos)"
+  ],
+  "summary": "The KUKA KR CYBERTECH KR 35 R1840-3 model passes all checks: identity matches the source repository and manufacturer's product page, Apache-2.0 licence covers and permits use, dimensions/DoF are consistent with specs, and no fabrication beyond what the URDF defines is present."
+ },
+ "raw": "file kr35_r1840_3.urdf.xacro (commit 5ddbc41, kuka_cybertech_support/urdf/) is confirmed as a KUKA KR CYBERTECH family robot. The GRI listing name 'KR CYBERTECH' matches KUKA's own product family page (kuka.com). The variant_label correctly specifies 'KR 35 R1840-3', which exists on KUKA's product page as the 35 kg / 1840 mm reach model with 6 axes, KR C5 controller. All sources (file name, robot name attr='kr35_r1840_3', repository directory 'kuka_cybertech_support', KUKA website) agree on maker (KUKA), model family (KR CYBERTECH), and hardware generation.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label 'KR 35 R1840-3 (one type of the KR CYBERTECH family)' accurately describes the content of kr35_r1840_3.urdf.xacro, which is one specific variant in the cybertech_support package. No optional options are shown (options_shown: []). KUKA's website confirms this variant name and spec.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"LICENSE file is Apache-2.0, copyright 2025 KUKA Hungaria Kft. The licence text applies to the entire work without excluding mesh files or model descriptions. No separate restrictive mesh licence found in the repository.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 (verified at raw file) grants perpetual, worldwide, royalty-free permissions to reproduce, publicly display, distribute, and create Derivative Works (including conversions to other media types under 'Object form' definition). Attribution is required but no NC, ND, or all-rights-reserved restrictions exist.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured model: height 1.548 m, overall extent ~1.509 x 0.532 m, base footprint ~0.561 x 0.371 m. GRI specs: reach 2013 mm (family max), payload 35 kg. The variant KR 35 R1840-3 has 1840 mm reach per KUKA's website; the measured height and extent are consistent with a ~1.8 m reach industrial arm in typical pose. The difference between this model's 1840 mm reach and the family max of 2013 mm is disclosed in limitations_shown_to_visitors.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file has exactly 6 revolute joints (joint_1 through joint_6). KUKA website states 'KR CYBERTECH (6 axes)' and lists the KR 35 R1840-3 as a 6-axis robot. GRI specs list 6 axes. Measured moving_joints = 6. All consistent.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The model contains only the standard robot links (base, link_1-link_6, flange, tool0) and fixed joints defined in the URDF. Component groups (base: 1, arm: 4, wrist: 1, flange: 1) map to standard robot structure with no extra internal hardware or optional equipment. The 'not a disassembly procedure' note is shown to visitors. No fabrication detected.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_cybertech_support/urdf\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce872/kuka_cybertech_support/urdf/kr35_r1840_3.urdf.xacro\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/raw/5ddbc41ce872/kuka_cybertech_support/urdf/kr35_r1840_3.urdf.xacro\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce872/LICENSE\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/raw/5ddbc41ce872/LICENSE\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce872/README.md\",\n    \"https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech\",\n    \"refs/01-photo.jpg, refs/02-maker.jpg, refs/03-maker.jpg (KUKA product photos)\"\n  ],\n  \"summary\": \"The KUKA KR CYBERTECH KR 35 R1840-3 model passes all checks: identity matches the source repository and manufacturer's product page, Apache-2.0 licence covers and permits use, dimensions/DoF are consistent with specs, and no fabrication beyond what the URDF defines is present.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "68be773c71b2",
+ "evidence_basis": "e872d9c08b80"
+}

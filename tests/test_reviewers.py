@@ -53,3 +53,18 @@ def test_listing_the_tool_output_folder_leaves_the_sandbox(monkeypatch, tmp_path
                                       'input': {'pattern': '*', 'path': '/Users/x/.local/share/opencode/tool-output'}}}
     rec = fake_session(monkeypatch, tmp_path, [fetch(f'saved to {SAVED}'), glob])
     assert rec['invalid'].startswith('left the sandbox')
+
+
+def test_answer_object_wins_over_verdicts_nested_in_criteria():
+    answer = {'verdict': 'pass', 'criteria': {'identity': {'verdict': 'pass', 'notes': 'ok'},
+                                              'no_fabrication': {'verdict': 'pass', 'notes': 'ok'}}}
+    got = reviewers._parse(['Here is my review:\n```json\n' + json.dumps(answer, indent=2) + '\n```'])
+    assert got == answer
+    # an answer without criteria is still returned, so the record can say why it does not count
+    assert reviewers._parse(['{"verdict": "pass", "notes": "fine"}']) == {'verdict': 'pass', 'notes': 'fine'}
+
+
+def test_answer_without_criteria_does_not_count(monkeypatch, tmp_path):
+    monkeypatch.setattr(reviewers, '_parse', lambda texts: {'verdict': 'pass', 'notes': 'all fine'})
+    rec = fake_session(monkeypatch, tmp_path, [])
+    assert rec['invalid'].startswith('answer has no criteria')

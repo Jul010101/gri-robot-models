@@ -167,7 +167,10 @@ TRUTH = {
     'options_supported': 'Each option exists as described on the cited source, with the cited quote present (or an exact translation).',
     'availability_by_edition': 'Each option is offered/standard in exactly the editions the source says.',
     'rules_supported': 'Each requires/excludes rule is stated by the source.',
-    'prices_supported': 'Prices are the published ones (or null when the maker says contact sales); nothing taken from resellers.',
+    'prices_supported': ("Every price shown is one the maker publishes for that edition or option; nothing taken from resellers. "
+                         "A null price shows no figure: with price_note 'quote-only' the page says to contact sales (the maker asks for a quote), "
+                         "with 'not-listed' it says to see the maker for the price (GRI could not check a model price). "
+                         "Judge whether that wording fits the maker's page, not whether a hidden price could be found."),
     'nothing_invented': ('No option, edition, accessory or compatibility claim lacks a manufacturer source. Options the maker lists '
                          'as individually optional for an edition may be combined unless the maker documents a restriction '
                          '(facts.json combination_basis gives the maker evidence used for combining them); count a combination '

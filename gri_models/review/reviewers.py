@@ -134,10 +134,12 @@ Reply with only this JSON:
 
 
 def _parse(texts: list[str]) -> dict | None:
-    """Last JSON object with a 'verdict' in the reviewer's messages (tolerates text or a second object after it)."""
+    """Last JSON object with a 'verdict' in the reviewer's messages (tolerates text or a second object after it).
+    An object that also has 'criteria' wins over one without: some models repeat 'verdict' inside each
+    criterion, and those inner objects are not the answer."""
     dec = json.JSONDecoder()
     for t in reversed(texts):
-        found = None
+        found = full = None
         for s in (k for k, ch in enumerate(t) if ch == '{'):
             try:
                 r, _ = dec.raw_decode(t, s)
@@ -145,8 +147,10 @@ def _parse(texts: list[str]) -> dict | None:
                 continue
             if isinstance(r, dict) and 'verdict' in r:
                 found = r
-        if found:
-            return found
+                if isinstance(r.get('criteria'), dict):
+                    full = r
+        if full or found:
+            return full or found
     return None
 
 
@@ -222,6 +226,8 @@ def run(role: str, key: str, prompt: str, files: list[Path], model: str | None =
         rec['invalid'] = 'required files not opened: ' + ', '.join(missing)
     elif foreign or outside:
         rec['invalid'] = 'left the sandbox: ' + ', '.join(foreign + [str(o) for o in outside])[:300]
+    elif result is not None and not isinstance(result.get('criteria'), dict):
+        rec['invalid'] = 'answer has no criteria object (not the required JSON shape)'
     rec['sandbox'] = True
     if (out / 'facts.json').exists():  # which GRI listing data this review saw (spec fixes trigger a new look)
         from .evidence import evidence_basis, listing_sha

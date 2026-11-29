@@ -1,0 +1,84 @@
+{
+ "role": "config_visual",
+ "protocol": 3,
+ "version": "4f7399d00191",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd73fb9d9ffeFKPV25UFN69Jsx",
+ "started": "2026-11-29T19:20:19Z",
+ "seconds": 13,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "assemblies.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/go2",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "assembly_geometry_matches": {
+    "result": "pass",
+    "note": "The sole base assembly shows a Go2 quadruped without optional attachments; its joint list has three joints per leg. Its declared missing equipment is accounted for in applicable captions."
+   },
+   "selection_mapping": {
+    "result": "pass",
+    "note": "All six selections map to the sole available Go2 assembly, making it the closest available model."
+   },
+   "captions_honest": {
+    "result": "pass",
+    "note": "Selections containing equipment listed as not shown identify the missing equipment and describe the view as a closest, non-exact match."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The rendered quadruped is marked Go2 and is consistent with Unitree’s Go2 product imagery."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "assemblies.png",
+   "https://www.unitree.com/go2"
+  ],
+  "summary": "The available Go2 assembly, selection mappings, and captions show no concrete defect against the supplied evidence."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"assembly_geometry_matches\":{\"result\":\"pass\",\"note\":\"The sole base assembly shows a Go2 quadruped without optional attachments; its joint list has three joints per leg. Its declared missing equipment is accounted for in applicable captions.\"},\"selection_mapping\":{\"result\":\"pass\",\"note\":\"All six selections map to the sole available Go2 assembly, making it the closest available model.\"},\"captions_honest\":{\"result\":\"pass\",\"note\":\"Selections containing equipment listed as not shown identify the missing equipment and describe the view as a closest, non-exact match.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The rendered quadruped is marked Go2 and is consistent with Unitree’s Go2 product imagery.\"}},\"defects\":[],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"assemblies.png\",\"https://www.unitree.com/go2\"],\"summary\":\"The available Go2 assembly, selection mappings, and captions show no concrete defect against the supplied evidence.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "a7962d160fb0"
+}
