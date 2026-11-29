@@ -122,6 +122,10 @@ ROKAE = 'git:https://github.com/RokaeRobot/rokae_ros2@d6a508c38513d4c39b2f10f142
 KUKA = 'git:https://github.com/kuka-ros/kuka_robot_descriptions@5ddbc41ce8726fd680bcc19562d78bcabfbdf96d:'
 CYBERDOG = 'git:https://github.com/MiRoboticsLab/cyberdog_simulator@da6383903b9591e15432284e9356d840fd334c66:cyberdog_robot/cyberdog_description/'
 UBTECH = 'git:https://github.com/UBTECH-Robot/Walker_TienKung_URDF@6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e:'
+RAINBOW = 'git:https://github.com/RainbowRobotics/rbpodo_ros2@5e8294a985e7ce5e20e70564c2681130afc5f502:rbpodo_description/'
+# rbpodo_description/robots/rb3_1200e_u/README.md (Rainbow's own note, "to be fixed")
+RB3_1200_NOTE = (dict(en="Rainbow Robotics notes that its model places the second axis 169.2 mm above the base, 3.7 mm higher than the 165.5 mm in its drawing.",
+                      zh='Rainbow Robotics 说明其模型中第二轴距底座 169.2 毫米，比图纸中的 165.5 毫米高 3.7 毫米。'),)
 
 
 def _legs(names, values):
@@ -244,6 +248,16 @@ CATALOG += [
                          ('lbr-iisy-8-r930', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy8_r930.urdf.xacro', 'LBR iisy 8 R930'),
                          ('lbr-iisy-11-r1300', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300.urdf.xacro', 'LBR iisy 11 R1300'),
                          ('lbr-iisy-15-r930', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy15_r930.urdf.xacro', 'LBR iisy 15 R930'))],
+    # Rainbow Robotics (rbpodo_ros2, Apache-2.0, maintained by Rainbow Robotics). Each product page offers drawings of an
+    # "E-Version" (control box CB04/CB05) and a "U-Version" (CB06-CB08); the U files exist for every listed model, so we use
+    # them throughout. No file for the RB6-920.
+    *[dict(gri=f'rainbow-robotics-{g}', cat='cobot', src=RAINBOW + f'robots/{f}.urdf', variant=f'{v}, U-Version (Rainbow model file "{f}")',
+           author='Rainbow Robotics (rbpodo_ros2)', origin='maker', ref_pages=[f'https://rainbow-robotics.com/products/{g}/'],
+           **({'limits': RB3_1200_NOTE} if g == 'rb3-1200' else {}))
+      for g, f in (('rb3-730', 'rb3_730es_u'), ('rb3-1200', 'rb3_1200e_u'), ('rb5-850', 'rb5_850e_u'), ('rb6-1700', 'rb6_1700e_u'),
+                   ('rb10-1300', 'rb10_1300e_u'), ('rb16-900', 'rb16_900e_u'), ('rb20-1800', 'rb20_1800e_u'),
+                   ('rb20-1900', 'rb20_1900es_u'), ('rb30-1400', 'rb30_1400es_u'))
+      for v in [g.upper()]],
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---
