@@ -35,7 +35,8 @@ def db_meta(m: dict) -> dict:
         'reviewed': bool(v.get('reviewed_by')),
         # documented robot_options keys this geometry shows (configurator matching); never creates an option
         'options': m.get('options', []),
-    } | ({'limitations': m['limitations']} if m.get('limitations') else {})
+    } | ({'limitations': m['limitations']} if m.get('limitations') else {}) \
+      | ({'not_shown': m['not_shown']} if m.get('not_shown') else {})
 
 
 def gate(m: dict) -> str | None:

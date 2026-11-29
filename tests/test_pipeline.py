@@ -322,6 +322,11 @@ def test_coupled_joints_follow_their_leader(tmp_path, monkeypatch):
     from gri_models.publish import db_meta
     meta = {x['name']: x for x in db_meta(m)['joints']}
     assert meta['finger_mirror']['mimic']['joint'] == 'finger' and 'mimic' not in meta['finger']
+    # optional fields reach the site only when set, so other models keep their version
+    assert 'not_shown' not in m and 'not_shown' not in db_meta(m)
+    m2 = build.build(dict(gri='t-mimic', cat='dexterous-hand', src=f'file:{u}', variant='t', author='t', origin='lab',
+                          license='MIT', not_shown=['depth']), render=False)
+    assert m2['not_shown'] == ['depth'] and db_meta(m2)['not_shown'] == ['depth']
     # MJCF <equality><joint>: q1 = c0 + c1 * q2
     p = tmp_path / 'arm.xml'
     p.write_text(ARM_MJCF.replace('</worldbody>', '</worldbody><equality><joint joint1="j3" joint2="j2" polycoef="0.1 0.5 0 0 0"/></equality>'))

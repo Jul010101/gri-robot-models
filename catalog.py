@@ -42,7 +42,9 @@ CATALOG = [
          opts=dict(parts={r'^(left|right)_hand_link$': 'arm'})),  # forearm link with a rounded end, no hand (visual review)
     dict(gri='fourier-n1', cat='humanoid', src='menagerie:fourier_n1/n1.xml', variant='N1', author='Fourier / Google DeepMind', origin='lab',
          opts=dict(split=[dict(body='torso_link', name='head shell', part='head', above=0.055)])),  # head shell is inside the torso mesh
-    dict(gri='unitree-go2', cat='quadruped', src='menagerie:unitree_go2/go2.xml', variant='Go2', author=MJ, origin='lab'),
+    # The EDU depth camera and foot-end force sensors are not in the model: the configurator names them under the 3D view.
+    dict(gri='unitree-go2', cat='quadruped', src='menagerie:unitree_go2/go2.xml', variant='Go2', author=MJ, origin='lab',
+         not_shown=['depth-camera', 'foot-force']),
     dict(gri='boston-dynamics-spot', cat='quadruped', src='menagerie:boston_dynamics_spot/spot.xml', variant='Spot (no arm)', author=MJ, origin='lab'),
     dict(gri='anybotics-anymal', cat='quadruped', src='menagerie:anybotics_anymal_c/anymal_c.xml', variant='ANYmal C', author='ANYbotics / Google DeepMind', origin='lab'),
     dict(gri='universal-robots-ur5e', cat='cobot', src='menagerie:universal_robots_ur5e/ur5e.xml', variant='UR5e', author=MJ, origin='lab'),

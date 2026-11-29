@@ -230,6 +230,8 @@ def build(entry: dict, render: bool = True) -> dict:
     manifest = {
         'schema': 'gri-robot-package/1',
         'slug': slug, 'robot': entry['gri'], 'asset': bool(entry.get('asset')), 'options': sorted(entry.get('options', [])),
+        # configurator options an edition ships as standard that this geometry does not show
+        **({'not_shown': sorted(entry['not_shown'])} if entry.get('not_shown') else {}),
         'category': cat, 'variant': entry.get('variant', ''),
         'model': {'file': 'model.glb', 'format': 'glb', 'compression': 'EXT_meshopt_compression', 'units': 'm',
                   'up': '+y', 'ground': 'y=0', 'nodes': len(bodies), 'faces': faces, 'bytes': glb.stat().st_size},

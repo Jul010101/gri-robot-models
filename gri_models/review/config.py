@@ -70,7 +70,8 @@ def assemblies(slug: str, assets: list[dict]) -> list[dict]:
         out.append({'key': 'base' if key == slug else key, 'model_key': key, 'options': sorted(m.get('options') or []),
                     'variant': m.get('variant'), 'source_file': m['provenance'].get('file'), 'source': m.get('source'),
                     'joints': [j['name'] for j in m.get('joints') or []], 'model_stage': st.get('stage'),
-                    'model_version': state.version(key), 'components': (facts.get('measured') or {}).get('components')})
+                    'model_version': state.version(key), 'components': (facts.get('measured') or {}).get('components'),
+                    **({'not_shown': sorted(m['not_shown'])} if m.get('not_shown') else {})})
     return out
 
 
@@ -114,7 +115,7 @@ def checks(data: dict, sel: dict, asm: list[dict]) -> list[dict]:
     none = [r for r in rows_ if not r['shows']]
     add('every-selection-has-3d', not none, f'{len(rows_)} reachable selections, {len(none)} without a 3D assembly')
     known = lambda k: k in ops or (k.startswith('edition:') and k[8:] in eds)  # body of one edition
-    badasm = [a['key'] for a in asm if not all(known(k) for k in a['options'])]
+    badasm = [a['key'] for a in asm if not all(known(k) for k in a['options'] + a.get('not_shown', []))]
     add('assembly-options-known', not badasm, ', '.join(badasm) or 'every assembly option is a configurator option or edition')
     base = next(a for a in asm if a['key'] == 'base')
     add('base-model-reviewed', base['model_stage'] in ('ready_to_publish', 'published'), f"base model stage: {base['model_stage']}")
@@ -139,7 +140,8 @@ def packet(slug: str) -> dict:
            'options': [{'key': o['key'], 'grp': o['grp'], 'editions': o['editions'], 'standardIn': o['standard_in'] or [],
                         'label': o['label_en']} for o in data['options']],
            'rules': [{'option': r['option_key'], 'rule': r['rule'], 'target': r['target_key']} for r in data['rules']],
-           'assemblies': [{'key': a['key'], 'options': a['options'], 'variant': a['variant']} for a in asm]}
+           'assemblies': [{'key': a['key'], 'options': a['options'], 'variant': a['variant'],
+                           **({'notShown': a['not_shown']} if a.get('not_shown') else {})} for a in asm]}
     (out / 'logic-input.json').write_text(json.dumps(cfg, indent=1))
     p = subprocess.run(['node', '--no-warnings', '--experimental-strip-types', 'scripts/config-check.ts', str(out / 'logic-input.json')],
                        cwd=SITE, capture_output=True, text=True, timeout=120)
@@ -172,7 +174,7 @@ TRUTH = {
                          'as invented only when maker documentation contradicts it.'),
 }
 VISUAL = {
-    'assembly_geometry_matches': "Each assembly image and joint list shows exactly the hardware its option set says (e.g. three-finger hands only for 'dex3-1', extra waist/wrist joints only when its option set lists them). An entry 'edition:<key>' means the assembly is that edition's own body: its joints must match the DoF the maker documents for that edition.",
+    'assembly_geometry_matches': "Each assembly image and joint list shows exactly the hardware its option set says (e.g. three-finger hands only for 'dex3-1', extra waist/wrist joints only when its option set lists them). An entry 'edition:<key>' means the assembly is that edition's own body: its joints must match the DoF the maker documents for that edition. 'not_shown' lists standard equipment the assembly lacks; captions must then name it.",
     'selection_mapping': 'For every selection in selections.json the assembly shown is the closest correct one.',
     'captions_honest': "selections.json 'caption' is the exact English text shown under the 3D view. When a selection has no exact 3D match, the caption says so and names the differences, so the page never implies the 3D shows the selected hardware when it does not.",
     'identity': 'All assemblies are the same robot model and generation as the listing.',
