@@ -1,0 +1,463 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "rainbow-robotics-rb20-1900",
+ "robot": "rainbow-robotics-rb20-1900",
+ "asset": false,
+ "options": [],
+ "category": "cobot",
+ "variant": "RB20-1900, U-Version (Rainbow model file \"rb20_1900es_u\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 142480,
+  "bytes": 706152
+ },
+ "height_m": 2.141,
+ "size_m": [
+  0.245,
+  0.492,
+  2.141
+ ],
+ "faces": 142480,
+ "bytes": 706152,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "link0",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0002,
+    0.0277,
+    -0.2028
+   ],
+   "faces": 57203
+  },
+  {
+   "node": "n1",
+   "name": "link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0009,
+    0.2359,
+    0.0827
+   ],
+   "c": [
+    0.0008,
+    0.264,
+    -0.1199
+   ],
+   "faces": 9596
+  },
+  {
+   "node": "n2",
+   "name": "link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0002,
+    0.4366,
+    0.2318
+   ],
+   "c": [
+    -0.0005,
+    0.6359,
+    0.1563
+   ],
+   "faces": 18030
+  },
+  {
+   "node": "n3",
+   "name": "link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0006,
+    0.663,
+    0.1257
+   ],
+   "c": [
+    0.0003,
+    1.1038,
+    -0.0629
+   ],
+   "faces": 6870
+  },
+  {
+   "node": "n4",
+   "name": "link4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.0006,
+    0.9093,
+    0.1684
+   ],
+   "c": [
+    0.0001,
+    1.9151,
+    0.0776
+   ],
+   "faces": 9647
+  },
+  {
+   "node": "n5",
+   "name": "link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0002,
+    0.9858,
+    0.0284
+   ],
+   "c": [
+    -0.0003,
+    1.9916,
+    -0.0624
+   ],
+   "faces": 7064
+  },
+  {
+   "node": "n6",
+   "name": "link6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    -0.0167,
+    1.1087,
+    0.0433
+   ],
+   "c": [
+    -0.0172,
+    2.1145,
+    -0.0474
+   ],
+   "faces": 34070
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0002,
+    0.0277,
+    -0.2028
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    0.0003,
+    1.1038,
+    -0.0629
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5"
+   ],
+   "anchor": [
+    -0.0003,
+    1.9916,
+    -0.0624
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    -0.0172,
+    2.1145,
+    -0.0474
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "base",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.241,
+    -0.119
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "shoulder",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    0.241,
+    0.1355
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "elbow",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    1.126,
+    0.1355
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "wrist1",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    1.126,
+    -0.052
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "wrist2",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    2.011,
+    0.0772
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "wrist3",
+   "type": "revolute",
+   "origin": [
+    0.0,
+    2.011,
+    -0.052
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "RainbowRobotics/rbpodo_ros2 / rb20_1900es_u",
+ "source_url": "https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7/rbpodo_description/robots",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/RainbowRobotics/rbpodo_ros2",
+  "commit": "5e8294a985e7ce5e20e70564c2681130afc5f502",
+  "file": "rbpodo_description/robots/rb20_1900es_u.urdf",
+  "format": "urdf",
+  "author": "Rainbow Robotics (rbpodo_ros2)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T14:55:13Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "689 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "2.141 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}
