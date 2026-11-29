@@ -1,0 +1,117 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f56957cd05d1",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7a15780ffeKrlo7Gk9HghxB6",
+ "started": "2026-11-29T17:33:41Z",
+ "seconds": 94,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-quantec-20261130-013341-c1472f/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf/kr120_r2700_2.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf/kr120_r2700_2_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_2285f108a001scpkeCOspxbGts",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file kr120_r2700_2.urdf.xacro (robot name 'kr120_r2700_2') matches GRI listing 'KR QUANTEC' for maker KUKA. KUKA's own product page confirms KR 120 R2700-2 as a variant of the KR QUANTEC family with 120 kg payload and 2701 mm reach (6 axes, Foundry/HO/Standard)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'KR 120 R2700-2 (one type of the KR QUANTEC family)' accurately reflects the source file name and KUKA's product catalog entry for this specific variant."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 license is applied to the entire repository with no exclusion notices for mesh or description files. All URDF/xacro/dae/stl content falls under the same license terms."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, conversion to another format (Source to Object form), redistribution of derivatives, and commercial use — all with attribution. No NC or ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI specs: 120 kg payload, 2701 mm reach. Model height is 2.053 m in default pose; for a 6-axis articulated arm, this is consistent (maximum extended reach exceeds zero-pose height). No contradictory dimension data available."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file defines exactly 6 revolute joints (joint_1 through joint_6) — the same number of moving joints measured in the model. Matches the GRI spec of 6 axes precisely."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base:1, arm:3, wrist:2, flange:1 = 7 total) map directly to source links and do not introduce hardware beyond what URDF defines. No internal mechanisms are shown; the limitation note correctly flags that this model's size may differ from other KR QUANTEC variants."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf/kr120_r2700_2.urdf.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf/kr120_r2700_2_macro.xacro",
+   "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec"
+  ],
+  "summary": "The KR QUANTEC model correctly represents the KUKA KR 120 R2700-2 variant with matching specs, a permissive Apache-2.0 licence covering all content, dimensions consistent with published reach and payload, and no evidence of fabricated hardware or joints."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file kr120_r2700_2.urdf.xacro (robot name 'kr120_r2700_2') matches GRI listing 'KR QUANTEC' for maker KUKA. KUKA's own product page confirms KR 120 R2700-2 as a variant of the KR QUANTEC family with 120 kg payload and 2701 mm reach (6 axes, Foundry/HO/Standard).\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Label 'KR 120 R2700-2 (one type of the KR QUANTEC family)' accurately reflects the source file name and KUKA's product catalog entry for this specific variant.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 license is applied to the entire repository with no exclusion notices for mesh or description files. All URDF/xacro/dae/stl content falls under the same license terms.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 permits public display, conversion to another format (Source to Object form), redistribution of derivatives, and commercial use — all with attribution. No NC or ND restrictions found.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"GRI specs: 120 kg payload, 2701 mm reach. Model height is 2.053 m in default pose; for a 6-axis articulated arm, this is consistent (maximum extended reach exceeds zero-pose height). No contradictory dimension data available.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source file defines exactly 6 revolute joints (joint_1 through joint_6) — the same number of moving joints measured in the model. Matches the GRI spec of 6 axes precisely.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Component groups (base:1, arm:3, wrist:2, flange:1 = 7 total) map directly to source links and do not introduce hardware beyond what URDF defines. No internal mechanisms are shown; the limitation note correctly flags that this model's size may differ from other KR QUANTEC variants.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf\", \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE\", \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf/kr120_r2700_2.urdf.xacro\", \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support/urdf/kr120_r2700_2_macro.xacro\", \"https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec\"], \"summary\": \"The KR QUANTEC model correctly represents the KUKA KR 120 R2700-2 variant with matching specs, a permissive Apache-2.0 licence covering all content, dimensions consistent with published reach and payload, and no evidence of fabricated hardware or joints.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "82a580fa2a58",
+ "evidence_basis": "cce2ad8338e5"
+}

@@ -153,6 +153,7 @@ ASTRIBOT = 'git:https://github.com/Astribot-Dev/astribot_descriptions@273fbfba17
 # package.xml declares Apache-2.0).
 STAUBLI = 'git:https://github.com/ros-industrial/staubli_experimental@256a71acea2161b64e12af1a6b925a7f26695007:'
 STAUBLI_RES = {'staubli_resources': 'git:https://github.com/ros-industrial/staubli@367d92ec7432867d9ba87c3399d49a940c4afc67:staubli_resources'}
+TX2_90_PHOTO = 'https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/staubli-tx2-90.png'
 DENSO = 'git:https://github.com/DENSORobot/denso_robot_ros2@2805694999b0375861e632426b5abc484d9a9936:'
 ABB = 'git:https://github.com/ros-industrial/abb@45f4769d826cf3ac62a65495f2db67b78b0c81df:'
 ABB_LICENCE = dict(spdx='Apache-2.0', where=[
@@ -440,6 +441,8 @@ CATALOG += [
     # Meshes are Git LFS objects: run `git lfs pull --include "astribot_s1/**"` in the cached clone.
     dict(gri='astribot-s1', cat='humanoid', src=ASTRIBOT + 'astribot_s1/model/mjcf/robot/s1.xml',
          variant='Astribot S1 (Astribot model file s1.xml, release v2.1.2)', author='Astribot (astribot_descriptions)', origin='maker',
+         # The wheeled chassis is the base, not the torso (independent visual review, 30 Nov 2026).
+         opts=dict(parts={r'^(chassis_base|wheel_\w+)$': 'base'}),
          ref_pages=['https://www.astribot.com/']),
     # Robotiq (robotiq/robotiq-ros, BSD-3-Clause). Default stroke 50 mm = the standard Hand-E. Both notices ship:
     # the repository's (Robotiq 2026) and the grippers/ package's (PickNik Robotics 2022); the independent evidence
@@ -465,14 +468,20 @@ CATALOG += [
     *[dict(gri=f'staubli-tx2-{n}', cat='industrial-arm', src=STAUBLI + f'staubli_tx2_{n}_support/urdf/tx2_{n}.xacro',
            variant=f'TX2-{n} (ROS-Industrial model file "tx2_{n}")', author=f'ROS-Industrial (staubli_tx2_{n}_support)',
            origin='community', opts=dict(packages=STAUBLI_RES),
-           ref_pages=[f'https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-{n}.html'])
+           ref_pages=[f'https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2-{n}.html'],
+           # staubli.com answers 403 to the reference collector and GRI has no TX2-60 photo: the TX2-90 listing photo
+           # shows the same TX2 generation (independent visual review, 30 Nov 2026, could not place the generation).
+           ref_images=[dict(url=TX2_90_PHOTO, page='https://www.staubli.com/global/en/robotics/products/industrial-robots/6-axis/tx2.html',
+                            note='Staubli TX2-90, the larger sibling of the same TX2 generation; the TX2-60 has the same link design at a smaller size')]
+           if n == '60' else [])
       for n in ('60', '90')],
     # ABB: GRI lists the families; each model is one documented version, named in the variant and the limitation.
     *[dict(gri=g, cat='industrial-arm', src=ABB + f'abb_{fam.lower().replace(" ", "")}_support/urdf/{f}.xacro',
            variant=f'{v} (ROS-Industrial model file "{f}")', author=f'ROS-Industrial (abb_{fam.lower().replace(" ", "")}_support)',
            origin='community', declared_license=ABB_LICENCE, limits=(ABB_FAMILY(fam, v),))
-      for g, fam, f, v in (('abb-irb-2600', 'IRB 2600', 'irb2600_12_185', 'IRB 2600-12/1.85'),
-                           ('abb-irb-4600', 'IRB 4600', 'irb4600_60_205', 'IRB 4600-60/2.05'),
+      # IRB 2600 is not used: its link_6 visual (meshes/irb2600_12_165/visual/link_6.stl, shared by both IRB 2600
+      # files) is a 0.63 m disk, not the tool flange (independent visual review, 30 Nov 2026; see upstream-proposals.md).
+      for g, fam, f, v in (('abb-irb-4600', 'IRB 4600', 'irb4600_60_205', 'IRB 4600-60/2.05'),
                            ('abb-irb-6700', 'IRB 6700', 'irb6700_235_265', 'IRB 6700-235/2.65'))],
     # DENSO WAVE (denso_robot_ros2, maintainer fa-support@denso-wave.com): the description package.xml declares
     # Apache-2.0; the root LICENSE reproduces MIT, Apache-2.0 and BSD texts. GRI lists the HSR series (480, 550 and

@@ -12,7 +12,8 @@ import re
 FIELDS = {
     'humanoid': {'head': ['compute'], 'torso': ['runtime_h', 'battery_swappable', 'compute'],
                  'arm': ['payload_kg', 'peak_joint_torque_nm', 'dof_total'], 'hand': ['dof_hand', 'payload_kg'],
-                 'leg': ['walking_speed_ms', 'actuation', 'locomotion', 'peak_joint_torque_nm'], 'foot': ['locomotion']},
+                 'leg': ['walking_speed_ms', 'actuation', 'locomotion', 'peak_joint_torque_nm'], 'foot': ['locomotion'],
+                 'base': ['locomotion', 'runtime_h']},
     'quadruped': {'head': ['max_slope_deg'], 'body': ['runtime_h', 'payload_kg', 'weight_kg'],
                   'leg': ['max_speed_ms', 'max_step_cm', 'dof'], 'foot': ['max_slope_deg', 'max_step_cm']},
     'cobot': {'base': ['mounting', 'controller'], 'arm': ['joint_speed_dps', 'dof', 'force_sensing'],

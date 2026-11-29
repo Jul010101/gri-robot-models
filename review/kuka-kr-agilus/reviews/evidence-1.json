@@ -1,0 +1,117 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "a2bfd452d86b",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd79248feffeCUSw2IWjuuFgwC",
+ "started": "2026-11-29T17:50:08Z",
+ "seconds": 95,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-agilus-20261130-015008-99cef2/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_agilus_support/urdf/kr10_r1100_2.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_agilus_support/urdf/kr10_r1100_2_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/kr-agilus",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-agilus-20261130-015008-99cef2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/kr-agilus/agilus_sixx_hm.jpg?rev=acfad63ba7d0446cb6762c497654db1d&w=767",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/jpeg"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file kr10_r1100_2.urdf.xacro in kuka_agilus_support defines robot name kr10_r1100_2. KUKA product page confirms KR 10 R1100-2 is a variant of the KR AGILUS family (11 kg payload, 1101 mm reach). GRI specs (payload 6–11 kg, reach up to 1101 mm) represent the family range. Same maker, model family, size/payload class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'KR 10 R1100-2 (one type of the KR AGILUS family)' accurately describes the specific variant in the source file. No misleading claim about it being the only or representative variant."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 from KUKA Hungaria Kft. (the robot manufacturer) covers the URDF/mesh description files. No separate restrictive mesh licence found; no notice excluding meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 Section 2 grants perpetual, worldwide rights to publicly display, reproduce, create derivatives, and redistribute with attribution only. No NC or ND restrictions present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.045 m is consistent with the GRI reach spec range 726–1101 mm (arm length). The specific variant KR 10 R1100-2 has 1101 mm reach; model height of 1045 mm in shipped pose is within acceptable tolerance given different measurement definitions and pose dependency."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file defines exactly 6 revolute joints (joint_1 through joint_6). GRI spec states 6 axes. Measured model has 6 moving revolute joints. Exact match."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base, arm, wrist, flange) correspond to the actual robot link structure in the source. All 6 joints are from the source file. Explode note and limitation correctly disclose this is one specific variant with potentially different size."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_agilus_support/urdf/kr10_r1100_2.urdf.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_agilus_support/urdf/kr10_r1100_2_macro.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "https://github.com/kuka-ros/kuka_robot_descriptions",
+   "https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/kr-agilus"
+  ],
+  "summary": "The KR 10 R1100-2 model correctly represents a specific variant of the KUKA KR AGILUS family; source file identity, Apache-2.0 licence terms, dimensions, DOF, and component groups all pass verification against primary sources."
+ },
+ "raw": "The reference image is a JPEG photo (not text-parseable), but that's not needed — identity has been confirmed from source URDF file, repository README table, and KUKA product page listing.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file kr10_r1100_2.urdf.xacro in kuka_agilus_support defines robot name kr10_r1100_2. KUKA product page confirms KR 10 R1100-2 is a variant of the KR AGILUS family (11 kg payload, 1101 mm reach). GRI specs (payload 6–11 kg, reach up to 1101 mm) represent the family range. Same maker, model family, size/payload class.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"'KR 10 R1100-2 (one type of the KR AGILUS family)' accurately describes the specific variant in the source file. No misleading claim about it being the only or representative variant.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 from KUKA Hungaria Kft. (the robot manufacturer) covers the URDF/mesh description files. No separate restrictive mesh licence found; no notice excluding meshes.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 Section 2 grants perpetual, worldwide rights to publicly display, reproduce, create derivatives, and redistribute with attribution only. No NC or ND restrictions present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.045 m is consistent with the GRI reach spec range 726–1101 mm (arm length). The specific variant KR 10 R1100-2 has 1101 mm reach; model height of 1045 mm in shipped pose is within acceptable tolerance given different measurement definitions and pose dependency.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file defines exactly 6 revolute joints (joint_1 through joint_6). GRI spec states 6 axes. Measured model has 6 moving revolute joints. Exact match.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Component groups (base, arm, wrist, flange) correspond to the actual robot link structure in the source. All 6 joints are from the source file. Explode note and limitation correctly disclose this is one specific variant with potentially different size.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_agilus_support/urdf/kr10_r1100_2.urdf.xacro\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_agilus_support/urdf/kr10_r1100_2_macro.xacro\",\n    \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE\",\n    \"https://github.com/kuka-ros/kuka_robot_descriptions\",\n    \"https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/kr-agilus\"\n  ],\n  \"summary\": \"The KR 10 R1100-2 model correctly represents a specific variant of the KUKA KR AGILUS family; source file identity, Apache-2.0 licence terms, dimensions, DOF, and component groups all pass verification against primary sources.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "f9d4ac72a999",
+ "evidence_basis": "9cd3d124dbff"
+}

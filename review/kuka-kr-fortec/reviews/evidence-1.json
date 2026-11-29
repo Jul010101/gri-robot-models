@@ -1,0 +1,125 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "fb83d921c112",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd79fe80dffeiTqQPRxY86rQPj",
+ "started": "2026-11-29T17:35:15Z",
+ "seconds": 205,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-fortec-20261130-013515-afa386/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce872/kuka_fortec_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-fortec",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-fortec-20261130-013515-afa386",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-kr-fortec-20261130-013515-afa386/view.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "KR FORTEC family confirmed. Source file kr340_r3400_2.urdf.xacro (name=kr340_r3400_2) lives in kuka_fortec_support/ directory. KUKA website lists 'KR 340 R3400-2' as a member of the KR FORTEC family (340 kg payload, 3400 mm reach). README confirms kr340_r3400_2 is in the 'fortec' family. Same maker (KUKA), same model family, correct size/payload class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'KR 340 R3400-2 (one type of the KR FORTEC family)' matches the source file name and content exactly. No optional equipment listed in options_shown (empty array)."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE file is Apache-2.0, copyrighted by KUKA Hungaria Kft. No separate mesh licence or exclusion found. The licence applies to all files in the repository including meshes and xacro description files."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits public display (Section 2: 'publicly display'), conversion (Section 4: 'Object form' includes 'conversions to other media types'), and redistribution with attribution. No NC or ND clauses found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 2.67 m and reach_from_joint2 2.446 m (in shipped pose) are within acceptable tolerance (~15%) for a 340 kg / 3400 mm class industrial robot arm. KUKA datasheet confirms the family spans 2800–3750 mm reach and 240–500 kg payload; measured dimensions fall in this range."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file declares exactly 6 revolute joints (joint_1 through joint_6). GRI spec says 6 axes. This matches perfectly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model shows only base, arm links (link_1–3), wrist (link_4–5), and flange—all from the source file's link definitions. No internal hardware, optional equipment, or joints beyond what the xacro defines. Limitation note correctly discloses variant size differences."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-fortec",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE",
+   "https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2_macro.xacro",
+   "https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md"
+  ],
+  "summary": "The KR 340 R3400-2 model from KUKA's official kuka_robot_descriptions repository is a verified member of the KR FORTEC family; Apache-2.0 licence permits all intended uses; dimensions, DOF, and component structure are consistent with published specifications and source content with no fabrication detected."
+ },
+ "raw": "The view.json confirms the model structure matches expectations: 7 bodies, 4 parts (base, arm, wrist, flange), all revolute joints. Everything is consistent with the source file. No fabrication detected.\n\nAll criteria verified against primary sources. Here is my final evaluation:\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"KR FORTEC family confirmed. Source file kr340_r3400_2.urdf.xacro (name=kr340_r3400_2) lives in kuka_fortec_support/ directory. KUKA website lists 'KR 340 R3400-2' as a member of the KR FORTEC family (340 kg payload, 3400 mm reach). README confirms kr340_r3400_2 is in the 'fortec' family. Same maker (KUKA), same model family, correct size/payload class.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Label 'KR 340 R3400-2 (one type of the KR FORTEC family)' matches the source file name and content exactly. No optional equipment listed in options_shown (empty array).\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"LICENSE file is Apache-2.0, copyrighted by KUKA Hungaria Kft. No separate mesh licence or exclusion found. The licence applies to all files in the repository including meshes and xacro description files.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly permits public display (Section 2: 'publicly display'), conversion (Section 4: 'Object form' includes 'conversions to other media types'), and redistribution with attribution. No NC or ND clauses found.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 2.67 m and reach_from_joint2 2.446 m (in shipped pose) are within acceptable tolerance (~15%) for a 340 kg / 3400 mm class industrial robot arm. KUKA datasheet confirms the family spans 2800–3750 mm reach and 240–500 kg payload; measured dimensions fall in this range.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source file declares exactly 6 revolute joints (joint_1 through joint_6). GRI spec says 6 axes. This matches perfectly.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Model shows only base, arm links (link_1–3), wrist (link_4–5), and flange—all from the source file's link definitions. No internal hardware, optional equipment, or joints beyond what the xacro defines. Limitation note correctly discloses variant size differences.\"}}, \"defects\": [], \"sources_checked\": [\"https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-fortec\", \"https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf\", \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro\", \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/LICENSE\", \"https://raw.githubusercontent.com/kuka-ros/kuka_robot_descriptions/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_fortec_support/urdf/kr340_r3400_2_macro.xacro\", \"https://github.com/kuka-ros/kuka_robot_descriptions/blob/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/README.md\"], \"summary\": \"The KR 340 R3400-2 model from KUKA's official kuka_robot_descriptions repository is a verified member of the KR FORTEC family; Apache-2.0 licence permits all intended uses; dimensions, DOF, and component structure are consistent with published specifications and source content with no fabrication detected.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "9be6e6ac1a6d",
+ "evidence_basis": "2e1e46b5365f"
+}

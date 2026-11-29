@@ -40,7 +40,7 @@
   {
    "node": "b1",
    "name": "chassis_base",
-   "part": "torso",
+   "part": "base",
    "parent": null,
    "ex": [
     0.0,
@@ -57,7 +57,7 @@
   {
    "node": "b2",
    "name": "wheel_RF_Link",
-   "part": "hand",
+   "part": "base",
    "parent": "b1",
    "ex": [
     0.1734,
@@ -74,7 +74,7 @@
   {
    "node": "b23",
    "name": "wheel_LF_Link",
-   "part": "torso",
+   "part": "base",
    "parent": "b1",
    "ex": [
     0.1744,
@@ -91,7 +91,7 @@
   {
    "node": "b44",
    "name": "wheel_RR_Link",
-   "part": "torso",
+   "part": "base",
    "parent": "b1",
    "ex": [
     -0.1705,
@@ -108,7 +108,7 @@
   {
    "node": "b65",
    "name": "wheel_LR_Link",
-   "part": "torso",
+   "part": "base",
    "parent": "b1",
    "ex": [
     -0.1716,
@@ -703,55 +703,41 @@
  ],
  "parts": [
   {
-   "part": "torso",
+   "part": "base",
    "nodes": [
     "b1",
+    "b2",
     "b23",
     "b44",
-    "b65",
+    "b65"
+   ],
+   "anchor": [
+    0.0025,
+    0.1561,
+    -0.0014
+   ],
+   "fields": [
+    "locomotion",
+    "runtime_h"
+   ]
+  },
+  {
+   "part": "torso",
+   "nodes": [
     "b86",
     "b87",
     "b88",
     "b89"
    ],
    "anchor": [
-    -0.0015,
-    0.408,
+    -0.0453,
+    0.9107,
     -0.0001
    ],
    "fields": [
     "runtime_h",
     "battery_swappable",
     "compute"
-   ]
-  },
-  {
-   "part": "hand",
-   "nodes": [
-    "b2",
-    "b105",
-    "b106",
-    "b107",
-    "b108",
-    "b109",
-    "b110",
-    "b111",
-    "b121",
-    "b122",
-    "b123",
-    "b124",
-    "b125",
-    "b126",
-    "b127"
-   ],
-   "anchor": [
-    0.0083,
-    0.7643,
-    0.3963
-   ],
-   "fields": [
-    "dof_hand",
-    "payload_kg"
    ]
   },
   {
@@ -796,6 +782,34 @@
     "payload_kg",
     "peak_joint_torque_nm",
     "dof_total"
+   ]
+  },
+  {
+   "part": "hand",
+   "nodes": [
+    "b105",
+    "b106",
+    "b107",
+    "b108",
+    "b109",
+    "b110",
+    "b111",
+    "b121",
+    "b122",
+    "b123",
+    "b124",
+    "b125",
+    "b126",
+    "b127"
+   ],
+   "anchor": [
+    0.0079,
+    0.7643,
+    -0.3963
+   ],
+   "fields": [
+    "dof_hand",
+    "payload_kg"
    ]
   }
  ],
@@ -1920,7 +1934,7 @@
   "origin": "maker",
   "converted": {
    "tool": "gri-models 0.1.0",
-   "at": "2026-11-29T17:31:17Z"
+   "at": "2026-11-29T17:58:38Z"
   },
   "ai": {
    "used": false
@@ -1948,7 +1962,7 @@
     "id": "parts",
     "ok": true,
     "level": "block",
-    "detail": "4 parts"
+    "detail": "5 parts"
    },
    {
     "id": "explode-finite",
