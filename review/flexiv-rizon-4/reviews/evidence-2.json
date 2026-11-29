@@ -1,0 +1,124 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f86fecd546e4",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd8339f85ffewnmG0Uf54daGdR",
+ "started": "2026-11-29T14:53:55Z",
+ "seconds": 128,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "json"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/flexiv-rizon-4-20261129-225355-f2ab94/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/product/rizon",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/flexiv_rizon4.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "json",
+   "target": null,
+   "ok": false,
+   "note": "No tool named \"json\" is currently available. Please use a tool from the available tool list."
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source XML model='A02L-M4' in folder flexiv_rizon4/ is identified as Rizon4 by Flexiv Robotics in the README.md (https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4). Manufacturer page confirms RIZON 4 with 7 DOF, 4 kg payload, 876 mm reach — all matching GRI specs exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Rizon 4' matches the source naming 'Rizon4'. No additional options shown (options_shown is empty)."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE file in flexiv_rizon4/ directory covers all contents including .xml, .obj meshes, and scripts. No separate restrictive mesh licence or notice of excluded files."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits public display on commercial website, conversion to other formats (Object form), and redistribution with attribution. No NC or ND restrictions present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured model height 886 mm is within ~1% of the rated reach spec 876 mm, well within the 15% tolerance. Dimensions are consistent for a 4 kg payload 7-axis cobot class."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Exactly 7 moving revolute joints (joint1 through joint7) in source XML matches the published 7 DOF spec precisely."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source model is a basic articulated arm description with no claims of optional hardware, sensors, or capabilities beyond what the source file supports. No fabrication detected."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/flexiv_rizon4.xml",
+   "https://www.flexiv.com/product/rizon"
+  ],
+  "summary": "The Flexiv RIZON 4 source model from MuJoCo Menagerie matches the GRI listing identity, specifications, and licensing requirements with no discrepancies found."
+ },
+ "raw": "Based on all evidence gathered:\n\n- **Source**: `google-deepmind/mujoco_menagerie`, commit `79a68d43c43bf2...`, folder `flexiv_rizon4/`, XML model=`A02L-M4`. README explicitly states \"Flexiv Robotics Rizon4 Description (MJCF)\" with link to flexiv.com/products/rizon.\n- **Manufacturer**: Flexiv's product page confirms RIZON 4: 7 DOF, 4 kg payload, 876 mm reach, IP65 — all matching GRI specs exactly.\n- **Licence**: Apache-2.0 in the flexiv_rizon4 directory covering all contents (XML, meshes, scripts). Permits public display, conversion, redistribution with attribution.\n- **Dimensions**: Model height 886 mm vs rated reach 876 mm — within 1%, consistent with a 4 kg cobot class.\n- **DOF**: 7 moving revolute joints = 7 DOF, matches spec exactly.\n- **No fabrication**: Basic arm description, no unsupported optional hardware claims.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source XML model='A02L-M4' in folder flexiv_rizon4/ is identified as Rizon4 by Flexiv Robotics in the README.md (https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4). Manufacturer page confirms RIZON 4 with 7 DOF, 4 kg payload, 876 mm reach — all matching GRI specs exactly.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'Rizon 4' matches the source naming 'Rizon4'. No additional options shown (options_shown is empty).\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 LICENSE file in flexiv_rizon4/ directory covers all contents including .xml, .obj meshes, and scripts. No separate restrictive mesh licence or notice of excluded files.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly permits public display on commercial website, conversion to other formats (Object form), and redistribution with attribution. No NC or ND restrictions present.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured model height 886 mm is within ~1% of the rated reach spec 876 mm, well within the 15% tolerance. Dimensions are consistent for a 4 kg payload 7-axis cobot class.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Exactly 7 moving revolute joints (joint1 through joint7) in source XML matches the published 7 DOF spec precisely.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source model is a basic articulated arm description with no claims of optional hardware, sensors, or capabilities beyond what the source file supports. No fabrication detected.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/flexiv_rizon4\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/LICENSE\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/flexiv_rizon4/flexiv_rizon4.xml\", \"https://www.flexiv.com/product/rizon\"], \"summary\": \"The Flexiv RIZON 4 source model from MuJoCo Menagerie matches the GRI listing identity, specifications, and licensing requirements with no discrepancies found.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "a01fe1a13313",
+ "evidence_basis": "519ca9b8e8de"
+}

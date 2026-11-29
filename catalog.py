@@ -209,6 +209,16 @@ CATALOG += [
       for g, v, p in (('l6', 'L6', 'L6/right/linkerhand_l6v3.1_right.urdf'), ('l20', 'L20', 'L20/right/linkerhand_l20_right.urdf'),
                       ('l20-lite', 'L20 Lite', 'L20lite/right/linkerhand_l20lite_right.urdf'), ('o6', 'O6', 'O6/right/linkerhand_o6_right.urdf'),
                       ('o20', 'O20', 'O20/right/linkerhand_o20_right.urdf'))],
+    # The repository's O30 folder holds files named "O30i" (revision 0803); 20 independent joints, as LinkerBot's
+    # O30 page states. L30 is not used: its file has 20 joints, the listed L30 Pro has 17 active + 4 passive.
+    dict(gri='linkerbot-linker-hand-o30', cat='dexterous-hand',
+         src=LINKER + 'O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/linkerhand_O30i_right-0803.urdf',
+         variant='Linker Hand O30 (right; model files "linkerhand_O30i", revision 0803)', author='LinkerBot (linkerhand-urdf)',
+         origin='maker', opts=dict(upright=True), ref_pages=['https://www.linkerbot.cn/details/LinkerHandO30/'],
+         claims=['The file sits in the folder "O30" of LinkerBot\'s linkerhand-urdf repository '
+                 '(https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30) and has 20 revolute '
+                 'joints without mimic joints; LinkerBot\'s O30 page says "Linker Hand O30采用高自由度直驱设计，全手20个关节均可独立运动" '
+                 '(https://www.linkerbot.cn/details/LinkerHandO30/).']),
     # Doosan Robotics (doosan-robot2 MuJoCo models, Apache-2.0)
     *[dict(gri=f'doosan-robotics-{m}', cat='cobot', src=DOOSAN + f'{m}.urdf', variant=m.upper(), author='Doosan Robotics (doosan-robot2)', origin='maker')
       for m in ('m1013', 'm0617', 'm1509', 'm0609', 'h2017', 'h2515', 'a0509', 'a0912', 'e0509')],

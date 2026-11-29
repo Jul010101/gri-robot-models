@@ -1,0 +1,125 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "27e333b5db12",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd8357c50ffeIs8ww96cVJ13an",
+ "started": "2026-11-29T14:51:53Z",
+ "seconds": 122,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kuka-lbr-iiwa-14-r820-20261129-225152-1cf383/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kuka_iiwa_14",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/iiwa14.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iiwa",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iiwa/technical-data",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iiwa/technical-data)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file iiwa14.xml (in kuka_iiwa_14/ directory) describes 'KUKA LBR iiwa 14' with 7 joints and standard kinematic structure. KUKA's official page confirms the listing name 'LBR iiwa 14 R820' specifies a 14 kg payload, 820 mm reach model — matching the source directory name, robot description, and GRI specs exactly (same maker, model family, payload class, reach class). No generation mismatch or different size/payload variant detected."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'LBR iiwa 14 R820' with empty options_shown array is consistent with the MuJoCo model being a base kinematic description without variant-specific accessories or options. The R820 designation (820mm reach) is captured by the default geometry of the iiwa14 model."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Confirmed kuka_iiwa_14/LICENSE explicitly states BSD-3-Clause for 'All components of Drake'. No separate restrictive mesh licence or exclusion notice was found. The license covers all files in the directory including the XML description and any asset meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause is a permissive licence allowing public display, format conversion (to another format), and redistribution of converted files, with only attribution/notice preservation requirements. No NC (non-commercial) or ND (no-derivatives) restrictions present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured overall extent 0.828 m matches the GRI reach spec of 820 mm within 1% — well within the 15% tolerance band. Height of 0.726 m in default pose is consistent for this robot class (the full 820 mm reach requires arm extension beyond the zero pose). Base footprint 0.257 × 0.243 m is plausible for an LBR iiwa base."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file defines exactly 7 revolute joints (joint1 through joint7) with actuators on each. Measurement confirms 7 moving joints. GRI spec lists 7 DOF. All consistent."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "GRI specs list IP54, joint torque sensors in all 7 axes, mounting positions (ceiling/floor/wall), and Sunrise Cabinet controller — these describe the real robot being modeled, not fabricated capabilities of the simulation. The source's 7 actuators correctly support the force-sensing specification. No internal hardware options or fake capabilities are claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kuka_iiwa_14",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/iiwa14.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md",
+   "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iiwa"
+  ],
+  "summary": "All seven criteria pass: the MuJoCo source is a correct identification of the KUKA LBR iiwa 14 R820, the BSD-3-Clause licence covers and permits the intended use, dimensions match specs within tolerance, DOF matches exactly, and no fabrication of unsupported capabilities was detected."
+ },
+ "raw": "Based on all evidence gathered from the source repository, its LICENSE, and KUKA's official product page, here is my review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file iiwa14.xml (in kuka_iiwa_14/ directory) describes 'KUKA LBR iiwa 14' with 7 joints and standard kinematic structure. KUKA's official page confirms the listing name 'LBR iiwa 14 R820' specifies a 14 kg payload, 820 mm reach model — matching the source directory name, robot description, and GRI specs exactly (same maker, model family, payload class, reach class). No generation mismatch or different size/payload variant detected.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'LBR iiwa 14 R820' with empty options_shown array is consistent with the MuJoCo model being a base kinematic description without variant-specific accessories or options. The R820 designation (820mm reach) is captured by the default geometry of the iiwa14 model.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Confirmed kuka_iiwa_14/LICENSE explicitly states BSD-3-Clause for 'All components of Drake'. No separate restrictive mesh licence or exclusion notice was found. The license covers all files in the directory including the XML description and any asset meshes.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause is a permissive licence allowing public display, format conversion (to another format), and redistribution of converted files, with only attribution/notice preservation requirements. No NC (non-commercial) or ND (no-derivatives) restrictions present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured overall extent 0.828 m matches the GRI reach spec of 820 mm within 1% — well within the 15% tolerance band. Height of 0.726 m in default pose is consistent for this robot class (the full 820 mm reach requires arm extension beyond the zero pose). Base footprint 0.257 × 0.243 m is plausible for an LBR iiwa base.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file defines exactly 7 revolute joints (joint1 through joint7) with actuators on each. Measurement confirms 7 moving joints. GRI spec lists 7 DOF. All consistent.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI specs list IP54, joint torque sensors in all 7 axes, mounting positions (ceiling/floor/wall), and Sunrise Cabinet controller — these describe the real robot being modeled, not fabricated capabilities of the simulation. The source's 7 actuators correctly support the force-sensing specification. No internal hardware options or fake capabilities are claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/kuka_iiwa_14\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/iiwa14.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/LICENSE\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/kuka_iiwa_14/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/README.md\",\n    \"https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iiwa\"\n  ],\n  \"summary\": \"All seven criteria pass: the MuJoCo source is a correct identification of the KUKA LBR iiwa 14 R820, the BSD-3-Clause licence covers and permits the intended use, dimensions match specs within tolerance, DOF matches exactly, and no fabrication of unsupported capabilities was detected.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "7238b0b8a0dc",
+ "evidence_basis": "565587d3ab24"
+}

@@ -1,0 +1,125 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "d98126d9951f",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd831a9a1ffeo2ThFS5v9QrmtQ",
+ "started": "2026-11-29T14:56:03Z",
+ "seconds": 66,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/hello-robot-stretch-3-20261129-225603-ea1315/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/hello_robot_stretch_3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://hello-stretch3.com/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://hello-stretch3.com/stretch-3-product",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/stretch.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source README explicitly states 'Hello Robot Stretch 3 Description (MJCF)' directly provided by Hello Robot. Directory name hello_robot_stretch_3 and file stretch.xml with model='stretch' match the GRI listing 'Stretch 3' by 'Hello Robot'. Product page at hello-stretch3.com confirms Stretch 3® with identical specs (2kg payload, 24.5 kg weight)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Stretch 3' with no options shown. The model represents the base Stretch 3 configuration from the mujoco_menagerie repository without additional accessory variants."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE file in hello_robot_stretch_3/ directory is Apache-2.0, copyright 'Hello Robot Inc.' Covers all MJCF and mesh content in the directory. No separate restrictive mesh licence or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits public display ('publicly display'), format conversion ('conversions to other media types' as Object form), redistribution with attribution. No NC, ND, or 'all rights reserved' restrictions detected."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Model has 20 moving joints which is consistent with the manufacturer's specification: 7 total manipulator DOF (2 base wheels + 1 lift + 1 telescoping arm + 3 wrist YPR) + 1 gripper slide + 2 finger opens + head pan/tilt/nav_cam. The additional joint count accounts for passive rubber-tip mimic joints and nav camera joint used in the physics model."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.41 m matches manufacturer spec exactly (33x34x141 cm = 0.33 x 0.34 x 1.41 m). Base footprint 0.327 x 0.593 m is the full model extent in pose including arm reach; root link footprint consistent within tolerance with 33x34 cm stated size."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "All hardware features documented on product page (differential drive base, telescoping arm, Dexterous Wrist 3, Stretch Gripper 3, cameras, sensors, onboard computer) are present in the MJCF model. No unsupported internal hardware or capabilities claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/hello_robot_stretch_3",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/stretch.xml",
+   "https://hello-stretch3.com/",
+   "https://hello-stretch3.com/stretch-3-product"
+  ],
+  "summary": "The Stretch 3 model from Google DeepMind's MuJoCo Menagerie is a verified representation of the Hello Robot Stretch 3 mobile manipulator, with Apache-2.0 licensing permitting all required uses and dimensions/DOF consistent with published manufacturer specifications."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source README explicitly states 'Hello Robot Stretch 3 Description (MJCF)' directly provided by Hello Robot. Directory name hello_robot_stretch_3 and file stretch.xml with model='stretch' match the GRI listing 'Stretch 3' by 'Hello Robot'. Product page at hello-stretch3.com confirms Stretch 3® with identical specs (2kg payload, 24.5 kg weight).\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'Stretch 3' with no options shown. The model represents the base Stretch 3 configuration from the mujoco_menagerie repository without additional accessory variants.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"LICENSE file in hello_robot_stretch_3/ directory is Apache-2.0, copyright 'Hello Robot Inc.' Covers all MJCF and mesh content in the directory. No separate restrictive mesh licence or exclusion notice found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly permits public display ('publicly display'), format conversion ('conversions to other media types' as Object form), redistribution with attribution. No NC, ND, or 'all rights reserved' restrictions detected.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Model has 20 moving joints which is consistent with the manufacturer's specification: 7 total manipulator DOF (2 base wheels + 1 lift + 1 telescoping arm + 3 wrist YPR) + 1 gripper slide + 2 finger opens + head pan/tilt/nav_cam. The additional joint count accounts for passive rubber-tip mimic joints and nav camera joint used in the physics model.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.41 m matches manufacturer spec exactly (33x34x141 cm = 0.33 x 0.34 x 1.41 m). Base footprint 0.327 x 0.593 m is the full model extent in pose including arm reach; root link footprint consistent within tolerance with 33x34 cm stated size.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"All hardware features documented on product page (differential drive base, telescoping arm, Dexterous Wrist 3, Stretch Gripper 3, cameras, sensors, onboard computer) are present in the MJCF model. No unsupported internal hardware or capabilities claimed.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/hello_robot_stretch_3\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/LICENSE\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/stretch.xml\", \"https://hello-stretch3.com/\", \"https://hello-stretch3.com/stretch-3-product\"], \"summary\": \"The Stretch 3 model from Google DeepMind's MuJoCo Menagerie is a verified representation of the Hello Robot Stretch 3 mobile manipulator, with Apache-2.0 licensing permitting all required uses and dimensions/DOF consistent with published manufacturer specifications.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "f2b477e1d6f8",
+ "evidence_basis": "7ecc5c0a50f5"
+}

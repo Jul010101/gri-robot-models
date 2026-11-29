@@ -1,0 +1,116 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b69c2e98a430",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd83722ffffe2rQkB9LjkJ5pq2",
+ "started": "2026-11-29T14:50:04Z",
+ "seconds": 108,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-5ia-20261129-225004-8b0cf2/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fanuc_crx5ia/crx5ia.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanucamerica.com/products/robot/crx-5ia",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fanuc_crx5ia",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fanuc_crx5ia#license",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-5ia-20261129-225004-8b0cf2/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-5ia-20261129-225004-8b0cf2/refs/03-upstream.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-5ia-20261129-225004-8b0cf2/refs/02-commons.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source README explicitly states 'FANUC CRX-5iA', 6-DoF, 5 kg payload, 994 mm reach. Model name in XML: fanuc_crx5ia. GRI listing matches exactly: CRX-5iA, FANUC, 5 kg, 994 mm, 6 axes, IP67, floor/ceiling/angle mounting. Reference images confirm the cobot's white/green livery and 'CRX-5iA' marking on the arm."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CRX-5iA' matches source file/README exactly. No additional options shown (options_shown: []). The FANUC food-grade variant exists but is not claimed here."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 in the repo's LICENSE file covers the model and meshes. README confirms 'This model is released under an Apache-2.0 License' and FANUC's upstream URDF/meshes are also Apache-2.0 from fanuc_description. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, conversion to other formats (Object form), and redistribution with attribution. No NC or ND restrictions detected."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.656 m and reach from joint2 0.74 m in zero pose are consistent with a compact cobot rated at 994 mm fully extended reach. No evidence of wrong-size robot."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving joints (J1–J6) in source file match the GRI spec of 6 axes exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No optional hardware, special controllers, or additional capabilities claimed beyond the base CRX-5iA model. options_shown is empty; listing data consistent with source."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fanuc_crx5ia (README.md, LICENSE)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fanuc_crx5ia/crx5ia.xml",
+   "https://www.fanucamerica.com/products/robot/crx-5ia"
+  ],
+  "summary": "The FANUC CRX-5iA model from MuJoCo Menagerie matches the GRI listing in every checked respect: correct identity (6-axis, 5 kg, 994 mm), Apache-2.0 licence covers and permits use, dimensions are consistent with specs, no fabrication of unsupported features."
+ },
+ "raw": "Based on thorough review of all sources — the GRI listing (facts.json), the MuJoCo Menagerie source repo and its LICENSE/README, the FANUC America product page, and reference images — here is the evaluation:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source README explicitly states 'FANUC CRX-5iA', 6-DoF, 5 kg payload, 994 mm reach. Model name in XML: fanuc_crx5ia. GRI listing matches exactly: CRX-5iA, FANUC, 5 kg, 994 mm, 6 axes, IP67, floor/ceiling/angle mounting. Reference images confirm the cobot's white/green livery and 'CRX-5iA' marking on the arm.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'CRX-5iA' matches source file/README exactly. No additional options shown (options_shown: []). The FANUC food-grade variant exists but is not claimed here.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 in the repo's LICENSE file covers the model and meshes. README confirms 'This model is released under an Apache-2.0 License' and FANUC's upstream URDF/meshes are also Apache-2.0 from fanuc_description. No separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display, conversion to other formats (Object form), and redistribution with attribution. No NC or ND restrictions detected.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.656 m and reach from joint2 0.74 m in zero pose are consistent with a compact cobot rated at 994 mm fully extended reach. No evidence of wrong-size robot.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving joints (J1–J6) in source file match the GRI spec of 6 axes exactly.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"No optional hardware, special controllers, or additional capabilities claimed beyond the base CRX-5iA model. options_shown is empty; listing data consistent with source.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/fanuc_crx5ia (README.md, LICENSE)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/fanuc_crx5ia/crx5ia.xml\",\n    \"https://www.fanucamerica.com/products/robot/crx-5ia\"\n  ],\n  \"summary\": \"The FANUC CRX-5iA model from MuJoCo Menagerie matches the GRI listing in every checked respect: correct identity (6-axis, 5 kg, 994 mm), Apache-2.0 licence covers and permits use, dimensions are consistent with specs, no fabrication of unsupported features.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "d3f1aa18c6ea",
+ "evidence_basis": "33924b217c5a"
+}

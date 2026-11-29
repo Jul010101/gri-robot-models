@@ -1,0 +1,132 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "169796141cd5",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd830a71fffes8zxX8ak0yaasf",
+ "started": "2026-11-29T14:57:09Z",
+ "seconds": 107,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pal-robotics-tiago-20261129-225709-ebd5b9/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/pal_tiago/tiago.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pal-robotics.com/robot/tiago-pro/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pal-robotics.com/robot/tiago/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_227cf7f0200154fe9AE2eeVL7j",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pal-robotics-tiago-20261129-225709-ebd5b9/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file name_attr 'tiago' and README ('TIAGo Robot by PAL Robotics') match GRI listing identity. Model structure (single 7-DoF arm, parallel gripper, mobile base with differential wheels + casters, torso lift, head) is consistent with standard TIAGO family. Measured height 1.112 m fits PAL's spec range of 110–145 cm; footprint ~ø54 cm matches."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'TIAGo' (no options) represents a valid base single-arm configuration. Source has 7 DoF arm + 2-finger gripper, which is one of PAL's standard TIAGO variants."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Per-directory LICENSE for pal_tiago/ is Apache-2.0 (confirmed by webfetching raw LICENSE from repo and per-directory LICENSE). README explicitly states the model is under Apache-2.0. No separate restrictive mesh licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, format conversion/derivation, and redistribution with attribution/notice preservation. All GRI Gate B criteria met."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.112 m (111 cm) falls within PAL's published range of 110–145 cm. Base footprint 0.534 × 0.538 m ≈ ø 54 cm square matches PAL spec of ø 54 cm. Within ~15% allowance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "22 moving joints (6 caster + 2 wheel + 1 torso slide + 2 head revolute + 7 arm revolute + 2 gripper finger slide) is consistent with a single-arm TIAGO variant. PAL does not publish an explicit total DoF for this config; count matches expected architecture."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model describes standard single-arm mobile manipulator features (arm, torso, head, gripper, mobile base). Payload 3 kg aligns with PAL's published arm payload. No unsupported claims beyond source scope."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/pal_tiago/tiago.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE (full repo)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/LICENSE (per-directory)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/README.md",
+   "https://pal-robotics.com/robot/tiago-pro/",
+   "https://pal-robotics.com/robot/tiago/"
+  ],
+  "summary": "The source model correctly represents the PAL Robotics TIAGo mobile-manipulator; dimensions, DoF, and payload are consistent with manufacturer specs, and Apache-2.0 permits all required uses."
+ },
+ "raw": "All evidence reviewed. Here is the verdict:\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file name_attr 'tiago' and README ('TIAGo Robot by PAL Robotics') match GRI listing identity. Model structure (single 7-DoF arm, parallel gripper, mobile base with differential wheels + casters, torso lift, head) is consistent with standard TIAGO family. Measured height 1.112 m fits PAL's spec range of 110–145 cm; footprint ~ø54 cm matches.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'TIAGo' (no options) represents a valid base single-arm configuration. Source has 7 DoF arm + 2-finger gripper, which is one of PAL's standard TIAGO variants.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Per-directory LICENSE for pal_tiago/ is Apache-2.0 (confirmed by webfetching raw LICENSE from repo and per-directory LICENSE). README explicitly states the model is under Apache-2.0. No separate restrictive mesh licence.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 permits public display, format conversion/derivation, and redistribution with attribution/notice preservation. All GRI Gate B criteria met.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.112 m (111 cm) falls within PAL's published range of 110–145 cm. Base footprint 0.534 × 0.538 m ≈ ø 54 cm square matches PAL spec of ø 54 cm. Within ~15% allowance.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"22 moving joints (6 caster + 2 wheel + 1 torso slide + 2 head revolute + 7 arm revolute + 2 gripper finger slide) is consistent with a single-arm TIAGO variant. PAL does not publish an explicit total DoF for this config; count matches expected architecture.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Model describes standard single-arm mobile manipulator features (arm, torso, head, gripper, mobile base). Payload 3 kg aligns with PAL's published arm payload. No unsupported claims beyond source scope.\"}}, \"defects\": [], \"sources_checked\": [\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/pal_tiago/tiago.xml\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE (full repo)\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/LICENSE (per-directory)\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/pal_tiago/README.md\", \"https://pal-robotics.com/robot/tiago-pro/\", \"https://pal-robotics.com/robot/tiago/\"], \"summary\": \"The source model correctly represents the PAL Robotics TIAGo mobile-manipulator; dimensions, DoF, and payload are consistent with manufacturer specs, and Apache-2.0 permits all required uses.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "e94332040ef2",
+ "evidence_basis": "30e8a3da9d23"
+}

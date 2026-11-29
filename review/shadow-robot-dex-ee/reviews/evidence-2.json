@@ -1,0 +1,118 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "08e301fb5977",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd82f04f4ffeBvSZu8yHlUVt1Q",
+ "started": "2026-11-29T14:58:56Z",
+ "seconds": 90,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/shadow_dexee.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.shadowrobot.com/dex-ee_series/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source model name 'shadow_dexee' and README title 'Shadow DEX-EE Hand Description (MJCF)' for SHADOW-DEX-EE-HAND match GRI listing 'DEX-EE' by Shadow Robot. Both describe a 3-finger dexterous hand."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'DEX-EE' correctly identifies the standard symmetric 3-finger model in source; not the Chiral variant listed separately on the maker's page."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE file in shadow_dexee/ covers all assets including .stl mesh files; README confirms original assets from Shadow Robot Company under Apache 2.0 with no separate restrictive licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, conversion to other formats (derivative works), and redistribution with attribution — all required by GRI use case."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 341 mm vs manufacturer spec 350 mm; difference ~2.6% within acceptable 15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Measured 12 moving joints (F0/J0-3, F1/J0-3, F2/J0-3) match GRI spec of 12 DoF exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Listing specs (4.1 kg weight, 12 DoF, optical tactile sensors) accurately reflect the real DEX-EE product per shadowrobot.com; source does not fabricate unsupported capabilities."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/shadow_dexee.xml",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/CHANGELOG.md",
+   "https://www.shadowrobot.com/dex-ee_series/"
+  ],
+  "summary": "The Shadow DEX-EE hand source model from MuJoCo Menagerie matches the GRI listing in identity, dimensions, DoF, and licence terms; all criteria pass with no defects found."
+ },
+ "raw": "n README.md). GRI listing name is \"DEX-EE\", maker \"Shadow Robot\" — exact match. Source is a 3-finger dexterous hand with 4 joints per finger = 12 DoF, matching the listing's DEX-EE category. ✅ Pass.\n\n**variant_label**: Variant label \"DEX-EE\" (no options shown) matches the standard symmetric 3-finger hand in the source. The maker's website lists both \"DEX-EE\" and \"DEX-EE Chiral\"; this source is the standard version, not the chiral variant. ✅ Pass.\n\n**licence_covers_asset**: Apache-2.0 detected from the LICENSE file within `shadow_dexee/`. README.md confirms: \"The original assets were provided directly by Shadow Robot Company under the Apache 2.0 License.\" Mesh files are `.stl` files referenced by this model, covered under the same license. No separate restrictive mesh licence. ✅ Pass.\n\n**licence_permits_use**: Apache-2.0 (verified in full text) explicitly permits public display (Section 2: \"publicly display\"), conversion to other formats (derivative works), redistribution with attribution. Only requires attribution/notice preservation. ✅ Pass.\n\n**dimensions_vs_specs**: Measured height = 0.341 m (341 mm). Manufacturer spec on shadowrobot.com says 350 mm. Difference is ~2.6%, well within the ~15% tolerance for pose/definition differences. ✅ Pass.\n\n**dof_vs_specs**: Measured moving joints = 12. The XML declares exactly 12 joints: F0/J0-3, F1/J0-3, F2/J0-3 (4 per finger × 3 fingers). GRI spec states 12 DoF exactly. ✅ Pass.\n\n**no_fabrication**: GRI specs list weight 4.1 kg, 12 DoF, and tactile sensing (\"High sensitivity optical touch sensors\"). These describe the real robot product accurately (confirmed on shadowrobot.com page). The source is a simplified MJCF description — it does not fabricate capabilities beyond what the actual DEX-EE hand possesses. ✅ Pass.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source model name 'shadow_dexee' and README title 'Shadow DEX-EE Hand Description (MJCF)' for SHADOW-DEX-EE-HAND match GRI listing 'DEX-EE' by Shadow Robot. Both describe a 3-finger dexterous hand.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'DEX-EE' correctly identifies the standard symmetric 3-finger model in source; not the Chiral variant listed separately on the maker's page.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 LICENSE file in shadow_dexee/ covers all assets including .stl mesh files; README confirms original assets from Shadow Robot Company under Apache 2.0 with no separate restrictive licence.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 permits public display, conversion to other formats (derivative works), and redistribution with attribution — all required by GRI use case.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 341 mm vs manufacturer spec 350 mm; difference ~2.6% within acceptable 15% tolerance.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured 12 moving joints (F0/J0-3, F1/J0-3, F2/J0-3) match GRI spec of 12 DoF exactly.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Listing specs (4.1 kg weight, 12 DoF, optical tactile sensors) accurately reflect the real DEX-EE product per shadowrobot.com; source does not fabricate unsupported capabilities.\"}}, \"defects\": [], \"sources_checked\": [\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/shadow_dexee.xml\", \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/LICENSE\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/shadow_dexee/CHANGELOG.md\", \"https://www.shadowrobot.com/dex-ee_series/\"], \"summary\": \"The Shadow DEX-EE hand source model from MuJoCo Menagerie matches the GRI listing in identity, dimensions, DoF, and licence terms; all criteria pass with no defects found.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "3738edd7fce0",
+ "evidence_basis": "212446cbac94"
+}

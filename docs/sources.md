@@ -5,9 +5,9 @@
 | Source | What it has | Licence situation | Used |
 |---|---|---|---|
 | MuJoCo Menagerie (google-deepmind) | ~60 curated MJCF models, high quality | per folder (Apache, BSD, MIT, CC-BY, some NC) | 22 packages |
-| robot_descriptions.py (robot-descriptions) | catalogue of ~230 URDF/MJCF descriptions, clone helpers | per upstream repo | 9 packages + the inventory |
+| robot_descriptions.py (robot-descriptions) | catalogue of ~230 URDF/MJCF descriptions, clone helpers | per upstream repo | 12 packages + the inventory |
 | awesome-robot-descriptions | human list of the above + extras | per repo | discovery only |
-| Official maker repos (GitHub) | ROS / MuJoCo descriptions published by the maker | per repo, often missing | 52 packages (Unitree, Deep Robotics, Booster, LinkerBot, Doosan, Techman, Dobot, FANUC, Rokae) |
+| Official maker repos (GitHub) | ROS / MuJoCo descriptions published by the maker | per repo, often missing | 81 packages from 16 repositories (table below) |
 | unitree_ros / unitree_mujoco | all Unitree robots incl. G1 variants and hands | BSD-3-Clause | yes (pinned) |
 | Drake models | a few arms/hands (iiwa, Allegro, Jaco) | BSD / per model | not yet (Menagerie covers them) |
 | NVIDIA Isaac Sim assets | USD robots | NVIDIA licences, check each | not used |
@@ -23,47 +23,57 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | Maker | Repository | Licence | Decision |
 |---|---|---|---|
 | Unitree | unitreerobotics/unitree_ros, unitree_mujoco | BSD-3 | used: B2, B2-W, Go2-W, A2, H2, R1, Dex3-1, Dex5-1, G1 variants |
-| Deep Robotics | DeepRoboticsLab/deep_robotics_model | BSD-3 | used: Lite3, X30, DR02 |
+| Deep Robotics | DeepRoboticsLab/deep_robotics_model | BSD-3 | used: Lite3, X30, DR02, Lynx M20 |
 | Booster | BoosterRobotics/booster_assets | BSD-3 | used: K1 (T1 from Menagerie) |
-| LinkerBot | linker-bot/linkerhand-urdf | Apache-2.0 | used: L6, L20, L20 Lite, O6, O20 (L30/O30: variant unclear) |
-| Doosan | DoosanRobotics/doosan-robot2 | Apache-2.0 | used: 9 arms |
-| Techman | TechmanRobotInc/tmr_ros2 | BSD-3 | used: TM5-700/900, TM12/14/16/20 |
-| Dobot | Dobot-Arm/DOBOT_6Axis_ROS2_V4 | MIT | used: CR3/5/7/10/12/16/30H, CR5AF/10AF/20AF, Nova 2/5 |
-| FANUC | FANUC-CORPORATION/fanuc_description | REUSE: Apache-2.0 for descriptions | used: CRX-10iA, -10iA/L, -20iA/L, -30iA |
+| LinkerBot | linker-bot/linkerhand-urdf | Apache-2.0 | used: L6, L20, L20 Lite, O6, O20, O30 (O30i files: 20 active joints as on the maker page); held: L30 (file has 20 active joints, the listed L30 Pro has 17 active + 4 passive) |
+| Doosan | DoosanRobotics/doosan-robot2 | Apache-2.0 | used: 9 cobots + P3020; A0509S/F, A0912S/F not in the repo |
+| Techman | TechmanRobotInc/tmr_ros2 | BSD-3 | used: TM5-700/900, TM12/14/16/20 (TM25S not in the repo) |
+| Dobot | Dobot-Arm/DOBOT_6Axis_ROS2_V4 | MIT | used: CR3/5/7/10/12/16/30H, CR5AF/10AF/20AF, Nova 2/5 (no CRA series files) |
+| FANUC | FANUC-CORPORATION/fanuc_description | REUSE: Apache-2.0 for descriptions | used: CRX-5iA, -10iA, -10iA/L, -20iA/L, -30iA, LR Mate 200iD, R-2000iC/165F, M-10iD/12, M-20iD/25 (CRX-25iA not in the repo) |
 | Rokae | RokaeRobot/rokae_ros2 | Apache-2.0 | used: xMate SR3, SR5 |
+| Flexiv | flexivrobotics/flexiv_description | Apache-2.0 | used: Rizon 10 (via robot_descriptions), Rizon 4 + F/T Sensor and Rizon 10 + F/T Sensor ("Rizon4s/10s" files: flange 43 mm longer, matching Flexiv's reach difference) |
+| UFACTORY | xArm-Developer/xarm_ros2 | BSD-3 | used: xArm 6/7, Lite 6, UFACTORY 850 |
+| KUKA | kuka-ros/kuka_robot_descriptions (maintained by KUKA staff) | Apache-2.0 | used: KR 8 R2100-2 arc HW, KR 16 R2010-2, KR 340 R3400-2, LBR iisy 3/8/11/15 (home pose from the ros2_control block); family listings and F/HO/CR variants skipped |
+| Rainbow Robotics | RainbowRobotics/rbpodo_ros2 | Apache-2.0 | used: RB3-730, RB3-1200, RB5-850, RB6-1700, RB10-1300, RB16-900, RB20-1800, RB20-1900, RB30-1400 (U-Version files); RB6-920 has no file |
 | DexRobot | DexRobot/dexrobot_urdf | Apache-2.0 | held: cannot tell DexHand021 S from Mass Production |
-| Xiaomi | MiRoboticsLab/cyberdog_ros2 | Apache-2.0 | held: repo has no usable meshes |
-| AgiBot | AgibotTech/agibot_x2_urdf | Mulan PSL v2 (root LICENSE covers the repo, incl. meshes) | used: X2 Ultra (v1.4.0 files, nameplate "X2 Ultra -N"); X2 EDU and the OmniHand/OmniPicker variants are in the same repo |
+| Xiaomi | MiRoboticsLab/cyberdog_simulator | Apache-2.0 | used: CyberDog 2 (Xiaomi's locomotion code is "fully tested only on CyberDog 2"; cyberdog_ros2 has no meshes) |
+| AgiBot | AgibotTech/agibot_x2_urdf | Mulan PSL v2 (root LICENSE covers the repo, incl. meshes) | used: X2 Ultra (v1.4.0 files, nameplate "X2 Ultra -N") + OmniHand and OmniPicker assemblies for the configurator; X2 EDU in the same repo (no GRI listing) |
 | Fourier | FFTAI/Wiki-GRx-Models | GPL-3.0 | held: copyleft, needs a decision |
-| UBTECH | UBTECH-Robot Walker_TienKung_URDF | OpenAtom OpenHW 1.0 (permissive) | used: Walker TienKung Embodied Intelligence (42 joints with hands) |
+| UBTECH | UBTECH-Robot Walker_TienKung_URDF | OpenAtom OpenHW 1.0 (permissive) | used: Walker TienKung Embodied Intelligence (42 joints with hands); the older TK2101 listing has no matching file |
+| Universal Robots | UniversalRobots/Universal_Robots_ROS2_Description | BSD-3, except UR8LONG/15/18/20/30 and G-series meshes ("Graphical Documentation" terms) | used: UR3e/5e/7e/10e/12e/16e; held: UR15/20/30 and G-series until UR answers the permission request |
+| Galaxea | userguide-galaxea/robot_descriptions | **no licence** | not hosted |
 | Yaskawa | Yaskawa-Global/motoman_ros2_support_packages | Apache/BSD | held: HC10 vs HC10DTP variant |
-| Leju | LejuRobotics/kuavo-ros-opensource | MIT | held: Kuavo version ambiguous |
+| Leju | LejuRobotics/kuavo-ros-opensource | MIT | held: many hardware versions (biped_v3_arm_s45..s63, kuavo_v40..v45), mapping to the GRI listings not established |
 | Elite | Elite-Robots CS description | Apache-2.0 | GRI lists only Elite mobile manipulators |
-| FAIR Innovation, JAKA, AUBO, EngineAI | official repos | **no licence file** | not hosted (no licence = no permission) |
+| FAIR Innovation, JAKA, AUBO, EngineAI | official repos | **no licence file** | not hosted (no licence = no permission); requests drafted in `permission-requests.md` |
 | Kepler, Galbot, Hanwha, Inspire, ABB | — | only third-party copies | not hosted |
 
-## Coverage (published GRI robots with a 3D package, incl. those waiting for review)
+## Coverage (published GRI robots that have a 3D package, 29 Nov 2026 23:00)
 
-| Category | GRI robots | 3D packages | Coverage |
+| Category | Published GRI robots | With a 3D package | Coverage |
 |---|---|---|---|
-| Cobot | 125 | 50 | 40% |
-| Humanoid | 51 | 9 | 18% |
-| Quadruped | 25 | 9 | 36% |
-| Dexterous hand | 53 | 10 | 19% |
-| Mobile manipulator | 11 | 2 | 18% |
-| Industrial arm | 197 | 0 | 0% |
+| Cobot | 139 | 61 | 44% |
+| Quadruped | 29 | 11 | 38% |
+| Dexterous hand | 60 | 11 | 18% |
+| Humanoid | 71 | 11 | 15% |
+| Mobile manipulator | 14 | 1 | 7% |
+| Industrial arm | 230 | 7 | 3% |
 
-Total: 80 robot packages (+3 G1 assemblies), 20 live before this work, 59 + 3 waiting for
-review, 1 held (ABB YuMi: community copy without a licence).
+Total: 115 catalog entries = 111 robot packages + 4 configurator assemblies (G1 23-DoF and
+29-DoF, AgiBot X2 Ultra with OmniHand / OmniPicker). 102 of the 1,071 published GRI robots
+have a package; the others in the catalog belong to listings still in review (they are
+published automatically when the listing goes live). Held: ABB YuMi (community copy without a
+licence). Live status per model: `python -m gri_models.review.run status`.
 
 ## Gaps and next sources (in order of value)
 
-1. Industrial arms: ABB, KUKA (KR series), Yaskawa, FANUC (LR Mate, M-20, R-2000 xacros are in
-   the FANUC repo) — mostly in ROS-Industrial support packages (BSD/Apache); identity per
-   variant needs care.
+1. Industrial arms: ABB, Yaskawa, Kawasaki, more KUKA (family listings need a specific variant)
+   — ROS-Industrial support packages (BSD/Apache); identity per variant needs care.
 2. Humanoids without public descriptions (Tesla, Figure, 1X, Agility, AgiBot A2, Kepler): only a
-   Level 1–2 reconstruction is possible, which needs the AI benchmark first.
-3. Hands: Inspire RH56 (URDFs inside unitree_ros G1 folders, licence of Inspire meshes to check),
-   BrainCo Revo2, Allegro / LEAP (research hands, not in GRI yet).
-4. Ask makers directly for permission and for official files (`contributing.md`) where the repo
-   has no licence (FAIR Innovation, JAKA, AUBO, EngineAI).
+   Level 1–2 reconstruction is possible, which needs the AI benchmark first (blocked on owner
+   decisions, see `ai-reconstruction.md`).
+3. Grippers and hands: Robotiq, OnRobot, DH-Robotics, Inspire RH56 (URDFs inside unitree_ros G1
+   folders, licence of Inspire meshes to check), BrainCo Revo2.
+4. Ask makers directly for permission and for official files (`permission-requests.md`) where
+   the repo has no licence (FAIR Innovation, JAKA, AUBO, EngineAI, Galaxea) or restrictive terms
+   (Universal Robots Graphical Documentation, Fourier GPL).
