@@ -238,6 +238,19 @@ def test_declared_license_records_where_it_was_declared(tmp_path, monkeypatch):
     assert policy.detect_spdx(text) == 'BSD-3-Clause'
 
 
+def test_combined_license_keeps_every_notice(tmp_path, monkeypatch):
+    from gri_models import build
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    repo = tmp_path / 'repo'
+    (repo / 'pkg').mkdir(parents=True)
+    bsd = 'BSD 3-Clause License\n\nCopyright (c) {}\nAll rights reserved.\n\nRedistribution and use in source and binary forms ...'
+    (repo / 'LICENSE').write_text(bsd.format('2026, Maker'))
+    (repo / 'pkg' / 'LICENSE').write_text(bsd.format('2022, Contractor'))
+    text = build.combined_license(repo, ['LICENSE', 'pkg/LICENSE']).read_text()
+    assert '2026, Maker' in text and '2022, Contractor' in text and '== pkg/LICENSE ==' in text
+    assert policy.detect_spdx(text) == 'BSD-3-Clause'
+
+
 def test_linear_colours_become_display_values():
     from gri_models.build import linear_to_display
     # KUKA's Blender export stores orange 255/89/0 as linear (1, 0.0999, 0)

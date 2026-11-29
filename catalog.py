@@ -327,7 +327,13 @@ CATALOG += [
          claims=['The file sits in the folder "O30" of LinkerBot\'s linkerhand-urdf repository '
                  '(https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30) and has 20 revolute '
                  'joints without mimic joints; LinkerBot\'s O30 page says "Linker Hand O30采用高自由度直驱设计，全手20个关节均可独立运动" '
-                 '(https://www.linkerbot.cn/details/LinkerHandO30/).']),
+                 '(https://www.linkerbot.cn/details/LinkerHandO30/).',
+                 'The only package.xml in the repository (O30/urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml, '
+                 'https://raw.githubusercontent.com/linker-bot/linkerhand-urdf/49f26021b0a91ff5c33150df22970c07bb548672/O30/'
+                 'urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml) is the unedited template of the SolidWorks '
+                 'URDF exporter: author "TODO", maintainer "TODO@email.com", license "BSD". The repository owner\'s own licence '
+                 'file is the root LICENSE, Apache License 2.0 '
+                 '(https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE).']),
     # The L30 Pro comes from LinkerBot's newer linker-sim-assets (v1.0.0): its "l30" files have 21 joints, 4 of them
     # coupled (mimic), i.e. 17 driven + 4 passive, as LinkerBot's L30 Pro page lists (its address says LinkerHandL30).
     # Independent visual review (29 Nov 2026): no thumb-root bellows, and the palm housing is the link
@@ -392,6 +398,9 @@ CATALOG += [
     # them throughout. No file for the RB6-920.
     *[dict(gri=f'rainbow-robotics-{g}', cat='cobot', src=RAINBOW + f'robots/{f}.urdf', variant=f'{v}, U-Version (Rainbow model file "{f}")',
            author='Rainbow Robotics (rbpodo_ros2)', origin='maker', ref_pages=[f'https://rainbow-robotics.com/products/{g}/'],
+           claims=['Rainbow Robotics names its U-Version files with the suffix "_u": the README next to the file '
+                   'rb3_1200e_u is titled "# RB3 1200E (U-Version)" (https://raw.githubusercontent.com/RainbowRobotics/'
+                   'rbpodo_ros2/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb3_1200e_u/README.md).'],
            **({'limits': RB3_1200_NOTE} if g == 'rb3-1200' else {}))
       for g, f in (('rb3-730', 'rb3_730es_u'), ('rb3-1200', 'rb3_1200e_u'), ('rb5-850', 'rb5_850e_u'), ('rb6-1700', 'rb6_1700e_u'),
                    ('rb10-1300', 'rb10_1300e_u'), ('rb16-900', 'rb16_900e_u'), ('rb20-1800', 'rb20_1800e_u'),
@@ -408,10 +417,12 @@ CATALOG += [
     dict(gri='astribot-s1', cat='humanoid', src=ASTRIBOT + 'astribot_s1/model/mjcf/robot/s1.xml',
          variant='Astribot S1 (Astribot model file s1.xml, release v2.1.2)', author='Astribot (astribot_descriptions)', origin='maker',
          ref_pages=['https://www.astribot.com/']),
-    # Robotiq (robotiq/robotiq-ros, grippers/ BSD-3-Clause). Default stroke 50 mm = the standard Hand-E.
+    # Robotiq (robotiq/robotiq-ros, BSD-3-Clause). Default stroke 50 mm = the standard Hand-E. Both notices ship:
+    # the repository's (Robotiq 2026) and the grippers/ package's (PickNik Robotics 2022); the independent evidence
+    # review of 30 Nov 2026 found the first one missing.
     dict(gri='robotiq-hand-e', cat='dexterous-hand', src=ROBOTIQ + 'grippers/robotiq_description/urdf/robotiq_hand_e_gripper.urdf.xacro',
          variant='Hand-E, 50 mm stroke (Robotiq model file "robotiq_hand_e_gripper")', author='Robotiq (robotiq-ros)', origin='maker',
-         license_file='grippers/LICENSE', opts=dict(upright=True), ref_pages=['https://robotiq.com/products/adaptive-grippers']),
+         license_file=['LICENSE', 'grippers/LICENSE'], opts=dict(upright=True), ref_pages=['https://robotiq.com/products/adaptive-grippers']),
     # Hello Robot (stretch4_urdf, Clear BSD). Model SE4, batch "francis", tool "eoa_wrist_dw4_tool_sg4": the only
     # supported options listed in the README.
     dict(gri='hello-robot-stretch-4', cat='mobile-manipulator', src=STRETCH4 + 'stretch4_urdf/SE4.xacro',

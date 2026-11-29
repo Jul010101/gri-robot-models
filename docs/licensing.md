@@ -43,6 +43,12 @@ Rules:
   September 2022 (commit `bda95932` replaced `LICENSE`, the xacros carry BSD headers); the old
   unversioned `GPL` tag left in `sr_description/package.xml` does not override that. Without
   such evidence the package is held.
+- An unedited exporter template (the SolidWorks URDF exporter writes a `package.xml` with author
+  `TODO`, maintainer `TODO@email.com` and `<license>BSD</license>`) is probably not a decision by the
+  owner, but we do not overrule the independent evidence reviewer on it: the catalog lists the
+  template as a claim, and if the reviewer still cannot settle the licence the package is held and
+  the maker is asked (LinkerBot O30, 30 Nov 2026: root `LICENSE` Apache-2.0, template `package.xml`
+  in the O30 folder, two reviews uncertain).
 - Community copies of a maker's model (e.g. a lab re-upload) inherit the maker's terms; if those
   are unknown, the package is held.
 - Converting to GLB, simplifying and recolouring is an adaptation: the package keeps the original

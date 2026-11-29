@@ -34,7 +34,7 @@ def detect_spdx(text: str) -> str | None:
     """Best-effort SPDX id from a LICENSE file's text."""
     t = text[:4000]
     # the title line wins (some BSD files quote an Apache-licensed third-party part further down)
-    head = text.strip()[:120]
+    head = re.sub(r'^== .* ==\s*', '', text.strip())[:120]  # combined files start with '== <path> =='
     for rx, spdx in ((r'^BSD 3-Clause', 'BSD-3-Clause'), (r'^BSD 2-Clause', 'BSD-2-Clause'), (r'^MIT License', 'MIT'),
                      (r'^\s*Apache License', 'Apache-2.0')):
         if re.search(rx, head, re.I) and 'clear' not in head.lower():

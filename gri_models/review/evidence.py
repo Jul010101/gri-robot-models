@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -208,11 +209,27 @@ def model_names(entry: dict) -> dict:
         if root.tag == 'robot':  # URDF: only top-level joints (transmission / ros2_control blocks repeat names)
             links = [e.get('name') for e in root.findall('link')]
             joints = [f"{e.get('name')} ({e.get('type')})" for e in root.findall('joint')]
+        elif root.findall('.//include'):  # MJCF split over several files: read the compiled model
+            import mujoco
+            mm = mujoco.MjModel.from_xml_path(str(p))
+            kinds = {0: 'free', 1: 'ball', 2: 'slide', 3: 'hinge'}
+            def grouped(names):  # 'arm_left_joint_1..7' -> 'arm_left_joint_<n> (hinge) x7', keeps the list readable
+                count = {}
+                for x in names:
+                    k = re.sub(r'\d+', '<n>', x)
+                    count[k] = count.get(k, 0) + 1
+                return [k if c == 1 else f'{k} x{c}' for k, c in count.items()]
+            links = grouped([mm.body(i).name for i in range(1, mm.nbody)])
+            joints = grouped([f"{mm.joint(i).name} ({kinds[int(mm.jnt_type[i])]})" for i in range(mm.njnt)])
+            joints.insert(0, f'{mm.njnt} joints in total, listed with repeated names grouped')
         else:
             links = [e.get('name') for e in root.iter('body')]
             joints = [e.get('name') for e in root.iter('joint')]
         out = {'file': res.path.name, 'name_attr': root.get('name') or root.get('model'),
                'links': links[:60], 'joints': joints[:60]}
+        if root.tag == 'mujoco' and root.findall('.//include'):
+            out['expanded_from'] = ('names read from the compiled MuJoCo model, which merges the included files: '
+                                    + ', '.join(e.get('file') for e in root.findall('.//include')))
         args = {**(res.xacro_args or {}), **((entry.get('opts') or {}).get('xacro_args') or {})}
         if res.fmt == 'xacro':
             out['xacro_arguments_used'] = args

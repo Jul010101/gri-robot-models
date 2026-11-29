@@ -52,6 +52,16 @@ def declared_license(d: dict) -> Path:
     return out
 
 
+def combined_license(repo_dir: Path, files) -> Path:
+    """One licence file carrying every notice that applies, e.g. the repository's licence and the
+    package's own licence, each reproduced in full under the path it comes from."""
+    text = '\n\n'.join(f'== {f} ==\n\n' + (repo_dir / f).read_text(errors='ignore').strip() for f in files) + '\n'
+    out = ROOT / 'cache' / 'licenses' / f"combined-{hashlib.sha256(text.encode()).hexdigest()[:10]}.txt"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    return out
+
+
 def initial_pose(path):
     """Joint positions from the maker's ros2_control block (state_interface position initial_value)."""
     from lxml import etree
@@ -184,7 +194,10 @@ def build(entry: dict, render: bool = True) -> dict:
                        'limit': [round(x, 4) for x in j['limit']] if j['limit'] else None,
                        'depth': depth[j['child']], 'child': node_of.get(j['child']), 'moves': moves})
 
-    if entry.get('license_file'):  # e.g. REUSE-style repos with a LICENSES/ folder instead of one LICENSE
+    if isinstance(entry.get('license_file'), (list, tuple)):  # several notices apply (repository + package)
+        res.license_file = combined_license(res.repo_dir, entry['license_file'])
+        res.license_text = res.license_file.read_text()
+    elif entry.get('license_file'):  # e.g. REUSE-style repos with a LICENSES/ folder instead of one LICENSE
         res.license_file = res.repo_dir / entry['license_file']
         res.license_text = res.license_file.read_text(errors='ignore')
     elif entry.get('declared_license'):
@@ -200,7 +213,7 @@ def build(entry: dict, render: bool = True) -> dict:
         folder = res.path.parent.parent.name
     elif folder.lower() in GENERIC_DIRS:  # '.../urdf/m1013.urdf' -> 'm1013', not 'urdf'
         folder = res.path.name.split('.')[0]
-    attribution = (res.license_text.strip().splitlines() or [''])[0][:160]
+    attribution = next((x for x in res.license_text.strip().splitlines() if x.strip() and not x.startswith('== ')), '')[:160]
     if res.license_file:
         shutil.copy(res.license_file, out_dir / 'LICENSE')
     manifest = {
