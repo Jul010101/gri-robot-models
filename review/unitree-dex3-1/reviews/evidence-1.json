@@ -1,0 +1,130 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "6d8de8d4b88b",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd9eb3e43ffeYFnCjQhsuPBZxu",
+ "started": "2026-11-29T06:53:44Z",
+ "seconds": 75,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-dex3-1-20261129-145344-dbf4df/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/Dex3-1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/robots/dexterous_hand_description/dex3_1/dex3_1_r.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/dexterous_hand_description/dex3_1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/raw/ed3803887b2690d445b534084df0c50d7507d76a/robots/dexterous_hand_description/dex3_1/dex3_1_r.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-dex3-1-20261129-145344-dbf4df/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file dex3_1_r.urdf from Unitree Robotics' official repo describes the Dex3-1 dexterous hand (robot name dex3_1_r, right-hand variant). Repo README table confirms Dex3-1 = 7 DOF in dexterous_hand_description package. Manufacturer product page confirms 'Dex3-1 three-finger dexterous hand, with 7 degrees of freedom'. Maker, model, hardware generation and category all align."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Dex3-1 (right)' correctly reflects the _r suffix in dex3_1_r.urdf and all right_hand_* link naming convention in the source file."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause at repo root covers all mesh and URDF content in the repository. No separate restrictive mesh license or exclusion found in README or LICENSE."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion and redistribution with attribution (retain copyright notice). No NC, ND or 'all rights reserved' restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs contain only dof=7, tactile_sensing=33 sensors, drive='direct, gear' — no dimension/height/footprint specifications to compare. Manufacturer page lists 'Size: 175mm x 88mm x 77mm' but the measured model (88×148×193mm) differs; likely pose/definition variance, but unverifiable without dimension specs in GRI listing."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Measured 7 moving revolute joints (thumb_0/1/2, middle_0/1, index_0/1). GRI specs state dof=7. Exact match with manufacturer spec of 3 thumb + 2 index + 2 middle = 7 DOF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source URDF supports 7 revolute joints matching 'direct, gear' drive spec. No claims in listing data about internal hardware or options that exceed what the source file represents."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "Measured model dimensions (88×148×193mm) differ notably from manufacturer spec (175×88×77mm), though no dimension specs exist in GRI listing for verification.",
+    "where": "measured vs unitree.com product page",
+    "fix_hint": "Add physical size specifications to the GRI listing; verify model is in correct pose (flat/closed state) per manufacturer note."
+   }
+  ],
+  "sources_checked": [
+   "https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/dexterous_hand_description/dex3_1",
+   "https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/robots/dexterous_hand_description/dex3_1/dex3_1_r.urdf",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/README.md",
+   "https://www.unitree.com/Dex3-1"
+  ],
+  "summary": "The Dex3-1 right hand source asset from Unitree's official repo matches the GRI listing in identity, DOF and licence; dimensions could not be verified against GRI specs (none provided) but manufacturer specs show pose-dependent variance."
+ },
+ "raw": "```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file dex3_1_r.urdf from Unitree Robotics' official repo describes the Dex3-1 dexterous hand (robot name dex3_1_r, right-hand variant). Repo README table confirms Dex3-1 = 7 DOF in dexterous_hand_description package. Manufacturer product page confirms 'Dex3-1 three-finger dexterous hand, with 7 degrees of freedom'. Maker, model, hardware generation and category all align.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'Dex3-1 (right)' correctly reflects the _r suffix in dex3_1_r.urdf and all right_hand_* link naming convention in the source file.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause at repo root covers all mesh and URDF content in the repository. No separate restrictive mesh license or exclusion found in README or LICENSE.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, format conversion and redistribution with attribution (retain copyright notice). No NC, ND or 'all rights reserved' restrictions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI specs contain only dof=7, tactile_sensing=33 sensors, drive='direct, gear' — no dimension/height/footprint specifications to compare. Manufacturer page lists 'Size: 175mm x 88mm x 77mm' but the measured model (88×148×193mm) differs; likely pose/definition variance, but unverifiable without dimension specs in GRI listing.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured 7 moving revolute joints (thumb_0/1/2, middle_0/1, index_0/1). GRI specs state dof=7. Exact match with manufacturer spec of 3 thumb + 2 index + 2 middle = 7 DOF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF supports 7 revolute joints matching 'direct, gear' drive spec. No claims in listing data about internal hardware or options that exceed what the source file represents.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"Measured model dimensions (88×148×193mm) differ notably from manufacturer spec (175×88×77mm), though no dimension specs exist in GRI listing for verification.\",\n      \"where\": \"measured vs unitree.com product page\",\n      \"fix_hint\": \"Add physical size specifications to the GRI listing; verify model is in correct pose (flat/closed state) per manufacturer note.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a/robots/dexterous_hand_description/dex3_1\",\n    \"https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/robots/dexterous_hand_description/dex3_1/dex3_1_r.urdf\",\n    \"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/LICENSE\",\n    \"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/ed3803887b2690d445b534084df0c50d7507d76a/README.md\",\n    \"https://www.unitree.com/Dex3-1\"\n  ],\n  \"summary\": \"The Dex3-1 right hand source asset from Unitree's official repo matches the GRI listing in identity, DOF and licence; dimensions could not be verified against GRI specs (none provided) but manufacturer specs show pose-dependent variance.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "472f32f2ae22"
+}

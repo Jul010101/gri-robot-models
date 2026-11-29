@@ -131,6 +131,8 @@ def test_detect_spdx():
     assert policy.detect_spdx('Apache License\nVersion 2.0, January 2004') == 'Apache-2.0'
     assert policy.detect_spdx('Permission is hereby granted, free of charge, to any person') == 'MIT'
     assert policy.detect_spdx('Redistribution and use in source and binary forms ... Neither the name') == 'BSD-3-Clause'
+    assert policy.detect_spdx('木兰宽松许可证， 第2版\n木兰宽松许可证， 第2版') == 'MulanPSL-2.0'
+    assert policy.license_status('MulanPSL-2.0') == 'allowed'
 
 
 def test_modes_by_fidelity():

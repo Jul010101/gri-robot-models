@@ -4,9 +4,16 @@
 
 | Status | Licences | What happens |
 |---|---|---|
-| allowed | Apache-2.0, MIT, BSD-2/3-Clause, Clear BSD, CC-BY-4.0, CC0, Zlib, BSL-1.0, ISC, MPL-2.0 | build + host with attribution |
+| allowed | Apache-2.0, MIT, BSD-2/3-Clause, Clear BSD, CC-BY-4.0, CC0, Zlib, BSL-1.0, ISC, MPL-2.0, Mulan PSL v2 | build + host with attribution |
 | share-alike | CC-BY-SA | host, the derived GLB carries the same licence |
-| review | GPL/LGPL, NASA, "UR Terms for Graphical Documentation", Mulan PSL, OpenAtom, unknown, **no licence file** | build stops; a person decides (no licence = held until the owner gives written permission) |
+| review | GPL/LGPL, NASA, "UR Terms for Graphical Documentation", OpenAtom, unknown, **no licence file** | build stops; a person decides (no licence = held until the owner gives written permission) |
+
+Mulan PSL v2 (AgiBot, 29 Nov 2026): permissive. Section 4 allows redistribution of the
+original or modified work provided a copy of the licence is kept and the copyright, patent,
+trademark and disclaimer statements are retained; section 3 grants no trademark rights; the
+Chinese text prevails. We comply by reproducing the full licence text with the AgiBot
+attribution in `public/licenses/3d-models.txt` and by not using AgiBot marks beyond naming the
+product.
 | blocked | anything NC (non-commercial), ND (no derivatives), proprietary | never hosted |
 
 Rules:

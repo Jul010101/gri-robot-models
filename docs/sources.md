@@ -33,7 +33,7 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | Rokae | RokaeRobot/rokae_ros2 | Apache-2.0 | used: xMate SR3, SR5 |
 | DexRobot | DexRobot/dexrobot_urdf | Apache-2.0 | held: cannot tell DexHand021 S from Mass Production |
 | Xiaomi | MiRoboticsLab/cyberdog_ros2 | Apache-2.0 | held: repo has no usable meshes |
-| AgiBot | AgibotTech/agibot_x2_urdf | Mulan PSL v2 | held: permissive, add to policy after review |
+| AgiBot | AgibotTech/agibot_x2_urdf | Mulan PSL v2 (root LICENSE covers the repo, incl. meshes) | used: X2 Ultra (v1.4.0 files, nameplate "X2 Ultra -N"); X2 EDU and the OmniHand/OmniPicker variants are in the same repo |
 | Fourier | FFTAI/Wiki-GRx-Models | GPL-3.0 | held: copyleft, needs a decision |
 | UBTECH | UBTECH-Robot Walker_TienKung | OpenAtom OpenHW 1.0 | held: licence review |
 | Yaskawa | Yaskawa-Global/motoman_ros2_support_packages | Apache/BSD | held: HC10 vs HC10DTP variant |

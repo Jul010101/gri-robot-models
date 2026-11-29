@@ -85,6 +85,7 @@ UROS = 'git:https://github.com/unitreerobotics/unitree_ros@ed3803887b2690d445b53
 UMJ = 'git:https://github.com/unitreerobotics/unitree_mujoco@1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d:unitree_robots/'
 DEEP = 'git:https://github.com/DeepRoboticsLab/deep_robotics_model@d1a3900e7faf7eda9e28f20715b42e871dbfd295:'
 BOOSTER = 'git:https://github.com/BoosterRobotics/booster_assets@12a97516f57469078707afb587a5f84c1cb110d1:robots/'
+AGIBOT = 'git:https://github.com/AgibotTech/agibot_x2_urdf@575cc6b988f976c23550e0db85aa1e5475d3652d:'
 LINKER = 'git:https://github.com/linker-bot/linkerhand-urdf@49f26021b0a91ff5c33150df22970c07bb548672:'
 DOOSAN = 'git:https://github.com/DoosanRobotics/doosan-robot2@243af5d1a071f030818bbcd6e9e5ee23d9edacae:dsr_description2/urdf/'
 TM = 'git:https://github.com/TechmanRobotInc/tmr_ros2@c40bfc0d296337311f311c837861fd6318b00407:tm_description/urdf/'
@@ -127,6 +128,11 @@ CATALOG += [
          author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/DR02D.png']),
     # Booster Robotics (booster_assets, BSD-3-Clause)
     dict(gri='booster-k1', cat='humanoid', src=BOOSTER + 'K1/K1_22dof.xml', variant='K1 (22 DoF)', author='Booster Robotics (booster_assets)', origin='maker'),
+    # AgiBot (agibot_x2_urdf, Mulan PSL v2). The repo has two X2 Ultra revisions; v1.4.0 is the current one
+    # (nameplate 'X2 Ultra -N', upgraded motors, reinforced structure).
+    dict(gri='agibot-x2-ultra', cat='humanoid', src=AGIBOT + 'X2_URDF-v1.4.0/X2-Ultra.xml',
+         variant='X2 Ultra, current revision (nameplate "X2 Ultra -N", AgiBot model files v1.4.0)',
+         author='AgiBot (agibot_x2_urdf)', origin='maker', refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png']),
     # LinkerBot (linkerhand-urdf, Apache-2.0)
     *[dict(gri=f'linkerbot-linker-hand-{g}', cat='dexterous-hand', src=LINKER + p, variant=f'Linker Hand {v} (right)', author='LinkerBot (linkerhand-urdf)',
            origin='maker', opts=dict(upright=True), ref_pages=[f"https://www.linkerbot.cn/details/LinkerHand{v.replace(' ', '')}/"])

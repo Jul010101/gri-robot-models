@@ -1,0 +1,125 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "0dca582fda33",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd9fcb53dffe1eAobOcidNlQmO",
+ "started": "2026-11-29T06:34:39Z",
+ "seconds": 127,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-g1-20261129-143439-b461a1/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/g1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file g1_with_hands.xml is explicitly the Unitree G1 humanoid robot (README: 'G1 Humanoid Robot developed by Unitree Robotics', derived from unitreerobotics' own MJCF). Model name 'g1_29dof_with_hand_rev_1_0' matches GRI listing name 'G1' by 'Unitree Robotics'. Same robot family."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The 'with hands' variant (43 DoF full) is within the Unitree EDU spec range of '23-43 DoF'. Options (dex3-1, waist-3dof, wrist-2dof) match documented optional configurations."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause LICENSE in unitree_g1/ directory covers all contents including g1_with_hands.xml. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion, and redistribution with attribution. No NC or ND restrictions present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.323 m vs GRI spec 132 cm (1.32 m). Difference 0.2%, well within 15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Model has 43 moving joints (revolute). GRI spec lists 23 DoF base model. Unitree EDU variant spec covers '23-43' DoF range depending on optional hand/wrist configuration. Same robot family, different configuration level."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Listing specs (weight ~35kg, payload 2kg) match standard G1 documentation. Model includes documented optional features (hands, extra wrist/waist DoF) within spec range. No unsupported capability claims."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/google-deepmind/mujoco_menagerie (README)",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml",
+   "https://www.unitree.com/g1 (Unitree G1 product page specs)"
+  ],
+  "summary": "The Unitree G1 model from MuJoCo Menagerie is a legitimate, BSD-3-Clause licensed representation of the same robot family listed in GRI, with height matching specs within tolerance and DoF representing an optional high-configuration variant documented by Unitree itself."
+ },
+ "raw": "ing it to 43). Options shown (\"dex3-1\", \"waist-3dof\", \"wrist-2dof\") correspond to optional hand and joint configurations per the Unitree site.\n\n**Licence covers asset:** LICENSE in the unitree_g1/ directory is BSD-3-Clause, copyright Unitree Robotics. It covers all contents in that directory including g1_with_hands.xml. No separate restrictive mesh license found.\n\n**Licence permits use:** BSD-3-Clause allows public display, conversion, redistribution with attribution. No NC or ND clauses.\n\n**Dimensions vs specs:** Model height 1.323 m vs spec 132 cm = 1.32 m. Difference: 0.003 m (0.2%). Well within the 15% tolerance. Pass.\n\n**DoF vs specs:** Source has 43 moving joints (revolute). GRI lists 23 DoF. The Unitree site lists \"Total Degrees of Freedom\" for standard G1 as 23, and for EDU variant as \"23-43\" (with optional hands and extra wrist/waist joints). This model's 43 DoF represents the max configuration documented for the same robot family. The 23 DoF base is a valid subset without hands. Same robot, different configuration.\n\n**No fabrication:** Weight ~35 kg, payload 2 kg in listing matches standard G1 specs shown on Unitree site. This model includes optional components but these are within the documented spec range for this robot family. No claims of capabilities not supported by the source.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file g1_with_hands.xml is explicitly the Unitree G1 humanoid robot (README: 'G1 Humanoid Robot developed by Unitree Robotics', derived from unitreerobotics' own MJCF). Model name 'g1_29dof_with_hand_rev_1_0' matches GRI listing name 'G1' by 'Unitree Robotics'. Same robot family.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The 'with hands' variant (43 DoF full) is within the Unitree EDU spec range of '23-43 DoF'. Options (dex3-1, waist-3dof, wrist-2dof) match documented optional configurations.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause LICENSE in unitree_g1/ directory covers all contents including g1_with_hands.xml. No separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, format conversion, and redistribution with attribution. No NC or ND restrictions present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.323 m vs GRI spec 132 cm (1.32 m). Difference 0.2%, well within 15% tolerance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Model has 43 moving joints (revolute). GRI spec lists 23 DoF base model. Unitree EDU variant spec covers '23-43' DoF range depending on optional hand/wrist configuration. Same robot family, different configuration level.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Listing specs (weight ~35kg, payload 2kg) match standard G1 documentation. Model includes documented optional features (hands, extra wrist/waist DoF) within spec range. No unsupported capability claims.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"https://github.com/google-deepmind/mujoco_menagerie (README)\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/LICENSE\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/LICENSE\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml\",\n    \"https://www.unitree.com/g1 (Unitree G1 product page specs)\"\n  ],\n  \"summary\": \"The Unitree G1 model from MuJoCo Menagerie is a legitimate, BSD-3-Clause licensed representation of the same robot family listed in GRI, with height matching specs within tolerance and DoF representing an optional high-configuration variant documented by Unitree itself.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "a742417e120c"
+}

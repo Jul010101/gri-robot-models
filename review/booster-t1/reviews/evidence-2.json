@@ -1,0 +1,145 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "8da262f12ca1",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd9f8e659ffe2NXT02u1bmDml4",
+ "started": "2026-11-29T06:38:49Z",
+ "seconds": 162,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/booster-t1-20261129-143849-e2699e/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/t1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.booster.tech/zh/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.boosterobotics.com/robots/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://boosterobotics.com/robots/t1/",
+   "ok": false,
+   "note": "Transport error (GET https://boosterobotics.com/robots/t1/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://boosterobotics.com/robots/",
+   "ok": false,
+   "note": "Transport error (GET https://boosterobotics.com/robots/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/CHANGELOG.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/booster-t1-20261129-143849-e2699e/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/booster-t1-20261129-143849-e2699e/refs/05-upstream.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file t1.xml declares <mujoco model=\"T1\">; README.md describes 'T1 Humanoid Robot developed by Booster Robotics', derived from BoosterRobotics/booster_gym URDF. GRI listing name is T1 by Booster Robotics — match confirmed."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'T1' with empty options_shown matches the single model in booster_t1/ (t1.xml). No variant confusion."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE at repo root is Apache-2.0 and README confirms 'This model is released under an Apache-2.0 License'. Covers t1.xml and mesh description files; no separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly allows public display, conversion (Object form / 'conversions to other media types'), and redistribution with attribution only. No NC, ND, or all-rights-reserved restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.16 m vs spec 118 cm (1.18 m) — difference of ~1.7%, well within the 15% tolerance for pose/measurement definition variance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "23 moving joints counted in source (AAHead_yaw, Head_pitch, L/R Shoulder_Pitch, L/R Shoulder_Roll, L/R Elbow_Pitch, L/R Elbow_Yaw, Waist, 4× Hip_, 2× Knee_Pitch, 2× Ankle_Pitch, 2× Ankle_Roll) matches GRI specs value_max=23. The dof_total=41 likely counts passive/mimic/hand joints not modelled as actuators."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source is a simplified robot description from publicly available URDF. No claims of internal hardware, options or capabilities beyond the kinematic/actuator model present in t1.xml (23 position-controlled actuators, IMU sensors)."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/t1.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/CHANGELOG.md",
+   "facts.json"
+  ],
+  "summary": "The GRI listing for Booster T1 matches the MuJoCo Menagerie source: same name, maker, 23 DoF model, and Apache-2.0 licence that permits all required uses."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file t1.xml declares <mujoco model=\\\"T1\\\">; README.md describes 'T1 Humanoid Robot developed by Booster Robotics', derived from BoosterRobotics/booster_gym URDF. GRI listing name is T1 by Booster Robotics — match confirmed.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'T1' with empty options_shown matches the single model in booster_t1/ (t1.xml). No variant confusion.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"LICENSE at repo root is Apache-2.0 and README confirms 'This model is released under an Apache-2.0 License'. Covers t1.xml and mesh description files; no separate restrictive mesh licence found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly allows public display, conversion (Object form / 'conversions to other media types'), and redistribution with attribution only. No NC, ND, or all-rights-reserved restrictions.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.16 m vs spec 118 cm (1.18 m) — difference of ~1.7%, well within the 15% tolerance for pose/measurement definition variance.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"23 moving joints counted in source (AAHead_yaw, Head_pitch, L/R Shoulder_Pitch, L/R Shoulder_Roll, L/R Elbow_Pitch, L/R Elbow_Yaw, Waist, 4× Hip_, 2× Knee_Pitch, 2× Ankle_Pitch, 2× Ankle_Roll) matches GRI specs value_max=23. The dof_total=41 likely counts passive/mimic/hand joints not modelled as actuators.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source is a simplified robot description from publicly available URDF. No claims of internal hardware, options or capabilities beyond the kinematic/actuator model present in t1.xml (23 position-controlled actuators, IMU sensors).\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/t1.xml\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/README.md\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/LICENSE\", \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/booster_t1/CHANGELOG.md\", \"facts.json\"], \"summary\": \"The GRI listing for Booster T1 matches the MuJoCo Menagerie source: same name, maker, 23 DoF model, and Apache-2.0 licence that permits all required uses.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "5dedface4e5d"
+}
