@@ -267,9 +267,16 @@ CATALOG += [
     # Pollen Robotics (reachy_mini, Apache-2.0; meshes are Git LFS: `git lfs pull --include "src/reachy_mini/
     # descriptions/reachy_mini/urdf/assets/*.stl"`). The head sits on a six-rod Stewart platform, a closed linkage
     # that the URDF cuts open, so only the body yaw and the two antennas are animated.
+    # HELD (independent evidence review, 30 Nov 2026): the README says "Hardware design files are licensed under
+    # Creative Commons BY-SA-NC" next to the Apache-2.0 code licence, and the meshes are exports of the hardware CAD.
+    # Non-commercial terms block publication until Pollen Robotics confirms the meshes may be shown on GRI.
     dict(gri='pollen-robotics-reachy-mini', cat='service', src=REACHY + 'urdf/robot_no_collision.urdf',
          variant='Reachy Mini (Pollen Robotics model "reachy_mini"; the wireless and Lite versions share the body)',
          author='Pollen Robotics (reachy_mini)', origin='maker', ref_pages=['https://pollen-robotics.com/reachy-mini/'],
+         license='CC-BY-NC-SA',
+         limits=(dict(en='The six head motors drive a closed rod linkage that the published model cannot move, so '
+                         'only the body rotation and the two antennas move here.',
+                      zh='头部由六个电机驱动闭环连杆，公开的模型无法再现该运动，因此这里只演示机身旋转和两根天线。'),),
          opts=dict(motion=r'yaw_body|(left|right)_antenna',
                    drop=[dict(body='dummy_torso_yaw', max_faces=12, why='12-triangle placeholder box of a dummy frame')],
                    parts={r'^body_foot_3dprint$': 'base', r'^(xl_330|head|camera.*|dc15_a01_horn_dummy_[78])$': 'head',

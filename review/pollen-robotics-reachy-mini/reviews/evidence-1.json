@@ -1,0 +1,148 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "dc2fb1ea1be7",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7de26d8ffdjpsAlyWZUoZfHP",
+ "started": "2026-11-29T16:27:16Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pollen-robotics.com/reachy-mini/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy_mini/tree/a4e5fcac1ef0/src/reachy_mini/descriptions/reachy_mini/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://huggingface.co/docs/reachy_mini/platforms/reachy_mini/hardware",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy_mini/tree/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/assets",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s repository identifies the project as Reachy Mini, and the source is in its reachy_mini description folder. The maker describes Reachy Mini as a desktop companion; no different generation or size class is identified."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The maker’s product page explicitly says the Wireless and Lite versions have the 'Same body and motion'. The label describes their shared body without claiming either version’s distinct electronics are shown."
+   },
+   "licence_covers_asset": {
+    "result": "fail",
+    "note": "The pinned README states that hardware design files are licensed under Creative Commons BY-SA-NC, notwithstanding the project’s Apache-2.0 licence. The URDF says it was generated from Onshape and references hardware-part STL meshes, including body_foot_3dprint.stl. Apache coverage of those meshes cannot be assumed."
+   },
+   "licence_permits_use": {
+    "result": "fail",
+    "note": "The README’s non-commercial hardware-design licence is incompatible with the requested commercial-site use. Apache-2.0 permits display, modification and redistribution with its notices, but the evidence does not establish that it overrides the NC terms for the referenced hardware meshes."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI lists no dimensional spec. The maker’s datasheet gives 30 × 20 × 15.5 cm extended, while facts.json measures 39 cm high and 15.5 × 15.5 cm overall; the available text does not establish comparable height and antenna measurement definitions."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "The maker’s hardware datasheet specifies six head DOF, one body rotation and two antenna rotations; facts.json reports only three moving joints in the converted model and says the closed-linkage joints are not animated. The shipped motion therefore does not represent the published head motion."
+   },
+   "no_fabrication": {
+    "result": "fail",
+    "note": "The source contains hardware-part meshes and the explode note appropriately disclaims disassembly. However, joints mode is enabled without any visitor-facing limitation even though facts.json says 27 closed-linkage joints are not animated. This materially omits the head mechanism’s motion from the engineering description."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The package identifies Apache-2.0 as the applicable licence, but the pinned README separately places hardware design files under BY-SA-NC and the URDF references CAD-generated hardware-part meshes. Commercial permission for these meshes is not established.",
+    "where": "LICENSE and licence metadata; source README and urdf/assets",
+    "fix_hint": "Obtain explicit commercial display, conversion and redistribution permission covering the exact meshes, or replace them with appropriately licensed assets; include all applicable notices."
+   },
+   {
+    "severity": "major",
+    "issue": "Only three joints are animated, while the maker specifies six head DOF in addition to body and antenna motion; no limitation is shown to visitors.",
+    "where": "model_on_gri joints mode and limitations",
+    "fix_hint": "Implement the coupled head motion or prominently disclose that the head linkage is static and the joint view is incomplete."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/pollen-robotics/reachy_mini/tree/a4e5fcac1ef0/src/reachy_mini/descriptions/reachy_mini/urdf",
+   "https://github.com/pollen-robotics/reachy_mini/tree/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/assets",
+   "https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+   "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+   "https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/README.md",
+   "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/LICENSE",
+   "https://pollen-robotics.com/reachy-mini/",
+   "https://huggingface.co/docs/reachy_mini/platforms/reachy_mini/hardware"
+  ],
+  "summary": "The model matches Reachy Mini, but the maker’s non-commercial hardware-design terms block the proposed use and the viewer omits disclosed head motion."
+ },
+ "raw": "\"The pinned README states that hardware design files are licensed under Creative Commons BY-SA-NC, notwithstanding the project’s Apache-2.0 licence. The URDF says it was generated from Onshape and references hardware-part STL meshes, including body_foot_3dprint.stl. Apache coverage of those meshes cannot be assumed.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"fail\",\n      \"note\": \"The README’s non-commercial hardware-design licence is incompatible with the requested commercial-site use. Apache-2.0 permits display, modification and redistribution with its notices, but the evidence does not establish that it overrides the NC terms for the referenced hardware meshes.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI lists no dimensional spec. The maker’s datasheet gives 30 × 20 × 15.5 cm extended, while facts.json measures 39 cm high and 15.5 × 15.5 cm overall; the available text does not establish comparable height and antenna measurement definitions.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"The maker’s hardware datasheet specifies six head DOF, one body rotation and two antenna rotations; facts.json reports only three moving joints in the converted model and says the closed-linkage joints are not animated. The shipped motion therefore does not represent the published head motion.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"fail\",\n      \"note\": \"The source contains hardware-part meshes and the explode note appropriately disclaims disassembly. However, joints mode is enabled without any visitor-facing limitation even though facts.json says 27 closed-linkage joints are not animated. This materially omits the head mechanism’s motion from the engineering description.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"The package identifies Apache-2.0 as the applicable licence, but the pinned README separately places hardware design files under BY-SA-NC and the URDF references CAD-generated hardware-part meshes. Commercial permission for these meshes is not established.\",\n      \"where\": \"LICENSE and licence metadata; source README and urdf/assets\",\n      \"fix_hint\": \"Obtain explicit commercial display, conversion and redistribution permission covering the exact meshes, or replace them with appropriately licensed assets; include all applicable notices.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"issue\": \"Only three joints are animated, while the maker specifies six head DOF in addition to body and antenna motion; no limitation is shown to visitors.\",\n      \"where\": \"model_on_gri joints mode and limitations\",\n      \"fix_hint\": \"Implement the coupled head motion or prominently disclose that the head linkage is static and the joint view is incomplete.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/pollen-robotics/reachy_mini/tree/a4e5fcac1ef0/src/reachy_mini/descriptions/reachy_mini/urdf\",\n    \"https://github.com/pollen-robotics/reachy_mini/tree/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/assets\",\n    \"https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf\",\n    \"https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf\",\n    \"https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/README.md\",\n    \"https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/LICENSE\",\n    \"https://pollen-robotics.com/reachy-mini/\",\n    \"https://huggingface.co/docs/reachy_mini/platforms/reachy_mini/hardware\"\n  ],\n  \"summary\": \"The model matches Reachy Mini, but the maker’s non-commercial hardware-design terms block the proposed use and the viewer omits disclosed head motion.\"\n}",
+ "sandbox": true,
+ "listing_sha": "bcbf46aa9b18",
+ "evidence_basis": "26b2614da0fa"
+}

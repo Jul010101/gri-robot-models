@@ -16,6 +16,7 @@ conversation with the manufacturer.
 | UBTECH | (none: resolved) | UBTECH-Robot Walker_TienKung_URDF | OpenAtom Open Hardware Licence v1.0, read: permissive | Nothing (see below) |
 | Kawasaki | RS007N, RS013N, RS020N, CL105N... | Kawasaki-Robotics/khi_robot | Code BSD; mesh data under the "KHI CAD license" / CAD Data Disclaimer, whose page could not be loaded (SSL error, no archived copy) | The terms of the KHI CAD data, or written permission to show the converted meshes |
 | Galaxea | R1 | userguide-galaxea/robot_descriptions | No licence file | Add an open licence, or written permission |
+| Pollen Robotics | Reachy Mini | pollen-robotics/reachy_mini | Code Apache-2.0; README: "Hardware design files are licensed under Creative Commons BY-SA-NC" (the URDF meshes come from the hardware CAD) | Confirmation that the URDF meshes may be shown on GRI (a commercial site) under Apache-2.0, or written permission |
 | AUBO (note) | | AuboRobot/aubo_description | package.xml says only "BSD" (no version, no licence text) | Which BSD licence applies, ideally a LICENSE file |
 
 ## Universal Robots: reading of the Terms (v1.01, 2023-09-12)
