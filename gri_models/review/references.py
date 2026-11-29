@@ -16,6 +16,7 @@ CPU only (urllib + Pillow).
 from __future__ import annotations
 
 import html
+import http.cookiejar
 import io
 import json
 import re
@@ -23,6 +24,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from ..sources.gri_db import rest
@@ -30,11 +32,14 @@ from ..sources.gri_db import rest
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) GRI-review/1'
 SKIP = re.compile(r'logo|icon|favicon|sprite|avatar|flag|qrcode|qr-code|wechat|weixin|badge|placeholder|pixel|/collect|fmt=gif|\.svg|\.gif', re.I)
 MAX_SIDE = 1000
+# Some maker sites (ESTUN) set a cookie and redirect to the same address; without a cookie jar
+# urllib follows that redirect until it gives up.
+_OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 
 def _get(url: str, timeout: int = 20) -> bytes:
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en,zh;q=0.8'})
-    return urllib.request.urlopen(req, timeout=timeout).read()
+    return _OPENER.open(req, timeout=timeout).read()
 
 
 def _image(data: bytes) -> Image.Image | None:
@@ -51,8 +56,16 @@ def _image(data: bytes) -> Image.Image | None:
     return im.convert('RGB')
 
 
+def two_tone(im: Image.Image) -> bool:
+    """QR codes, barcodes and plain text images: (almost) every pixel is one of two colours."""
+    q = np.asarray(im.convert('RGB').resize((256, 256), Image.NEAREST), dtype=np.int32) // 16
+    _, counts = np.unique(q[..., 0] * 256 + q[..., 1] * 16 + q[..., 2], return_counts=True)
+    counts = np.sort(counts)[::-1]
+    return len(counts) <= 8 and counts[:2].sum() >= 0.995 * counts.sum()
+
+
 def _ok(im: Image.Image | None) -> bool:
-    return bool(im) and min(im.size) >= 280 and 0.3 <= im.width / im.height <= 3.5
+    return bool(im) and min(im.size) >= 280 and 0.3 <= im.width / im.height <= 3.5 and not two_tone(im)
 
 
 def tokens(name: str) -> list[str]:
@@ -66,7 +79,10 @@ def other_model(page: str, toks: list[str]) -> str | None:
     path = urllib.parse.urlparse(page or '').path.lower()
     if not path.strip('/') or any(t in path for t in toks):
         return None
-    words = [w for w in re.split(r'[^a-z0-9]+', path.rstrip('/').split('/')[-1]) if re.search(r'\d', w) and len(w) <= 8]
+    last = path.rstrip('/').split('/')[-1]
+    if re.fullmatch(r'\d+(\.\w+)?', last):
+        return None  # a page number of the site's CMS ('/zxfzxl/347.html'), not a model name
+    words = [w for w in re.split(r'[^a-z0-9]+', last) if re.search(r'\d', w) and len(w) <= 8]
     return words[0] if words else None
 
 

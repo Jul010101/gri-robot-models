@@ -156,6 +156,7 @@ STAUBLI_RES = {'staubli_resources': 'git:https://github.com/ros-industrial/staub
 TX2_90_PHOTO = 'https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/staubli-tx2-90.png'
 DENSO = 'git:https://github.com/DENSORobot/denso_robot_ros2@2805694999b0375861e632426b5abc484d9a9936:'
 PAL_SEA = 'git:https://github.com/pal-robotics/pal_sea_arm@47558dd9cb16b7783a83b8d57acbefb4811facbd:'
+ESTUN = 'git:https://github.com/ESTUN-R-D/estun_description@c866ca32eb714ab4f1a746bdd69313c2c03b7f60:'
 PAL_UTILS = {'pal_urdf_utils': 'git:https://github.com/pal-robotics/pal_urdf_utils@f5871001173e140b48d7a41debf04cc76babf1d2:'}
 ABB = 'git:https://github.com/ros-industrial/abb@45f4769d826cf3ac62a65495f2db67b78b0c81df:'
 ABB_LICENCE = dict(spdx='Apache-2.0', where=[
@@ -519,6 +520,13 @@ CATALOG += [
                  'pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro (joints 2 and 4) and '
                  '.../pal-sea-arm-standalone/spherical-wrist.limits.xacro (joint 6: 172 / -98), and joints 1, 3 and 5 '
                  'are continuous in the model.']),
+    # ESTUN's own description package (maintainer and author at estun.com, Apache-2.0); meshes are Git LFS:
+    # git lfs pull --include "meshes/<model>/visual/**". Only the two types GRI lists by exact name.
+    # The GRI listings have no photo; ESTUN's product pages (cookie redirect) give the references.
+    *[dict(gri=f'estun-{m.lower()}', cat='industrial-arm', src=ESTUN + f'robot/{m}.urdf.xacro',
+           variant=f'{m} (ESTUN model file "{m}")', author='ESTUN (estun_description)', origin='maker',
+           ref_pages=[f'https://www.estun.com/zxfzxl/{page}.html'])
+      for m, page in (('iER12-1510', 346), ('iER20-1760', 347))],
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---

@@ -327,3 +327,22 @@ def test_coupled_joints_follow_their_leader(tmp_path, monkeypatch):
     p.write_text(ARM_MJCF.replace('</worldbody>', '</worldbody><equality><joint joint1="j3" joint2="j2" polycoef="0.1 0.5 0 0 0"/></equality>'))
     ir = mjcf.load(p)
     assert {x.name: x for x in ir.joints}['j3'].mimic == ('j2', pytest.approx(0.5), pytest.approx(0.1))
+
+
+def test_reference_collector_skips_qr_codes_and_cms_page_numbers():
+    from PIL import Image, ImageDraw
+    from gri_models.review import references as R
+    qr = Image.new('RGB', (400, 400), 'white')
+    d = ImageDraw.Draw(qr)
+    for i in range(0, 400, 40):
+        for j in range(0, 400, 40):
+            if (i * 7 + j * 3) % 80 < 40:
+                d.rectangle([i, j, i + 39, j + 39], fill='black')
+    shot = Image.new('RGB', (400, 400), 'white')
+    ImageDraw.Draw(shot).ellipse([80, 40, 320, 360], fill=(200, 200, 205))
+    for k in range(60):
+        ImageDraw.Draw(shot).line([100 + k, 100, 100 + k, 300], fill=(60 + 2 * k, 60 + 2 * k, 70 + 2 * k))
+    assert R.two_tone(qr) and not R._ok(qr)
+    assert not R.two_tone(shot) and R._ok(shot)
+    assert R.other_model('https://www.estun.com/zxfzxl/347.html', ['ier20']) is None
+    assert R.other_model('https://www.ufactory.cc/products/ufactory-850', ['xarm']) == '850'
