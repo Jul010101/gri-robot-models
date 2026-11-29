@@ -40,7 +40,7 @@ Workstation: M5 Max, 18-core CPU, 40-core GPU, 128 GB unified memory, macOS 27.2
 Result: nothing has been generated. Every locally runnable candidate needs either a Hugging
 Face account that accepts the model's licence terms (TRELLIS.2 via DINOv3, SF3D) or a licence
 with a territory restriction (Hunyuan). Accepting licence terms for the company is an owner
-decision, so the benchmark below is ready but not run. All 82 current packages are converted
+decision, so the benchmark below is ready but not run. All 94 current packages are converted
 engineering descriptions, so no listing is waiting on AI geometry today.
 
 ## Benchmark design (ready to run once approved)

@@ -66,12 +66,15 @@ Meshes (trimesh)    ┘   pieces = triangle meshes with RGBA, in the body frame
 | 3 | engineering-description | URDF / MJCF / Xacro | orbit, explode, parts, joints |
 | 4 | verified-cad | maker CAD / STEP, reviewed | all, incl. internals if present |
 
-All 82 current packages are Level 3. Levels 1–2 are not produced yet (see `ai-reconstruction.md`).
+All 94 current packages (29 Nov 2026) are Level 3. Levels 1–2 are not produced yet (see `ai-reconstruction.md`).
 
 ## 5. Performance
 
 - Face budget per package (default ~220k before compression), gltfpack meshopt compression
   with quantisation; median package ~0.6 MB, limit 2.5 MB (validation).
+- Before simplification, duplicate vertices are welded only when position AND colour match
+  (`export.weld`): trimesh's own merge ignores colours, which smeared imprinted lettering and
+  colour bands (FANUC, Techman, Flexiv) into large black or striped triangles.
 - The website loads three.js and the GLB only when the 3D tab or configurator is on screen
   (dynamic import + IntersectionObserver); phones never load the hero model.
 - Packages are served from `/models/<file>` on the site domain, cached at the edge for a year

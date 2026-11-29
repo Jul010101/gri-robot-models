@@ -44,8 +44,8 @@ The packet holds no opinion of the production agent.
 | Role | Looks at | Model (existing subscriptions only) |
 |---|---|---|
 | Visual (agent B) | renders, references, viewer check | `openai/gpt-6.1-terra` (ChatGPT subscription) |
-| Evidence (agent C) | facts, source repository, licence, maker pages (web fetch) | `openai/gpt-6.1-terra` in a separate session; local Qwen as second opinion |
-| Configuration truth / visual | editions, options, rules, quotes vs the maker page; each reachable selection with its 3D assembly and caption | GPT + local Qwen |
+| Evidence (agent C) | facts, source repository, licence, maker pages (web fetch) | local `ollama/qwen3.6:35b-mlx` (different model family from both production and the visual reviewer); GPT in a separate session as second opinion |
+| Configuration truth / visual | editions, options, rules, quotes vs the maker page; each reachable selection with its 3D assembly and caption | GPT (two separate sessions); local Qwen when the GPU is free |
 
 Production runs on Claude; `gates.py` refuses reviews from the Claude/Anthropic family.
 Each review is a fresh `opencode run --agent reviewer` session in the packet folder with
@@ -58,6 +58,12 @@ Verdicts: `pass`, `fail` or `uncertain` per criterion, defects with severity
 (critical / major / minor) and fix hints. Agreement between reviewers is supporting
 evidence, not proof; a pass/fail conflict between two reviewers blocks gate F.
 
+When only the geometry file changes (for example a colour fix) the visual review must be
+redone, but the evidence review still counts if `evidence.evidence_basis(facts)` is the same:
+a hash of `facts.json` without `model_version`, `technical_checks` and `reference_images`.
+Any change in the GRI listing, specs, source, licence, joint names or measurements changes
+the basis and requires a new evidence review.
+
 ## Gates (all must pass; a high score never compensates a failed gate)
 
 | Gate | Passes when |
@@ -67,7 +73,7 @@ evidence, not proof; a pass/fail conflict between two reviewers blocks gate F.
 | C Geometry | build and viewer geometry checks pass; visual proportions, limbs, completeness, attachment, mesh quality, materials pass; no critical/major defect. A criterion marked 'fail' only because of minor cosmetic defects, in a review whose overall verdict is pass, is accepted and the defect is kept in the gate note |
 | D Function | viewer function checks pass; exploded view judged usable |
 | E Product truth | variant label and nothing fabricated pass (dimensions/DoF may be uncertain, never fail); no invented internals. For a converted engineering description (fidelity 3-4, no AI geometry) a visual 'uncertain' on internals is settled by provenance when the evidence reviewer found nothing fabricated |
-| F Independent review | both reviews exist for this exact version, non-Claude family, distinct sessions, no conflict |
+| F Independent review | the visual review is for this exact model version; the evidence review is for this version or for a packet whose evidence (`evidence_basis`: listing, specs, source, licence, names inside the file, measurements) is unchanged; non-Claude family, distinct sessions, no conflict |
 | G Performance | budgets met (faces, draw calls, GPU memory, file ≤ 2.5 MB) |
 | H Transparency | source, commit, licence, fidelity label present and the package is listed in `/licenses/3d-models.txt` |
 

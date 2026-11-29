@@ -270,7 +270,8 @@ def build(entry: dict) -> Path:
                   'source_repository': m['provenance']['repository'], 'commit': m['provenance']['commit'],
                   'file_in_repository': m['provenance']['file'], 'format': m['provenance']['format'],
                   'source_folder_url': m['source_url'], 'publisher_type': m['provenance']['origin'],
-                  'names_inside_file': model_names(entry), 'import_notes': m['provenance'].get('import_notes', [])},
+                  'names_inside_file': model_names(entry), 'import_notes': m['provenance'].get('import_notes', []),
+                  **claims(entry)},
         'licence': {'detected': m['license_info'], 'licence_file_excerpt': (d / 'LICENSE').read_text(errors='replace')[:2500]
                     if (d / 'LICENSE').exists() else None},
         'model_on_gri': {'fidelity': m['fidelity'], 'modes_enabled': m['modes'],
@@ -295,6 +296,37 @@ def listing_sha(facts: dict) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
+# Parts of facts.json that describe the rendered file rather than the evidence (identity, source,
+# licence, measurements, listing). A new GLB that only changes these keeps the evidence review valid.
+NOT_EVIDENCE = ('model_version', 'technical_checks', 'reference_images')
+
+
+def _cm(x):
+    """Measurements rounded to centimetres, so re-simplifying a mesh does not count as new evidence."""
+    if isinstance(x, float):
+        return round(x, 2)
+    if isinstance(x, list):
+        return [_cm(v) for v in x]
+    if isinstance(x, dict):
+        return {k: _cm(v) for k, v in x.items()}
+    return x
+
+
+def evidence_basis(facts: dict) -> str:
+    """Fingerprint of everything the evidence reviewer judges."""
+    keep = {k: v for k, v in facts.items() if k not in NOT_EVIDENCE}
+    if 'measured' in keep:
+        keep['measured'] = _cm(keep['measured'])
+    blob = json.dumps(keep, sort_keys=True, default=str)
+    return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
+
+def claims(entry: dict) -> dict:
+    """Checkable pointers from the catalog (file + value, or URL + quote) on why this file is
+    this product. They are claims for the reviewer to verify, never conclusions."""
+    return {'claims_to_verify': list(entry['claims'])} if entry.get('claims') else {}
+
+
 def refresh_specs(entry: dict) -> bool:
     """Reload the GRI listing and specs into facts.json (no re-render). True when they changed."""
     key = entry.get('asset') or entry['gri']
@@ -312,6 +344,11 @@ def refresh_specs(entry: dict) -> bool:
     names_changed = 'error' not in names and facts['asset'].get('names_inside_file') != names
     if names_changed:
         facts['asset']['names_inside_file'] = names
+    c = claims(entry).get('claims_to_verify')
+    if c != facts['asset'].get('claims_to_verify'):
+        facts['asset'].pop('claims_to_verify', None)
+        facts['asset'].update(claims(entry))
+        names_changed = True
     changed = listing_sha(facts) != before
     if changed or names_changed:
         (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))

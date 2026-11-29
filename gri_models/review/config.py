@@ -30,6 +30,7 @@ from . import gates, reviewers, state
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path.home() / 'Projects' / 'GlobalRobotIndex'
+PIPELINE_CONFIGS = ROOT.parent / 'pipeline' / 'configs'
 SRC = 'sources!source_id(url,title)'
 
 
@@ -137,6 +138,9 @@ def packet(slug: str) -> dict:
              'robot': {'slug': slug, 'name': r['name_en'], 'maker': (r.get('companies') or {}).get('name_en'),
                        'maker_website': (r.get('companies') or {}).get('website'), 'page': f'https://globalrobotindex.com/en/robots/{slug}'},
              'assemblies': asm, 'technical_checks': checks(data, sel, asm)}
+    src = PIPELINE_CONFIGS / f'{slug}.json'
+    if src.exists():
+        facts['combination_basis'] = json.loads(src.read_text()).get('combination')
     (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))
     return facts
 
@@ -148,7 +152,10 @@ TRUTH = {
     'availability_by_edition': 'Each option is offered/standard in exactly the editions the source says.',
     'rules_supported': 'Each requires/excludes rule is stated by the source.',
     'prices_supported': 'Prices are the published ones (or null when the maker says contact sales); nothing taken from resellers.',
-    'nothing_invented': 'No option, edition, accessory or compatibility claim lacks a manufacturer source.',
+    'nothing_invented': ('No option, edition, accessory or compatibility claim lacks a manufacturer source. Options the maker lists '
+                         'as individually optional for an edition may be combined unless the maker documents a restriction '
+                         '(facts.json combination_basis gives the maker evidence used for combining them); count a combination '
+                         'as invented only when maker documentation contradicts it.'),
 }
 VISUAL = {
     'assembly_geometry_matches': "Each assembly image and joint list shows exactly the hardware its option set says (e.g. three-finger hands only for 'dex3-1', extra waist/wrist joints only when its option set lists them).",
@@ -165,7 +172,8 @@ def _prompt(role: str, facts: dict) -> str:
             "The configurator may only offer editions and options the manufacturer itself documents. Files in this folder: "
             "config.json (the rows the page shows, each with its source URL and verbatim quote), selections.json (every selection a "
             "visitor can reach and the 3D assembly the page then shows), facts.json (assemblies with their option sets and joint names, "
-            "deterministic checks). Read them fully. They contain no verdicts.\n")
+            "deterministic checks, and combination_basis: the maker evidence for combining options). Read them fully. They contain no "
+            "verdicts.\n")
     if role == 'config_truth':
         task = ("Verify every edition, option, rule and price against the cited manufacturer page(s) yourself with webfetch "
                 f"(start with the source URLs in config.json and {r['maker_website']}). Report each unsupported row as a defect "

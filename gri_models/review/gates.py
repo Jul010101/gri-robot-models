@@ -5,7 +5,9 @@ B licensing     deterministic licence policy AND evidence reviewer (coverage + p
 C geometry      build + viewer geometry checks AND visual reviewer (no critical/major defect)
 D function      headless viewer test (load, ids, selection, explode/joints reversible) AND visual exploded view
 E product truth evidence reviewer (variant, dimensions, DoF, no fabrication) AND no internals below fidelity 3
-F independence  both reviews exist, on this exact version, by non-production model families, without conflict
+F independence  both reviews exist, by non-production model families, without conflict: the visual review on
+                this exact version, the evidence review on this version or on unchanged evidence (facts.json
+                identical apart from file statistics)
 G performance   size, faces, draw calls, GPU memory budgets
 H transparency  source, commit, licence, fidelity label and the public licence notice are in place
 """
@@ -27,16 +29,26 @@ FUNCTION_CHECKS = {'loads', 'unique-ids', 'selectable', 'rest-is-original', 'exp
 PERF_CHECKS = {'face-budget', 'draw-calls', 'mobile-memory'}
 
 
-def latest(key: str, role: str, version: str | None = None) -> dict | None:
+def latest(key: str, role: str, version: str | None = None, basis: str | None = None) -> dict | None:
+    """Newest valid review of this version. With `basis` (evidence role only), a review of an earlier
+    version also counts when everything it judged (facts.json minus file statistics) is unchanged,
+    e.g. after a rebuild that only fixed colours: the visual review is still redone."""
     d = ROOT / 'review' / key / 'reviews'
     recs = []
     for f in sorted(d.glob(f'{role}-*.json'), key=lambda p: int(p.stem.split('-')[-1])) if d.exists() else []:
         r = json.loads(f.read_text())
         if r.get('invalid') or r.get('protocol', 1) < reviewers.PROTOCOL:
             continue  # reviewer skipped required files, or made under an older protocol
-        if r.get('result') and (version is None or r.get('version') == version):
+        same = version is None or r.get('version') == version or (basis and r.get('evidence_basis') == basis)
+        if r.get('result') and same:
             recs.append(r)
     return recs[-1] if recs else None
+
+
+def basis_of(key: str) -> str | None:
+    from .evidence import evidence_basis
+    f = ROOT / 'review' / key / 'facts.json'
+    return evidence_basis(json.loads(f.read_text())) if f.exists() else None
 
 
 def _crit(rev: dict | None, name: str) -> str:
@@ -63,7 +75,7 @@ def evaluate(key: str, version: str) -> tuple[dict, str, str]:
     vc = json.loads((ROOT / 'review' / key / 'viewer-check.json').read_text())
     vchk = {c['id']: c for c in vc.get('checks', [])}
     build = {c['id']: c for c in m['verification']['checks']}
-    vis, evi = latest(key, 'visual', version), latest(key, 'evidence', version)
+    vis, evi = latest(key, 'visual', version), latest(key, 'evidence', version, basis_of(key))
     vby = [vis['model']] if vis else []
     eby = [evi['model']] if evi else []
     det = ['pipeline']

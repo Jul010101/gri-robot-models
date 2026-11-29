@@ -23,6 +23,13 @@ G1_VISOR = (dict(en='The dark face visor is not part of the published model, so 
                  zh='公开的模型不包含深色面罩，因此面部区域显示为镂空。'),)
 
 UR_HOME = dict(shoulder_pan_joint=-1.5708, shoulder_lift_joint=-1.5708, elbow_joint=1.5708, wrist_1_joint=-1.5708, wrist_2_joint=-1.5708, wrist_3_joint=0.0)  # Menagerie UR5e 'home' keyframe
+FLEXIV = 'git:https://github.com/flexivrobotics/flexiv_description@2fc4f62329fa95e0280b7a1e45c4392397b401fb:'
+FT_RAW = 'https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/'
+FT_CLAIM = ('The flange offset link7_to_flange z is 0.081 m in ' + FT_RAW + 'Rizon{n}/default_kinematics.yaml and {z} m in '
+            + FT_RAW + 'Rizon{n}s/default_kinematics.yaml (43 mm longer); Flexiv lists reach {r} for RIZON {n} '
+            'and {rs} for "Rizon {n} + F/T Sensor" (43 mm more).')
+FT_PAGE = ('https://www.flexiv.com/product/rizon compares "RIZON 4", "Rizon 4 + F/T Sensor", "RIZON 10" and '
+           '"Rizon 10 + F/T Sensor" (reach, weight, force sensing accuracy).')
 
 CATALOG = [
     # --- MuJoCo Menagerie (the original 20) ---
@@ -64,8 +71,26 @@ CATALOG = [
     dict(gri='unitree-b2', cat='quadruped', src='rd:b2_description', variant='B2 (standing pose)', author='Unitree Robotics (unitree_ros)', origin='maker',
          opts=dict(cfg={f'{l}_{j}_joint': v for l in ('FL', 'FR', 'RL', 'RR') for j, v in (('thigh', 0.8), ('calf', -1.5))})),
     dict(gri='ufactory-xarm-6', cat='cobot', src='rd:xarm6_description', variant='xArm 6', author='UFACTORY (xarm_ros2)', origin='maker'),
+    dict(gri='ufactory-850', cat='cobot', src='rd:xarm6_description', variant='UFACTORY 850', author='UFACTORY (xarm_ros2)', origin='maker',
+         opts=dict(xacro_args={'robot_type': 'uf850', 'dof': '6'}), ref_pages=['https://www.ufactory.cc/products/ufactory-850']),
     dict(gri='flexiv-rizon-10', cat='cobot', src='rd:rizon10_description', variant='Rizon 10', author='Flexiv (flexiv_description)', origin='maker',
          opts=dict(cfg=dict(joint4=1.57))),  # same home pose as Menagerie Rizon 4
+    # Flexiv sells these as "Rizon 4 + F/T Sensor" / "Rizon 10 + F/T Sensor" (21 / 39 kg vs 20 / 38 kg);
+    # its description calls them Rizon4s / Rizon10s and only the flange link (link7) differs:
+    # 43 mm longer, which is exactly the extra reach Flexiv publishes for the F/T versions.
+    dict(gri='flexiv-rizon-4-f-t-sensor', cat='cobot', src=FLEXIV + 'urdf/flexiv.urdf.xacro',
+         variant='Rizon 4 + F/T Sensor (model files "Rizon4s"; only the flange link differs from Rizon 4)',
+         author='Flexiv (flexiv_description)', origin='maker',
+         claims=[FT_CLAIM.format(n=4, z='0.124', r='876 mm', rs='919 mm'), FT_PAGE],
+         opts=dict(xacro_args={'robot_type': 'Rizon4s'}, cfg=dict(joint4=1.57))),
+    dict(gri='flexiv-rizon-10-f-t-sensor', cat='cobot', src=FLEXIV + 'urdf/flexiv.urdf.xacro',
+         variant='Rizon 10 + F/T Sensor (model files "Rizon10s"; only the flange link differs from Rizon 10)',
+         author='Flexiv (flexiv_description)', origin='maker',
+         # the listing's own photo was the Flexiv controller box (rejected 29 Nov 2026); the arm is the Rizon 10
+         ref_images=[dict(url='https://oss-flexiv-web-com.flexiv.com/image/index/rizon.png?x-oss-process=image/resize,w_2000,limit_0/format,jpg/interlace,1/quality,Q_90',
+                          page='https://www.flexiv.com', note='Rizon arm product shot on the Flexiv home page; the F/T Sensor version differs only at the flange')],
+         claims=[FT_CLAIM.format(n=10, z='0.124', r='941 mm', rs='984 mm'), FT_PAGE],
+         opts=dict(xacro_args={'robot_type': 'Rizon10s'}, cfg=dict(joint4=1.57))),
     dict(gri='kinova-gen3-lite', cat='cobot', src='rd:gen3_lite_description', variant='Gen3 lite with 2-finger gripper', author='Kinova (ros2_kortex)', origin='maker'),
     dict(gri='psyonic-ability-hand', cat='dexterous-hand', src='rd:ability_hand_mj_description', variant='Ability Hand', author='PSYONIC (ability-hand-api)', origin='maker', opts=dict(upright=True)),
     dict(gri='universal-robots-ur3e', cat='cobot', src='rd:ur3e_description', variant='UR3e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
@@ -90,7 +115,8 @@ LINKER = 'git:https://github.com/linker-bot/linkerhand-urdf@49f26021b0a91ff5c331
 DOOSAN = 'git:https://github.com/DoosanRobotics/doosan-robot2@243af5d1a071f030818bbcd6e9e5ee23d9edacae:dsr_description2/urdf/'
 TM = 'git:https://github.com/TechmanRobotInc/tmr_ros2@c40bfc0d296337311f311c837861fd6318b00407:tm_description/urdf/'
 DOBOT = 'git:https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4@7807ef8fb31e8f86a76cd474a4a9cddffef6eca9:dobot_rviz/urdf/'
-FANUC = 'git:https://github.com/FANUC-CORPORATION/fanuc_description@fb40c9803a826ba68c7c8e28ba904a25efa7fcd2:fanuc_crx_description/robot/'
+FANUC_ALL = 'git:https://github.com/FANUC-CORPORATION/fanuc_description@fb40c9803a826ba68c7c8e28ba904a25efa7fcd2:'
+FANUC = FANUC_ALL + 'fanuc_crx_description/robot/'
 ROKAE = 'git:https://github.com/RokaeRobot/rokae_ros2@d6a508c38513d4c39b2f10f14275d0e26df7fb43:rokae_description/urdf/'
 
 
@@ -126,6 +152,12 @@ CATALOG += [
          opts=dict(cfg=DEEP_STAND)),
     dict(gri='deep-robotics-dr02', cat='humanoid', src=DEEP + 'DR02/mjcf/standard/DR02_std.xml', variant='DR02 standard edition (arms end in caps; hands come with the DR02 Pro)',
          author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/DR02D.png']),
+    # Deep Robotics' Lynx page lists M20 / M20 Pro / M20S tabs; the listing's specs (35 kg, 15 kg payload) are the M20 tab
+    dict(gri='deep-robotics-lynx-m20', cat='quadruped', src=DEEP + 'M20/mjcf/M20.xml', variant='Lynx M20, standing pose (standard M20; M20 Pro and M20S are separate versions)',
+         author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/M20-stance.png'],
+         ref_pages=['https://www.deeprobotics.cn/en/index/lynx.html'],
+         # knees-out stance as in Deep Robotics' render; gives the 570 mm standing height on the maker page
+         opts=dict(cfg={f'{l}_{j}_joint': v * (1 if l[0] == 'f' else -1) for l in ('fl', 'fr', 'hl', 'hr') for j, v in (('hipy', 0.3), ('knee', -1.2))})),
     # Booster Robotics (booster_assets, BSD-3-Clause)
     dict(gri='booster-k1', cat='humanoid', src=BOOSTER + 'K1/K1_22dof.xml', variant='K1 (22 DoF)', author='Booster Robotics (booster_assets)', origin='maker'),
     # AgiBot (agibot_x2_urdf, Mulan PSL v2). The repo has two X2 Ultra revisions; v1.4.0 is the current one
@@ -145,6 +177,7 @@ CATALOG += [
     # Doosan Robotics (doosan-robot2 MuJoCo models, Apache-2.0)
     *[dict(gri=f'doosan-robotics-{m}', cat='cobot', src=DOOSAN + f'{m}.urdf', variant=m.upper(), author='Doosan Robotics (doosan-robot2)', origin='maker')
       for m in ('m1013', 'm0617', 'm1509', 'm0609', 'h2017', 'h2515', 'a0509', 'a0912', 'e0509')],
+    dict(gri='doosan-robotics-p3020', cat='industrial-arm', src=DOOSAN + 'p3020.urdf', variant='P3020', author='Doosan Robotics (doosan-robot2)', origin='maker'),
     # Techman Robot (tmr_ros2 nominal kinematics, BSD-3-Clause)
     *[dict(gri=f'techman-robot-{m}', cat='cobot', src=TM + f'{m}-nominal.urdf', variant=v, author='Techman Robot (tmr_ros2)', origin='maker')
       for m, v in (('tm5-700', 'TM5-700'), ('tm5-900', 'TM5-900'), ('tm12', 'TM12'), ('tm14', 'TM14'), ('tm16', 'TM16'), ('tm20', 'TM20'))],
@@ -158,6 +191,13 @@ CATALOG += [
            license='Apache-2.0', license_file='LICENSES/Apache-2.0.txt')
       for g, f, v in (('crx-10ia', 'crx10ia', 'CRX-10iA'), ('crx-10ia-l', 'crx10ia_l', 'CRX-10iA/L'), ('crx-20ia-l', 'crx20ia_l', 'CRX-20iA/L'),
                       ('crx-30ia', 'crx30ia', 'CRX-30iA'))],
+    # GRI lists these as families; the specs on each listing come from one variant's FANUC page, so that variant is built
+    *[dict(gri=f'fanuc-{g}', cat='industrial-arm', src=FANUC_ALL + f, variant=v, author='FANUC (fanuc_description)', origin='maker',
+           license='Apache-2.0', license_file='LICENSES/Apache-2.0.txt')
+      for g, f, v in (('lr-mate-200id', 'fanuc_lrmate_description/robot/lrmate200id.urdf.xacro', 'LR Mate 200iD (7 kg, 717 mm)'),
+                      ('r-2000ic', 'fanuc_r2000_description/robot/r2000ic_165f.urdf.xacro', 'R-2000iC/165F (the variant whose specs the listing shows)'),
+                      ('m-10id', 'fanuc_m10_description/robot/m10_12_14d.urdf.xacro', 'M-10iD/12 (the variant whose specs the listing shows)'),
+                      ('m-20id', 'fanuc_m20_description/robot/m20_25_18d.urdf.xacro', 'M-20iD/25 (the variant whose specs the listing shows)'))],
     # ROKAE (rokae_ros2, Apache-2.0)
     dict(gri='rokae-sr3-3-0-7c', cat='cobot', src=ROKAE + 'xMateSR3.urdf.xacro', variant='xMate SR3', author='ROKAE (rokae_ros2)', origin='maker'),
     dict(gri='rokae-sr5-5-0-9c', cat='cobot', src=ROKAE + 'xMateSR5.urdf.xacro', variant='xMate SR5', author='ROKAE (rokae_ros2)', origin='maker'),
@@ -175,6 +215,14 @@ CATALOG += [
                'parts': {r'^(left|right)_wrist_roll_rubber_hand$': 'arm'}}),
     dict(gri='unitree-g1', asset='unitree-g1-29dof', cat='humanoid', src=G1 + 'g1_29dof_rev_1_0.urdf', variant='G1 29-DoF (rev 1.0)',
          author='Unitree Robotics (unitree_ros)', origin='maker', options=['waist-3dof', 'wrist-2dof'], limits=G1_VISOR),
+    # AgiBot's README: 'X2 Ultra(new version) also provides end-effector variants: X2-Ultra_omnihand.urdf
+    # (dexterous hand) and X2-Ultra_omnipicker.urdf (gripper)'; the X2 page lists both as optional end effectors.
+    *[dict(gri='agibot-x2-ultra', asset=f'agibot-x2-ultra-{k}', cat='humanoid', src=AGIBOT + f'X2_URDF-v1.4.0/X2-Ultra_{k}.urdf',
+           variant=v, author='AgiBot (agibot_x2_urdf)', origin='maker', options=[o],
+           refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png'], ref_pages=['https://www.agibot.com/products/X2'],
+           opts={'parts': {r'^[LR]_(omnipicker_base_link|hand_(narrow|wide).*)$': 'gripper'}} if k == 'omnipicker' else {})
+      for k, o, v in (('omnihand', 'dexterous-hands', 'X2 Ultra (New Version) with OmniHand dexterous hands (AgiBot model file X2-Ultra_omnihand)'),
+                      ('omnipicker', 'omnipicker', 'X2 Ultra (New Version) with OmniPicker grippers (AgiBot model file X2-Ultra_omnipicker)'))],
 ]
 # Not used: g1_29dof_lock_waist*.urdf keep the 3-axis waist hardware with roll/pitch locked, so they are not the
 # 1-DoF waist of the standard G1 (independent config review, 30 Nov 2026). No Unitree file combines Dex3-1 hands

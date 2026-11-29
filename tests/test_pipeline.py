@@ -177,3 +177,17 @@ def test_cobot_forearm_not_wrist():
     # an ordinary spherical wrist keeps its label
     sizes.update(e=0.14, f=0.15)
     assert assign('cobot', names, depth, sizes=sizes)['e'] == 'wrist'
+
+
+def test_weld_keeps_imprinted_colours_apart():
+    from gri_models.processing.export import weld
+    # a yellow panel and a black letter sharing the edge (1,0)-(1,1): duplicated boundary vertices
+    v = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0]], float)
+    f = np.array([[0, 1, 2], [0, 2, 3], [4, 5, 6]])
+    c = np.array([[220, 220, 0, 255]] * 4 + [[0, 0, 0, 255]] * 3, np.uint8)
+    out = weld(trimesh.Trimesh(vertices=v, faces=f, vertex_colors=c, process=False))
+    cols = out.visual.vertex_colors[out.faces]
+    assert (cols[:2, :, :3] == [220, 220, 0]).all() and (cols[2, :, :3] == 0).all()
+    assert len(out.vertices) == 7  # nothing merged across the colour boundary
+    same = weld(trimesh.Trimesh(vertices=v, faces=f, vertex_colors=np.full((7, 4), 200, np.uint8), process=False))
+    assert len(same.vertices) == 5  # same colour: duplicates merge as before

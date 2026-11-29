@@ -114,6 +114,7 @@ def evidence_prompt(key: str, facts: dict) -> str:
 
 All facts are in ./facts.json in this folder: read it fully first. It holds the GRI listing identity and specs, the source repository, commit and file, the names written inside the source file, the licence file excerpt, and measurements of the converted model. It contains no verdicts.
 Then verify against primary sources yourself: open the source folder URL (asset.source_folder_url) and, where useful, the repository README / LICENSE pages and the manufacturer's product page (gri_listing.maker_website or photo_source_page). Use webfetch. Do not rely on memory alone for licence terms or model identity.
+If asset.claims_to_verify is present, it lists checkable statements from the production team (a file with a value, or a page with a quote). They are not evidence until you have opened the file or page and seen the value yourself; a claim you cannot confirm counts for nothing, and a claim that turns out false is a defect.
 
 Evaluate each criterion with pass, fail or uncertain:
 {_criteria(EVIDENCE_CRITERIA)}
@@ -212,8 +213,10 @@ def run(role: str, key: str, prompt: str, files: list[Path], model: str | None =
         rec['invalid'] = 'left the sandbox: ' + ', '.join(foreign + [str(o) for o in outside])[:300]
     rec['sandbox'] = True
     if (out / 'facts.json').exists():  # which GRI listing data this review saw (spec fixes trigger a new look)
-        from .evidence import listing_sha
-        rec['listing_sha'] = listing_sha(json.loads((out / 'facts.json').read_text()))
+        from .evidence import evidence_basis, listing_sha
+        facts = json.loads((out / 'facts.json').read_text())
+        rec['listing_sha'] = listing_sha(facts)
+        rec['evidence_basis'] = evidence_basis(facts)
     d = out / 'reviews'
     d.mkdir(exist_ok=True)
     n = len(list(d.glob(f'{role}-*.json'))) + 1

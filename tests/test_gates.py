@@ -167,3 +167,24 @@ def test_oversized_model_fails_performance(pkg):
     m['bytes'] = 3_000_000
     G, _, _ = pkg(manifest=m)
     assert G['G']['pass'] is False
+
+
+def test_evidence_review_carries_over_only_while_evidence_is_unchanged(pkg, tmp_path):
+    from gri_models.review.evidence import evidence_basis
+    facts = {'gri_listing': {'slug': KEY}, 'gri_specs': [{'key': 'payload_kg', 'value': 5}],
+             'technical_checks': {'stats': {'faces': 1}}, 'model_version': V}
+    (tmp_path / 'review' / KEY).mkdir(parents=True, exist_ok=True)
+    (tmp_path / 'review' / KEY / 'facts.json').write_text(json.dumps(facts))
+    old = review('evidence', family='qwen', session='e1', version='0ld0ld0ld0ld')
+    old['evidence_basis'] = evidence_basis({**facts, 'technical_checks': {'stats': {'faces': 2}}, 'model_version': 'x'})
+    _, stage, _ = pkg(evidence=old)
+    assert stage == 'ready_to_publish'  # only file statistics changed: the evidence still holds
+    facts['gri_specs'][0]['value'] = 3
+    (tmp_path / 'review' / KEY / 'facts.json').write_text(json.dumps(facts))
+    _, stage, _ = pkg(evidence=old)
+    assert stage == 'awaiting_review'  # listing data changed: evidence must be reviewed again
+
+
+def test_visual_review_never_carries_over_to_a_new_file(pkg):
+    _, stage, _ = pkg(visual=review('visual', session='v1', version='0ld0ld0ld0ld'))
+    assert stage == 'awaiting_review'

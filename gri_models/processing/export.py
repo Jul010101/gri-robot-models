@@ -8,9 +8,37 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import trimesh
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def weld(tm: trimesh.Trimesh) -> trimesh.Trimesh:
+    """Merge duplicate vertices without blending colours.
+
+    trimesh's merge_vertices ignores vertex colours, so where a decal or a colour band is imprinted
+    into a surface (shared boundary vertices) the merged vertex takes one colour and large triangles
+    of the surrounding surface turn into black or red gradients. Vertices are merged only when
+    position and colour agree; meshes without such conflicts keep the plain merge (same output)."""
+    if len(tm.faces) == 0:
+        return tm
+    digits = trimesh.util.decimal_to_digits(trimesh.tol.merge)
+    ref = np.zeros(len(tm.vertices), dtype=bool)
+    ref[tm.faces] = True
+    pos = (tm.vertices * 10 ** digits).round().astype(np.int64)
+    col = np.asarray(tm.visual.vertex_colors, dtype=np.int64)
+    n_pos = len(trimesh.grouping.unique_rows(pos[ref])[0])
+    n_both = len(trimesh.grouping.unique_rows(np.column_stack([pos, col])[ref])[0])
+    if n_pos == n_both:
+        tm.merge_vertices()
+        return tm
+    u, inv = trimesh.grouping.unique_rows(np.column_stack([pos, col])[ref], keep_order=True)
+    inverse = np.zeros(len(tm.vertices), dtype=np.int64)
+    inverse[ref] = inv
+    keep = np.nonzero(ref)[0][u]
+    return trimesh.Trimesh(vertices=tm.vertices[keep], faces=inverse[tm.faces],
+                           vertex_colors=col[keep].astype(np.uint8), process=False)
 
 
 def write_glb(meshes: dict[str, tuple], node_of: dict[str, str], raw: Path, out: Path, face_budget: int,
@@ -20,8 +48,7 @@ def write_glb(meshes: dict[str, tuple], node_of: dict[str, str], raw: Path, out:
     scene = trimesh.Scene()
     total = 0
     for k, (v, f, c) in meshes.items():
-        tm = trimesh.Trimesh(vertices=v, faces=f, vertex_colors=c, process=False)
-        tm.merge_vertices()
+        tm = weld(trimesh.Trimesh(vertices=v, faces=f, vertex_colors=c, process=False))
         trimesh.repair.fix_winding(tm)
         trimesh.repair.fix_normals(tm, multibody=True)
         node = node_of[k]

@@ -125,7 +125,7 @@ def review(role: str, flt: str = '', model: str | None = None, max_n: int = 10_0
             print(f'{key}: evidence packet missing or older than the model', flush=True)
             continue
         v = state.version(key)
-        prev = gates.latest(key, role, v)
+        prev = gates.latest(key, role, v, gates.basis_of(key) if role == 'evidence' else None)
         if prev and role == 'visual' and prev['result'].get('verdict') != 'pass' and _refs_newer(key):
             prev = None  # new reference images since that review: look again
         if prev and role == 'evidence' and _listing_changed(key, prev):
@@ -326,7 +326,7 @@ def _decide_one(e: dict, ctx: dict) -> None:
         if attempts >= MAX_ATTEMPTS:
             reason = f'quarantined after {attempts} failed reviews: {reason}'
     state.transition(key, kind, rid, stage, version=v, gates=g, reason=reason, attempts=attempts,
-                     evidence={'reviews': [r['model'] for r in (gates.latest(key, 'visual', v), gates.latest(key, 'evidence', v)) if r]})
+                     evidence={'reviews': [r['model'] for r in (gates.latest(key, 'visual', v), gates.latest(key, 'evidence', v, gates.basis_of(key))) if r]})
     line = f"{key}: {stage} {''.join(k if x['pass'] else ('?' if x['pass'] is None else '-') for k, x in g.items())}"
     if stage == 'ready_to_publish':
         stage_version(key, v, rid)
