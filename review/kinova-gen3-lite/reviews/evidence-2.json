@@ -1,0 +1,180 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "496f8f16a833",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7818f22ffexl2F51CqaxtZvs",
+ "started": "2026-11-29T18:08:24Z",
+ "seconds": 174,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kinova-gen3-lite-20261130-020824-a79f9d/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/blob/ca433b079d67/kortex_description/robots/gen3_lite_gen3_lite_2f.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3_lite_gen3_lite_2f.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3_lite.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/gen3-robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/gen3-lite-robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/gen3-lite-robots/technical-specs",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.kinovarobotics.com/product/gen3-lite-robots/technical-specs)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://store-usa.kinovarobotics.com/p/7920-gen3-lite-6dof-760mm-arm-kortex-api-and-desktop-gui-no-cable-no-controller",
+   "ok": false,
+   "note": "Transport error (GET https://store-usa.kinovarobotics.com/p/7920-gen3-lite-6dof-760mm-arm-kortex-api-and-desktop-gui-no-cable-no-controller)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/knowledge-base/robots/gen3-lite/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.kinovarobotics.com/product/knowledge-base/robots/gen3-lite/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/en/robots",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.kinovarobotics.com/robots)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/robots/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.kinovarobotics.com/robots/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/readme.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/kinova-gen3-lite-20261130-020824-a79f9d",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file gen3_lite_gen3_lite_2f.xacro in Kinova official repo matches GRI listing Gen3 lite (same maker, model name, 6-DoF size class). README confirms Gen3 family includes both Gen3 and Gen3 Lite."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "'Gen3 lite with 2-finger gripper' matches file naming convention gen3_lite_2f; README confirms the only gripper option for Gen3 Lite is gen3_lite_2f."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause covers all repository files including xacro/URDF/meshes. No separate mesh licence or exclusion found in LICENSE."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause allows public display, format conversion, and redistribution with attribution. No NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach 788mm vs spec 760mm = +3.7% difference, within 15% tolerance. Height 1.022m is proportionally consistent for a 760mm-reach arm."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source URDF: 6 arm revolute joints + 4 gripper finger joints = 10 moving joints. Measured model also shows 10 moving joints. Consistent."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "All model component groups (base/arm/gripper) and links map directly to URDF source definitions. No fabricated hardware, optional equipment, or extra joints. Explode note properly qualified."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3_lite_gen3_lite_2f.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3_lite.urdf",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/README.md",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE"
+  ],
+  "summary": "Kinova Gen3 Lite model passes all checks: identity matches source file in official repo, BSD-3-Clause licence covers and permits use, dimensions are within spec tolerance, DOF is consistent, and no hardware was fabricated beyond the source URDF."
+ },
+ "raw": "finger gripper). README states for Gen3 Lite: \"The only option [gripper] is gen3_lite_2f.\" Variant label \"Gen3 lite with 2-finger gripper\" is accurate. **PASS**\n\n**Licence covers asset:** BSD-3-Clause applies to all files in the repository including xacro, URDF, and STL meshes. README states: \"This software may be modified and distributed under the terms of the BSD 3-Clause license.\" No separate mesh licence or exclusion found. **PASS**\n\n**Licence permits use:** BSD-3-Clause allows public display on a commercial site, conversion to another format (STL→GLB), redistribution with attribution. No NC or ND restrictions present. **PASS**\n\n**Dimensions vs specs:** Measured reach from joint2 = 788mm vs GRI spec of 760mm → +3.7% difference, well within the ~15% tolerance. Height 1.022m is proportionally consistent for a 760mm-reach articulated arm. Weight 5.4kg (grade C from manufacturer) not independently verifiable but consistent with the \"lite\" class. **PASS**\n\n**DOF vs specs:** Source URDF has exactly 6 arm revolute joints (joint_1–joint_6) plus 4 gripper finger revolute joints = 10 moving joints. Measured model also shows 10 moving joints. This is consistent: Gen3 Lite is a 6-DOF arm, and the added gripper contributes 4 finger joints. **PASS**\n\n**No fabrication:** Model component groups (base:1, arm:5, gripper:5 = 11 total) map directly to standard links defined in the source URDF (base_link, shoulder_link, arm_link, forearm_link, lower_wrist_link, upper_wrist_link, gripper_base_link, and 4 finger links). No internal hardware details shown, no optional accessories presented as standard, no fabricated joints. Explode note properly qualified. **PASS**\n\n{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Source file gen3_lite_gen3_lite_2f.xacro in Kinova official repo matches GRI listing Gen3 lite (same maker, model name, 6-DoF size class). README confirms Gen3 family includes both Gen3 and Gen3 Lite.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"'Gen3 lite with 2-finger gripper' matches file naming convention gen3_lite_2f; README confirms the only gripper option for Gen3 Lite is gen3_lite_2f.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"BSD-3-Clause covers all repository files including xacro/URDF/meshes. No separate mesh licence or exclusion found in LICENSE.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"BSD-3-Clause allows public display, format conversion, and redistribution with attribution. No NC or ND restrictions.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Measured reach 788mm vs spec 760mm = +3.7% difference, within 15% tolerance. Height 1.022m is proportionally consistent for a 760mm-reach arm.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"Source URDF: 6 arm revolute joints + 4 gripper finger joints = 10 moving joints. Measured model also shows 10 moving joints. Consistent.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"All model component groups (base/arm/gripper) and links map directly to URDF source definitions. No fabricated hardware, optional equipment, or extra joints. Explode note properly qualified.\"}},\"defects\":[],\"sources_checked\":[\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3_lite_gen3_lite_2f.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3_lite.urdf\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/README.md\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE\"],\"summary\":\"Kinova Gen3 Lite model passes all checks: identity matches source file in official repo, BSD-3-Clause licence covers and permits use, dimensions are within spec tolerance, DOF is consistent, and no hardware was fabricated beyond the source URDF.\"}",
+ "sandbox": true,
+ "listing_sha": "ee80d53b13b1",
+ "evidence_basis": "964062592569"
+}

@@ -1,0 +1,152 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "a267bd58dd35",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd77f7931ffeBrG0lXwk7M3o1B",
+ "started": "2026-11-29T18:10:41Z",
+ "seconds": 40,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pal-robotics.com/robot/arm/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16/pal_sea_arm_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pal-robotics/pal_sea_arm",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/spherical-wrist.limits.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/pal-robotics/pal_sea_arm/git/trees/47558dd9cb16b7783a83b8d57acbefb4811facbd?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_properties/pal-sea-arm-standalone/arm.properties.xacro",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "PAL's standalone SEA arm model has seven joints, continuous joints 1, 3 and 5, and joint limits matching PAL's TIAGo Pro Arm specifications. Its measured size is also consistent with the product. The source uses the internal name pal_sea_arm rather than the marketing name."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The recorded expansion uses pal-sea-arm-standalone, spherical-wrist and no-end-effector. The source xacro supports these selections; the tool-changer frame has no visual geometry."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root Apache-2.0 licence, the description package declares Apache License 2.0, and the arm xacro carries an Apache notice. The repository tree does not identify a separate mesh licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and change notices."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.05 m versus PAL's 1.10 m and root footprint 0.14 × 0.14 m versus 0.15 × 0.15 m are within 15%. The 0.752 m joint-2-to-geometry measurement is close to PAL's 0.75 m horizontal reach, though their measurement definitions differ."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The recorded seven moving joints match both the listing and PAL's published total of seven DoF; the source defines seven arm joints for the spherical wrist."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The eight reported components correspond to the root and seven visual arm links. The explode note describes visual separation, and the limitation correctly identifies the tool-changer frame as lacking its own visual geometry in the arm xacro."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16/pal_sea_arm_description/robots",
+   "https://github.com/pal-robotics/pal_sea_arm",
+   "https://api.github.com/repos/pal-robotics/pal_sea_arm/git/trees/47558dd9cb16b7783a83b8d57acbefb4811facbd?recursive=1",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/LICENSE",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/package.xml",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm.urdf.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/spherical-wrist.limits.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_properties/pal-sea-arm-standalone/arm.properties.xacro",
+   "https://pal-robotics.com/robot/arm/"
+  ],
+  "summary": "The standalone model, disclosed variant and measurements are consistent with PAL's TIAGo Pro Arm, and the repository's Apache-2.0 licence permits the proposed use subject to its notice conditions."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"PAL's standalone SEA arm model has seven joints, continuous joints 1, 3 and 5, and joint limits matching PAL's TIAGo Pro Arm specifications. Its measured size is also consistent with the product. The source uses the internal name pal_sea_arm rather than the marketing name.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The recorded expansion uses pal-sea-arm-standalone, spherical-wrist and no-end-effector. The source xacro supports these selections; the tool-changer frame has no visual geometry.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository has a root Apache-2.0 licence, the description package declares Apache License 2.0, and the arm xacro carries an Apache notice. The repository tree does not identify a separate mesh licence.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and change notices.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Measured height 1.05 m versus PAL's 1.10 m and root footprint 0.14 × 0.14 m versus 0.15 × 0.15 m are within 15%. The 0.752 m joint-2-to-geometry measurement is close to PAL's 0.75 m horizontal reach, though their measurement definitions differ.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The recorded seven moving joints match both the listing and PAL's published total of seven DoF; the source defines seven arm joints for the spherical wrist.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The eight reported components correspond to the root and seven visual arm links. The explode note describes visual separation, and the limitation correctly identifies the tool-changer frame as lacking its own visual geometry in the arm xacro.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16/pal_sea_arm_description/robots\",\"https://github.com/pal-robotics/pal_sea_arm\",\"https://api.github.com/repos/pal-robotics/pal_sea_arm/git/trees/47558dd9cb16b7783a83b8d57acbefb4811facbd?recursive=1\",\"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/LICENSE\",\"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/package.xml\",\"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro\",\"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm.urdf.xacro\",\"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro\",\"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/spherical-wrist.limits.xacro\",\"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_properties/pal-sea-arm-standalone/arm.properties.xacro\",\"https://pal-robotics.com/robot/arm/\"],\"summary\":\"The standalone model, disclosed variant and measurements are consistent with PAL's TIAGo Pro Arm, and the repository's Apache-2.0 licence permits the proposed use subject to its notice conditions.\"}",
+ "sandbox": true,
+ "listing_sha": "bcce9ee8705d",
+ "evidence_basis": "459ad13fcffc"
+}

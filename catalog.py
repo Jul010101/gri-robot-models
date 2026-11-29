@@ -497,17 +497,23 @@ CATALOG += [
                       zh='电装HSR有480、550和650毫米三种臂展版本；此模型展示的是650毫米的HSR065A1-N32。'),),
          ref_pages=['https://www.densorobotics.com/products/hsr-series/']),
     # PAL Robotics (pal_sea_arm, Apache-2.0): the series-elastic arm of TIAGo Pro, built as PAL's standalone arm
-    # ("pal-sea-arm-standalone") with PAL's default spherical wrist, shown without gripper, force sensor or quick tool changer (PAL models the tool changer with its end effectors).
+    # ("pal-sea-arm-standalone") with PAL's default spherical wrist and tool changer setting, without gripper or force sensor.
+    # With the tool changer on, PAL's arm file only adds an empty tool frame 17 mm above link 7; the tool changer mesh in the
+    # repository is not attached by any of its files (independent evidence review, 30 Nov 2026, corrected our first wording).
     dict(gri='pal-robotics-tiago-pro-arm', cat='cobot', src=PAL_SEA + 'pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro',
          variant='TIAGo Pro Arm, spherical wrist, without end effector (PAL model "pal_sea_arm", standalone version)',
          author='PAL Robotics (pal_sea_arm)', origin='maker',
          opts=dict(packages=PAL_UTILS, xacro_args={'arm_type': 'pal-sea-arm-standalone', 'wrist_model': 'spherical-wrist',
-                                                    'end_effector': 'no-end-effector', 'ft_sensor': 'no-ft-sensor',
-                                                    'tool_changer': 'False'}),
+                                                    'end_effector': 'no-end-effector', 'ft_sensor': 'no-ft-sensor'}),
          ref_pages=['https://pal-robotics.com/robot/arm/'],
-         limits=(dict(en="The quick tool changer at the flange is not part of PAL's arm model, so the flange is shown bare.",
-                      zh='PAL的机械臂模型不包含法兰处的快换装置，因此法兰显示为裸露状态。'),),
-         claims=['PAL Robotics page https://pal-robotics.com/robot/arm/ (TIAGo Pro Arm) lists "Total DoF 7" and '
+         limits=(dict(en="PAL's arm description marks where the quick tool changer sits but does not draw it, so the flange is shown without it.",
+                      zh='PAL的机械臂描述文件只标出快换装置的位置而未绘制其外形，因此法兰处不显示快换装置。'),),
+         claims=['https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/'
+                 'pal_sea_arm_description/urdf/arm/arm.urdf.xacro (section TOOL): with tool_changer (default True in '
+                 'robots/pal_sea_arm.urdf.xacro) the tool link is an empty link without visual geometry, placed by '
+                 'origin_joint_tool_changer (xyz 0 0 0.017 in urdf/arm/arm_properties/pal-sea-arm-standalone/arm.properties.xacro); '
+                 'no file of the repository attaches meshes/pal_sea_arm_standalone/tool_changer_link.stl.',
+                 'PAL Robotics page https://pal-robotics.com/robot/arm/ (TIAGo Pro Arm) lists "Total DoF 7" and '
                  '"Joint 1, 3, 5: ±∞ Joint 2, 4: -139.8°, +63.03° Joint 6: -98.0°, +172.0"; the same limits are in '
                  'https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/'
                  'pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro (joints 2 and 4) and '

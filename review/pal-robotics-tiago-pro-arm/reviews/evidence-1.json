@@ -1,0 +1,135 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b31c963ce4fb",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7834dbfffe89BX8WhV5wdiOm",
+ "started": "2026-11-29T18:06:30Z",
+ "seconds": 38,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/spherical-wrist.limits.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16/pal_sea_arm_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pal-robotics.com/robot/arm/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16b7783a83b8d57acbefb4811facbd",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/pal-robotics/pal_sea_arm/git/trees/47558dd9cb16b7783a83b8d57acbefb4811facbd?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "PAL’s standalone arm page specifies 7 DoF and the same distinctive joint ranges as the standalone source limit files: joints 2 and 4 at −139.8° to +63.03°, and joint 6 at −98° to +172°. The measured size and stated 5 kg payload class also align with PAL’s specifications. The source calls the model pal_sea_arm rather than TIAGo Pro Arm."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "facts.json records expansion with standalone, spherical-wrist and no-end-effector arguments. The source xacro supports those selections; its defaults differ, including a gripper and tool changer."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The description package declares Apache License 2.0, the source xacro carries an Apache notice, and the repository contains the referenced meshes under that package. No separate mesh restriction was identified in the repository tree."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository’s Apache 2.0 licence section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and change notices."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 1.05 m height and 0.14 × 0.14 m root footprint are within 15% of PAL’s 1.10 m and 0.15 × 0.15 m specifications. The measured 0.752 m from joint 2 is close to PAL’s 0.75 m horizontal reach, although the measurement definitions and poses differ."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "facts.json reports seven moving joints; PAL specifies a total of seven DoF."
+   },
+   "no_fabrication": {
+    "result": "fail",
+    "note": "The visitor limitation incorrectly says the quick tool changer is not part of PAL’s arm model. The source xacro offers a tool_changer argument, defaulting to True, and the repository includes tool_changer_link meshes. This conversion instead selected tool_changer=False."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The visitor-facing limitation presents the tool changer as absent from PAL’s model rather than excluded from this configuration.",
+    "where": "model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "State that the quick tool changer was disabled in the displayed configuration, while PAL’s source supports it; retain the bare-flange explanation."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16/pal_sea_arm_description/robots",
+   "https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16b7783a83b8d57acbefb4811facbd",
+   "https://api.github.com/repos/pal-robotics/pal_sea_arm/git/trees/47558dd9cb16b7783a83b8d57acbefb4811facbd?recursive=1",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/package.xml",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/spherical-wrist.limits.xacro",
+   "https://pal-robotics.com/robot/arm/"
+  ],
+  "summary": "The identity and licence gates pass, but the visitor-facing tool-changer limitation needs correction."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"PAL’s standalone arm page specifies 7 DoF and the same distinctive joint ranges as the standalone source limit files: joints 2 and 4 at −139.8° to +63.03°, and joint 6 at −98° to +172°. The measured size and stated 5 kg payload class also align with PAL’s specifications. The source calls the model pal_sea_arm rather than TIAGo Pro Arm.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"facts.json records expansion with standalone, spherical-wrist and no-end-effector arguments. The source xacro supports those selections; its defaults differ, including a gripper and tool changer.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The description package declares Apache License 2.0, the source xacro carries an Apache notice, and the repository contains the referenced meshes under that package. No separate mesh restriction was identified in the repository tree.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository’s Apache 2.0 licence section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and change notices.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 1.05 m height and 0.14 × 0.14 m root footprint are within 15% of PAL’s 1.10 m and 0.15 × 0.15 m specifications. The measured 0.752 m from joint 2 is close to PAL’s 0.75 m horizontal reach, although the measurement definitions and poses differ.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"facts.json reports seven moving joints; PAL specifies a total of seven DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"fail\",\n      \"note\": \"The visitor limitation incorrectly says the quick tool changer is not part of PAL’s arm model. The source xacro offers a tool_changer argument, defaulting to True, and the repository includes tool_changer_link meshes. This conversion instead selected tool_changer=False.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The visitor-facing limitation presents the tool changer as absent from PAL’s model rather than excluded from this configuration.\",\n      \"where\": \"model_on_gri.limitations_shown_to_visitors\",\n      \"fix_hint\": \"State that the quick tool changer was disabled in the displayed configuration, while PAL’s source supports it; retain the bare-flange explanation.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16/pal_sea_arm_description/robots\",\n    \"https://github.com/pal-robotics/pal_sea_arm/tree/47558dd9cb16b7783a83b8d57acbefb4811facbd\",\n    \"https://api.github.com/repos/pal-robotics/pal_sea_arm/git/trees/47558dd9cb16b7783a83b8d57acbefb4811facbd?recursive=1\",\n    \"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/robots/pal_sea_arm.urdf.xacro\",\n    \"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/package.xml\",\n    \"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro\",\n    \"https://raw.githubusercontent.com/pal-robotics/pal_sea_arm/47558dd9cb16b7783a83b8d57acbefb4811facbd/pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/spherical-wrist.limits.xacro\",\n    \"https://pal-robotics.com/robot/arm/\"\n  ],\n  \"summary\": \"The identity and licence gates pass, but the visitor-facing tool-changer limitation needs correction.\"\n}",
+ "sandbox": true,
+ "listing_sha": "bcce9ee8705d",
+ "evidence_basis": "add3b67ea7ce"
+}
