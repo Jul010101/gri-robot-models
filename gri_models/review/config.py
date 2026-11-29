@@ -113,8 +113,9 @@ def checks(data: dict, sel: dict, asm: list[dict]) -> list[dict]:
     add('no-unavailable-picks', not leak, f'{len(leak)} reachable selections contain an option not offered in their edition')
     none = [r for r in rows_ if not r['shows']]
     add('every-selection-has-3d', not none, f'{len(rows_)} reachable selections, {len(none)} without a 3D assembly')
-    badasm = [a['key'] for a in asm if any(k not in ops for k in a['options'])]
-    add('assembly-options-known', not badasm, ', '.join(badasm) or 'every assembly option is a configurator option')
+    known = lambda k: k in ops or (k.startswith('edition:') and k[8:] in eds)  # body of one edition
+    badasm = [a['key'] for a in asm if not all(known(k) for k in a['options'])]
+    add('assembly-options-known', not badasm, ', '.join(badasm) or 'every assembly option is a configurator option or edition')
     base = next(a for a in asm if a['key'] == 'base')
     add('base-model-reviewed', base['model_stage'] in ('ready_to_publish', 'published'), f"base model stage: {base['model_stage']}")
     waiting = [f"{a['key']} ({a['model_stage']})" for a in asm if a['key'] != 'base' and a['model_stage'] not in ('ready_to_publish', 'published')]
@@ -171,7 +172,7 @@ TRUTH = {
                          'as invented only when maker documentation contradicts it.'),
 }
 VISUAL = {
-    'assembly_geometry_matches': "Each assembly image and joint list shows exactly the hardware its option set says (e.g. three-finger hands only for 'dex3-1', extra waist/wrist joints only when its option set lists them).",
+    'assembly_geometry_matches': "Each assembly image and joint list shows exactly the hardware its option set says (e.g. three-finger hands only for 'dex3-1', extra waist/wrist joints only when its option set lists them). An entry 'edition:<key>' means the assembly is that edition's own body: its joints must match the DoF the maker documents for that edition.",
     'selection_mapping': 'For every selection in selections.json the assembly shown is the closest correct one.',
     'captions_honest': "selections.json 'caption' is the exact English text shown under the 3D view. When a selection has no exact 3D match, the caption says so and names the differences, so the page never implies the 3D shows the selected hardware when it does not.",
     'identity': 'All assemblies are the same robot model and generation as the listing.',

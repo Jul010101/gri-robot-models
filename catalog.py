@@ -203,7 +203,16 @@ CATALOG += [
     dict(gri='deep-robotics-x30', cat='quadruped', src=DEEP + 'X30/mjcf/X30.xml', variant='X30 (standing pose)', author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/X30-stance.png'],
          opts=dict(cfg=DEEP_STAND)),
     dict(gri='deep-robotics-dr02', cat='humanoid', src=DEEP + 'DR02/mjcf/standard/DR02_std.xml', variant='DR02 standard edition (arms end in caps; hands come with the DR02 Pro)',
-         author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/DR02D.png']),
+         author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/DR02D.png'],
+         options=['edition:dr02']),
+    # DR02 Pro body for the DR02 configurator: Deep Robotics' page gives the Pro 31 active DoF (arms 7, waist 3,
+    # head 2, legs 6), exactly the joints of DR02_pro.xml; its hands are rigid shapes (no finger joints).
+    dict(gri='deep-robotics-dr02', asset='deep-robotics-dr02-pro', cat='humanoid', src=DEEP + 'DR02/mjcf/pro/DR02_pro.xml',
+         variant='DR02 Pro (Deep Robotics model file DR02_pro: 7-DoF arms, 3-DoF waist, 2-DoF head)',
+         author='Deep Robotics (deep_robotics_model)', origin='maker', options=['edition:dr02-pro'],
+         refs=['images/rendered/gridless/low_res/DR02P.png'], ref_pages=['https://www.deeprobotics.cn/products/detail/5.html'],
+         limits=(dict(en='The hands in Deep Robotics\' DR02 Pro model are rigid shapes without finger joints; the end effector delivered (a gripper or a dexterous hand) depends on the order.',
+                      zh='云深处DR02 Pro模型中的手为无手指关节的刚性外形；实际交付的末端执行器（夹爪或灵巧手）以订单为准。'),)),
     # Deep Robotics' Lynx page lists M20 / M20 Pro / M20S tabs; the listing's specs (35 kg, 15 kg payload) are the M20 tab
     dict(gri='deep-robotics-lynx-m20', cat='quadruped', src=DEEP + 'M20/mjcf/M20.xml', variant='Lynx M20, standing pose (standard M20; M20 Pro and M20S are separate versions)',
          author='Deep Robotics (deep_robotics_model)', origin='maker', refs=['images/rendered/gridless/low_res/M20-stance.png'],
