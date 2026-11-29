@@ -107,6 +107,7 @@ Evaluate each criterion with pass, fail or uncertain:
 {_criteria(VISUAL_CRITERIA)}
 
 A "fail" needs a concrete defect you can point to in a named view. Use severity critical for wrong robot / wrong generation / missing or duplicated limbs / broken geometry; major for clearly misleading parts or exploded views; minor for cosmetic issues.
+Visitors read model_on_gri.limitations_shown_to_visitors next to the 3D view. A difference from the references that is named there, and that the source model really has (for example the upstream render shows it too), is a disclosed limitation: record it as a minor defect. If the text is missing, wrong or understates what is missing, that is a major defect.
 verdict = "fail" if any criterion fails with a critical or major defect; "uncertain" if identity or completeness cannot be judged; otherwise "pass".
 
 Reply with only this JSON:

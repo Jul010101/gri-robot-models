@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "41e33220de7f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7660f21ffeRBCPsPsM8jZfTI",
+ "started": "2026-11-29T18:38:26Z",
+ "seconds": 34,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/DR02/mjcf/standard/DR02_std.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/products/detail/5.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/06-upstream.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/LICENSE.txt",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s repository identifies the model as DR02 Standard, and DR02_std.xml names it DR02_S. The maker’s DR02 product page gives 21 active DoF, matching the listing and model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The standard-edition source has four arm joints per side and no end-effector links; the upstream render shows rounded arm ends, consistent with the label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository’s root LICENSE.txt applies to the repository, whose README explicitly describes the bundled 3D models. The checked source and mesh folders show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The upstream BSD 3-Clause licence permits redistribution and use with or without modification, subject to preserving the copyright notice, conditions and disclaimer and avoiding implied endorsement."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.794 m versus the maker’s approximately 1.800 m. The 0.562 m width is also consistent with the stated 0.558 m; the 0.555 m overall depth includes protruding limbs and is not directly comparable to the standing depth."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source has 21 articulated hinge joints, excluding the free base, matching both the listing and the maker’s 21 active DoF: four per arm, six per leg and one at the waist."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The documented groups and joint mode are consistent with the source link structure. The explode note limits the view to visual link separation, and the visitor limitation correctly discloses that end effectors are absent."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "./refs/06-upstream.jpg",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard/meshes",
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/README.md",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/DR02/mjcf/standard/DR02_std.xml",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/LICENSE.txt",
+   "https://www.deeprobotics.cn/products/detail/5.html"
+  ],
+  "summary": "The source is the maker’s standard DR02 model, its dimensions and joints are consistent with the published product, and the repository licence permits the intended use with notice preservation."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker’s repository identifies the model as DR02 Standard, and DR02_std.xml names it DR02_S. The maker’s DR02 product page gives 21 active DoF, matching the listing and model.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The standard-edition source has four arm joints per side and no end-effector links; the upstream render shows rounded arm ends, consistent with the label.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository’s root LICENSE.txt applies to the repository, whose README explicitly describes the bundled 3D models. The checked source and mesh folders show no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The upstream BSD 3-Clause licence permits redistribution and use with or without modification, subject to preserving the copyright notice, conditions and disclaimer and avoiding implied endorsement.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured height is 1.794 m versus the maker’s approximately 1.800 m. The 0.562 m width is also consistent with the stated 0.558 m; the 0.555 m overall depth includes protruding limbs and is not directly comparable to the standing depth.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source has 21 articulated hinge joints, excluding the free base, matching both the listing and the maker’s 21 active DoF: four per arm, six per leg and one at the waist.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The documented groups and joint mode are consistent with the source link structure. The explode note limits the view to visual link separation, and the visitor limitation correctly discloses that end effectors are absent.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"./refs/06-upstream.jpg\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/DR02/mjcf/standard/meshes\",\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/blob/d1a3900e7faf/README.md\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/DR02/mjcf/standard/DR02_std.xml\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf/LICENSE.txt\",\n    \"https://www.deeprobotics.cn/products/detail/5.html\"\n  ],\n  \"summary\": \"The source is the maker’s standard DR02 model, its dimensions and joints are consistent with the published product, and the repository licence permits the intended use with notice preservation.\"\n}",
+ "sandbox": true,
+ "listing_sha": "62ee4ba5d497",
+ "evidence_basis": "0125e6dd47e7"
+}

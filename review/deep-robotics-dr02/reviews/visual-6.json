@@ -1,0 +1,123 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "41e33220de7f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd764fccaffeoJIXmkCLeVoAkm",
+ "started": "2026-11-29T18:39:37Z",
+ "seconds": 20,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/06-upstream.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The head shell, torso, shoulder covers, hips and legs match the DR02 reference in refs/01-photo.jpg, allowing for the different pose and simplified surfaces."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Head, torso and leg proportions are plausible against refs/01-photo.jpg; the arms are bent in the model."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "Two arms and two legs are present in renders/perspective.png. Hands and fingers are absent as disclosed."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The head, body, limbs and feet are present. The missing hand end effectors are disclosed and the same capped arms appear in refs/06-upstream.jpg."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "In renders/front.png and renders/perspective.png, the visible links are positioned at the expected joints without obvious floating or severe intersection."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded geometry are apparent in the inspected assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The neutral grey engineering-model finish is acceptable despite the dark and light surfaces in the product reference."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In renders/parts.png, blue marks arms, green legs, orange feet and red the central body; the head is included with the torso."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "In renders/exploded-perspective.png the separated torso, arm, hip, leg and foot pieces remain recognisably arranged."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The inspected views show link shells and joint surfaces, with no apparent added internal hardware or decorative components."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "Both arms end in round caps rather than the hands shown on the product reference. This is disclosed to visitors and is also visible in the upstream render.",
+    "where": "renders/perspective.png; refs/01-photo.jpg; refs/06-upstream.jpg",
+    "fix_hint": "Retain the limitation notice, or add accurately sourced end effectors if an appropriate model becomes available."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/01-photo.jpg",
+   "refs/06-upstream.jpg"
+  ],
+  "summary": "The model visually matches the DR02 reference, with the missing hand end effectors adequately disclosed."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The head shell, torso, shoulder covers, hips and legs match the DR02 reference in refs/01-photo.jpg, allowing for the different pose and simplified surfaces.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"Head, torso and leg proportions are plausible against refs/01-photo.jpg; the arms are bent in the model.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"Two arms and two legs are present in renders/perspective.png. Hands and fingers are absent as disclosed.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The head, body, limbs and feet are present. The missing hand end effectors are disclosed and the same capped arms appear in refs/06-upstream.jpg.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"In renders/front.png and renders/perspective.png, the visible links are positioned at the expected joints without obvious floating or severe intersection.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded geometry are apparent in the inspected assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The neutral grey engineering-model finish is acceptable despite the dark and light surfaces in the product reference.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In renders/parts.png, blue marks arms, green legs, orange feet and red the central body; the head is included with the torso.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"In renders/exploded-perspective.png the separated torso, arm, hip, leg and foot pieces remain recognisably arranged.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The inspected views show link shells and joint surfaces, with no apparent added internal hardware or decorative components.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"Both arms end in round caps rather than the hands shown on the product reference. This is disclosed to visitors and is also visible in the upstream render.\",\"where\":\"renders/perspective.png; refs/01-photo.jpg; refs/06-upstream.jpg\",\"fix_hint\":\"Retain the limitation notice, or add accurately sourced end effectors if an appropriate model becomes available.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/01-photo.jpg\",\"refs/06-upstream.jpg\"],\"summary\":\"The model visually matches the DR02 reference, with the missing hand end effectors adequately disclosed.\"}",
+ "sandbox": true,
+ "listing_sha": "62ee4ba5d497",
+ "evidence_basis": "0125e6dd47e7"
+}

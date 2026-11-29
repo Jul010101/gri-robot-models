@@ -1,0 +1,174 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "e07aac304b90",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd76969f1ffe0vFiToAUTCOAu2",
+ "started": "2026-11-29T18:34:47Z",
+ "seconds": 280,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/astribot-s1-20261130-023447-8c899b/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba177d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Astribot-Dev/astribot_descriptions/tree/273fbfba177d/astribot_s1/model/mjcf/robot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/s1.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/kinematic.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba177dbc68b2ce197de9b0854223ee733c/astribot_s1/model/mjcf/robot/assets.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228972ec40011ydUhOKli8L1bK",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.astribot.com/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/astribot-s1-20261130-023447-8c899b/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.astribot.com/product",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/astribot-s1-20261130-023447-8c899b",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/astribot-s1-20261130-023447-8c899b/view.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/astribot-s1-20261130-023447-8c899b/refs.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/astribot-s1-20261130-023447-8c899b/sheet.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file s1.xml has model name 'astribot_s1'. README in repo Astribot-Dev/astribot_descriptions explicitly lists S1 as a primary robot. Manufacturer website (astribot.com/product) confirms '星尘智能S1' with matching specs: height 170 cm, weight 80 kg, payload 5 kg/arm, runtime 4-6h. Rendered model shows wheeled-base mobile humanoid consistent with S1's documented form."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'Astribot S1 (Astribot model file s1.xml, release v2.1.2)' matches source file path astribot_s1/model/mjcf/robot/s1.xml in commit 273fbfba of the Astribot-Dev/astribot_descriptions repo."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 at repo root (LICENSE, 190 lines) applies to entire repository including mesh directory astribot_s1/model/mesh/ containing OBJ/STL files. README states 'Individual assets or marks may have separate notices' but no specific mesh-exclusion was found in the source."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 §2 permits public display, publicly perform, and sublicense; §1 defines Object form to include 'conversions to other media types'; §4 requires attribution/notice preservation upon redistribution. No NC or ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.706 m vs GRI spec 170 cm (1.7 m) = 0.35% difference, well within the ~15% tolerance band. Base footprint 0.59×0.582 m is consistent with a mobile base design."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source reports 117 total MuJoCo joints (includes wheel roller compound joints: 4 wheels × 20 rollers each = 80, plus base DoFs). Measured moving joints = 36 (kinematically relevant/actuated joints after conversion). This gap is consistent with how MuJoCo counts compound/hinge-vs-continuous distinctions vs. practical DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "All 39 meshes in the GLB derive from source MJCF description files (s1.xml → kinematic.xml, assets.xml, sensor/actuator includes). Component groups (base=5, torso=4, head=2, arm=14, hand=14) match source link/joint hierarchy. No internal hardware, optional accessories, or unlisted joints fabricated."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba/README.md",
+   "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba/LICENSE",
+   "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba/astribot_s1/model/mjcf/robot/s1.xml",
+   "https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba/astribot_s1/model/mjcf/robot/assets.xml",
+   "https://www.astribot.com/product",
+   "facts.json (GRI listing, source repo details, measured dimensions)"
+  ],
+  "summary": "The Astribot S1 model passes all checks: identity is confirmed by the source file name and the manufacturer's product page, Apache-2.0 license permits all required uses with attribution, dimensions match specs within tolerance, DOF accounting is consistent between MuJoCo internals and measured joints, and no hardware was fabricated beyond the source description."
+ },
+ "raw": "Based on all evidence gathered from primary sources, here is my review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file s1.xml has model name 'astribot_s1'. README in repo Astribot-Dev/astribot_descriptions explicitly lists S1 as a primary robot. Manufacturer website (astribot.com/product) confirms '星尘智能S1' with matching specs: height 170 cm, weight 80 kg, payload 5 kg/arm, runtime 4-6h. Rendered model shows wheeled-base mobile humanoid consistent with S1's documented form.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label 'Astribot S1 (Astribot model file s1.xml, release v2.1.2)' matches source file path astribot_s1/model/mjcf/robot/s1.xml in commit 273fbfba of the Astribot-Dev/astribot_descriptions repo.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 at repo root (LICENSE, 190 lines) applies to entire repository including mesh directory astribot_s1/model/mesh/ containing OBJ/STL files. README states 'Individual assets or marks may have separate notices' but no specific mesh-exclusion was found in the source.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 §2 permits public display, publicly perform, and sublicense; §1 defines Object form to include 'conversions to other media types'; §4 requires attribution/notice preservation upon redistribution. No NC or ND restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.706 m vs GRI spec 170 cm (1.7 m) = 0.35% difference, well within the ~15% tolerance band. Base footprint 0.59×0.582 m is consistent with a mobile base design.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source reports 117 total MuJoCo joints (includes wheel roller compound joints: 4 wheels × 20 rollers each = 80, plus base DoFs). Measured moving joints = 36 (kinematically relevant/actuated joints after conversion). This gap is consistent with how MuJoCo counts compound/hinge-vs-continuous distinctions vs. practical DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"All 39 meshes in the GLB derive from source MJCF description files (s1.xml → kinematic.xml, assets.xml, sensor/actuator includes). Component groups (base=5, torso=4, head=2, arm=14, hand=14) match source link/joint hierarchy. No internal hardware, optional accessories, or unlisted joints fabricated.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Astribot-Dev/astribot_descriptions/blob/273fbfba/README.md\",\n    \"https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba/LICENSE\",\n    \"https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba/astribot_s1/model/mjcf/robot/s1.xml\",\n    \"https://raw.githubusercontent.com/Astribot-Dev/astribot_descriptions/273fbfba/astribot_s1/model/mjcf/robot/assets.xml\",\n    \"https://www.astribot.com/product\",\n    \"facts.json (GRI listing, source repo details, measured dimensions)\"\n  ],\n  \"summary\": \"The Astribot S1 model passes all checks: identity is confirmed by the source file name and the manufacturer's product page, Apache-2.0 license permits all required uses with attribution, dimensions match specs within tolerance, DOF accounting is consistent between MuJoCo internals and measured joints, and no hardware was fabricated beyond the source description.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "8a46336c0506",
+ "evidence_basis": "5ae13e3f6a11"
+}
