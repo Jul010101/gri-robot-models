@@ -44,7 +44,7 @@ The packet holds no opinion of the production agent.
 | Role | Looks at | Model (existing subscriptions only) |
 |---|---|---|
 | Visual (agent B) | renders, references, viewer check | `openai/gpt-6.1-terra` (ChatGPT subscription) |
-| Evidence (agent C) | facts, source repository, licence, maker pages (web fetch) | local `ollama/qwen3.6:35b-mlx` (different model family from both production and the visual reviewer); GPT in a separate session as second opinion |
+| Evidence (agent C) | facts, source repository, licence, maker pages (web fetch) | local `ollama/qwen3.6:35b-mlx` (different model family from both production and the visual reviewer); GPT in a separate session when the local model is unavailable or as second opinion. Each record names its model, so the review history shows which packages had a second model family |
 | Configuration truth / visual | editions, options, rules, quotes vs the maker page; each reachable selection with its 3D assembly and caption | GPT (two separate sessions); local Qwen when the GPU is free |
 
 Production runs on Claude; `gates.py` refuses reviews from the Claude/Anthropic family.
@@ -150,4 +150,8 @@ paid APIs (Tripo etc.) and new subscriptions are not used.
 - Reviewers see public reference photos, which may show another variant or accessories; the
   prompt asks them to say so instead of guessing.
 - Two reviews from the same family (GPT) in separate sessions are less independent than two
-  families; the local Qwen second opinion is used when the Mac has capacity.
+  families; the local Qwen second opinion is used when the Mac has capacity. The Mac's GPU is
+  shared with other jobs: when a large model of another job occupies it, local reviews stall
+  (one took over 20 minutes without an answer), so the evidence review falls back to GPT in a
+  separate sandboxed session (29-30 Nov 2026: 28 packages). The daily worker pass still tries
+  the local model first for new packages.

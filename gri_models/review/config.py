@@ -51,9 +51,17 @@ def rows(slug: str) -> dict:
     return {'robot': r, 'editions': eds, 'options': ops, 'rules': rules, 'assets': assets}
 
 
+def catalog_assets(slug: str) -> list[str]:
+    """Assemblies the catalog defines for this robot. New ones have no database row until they are published,
+    yet they must be reviewed together with the configuration that will show them."""
+    from catalog import CATALOG
+    return [e['asset'] for e in CATALOG if e.get('asset') and e['gri'] == slug and (ROOT / 'robots' / e['asset'] / 'manifest.json').exists()]
+
+
 def assemblies(slug: str, assets: list[dict]) -> list[dict]:
     out = []
-    for key in [slug] + sorted(a['key'] for a in assets):
+    keys = {a['key'] for a in assets} | set(catalog_assets(slug))
+    for key in [slug] + sorted(keys):
         m = json.loads((ROOT / 'robots' / key / 'manifest.json').read_text())
         facts = json.loads((ROOT / 'review' / key / 'facts.json').read_text()) if (ROOT / 'review' / key / 'facts.json').exists() else {}
         st = state.get(key) or {}
@@ -107,11 +115,14 @@ def checks(data: dict, sel: dict, asm: list[dict]) -> list[dict]:
     add('assembly-options-known', not badasm, ', '.join(badasm) or 'every assembly option is a configurator option')
     base = next(a for a in asm if a['key'] == 'base')
     add('base-model-reviewed', base['model_stage'] in ('ready_to_publish', 'published'), f"base model stage: {base['model_stage']}")
+    waiting = [f"{a['key']} ({a['model_stage']})" for a in asm if a['key'] != 'base' and a['model_stage'] not in ('ready_to_publish', 'published')]
+    add('assemblies-reviewed', not waiting, ', '.join(waiting) or 'every assembly model passed its own review')
     return out
 
 
 def version_of(data: dict, asm: list[dict]) -> str:
-    content = {k: data[k] for k in ('editions', 'options', 'rules')}
+    # publication status is not content: publishing must not change the reviewed version
+    content = {k: [{f: v for f, v in row.items() if f != 'status'} for row in data[k]] for k in ('editions', 'options', 'rules')}
     content['assemblies'] = [(a['key'], a['options'], a['model_version']) for a in asm]
     return hashlib.sha256(json.dumps(content, sort_keys=True, default=str).encode()).hexdigest()[:12]
 

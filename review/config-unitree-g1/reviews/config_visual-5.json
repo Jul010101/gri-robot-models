@@ -1,0 +1,85 @@
+{
+ "role": "config_visual",
+ "protocol": 3,
+ "version": "5cbdf69ba81d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7de96f4ffe320Y7FKEgQocZA",
+ "started": "2026-11-29T16:26:47Z",
+ "seconds": 22,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/g1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "assembly_geometry_matches": {
+    "result": "pass",
+    "note": "The assembly renders and joint lists agree with the stated hand, waist and wrist options. The non-Dex assemblies have five-finger rubber-hand geometry, not three-finger Dex3-1 hands; Unitree's 23-DoF URDF identifies these as rubber-hand meshes."
+   },
+   "selection_mapping": {
+    "result": "pass",
+    "note": "All 13 selections map to an assembly with the matching option set or to a reasonable closest available assembly. Partial waist/wrist selections have no exact assembly."
+   },
+   "captions_honest": {
+    "result": "pass",
+    "note": "Each non-exact selection's caption identifies it as a closest model and names the selected hardware not shown or additional hardware shown. Exact selections have matching listed option sets."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The three renders depict the same G1 form, and the listed source models identify G1 variants. No different model or generation is apparent in the supplied evidence."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "assemblies.png",
+   "https://www.unitree.com/g1",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf"
+  ],
+  "summary": "The checked selections, assembly option sets, renders and captions are consistent with the supplied evidence and Unitree's documented G1 options."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"assembly_geometry_matches\":{\"result\":\"pass\",\"note\":\"The assembly renders and joint lists agree with the stated hand, waist and wrist options. The non-Dex assemblies have five-finger rubber-hand geometry, not three-finger Dex3-1 hands; Unitree's 23-DoF URDF identifies these as rubber-hand meshes.\"},\"selection_mapping\":{\"result\":\"pass\",\"note\":\"All 13 selections map to an assembly with the matching option set or to a reasonable closest available assembly. Partial waist/wrist selections have no exact assembly.\"},\"captions_honest\":{\"result\":\"pass\",\"note\":\"Each non-exact selection's caption identifies it as a closest model and names the selected hardware not shown or additional hardware shown. Exact selections have matching listed option sets.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The three renders depict the same G1 form, and the listed source models identify G1 variants. No different model or generation is apparent in the supplied evidence.\"}},\"defects\":[],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"assemblies.png\",\"https://www.unitree.com/g1\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf\"],\"summary\":\"The checked selections, assembly option sets, renders and captions are consistent with the supplied evidence and Unitree's documented G1 options.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "ec3f55d07979"
+}
