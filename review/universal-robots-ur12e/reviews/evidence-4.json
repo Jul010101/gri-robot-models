@@ -1,0 +1,165 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "78204b7092f0",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7f9a218ffepqA9s9LP6zLEe1",
+ "started": "2026-11-29T15:57:15Z",
+ "seconds": 45,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/products/ur12e-1300/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da2fa7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/urdf/ur.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur12e/visual_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur12e/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/meshes/ur12e",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/meshes/ur12e)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur10e/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.universal-robots.com/manuals/EN/DataSheets/UR12e-1300_techsheet_pdf_online/UR12e-1300_techsheet_en.pdf",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/pdf"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/meshes/ur10e",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository supports ur_type=ur12e, and facts.json records that argument for the expanded model. The maker's UR12e-1300 page matches the listing's e-Series, 12.5 kg payload and 1300 mm reach. The UR12e configuration reuses UR10e meshes, but that reuse is specified by the maker's own UR12e configuration."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The UR12e label matches the recorded ur_type=ur12e expansion; no optional equipment is claimed. The source configuration uses UR10e visual meshes for this variant."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The UR12e visual configuration references meshes/ur10e. The repository README lists other mesh families subject to separate graphical-documentation terms and states that all other content is BSD-3-Clause."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository LICENSE permits redistribution and use with or without modification, subject to notice and disclaimer preservation and a non-endorsement condition. These terms permit the requested commercial display, conversion and redistribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The recorded 1.0 m distance is to a geometry point from joint 2 in the shipped pose, not the maker's maximum 1.3 m reach; it is about 23% shorter but the definitions and pose are not directly comparable. No comparable height or footprint specification was established."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "facts.json records six revolute moving joints, but the listing contains no degrees-of-freedom specification and the opened maker product page does not state one. The linked datasheet could not be read through webfetch."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The recorded display groups describe external links, the six moving joints match the source expansion, and the explode note explicitly says the separation is not a disassembly procedure. No optional equipment or internal hardware is claimed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The measured reach is not directly comparable to the published maximum reach, leaving model scale and reach incompletely verified.",
+    "where": "facts.json: measured.reach_from_joint2_m",
+    "fix_hint": "Measure the maximum base-to-tool reach in an appropriately extended pose and compare it with the maker's 1300 mm specification."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/urdf",
+   "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7",
+   "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da2fa7/LICENSE",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/LICENSE",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/urdf/ur.urdf.xacro",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur12e/visual_parameters.yaml",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur12e/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur10e/default_kinematics.yaml",
+   "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/meshes/ur10e",
+   "https://www.universal-robots.com/products/ur12e-1300/"
+  ],
+  "summary": "The maker's UR12e configuration and BSD licence support publication, although maximum reach and published degrees of freedom remain unverified."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository supports ur_type=ur12e, and facts.json records that argument for the expanded model. The maker's UR12e-1300 page matches the listing's e-Series, 12.5 kg payload and 1300 mm reach. The UR12e configuration reuses UR10e meshes, but that reuse is specified by the maker's own UR12e configuration.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The UR12e label matches the recorded ur_type=ur12e expansion; no optional equipment is claimed. The source configuration uses UR10e visual meshes for this variant.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The UR12e visual configuration references meshes/ur10e. The repository README lists other mesh families subject to separate graphical-documentation terms and states that all other content is BSD-3-Clause.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository LICENSE permits redistribution and use with or without modification, subject to notice and disclaimer preservation and a non-endorsement condition. These terms permit the requested commercial display, conversion and redistribution.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The recorded 1.0 m distance is to a geometry point from joint 2 in the shipped pose, not the maker's maximum 1.3 m reach; it is about 23% shorter but the definitions and pose are not directly comparable. No comparable height or footprint specification was established.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"facts.json records six revolute moving joints, but the listing contains no degrees-of-freedom specification and the opened maker product page does not state one. The linked datasheet could not be read through webfetch.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The recorded display groups describe external links, the six moving joints match the source expansion, and the explode note explicitly says the separation is not a disassembly procedure. No optional equipment or internal hardware is claimed.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The measured reach is not directly comparable to the published maximum reach, leaving model scale and reach incompletely verified.\",\n      \"where\": \"facts.json: measured.reach_from_joint2_m\",\n      \"fix_hint\": \"Measure the maximum base-to-tool reach in an appropriately extended pose and compare it with the maker's 1300 mm specification.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/urdf\",\n    \"https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7\",\n    \"https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/22f055da2fa7/LICENSE\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/LICENSE\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/urdf/ur.urdf.xacro\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur12e/visual_parameters.yaml\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur12e/default_kinematics.yaml\",\n    \"https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/22f055da2fa7/config/ur10e/default_kinematics.yaml\",\n    \"https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2fa7/meshes/ur10e\",\n    \"https://www.universal-robots.com/products/ur12e-1300/\"\n  ],\n  \"summary\": \"The maker's UR12e configuration and BSD licence support publication, although maximum reach and published degrees of freedom remain unverified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "fbc7e2ccf5c5",
+ "evidence_basis": "4222b3e28503"
+}

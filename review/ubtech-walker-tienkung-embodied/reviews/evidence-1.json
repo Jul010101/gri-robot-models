@@ -1,0 +1,138 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "8cc5ef8d9643",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7fc1278ffe6Bm3EsfjhmhoZs",
+ "started": "2026-11-29T15:54:35Z",
+ "seconds": 149,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "grep",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/ubtech-walker-tienkung-embodied-20261129-235435-180e3e/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/README_en.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228040dad001eJRO1SQrIk9OkE",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ubtrobot.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228040dad001eJRO1SQrIk9OkE",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228040dad001eJRO1SQrIk9OkE",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "URDF file 'tiangong2.0_pro_with_hands.urdf' from UBTECH-Robot/Walker_TienKung_URDF repo at commit 6901312d confirms the model is the Walker TienKung (name attribute: tiangong2pro_urdf_with_hands), a full-size humanoid by UBTECH. Matches GRI listing maker, family, and category."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'Walker TienKung with 6-DoF hands, 42 active joints' matches source: URDF robot name is 'tiangong2pro_urdf_with_hands'; 54 revolute joints including 12 mimic finger-coupled joints = 42 independently driven. Hands present."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "OpenAtom-OHL-1.0 in LICENSE file at repo root covers all design materials (URDF, meshes). No separate restrictive mesh licence or exclusion found. Section 2.1 covers Hardware Source and Complementary Material."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "OpenAtom-OHL-1.0 is a permissive open hardware license: allows public display, conversion, redistribution with attribution. No NC/ND clauses found. Section 3.1 conditions are attribution-based only."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1731 mm vs GRI spec 1730 cm: essentially identical (0.1% difference). Total mass ~69 kg vs spec 75 kg — within plausible variance for URDF/CAD vs finished unit."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF has 54 revolute joints, of which 12 are mimic (coupled finger) = 42 independently driven. Matches GRI spec of 42 DoF total exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source is a standard URDF package with meshes, kinematic/inertial data, ROS launch files. No claims of internal hardware options or capabilities beyond the robot description. Listing compute specs refer to physical robot, not mesh."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/README_en.md",
+   "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/LICENSE",
+   "https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf",
+   "https://www.ubtrobot.com",
+   "facts.json"
+  ],
+  "summary": "The Walker TienKung URDF model from UBTECH's official repository passes all checks: identity confirmed against the manufacturer's published robot name and description, the OpenAtom-OHL-1.0 license covers the URDF and meshes and permits commercial use with attribution, measured dimensions match specs, and DOF count (42 independent) aligns with the listed 42 DoF specification."
+ },
+ "raw": "ed joints, matching the published 42 DoF spec exactly. Hands have separate finger 6-DoF counts per hand which adds to the total moving joint count but not the independently driven count.\n\n### no_fabrication: PASS\n- The source repository contains a standard URDF model package with meshes, kinematic/inertial data, ROS 2 launch files, and an MJCF simulation file. No claims of internal hardware options, proprietary controllers, or capabilities beyond what a URDF robot description provides are present. The listing mentions compute specs (2× NVIDIA Orin AGX 64 + Intel i7-1355U) which describe the physical robot's hardware, not the mesh file — no contradiction with the source model.\n\n---\n\n**Verdict: pass**\n\nAll criteria pass. Identity is confirmed from the manufacturer-published repository. The OpenAtom-OHL-1.0 license covers the URDF and meshes and permits commercial display, conversion, and redistribution with attribution. Measured dimensions match specs (height 173.1 cm vs 173 cm spec). DOF count matches exactly (42 independent joints). No fabrication discrepancies found.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF file 'tiangong2.0_pro_with_hands.urdf' from UBTECH-Robot/Walker_TienKung_URDF repo at commit 6901312d confirms the model is the Walker TienKung (name attribute: tiangong2pro_urdf_with_hands), a full-size humanoid by UBTECH. Matches GRI listing maker, family, and category.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label 'Walker TienKung with 6-DoF hands, 42 active joints' matches source: URDF robot name is 'tiangong2pro_urdf_with_hands'; 54 revolute joints including 12 mimic finger-coupled joints = 42 independently driven. Hands present.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"OpenAtom-OHL-1.0 in LICENSE file at repo root covers all design materials (URDF, meshes). No separate restrictive mesh licence or exclusion found. Section 2.1 covers Hardware Source and Complementary Material.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"OpenAtom-OHL-1.0 is a permissive open hardware license: allows public display, conversion, redistribution with attribution. No NC/ND clauses found. Section 3.1 conditions are attribution-based only.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1731 mm vs GRI spec 1730 cm: essentially identical (0.1% difference). Total mass ~69 kg vs spec 75 kg — within plausible variance for URDF/CAD vs finished unit.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF has 54 revolute joints, of which 12 are mimic (coupled finger) = 42 independently driven. Matches GRI spec of 42 DoF total exactly.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source is a standard URDF package with meshes, kinematic/inertial data, ROS launch files. No claims of internal hardware options or capabilities beyond the robot description. Listing compute specs refer to physical robot, not mesh.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/README_en.md\",\n    \"https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/LICENSE\",\n    \"https://raw.githubusercontent.com/UBTECH-Robot/Walker_TienKung_URDF/6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e/urdf/tiangong2.0_pro_with_hands.urdf\",\n    \"https://www.ubtrobot.com\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Walker TienKung URDF model from UBTECH's official repository passes all checks: identity confirmed against the manufacturer's published robot name and description, the OpenAtom-OHL-1.0 license covers the URDF and meshes and permits commercial use with attribution, measured dimensions match specs, and DOF count (42 independent) aligns with the listed 42 DoF specification.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "bc048b516b7d",
+ "evidence_basis": "548e4ac3f31e"
+}

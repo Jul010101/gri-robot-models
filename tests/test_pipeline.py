@@ -236,3 +236,48 @@ def test_declared_license_records_where_it_was_declared(tmp_path, monkeypatch):
     assert '- package.xml: <license>BSD-3-Clause</license>' in text
     assert 'Redistribution and use in source and binary forms' in text
     assert policy.detect_spdx(text) == 'BSD-3-Clause'
+
+
+def test_linear_colours_become_display_values():
+    from gri_models.build import linear_to_display
+    # KUKA's Blender export stores orange 255/89/0 as linear (1, 0.0999, 0)
+    out = linear_to_display([1.0, 0.0999, 0.0, 0.5])
+    assert np.allclose(np.round(out[:3] * 255), [255, 89, 0])
+    assert out[3] == 0.5
+    assert np.allclose(linear_to_display([0.03310477, 0.03310477, 0.03310477])[:3] * 255, 51, atol=0.5)
+
+
+def test_urdf_package_folder_next_to_the_urdf(tmp_path):
+    # onshape-to-robot exports write package://assets/x.stl with assets/ beside the URDF
+    (tmp_path / 'deep' / 'urdf' / 'assets').mkdir(parents=True)
+    trimesh.creation.box(extents=[0.1, 0.1, 0.1]).export(tmp_path / 'deep' / 'urdf' / 'assets' / 'box.stl')
+    u = tmp_path / 'deep' / 'urdf' / 'robot.urdf'
+    u.write_text('<?xml version="1.0"?><robot name="r"><link name="base_link"><visual><geometry>'
+                 '<mesh filename="package://assets/box.stl"/></geometry></visual></link></robot>')
+    ir = urdf.load(u)
+    assert not [n for n in ir.notes if n.startswith('missing')]
+
+
+def test_motion_keeps_closed_linkages_still(tmp_path, monkeypatch):
+    from gri_models import build
+    from gri_models.sources import resolve as res_mod
+    # a base, a motor arm (actuated) and a rod on a passive joint: only the motor may be animated
+    for n in ('base', 'arm', 'rod'):
+        trimesh.creation.box(extents=[0.05, 0.05, 0.2]).export(tmp_path / f'{n}.stl')
+    u = tmp_path / 'robot.urdf'
+    u.write_text(textwrap.dedent('''\
+        <?xml version="1.0"?><robot name="r">
+          <link name="base"><visual><geometry><mesh filename="base.stl"/></geometry></visual></link>
+          <link name="arm"><visual><geometry><mesh filename="arm.stl"/></geometry></visual></link>
+          <link name="rod"><visual><geometry><mesh filename="rod.stl"/></geometry></visual></link>
+          <joint name="motor" type="revolute"><parent link="base"/><child link="arm"/><origin xyz="0 0 0.2"/>
+            <axis xyz="0 1 0"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint>
+          <joint name="passive_1" type="revolute"><parent link="arm"/><child link="rod"/><origin xyz="0 0 0.2"/>
+            <axis xyz="1 0 0"/><limit lower="-3" upper="3" effort="1" velocity="1"/></joint>
+        </robot>'''))
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    monkeypatch.setattr(build, 'ROBOTS', tmp_path / 'robots')
+    m = build.build(dict(gri='t-motion', cat='service', src=f'file:{u}', variant='t', author='t', origin='lab',
+                         license='MIT', opts=dict(motion=r'motor')), render=False)
+    assert [j['name'] for j in m['joints']] == ['motor']
+    assert any(n.startswith('motion: 1 joints') for n in m['provenance']['import_notes'])

@@ -53,6 +53,7 @@ def _resolve(fname: str, base: Path, mesh_dir: Path | None, packages: dict | Non
         pkg, _, rest = rel.partition('/')
         roots = [mesh_dir] if mesh_dir else []
         roots += list(base.parents)[:6]
+        roots.append(base)  # e.g. onshape-to-robot exports: package://assets/x.stl next to the URDF
         for r in roots:
             cands += [r / rel, r / rest, r / pkg / rest]
         # last resort: the package folder named in a package.xml of the repository (e.g. grippers/robotiq_description)

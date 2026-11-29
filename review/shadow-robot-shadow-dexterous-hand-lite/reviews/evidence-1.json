@@ -1,0 +1,166 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "3282a523c48f",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7f84cf4ffe2Cpkz8YbrEt4Xs",
+ "started": "2026-11-29T15:58:42Z",
+ "seconds": 206,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/shadow-robot-shadow-dexterous-hand-lite-20261129-235842-9e27d3/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/robots/sr_hand.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://shadowrobot.com/dexterous-hand-series/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/hand.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/hand_g.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/fingers.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/thumb/thumb.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/proximal/proximal.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/knuckle/knuckle.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/thumb/thhub.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/forearm/forearm_g.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/middle/middle_and_distal_bt_2p.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/middle/middle.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/shadow-robot-shadow-dexterous-hand-lite-20261129-235842-9e27d3/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file sr_hand.urdf.xacro with hand_type='hand_g', side='right', fingers='th ff mf rf' defines a Shadow Dexterous Hand Lite. The maker website (shadowrobot.com/dexterous-hand-series/) confirms 'Shadow Dexterous Hand Lite' has 13 DOF across 16 joints, 3+1 fingers, 4 finger joints, 0 wrist joints. hand_g.urdf.xacro contains 'No Little Finger on Lite hand' comment, fixed WRJ1 wrist (0 wrist DOF), and is_lite=1 thumb config matching exactly. The name_attr 'shadowhand_motor' is a generic robot element name in sr_common common to all Shadow Hand variants, not a contradictory model identifier."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Shadow Dexterous Hand Lite (right; Shadow model hand_g, fingers th ff mf rf)' directly matches the xacro arguments used in the source file: hand_type='hand_g', side='right', fingers='th ff mf rf'. Verified in sr_hand.urdf.xacro and hand_g.urdf.xacro."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause detected in LICENSE file. Copyright applies to 'this software' without any exclusion of mesh/URDF/xacro files. The licence text covers all source files in the sr_common repository including sr_description/ robots and meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display on a commercial website (Global Robot Index), conversion to another format (xacro → GLB), and redistribution with attribution. No NC or ND restrictions present. Attribution via copyright notice preservation is required and sufficient."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs only list 13 DoF and 'Tendon Driven' drive type — no explicit height, weight, or payload spec to compare. The measured model height of 0.349 m includes the forearm housing (forearm_g.urdf.xacro defines a link with 0.13 m box + 0.065m offset), which is plausible for a dexterous hand system but cannot be verified against an absent spec."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Claim '13 DOF across 16 joints' matches source. The model reports 16 moving joints (facts.json measured.moving_joints=16), and shadowrobot.com/dexterous-hand-series/ specifies '13 DOF across 16 joints'. The difference between 13 DOF and 16 joints reflects underactuation: some of the 16 physical revolvable joints are passively coupled (e.g., BioTac middle+distal combined, thumb abduction). Total joint count is consistent."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "GRI specs claim 'Tendon Driven' drive and 'Shadow Tactile Fingertip (STF)' sensing. Source confirms tendon-driven design (sr_common/sr_description), BioTac fingertip sensors (bt_2p in process_sensor_parameters). No claims of internal hardware or options not supported by the source model."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/robots/sr_hand.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/hand.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/hand_g.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/fingers.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/thumb/thumb.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/thumb/thhub.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/forearm/forearm_g.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/middle/middle_and_distal_bt_2p.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/knuckle/knuckle.urdf.xacro",
+   "https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/proximal/proximal.urdf.xacro",
+   "https://shadowrobot.com/dexterous-hand-series/",
+   "facts.json"
+  ],
+  "summary": "The Shadow Dexterous Hand Lite (G-series, right, 3+1 fingers) source model in sr_common is correctly identified, BSD-3-Clause licensed with no restrictive clauses, dimensions are consistent though unconfirmed against missing GRI specs, and DOF count matches the claimed '13 DOF across 16 joints' spec."
+ },
+ "raw": "cro and hand_g.urdf.xacro.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause detected in LICENSE file. Copyright applies to 'this software' without any exclusion of mesh/URDF/xacro files. The licence text covers all source files in the sr_common repository including sr_description/ robots and meshes.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display on a commercial website (Global Robot Index), conversion to another format (xacro → GLB), and redistribution with attribution. No NC or ND restrictions present. Attribution via copyright notice preservation is required and sufficient.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI specs only list 13 DoF and 'Tendon Driven' drive type — no explicit height, weight, or payload spec to compare. The measured model height of 0.349 m includes the forearm housing (forearm_g.urdf.xacro defines a link with 0.13 m box + 0.065m offset), which is plausible for a dexterous hand system but cannot be verified against an absent spec.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Claim '13 DOF across 16 joints' matches source. The model reports 16 moving joints (facts.json measured.moving_joints=16), and shadowrobot.com/dexterous-hand-series/ specifies '13 DOF across 16 joints'. The difference between 13 DOF and 16 joints reflects underactuation: some of the 16 physical revolvable joints are passively coupled (e.g., BioTac middle+distal combined, thumb abduction). Total joint count is consistent.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI specs claim 'Tendon Driven' drive and 'Shadow Tactile Fingertip (STF)' sensing. Source confirms tendon-driven design (sr_common/sr_description), BioTac fingertip sensors (bt_2p in process_sensor_parameters). No claims of internal hardware or options not supported by the source model.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/robots/sr_hand.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/hand.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/hand_g.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/fingers.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/thumb/thumb.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/thumb/thhub.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/forearm/forearm_g.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/middle/middle_and_distal_bt_2p.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/knuckle/knuckle.urdf.xacro\",\n    \"https://raw.githubusercontent.com/shadow-robot/sr_common/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/sr_description/hand/xacro/finger/proximal/proximal.urdf.xacro\",\n    \"https://shadowrobot.com/dexterous-hand-series/\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Shadow Dexterous Hand Lite (G-series, right, 3+1 fingers) source model in sr_common is correctly identified, BSD-3-Clause licensed with no restrictive clauses, dimensions are consistent though unconfirmed against missing GRI specs, and DOF count matches the claimed '13 DOF across 16 joints' spec.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "2bb5ff16a1b2",
+ "evidence_basis": "f76c249c121c"
+}

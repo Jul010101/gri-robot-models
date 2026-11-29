@@ -1,0 +1,181 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f1cc9466960b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7fcb604ffekCeDtZ2Rvddnaj",
+ "started": "2026-11-29T15:53:53Z",
+ "seconds": 50,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot/crx10ia.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanuc.co.jp",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a82/fanuc_crx_description/robot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx10ia_urdf_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/meshes/crx10ia",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanuc.co.jp/ja/product/robot/model/crx/top/index.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.apache.org/licenses/LICENSE-2.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSES",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/meshes/crx10ia/visual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanucamerica.com/products/robots/series/crx/crx-10ia",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://www.fanucamerica.com/products/robots/series/crx/crx-10ia)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The FANUC repository's top-level file names the robot crx10ia and includes the crx10ia macro and meshes. The repository lists the /L variant separately. This matches the CRX-10iA listing rather than the longer variant."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The CRX-10iA label matches the source file and macro; the source describes the arm without an added tool, consistent with the empty options list."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The CRX package declares Apache-2.0, and the macro carrying the mesh references has FANUC copyright and Apache-2.0 SPDX notices. The repository describes its contents as robot descriptions and meshes; no separate restrictive notice was found in the inspected mesh directories."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 sections 2 and 4 permit public display, derivatives and redistribution in source or object form, including commercially, subject to the licence and notice conditions. Distribution must include the licence and applicable notices and identify modifications."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The 0.920 m measurement is to the farthest geometry in the shipped pose, not maximum rated reach, so it cannot be directly compared with the listed 1.249 m reach. No comparable height or footprint specification is provided in facts.json."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro defines six revolute joints J1–J6; facts.json reports six moving joints and lists six axes."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The listing makes no explicit internal-hardware or optional-tool claim, and its explode note limits the view to visual link separation. The source geometry alone does not substantiate performance and protection claims such as payload, repeatability or IP67."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The recorded licence path is inaccurate: the pinned repository has a LICENSES directory rather than a root LICENSE file.",
+    "where": "facts.json:licence.detected.file",
+    "fix_hint": "Record LICENSES/Apache-2.0.txt and supply the licence text and applicable notices with redistribution."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a82/fanuc_crx_description/robot",
+   "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot/crx10ia.urdf.xacro",
+   "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx10ia_urdf_macro.xacro",
+   "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/package.xml",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/README.md",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSES",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/meshes/crx10ia",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/meshes/crx10ia/visual",
+   "https://www.apache.org/licenses/LICENSE-2.0",
+   "https://www.fanuc.co.jp",
+   "https://www.fanuc.co.jp/ja/product/robot/model/crx/top/index.html"
+  ],
+  "summary": "The maker's source identifies the listed CRX-10iA and supports Apache-2.0 use, although the recorded licence path needs correction and the supplied measurements do not independently verify rated reach."
+ },
+ "raw": "e FANUC repository's top-level file names the robot crx10ia and includes the crx10ia macro and meshes. The repository lists the /L variant separately. This matches the CRX-10iA listing rather than the longer variant.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The CRX-10iA label matches the source file and macro; the source describes the arm without an added tool, consistent with the empty options list.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The CRX package declares Apache-2.0, and the macro carrying the mesh references has FANUC copyright and Apache-2.0 SPDX notices. The repository describes its contents as robot descriptions and meshes; no separate restrictive notice was found in the inspected mesh directories.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 sections 2 and 4 permit public display, derivatives and redistribution in source or object form, including commercially, subject to the licence and notice conditions. Distribution must include the licence and applicable notices and identify modifications.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The 0.920 m measurement is to the farthest geometry in the shipped pose, not maximum rated reach, so it cannot be directly compared with the listed 1.249 m reach. No comparable height or footprint specification is provided in facts.json.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro defines six revolute joints J1–J6; facts.json reports six moving joints and lists six axes.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The listing makes no explicit internal-hardware or optional-tool claim, and its explode note limits the view to visual link separation. The source geometry alone does not substantiate performance and protection claims such as payload, repeatability or IP67.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The recorded licence path is inaccurate: the pinned repository has a LICENSES directory rather than a root LICENSE file.\",\n      \"where\": \"facts.json:licence.detected.file\",\n      \"fix_hint\": \"Record LICENSES/Apache-2.0.txt and supply the licence text and applicable notices with redistribution.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a82/fanuc_crx_description/robot\",\n    \"https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot/crx10ia.urdf.xacro\",\n    \"https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx10ia_urdf_macro.xacro\",\n    \"https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/package.xml\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/README.md\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSES\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/meshes/crx10ia\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/meshes/crx10ia/visual\",\n    \"https://www.apache.org/licenses/LICENSE-2.0\",\n    \"https://www.fanuc.co.jp\",\n    \"https://www.fanuc.co.jp/ja/product/robot/model/crx/top/index.html\"\n  ],\n  \"summary\": \"The maker's source identifies the listed CRX-10iA and supports Apache-2.0 use, although the recorded licence path needs correction and the supplied measurements do not independently verify rated reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "ab0e6980bbc0",
+ "evidence_basis": "7050a648fe27"
+}

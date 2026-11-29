@@ -75,6 +75,13 @@ All 94 current packages (29 Nov 2026) are Level 3. Levels 1–2 are not produced
 - Before simplification, duplicate vertices are welded only when position AND colour match
   (`export.weld`): trimesh's own merge ignores colours, which smeared imprinted lettering and
   colour bands (FANUC, Techman, Flexiv) into large black or striped triangles.
+- Colour convention: vertex colours in GRI packages are display (sRGB) values, as authored in
+  MJCF/URDF materials and most meshes; the website viewer (`modelMaterial.ts`) converts them to
+  linear once before lighting, so the page matches MuJoCo/RViz and the review renders. Sources
+  proven to store linear values (KUKA's Blender-exported DAE: exact linear conversions of round
+  sRGB codes) are converted at build time (`opts.colours_linear`, noted in `import_notes`).
+  Files whose colours misrepresent the product (one uniform simulation grey, or arbitrary link
+  colours) get one neutral finish (`opts.colour`) and a visible limitation.
 - The website loads three.js and the GLB only when the 3D tab or configurator is on screen
   (dynamic import + IntersectionObserver); phones never load the hero model.
 - Packages are served from `/models/<file>` on the site domain, cached at the edge for a year

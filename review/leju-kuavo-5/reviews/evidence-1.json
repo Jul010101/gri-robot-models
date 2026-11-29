@@ -1,0 +1,95 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "20f2e6533799",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7f9cbeeffeIQmGpOEke6vnQj",
+ "started": "2026-11-29T15:57:04Z",
+ "seconds": 98,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/leju-kuavo-5-20261129-235704-564281/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/44e6b4b5be5cc194fd62c596524b2b90e52008d6/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/44e6b4b5be5cc194fd62c596524b2b90e52008d6/src/kuavo_assets/models/biped_s200055/urdf/biped_s200055.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/44e6b4b5be5cc194fd62c596524b2b90e52008d6/src/kuavo_assets/models/readme.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://kuavo.lejurobot.com/manual/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file biped_s200055.urdf matches the GRI listing: README confirms biped_s200055 is a Generation-5 humanoid (五代产品) with two-finger gripper and lejuclaw. Manufacturer page confirms 'KUAVO机器人5代进阶版'. Same model family, generation, and hardware configuration."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label correctly states 'biped_s200055' body revision 5.5 with two-finger grippers — confirmed by README table under #5代人形 section and manufacturer product page."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "MIT license at top-level LICENSE file covers all repository files including URDF and meshes. No separate restrictive mesh licence or exclusion found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Standard MIT terms: permits public display, format conversion, redistribution with attribution. No NC/ND restrictions. Copyright notice present (Copyright 2026 Leju Robotics)."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Spec height = 173 cm; measured height = 171.4 cm (0.9% difference, well within 15% tolerance). Measured footprint 255×304 mm is reasonable for a 1.73m humanoid."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source states '29个自由度（不含末端）'. URDF has exactly 29 revolute body joints (leg_l1-6:6 + leg_r1-6:6 + waist_yaw:1 + zarm_l1-7:7 + zarm_r1-7:7 + zhead_1-2:2 = 29). Total 37 moving joints include 8 gripper linkage revolute joints. Consistent with spec excluding end effector."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No fabrication detected. Listing specs (height, weight, DoF, speed) match manufacturer's published documentation. The source file is the maker's own open-source release."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/44e6b4b5/src/kuavo_assets/models/readme.md",
+   "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/44e6b4b5/LICENSE",
+   "https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/44e6b4b5/src/kuavo_assets/models/biped_s200055/urdf/biped_s200055.urdf",
+   "https://kuavo.lejurobot.com/manual/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/"
+  ],
+  "summary": "The KUAVO 5 model is correctly identified as the Generation-5 humanoid with two-finger gripper, sourced from the maker's own open-source repository under an MIT licence that permits all listed uses, with dimensions and DoF consistent with published specs."
+ },
+ "raw": "tent with \"KUAVO 5\".\n\n**Variant Label:** The variant label correctly identifies the source file `biped_s200055` and body revision 5.5 with two-finger grippers — all confirmed in README and manufacturer page.\n\n**Licence covers asset:** MIT license found at top-level LICENSE; no separate restrictive mesh licence or exclusion notice found. Covers all files in the repo including meshes/URDF.\n\n**Licence permits use:** MIT permits public display, conversion to other formats, redistribution with attribution. No NC or ND restrictions.\n\n**Dimensions vs Specs:** Spec = 173 cm; measured height = 171.4 cm → difference is only 0.9%, well within 15% tolerance. Pass.\n\n**DoF vs Specs:** Manufacturer page states \"29个自由度（不含末端）\". The URDF has exactly 29 revolute body joints (leg_l1-6 + leg_r1-6 + waist_yaw + zarm_l1-7 + zarm_r1-7 + zhead_1-2 = 29), plus additional gripper linkage joints (8 revolute). Total moving joints = 37. This is consistent since the spec explicitly excludes end effector, and the source includes it.\n\n**No fabrication:** No claims in the listing data claiming internal hardware or capabilities not supported by source — all specs are from the manufacturer's own published documentation.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file biped_s200055.urdf matches the GRI listing: README confirms biped_s200055 is a Generation-5 humanoid (五代产品) with two-finger gripper and lejuclaw. Manufacturer page confirms 'KUAVO机器人5代进阶版'. Same model family, generation, and hardware configuration.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label correctly states 'biped_s200055' body revision 5.5 with two-finger grippers — confirmed by README table under #5代人形 section and manufacturer product page.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT license at top-level LICENSE file covers all repository files including URDF and meshes. No separate restrictive mesh licence or exclusion found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Standard MIT terms: permits public display, format conversion, redistribution with attribution. No NC/ND restrictions. Copyright notice present (Copyright 2026 Leju Robotics).\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Spec height = 173 cm; measured height = 171.4 cm (0.9% difference, well within 15% tolerance). Measured footprint 255×304 mm is reasonable for a 1.73m humanoid.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source states '29个自由度（不含末端）'. URDF has exactly 29 revolute body joints (leg_l1-6:6 + leg_r1-6:6 + waist_yaw:1 + zarm_l1-7:7 + zarm_r1-7:7 + zhead_1-2:2 = 29). Total 37 moving joints include 8 gripper linkage revolute joints. Consistent with spec excluding end effector.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"No fabrication detected. Listing specs (height, weight, DoF, speed) match manufacturer's published documentation. The source file is the maker's own open-source release.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/LejuRobotics/kuavo-ros-opensource/blob/44e6b4b5/src/kuavo_assets/models/readme.md\",\n    \"https://github.com/LejuRobotics/kuavo-ros-opensource/blob/44e6b4b5/LICENSE\",\n    \"https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/44e6b4b5/src/kuavo_assets/models/biped_s200055/urdf/biped_s200055.urdf\",\n    \"https://kuavo.lejurobot.com/manual/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\"\n  ],\n  \"summary\": \"The KUAVO 5 model is correctly identified as the Generation-5 humanoid with two-finger gripper, sourced from the maker's own open-source repository under an MIT licence that permits all listed uses, with dimensions and DoF consistent with published specs.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "0b62e4a5db55",
+ "evidence_basis": "ca87f20448b1"
+}

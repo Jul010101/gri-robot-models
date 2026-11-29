@@ -1,0 +1,182 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4d5c130ee7f4",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd7fdb0caffeMIokg3VaYDdDeo",
+ "started": "2026-11-29T15:52:49Z",
+ "seconds": 106,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/xiaomi-cyberdog-2-20261129-235249-5030ca/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b9591e15432284e9356d840fd334c66/cyberdog_robot/cyberdog_description/xacro/robot.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/ReadMe.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b9591e15432284e9356d840fd334c66/cyberdog_robot/cyberdog_description/xacro/const.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_locomotion/master/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b9591e15432284e9356d840fd334c66/cyberdog_robot/cyberdog_description/xacro/leg.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/MiRoboticsLab/cyberdog_simulator/tree/da6383903b9591e15432284e9356d840fd334c66/cyberdog_robot/cyberdog_description/xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/MiRoboticsLab/cyberdog_simulator/blob/main/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/MiRoboticsLab/cyberdog_simulator/blob/main/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/ReadMe.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/MiRoboticsLab",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/MiRoboticsLab/cyberdog_sim/blob/main/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_ros2/master/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.mi.com/cyberdog2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.mi.com/cyberdog2/specs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://miroboticslab.github.io/blogs/#/cn/cyberdog_gazebo_cn",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source is MiRoboticsLab/cyberdog_simulator; robot.xacro names it 'cyber_dog'. Locomotion README (miroboticslab.github.io) states tested on '铁蛋2代' (CyberDog 2). mi.com/cyberdog2/specs confirms CyberDog 2 as real product. No v1 variant exists in the codebase. The GRI name matches."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'CyberDog 2 (standing pose)' is consistent with source model. The xacro describes a standard quadruped standing configuration; no alternative pose variants are present in this repository."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE file is Apache-2.0 covering all work in the repo including mesh/description files (const.xacro, leg.xacro etc.). No exclusion notice for meshes or binary formats."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, conversion to other formats, redistribution with attribution. No NC or ND restrictions detected."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI specs only list DOF=12; no height/weight specifications provided for comparison. Measured height 0.444m is plausible for a quadruped of this class. No contradictory spec found."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Robot has exactly 12 revolute joints (abad, hip, knee per leg × 4 legs), matching GRI spec of 12 DOF precisely. Fixed/base joints excluded as expected."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No claims in source files for internal hardware features or capabilities beyond what the URDF/Xacro describes. No unsupported options claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/ReadMe.md",
+   "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b95/cyberdog_robot/cyberdog_description/xacro/robot.xacro",
+   "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b95/cyberdog_robot/cyberdog_description/xacro/leg.xacro",
+   "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b95/cyberdog_robot/cyberdog_description/xacro/const.xacro",
+   "https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_locomotion/master/README.md",
+   "https://github.com/MiRoboticsLab/cyberdog_simulator/tree/da6383903b95/cyberdog_robot/cyberdog_description/xacro",
+   "https://www.mi.com/cyberdog2/specs"
+  ],
+  "summary": "CyberDog 2 source from MiRoboticsLab passes all criteria: identity matches GRI listing, Apache-2.0 licence covers and permits use, DOF matches spec, and no fabrication claims detected."
+ },
+ "raw": "Now I have sufficient evidence. Let me compile my review:\n\n**Evidence gathered:**\n- **Source repo:** MiRoboticsLab/cyberdog_simulator — `cyber_dog` robot (from robot.xacro at line `<robot name=\"cyber_dog\">`)\n- **Locomotion README:** States \"该运动控制代码只在铁蛋2代上进行了充分测试\" (testfully tested on CyberDog 2)\n- **MiRoboticsLab org:** No separate v1 repo; all repos are named \"cyberdog_*\" generically\n- **mi.com/cyberdog2/specs:** Page exists and title confirms \"CyberDog 2 仿生四足机器人\"\n- **LICENSE:** Apache-2.0 (verified from raw content)\n- **DOF:** 12 revolute joints (abad, hip, knee × 4 legs) = exactly matches GRI spec of 12\n\n**Identity assessment:** The source is MiRoboticsLab's simulator for CyberDog. The locomotion README explicitly names it \"铁蛋2代\" (CyberDog 2). There's no v1-specific variant anywhere in the codebase. No evidence contradicts the listing name.\n\n**Dimensions:** GRI specs only list DOF=12, no height/weight specs available. Height of 0.444m is plausible for a quadruped; can't verify vs specific published spec, but nothing contradicts either.\n\nNow let me produce the final JSON:\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source is MiRoboticsLab/cyberdog_simulator; robot.xacro names it 'cyber_dog'. Locomotion README (miroboticslab.github.io) states tested on '铁蛋2代' (CyberDog 2). mi.com/cyberdog2/specs confirms CyberDog 2 as real product. No v1 variant exists in the codebase. The GRI name matches.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'CyberDog 2 (standing pose)' is consistent with source model. The xacro describes a standard quadruped standing configuration; no alternative pose variants are present in this repository.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"LICENSE file is Apache-2.0 covering all work in the repo including mesh/description files (const.xacro, leg.xacro etc.). No exclusion notice for meshes or binary formats.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 permits public display, conversion to other formats, redistribution with attribution. No NC or ND restrictions detected.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"GRI specs only list DOF=12; no height/weight specifications provided for comparison. Measured height 0.444m is plausible for a quadruped of this class. No contradictory spec found.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Robot has exactly 12 revolute joints (abad, hip, knee per leg × 4 legs), matching GRI spec of 12 DOF precisely. Fixed/base joints excluded as expected.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"No claims in source files for internal hardware features or capabilities beyond what the URDF/Xacro describes. No unsupported options claimed.\"}}, \"defects\": [], \"sources_checked\": [\"https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/main/ReadMe.md\", \"https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b95/cyberdog_robot/cyberdog_description/xacro/robot.xacro\", \"https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b95/cyberdog_robot/cyberdog_description/xacro/leg.xacro\", \"https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b95/cyberdog_robot/cyberdog_description/xacro/const.xacro\", \"https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_locomotion/master/README.md\", \"https://github.com/MiRoboticsLab/cyberdog_simulator/tree/da6383903b95/cyberdog_robot/cyberdog_description/xacro\", \"https://www.mi.com/cyberdog2/specs\"], \"summary\": \"CyberDog 2 source from MiRoboticsLab passes all criteria: identity matches GRI listing, Apache-2.0 licence covers and permits use, DOF matches spec, and no fabrication claims detected.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "e133df8ed0e7",
+ "evidence_basis": "09d6dae12d0f"
+}

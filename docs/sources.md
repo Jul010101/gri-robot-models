@@ -25,7 +25,8 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | Unitree | unitreerobotics/unitree_ros, unitree_mujoco | BSD-3 | used: B2, B2-W, Go2-W, A2, H2, R1, Dex3-1, Dex5-1, G1 variants |
 | Deep Robotics | DeepRoboticsLab/deep_robotics_model | BSD-3 | used: Lite3, X30, DR02, Lynx M20 |
 | Booster | BoosterRobotics/booster_assets | BSD-3 | used: K1 (T1 from Menagerie) |
-| LinkerBot | linker-bot/linkerhand-urdf | Apache-2.0 | used: L6, L20, L20 Lite, O6, O20, O30 (O30i files: 20 active joints as on the maker page); held: L30 (file has 20 active joints, the listed L30 Pro has 17 active + 4 passive) |
+| LinkerBot | linker-bot/linkerhand-urdf | Apache-2.0 | used: L6, L20, L20 Lite, O6, O20, O30 (O30i files: 20 active joints as on the maker page); its L30 file is not used (20 active joints, the listed L30 Pro has 17 active + 4 passive) |
+| LinkerBot | linker-bot/linker-sim-assets (tag v1.0.0) | Apache-2.0 | used: L30 Pro (l30 files: 21 joints, 4 coupled = 17 driven + 4 passive, as on the L30 Pro page); not used: AR5_08 arm (no matching listing name; GRI lists Linker Arm H75 and P7), L25 (no listing) |
 | Doosan | DoosanRobotics/doosan-robot2 | Apache-2.0 | used: 9 cobots + P3020; A0509S/F, A0912S/F not in the repo |
 | Techman | TechmanRobotInc/tmr_ros2 | BSD-3 | used: TM5-700/900, TM12/14/16/20 (TM25S not in the repo) |
 | Dobot | Dobot-Arm/DOBOT_6Axis_ROS2_V4 | MIT | used: CR3/5/7/10/12/16/30H, CR5AF/10AF/20AF, Nova 2/5 (no CRA series files) |
@@ -55,6 +56,7 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | Shadow Robot (Lite series) | shadow-robot/sr_common | BSD-3-Clause (relicensed from GPL-2.0 in Sept 2022; see licensing.md) | used: Dexterous Hand Lite (`hand_g`, fingers th ff mf rf, 16 joints) and Extra Lite (th ff rf, 12 joints; Shadow's xacro: no middle finger). Held: Super Lite (one finger, which one is not documented) |
 | PAL TIAGo Pro | pal-robotics/tiago_pro_robot | Apache-2.0 | later: depends on many PAL xacro packages |
 | Leju | LejuRobotics/kuavo-ros-opensource | MIT (root LICENSE, Leju copyright) | used: KUAVO 5 Advanced Edition = `biped_s200055` (29 body joints as in Leju's manual, two-finger grippers; the 5.3/5.5/5.6 body revisions share joint limits, so the newest gripper file is used and the revision is disclosed as a limitation). Held: KUAVO 4Pro (listing: 5-DoF arms, 22 DoF; every 4pro file has 7-DoF arms) and KUAVO 5-W (files 62 and 63 differ only in the chassis; which one ships is not public) |
+| Pollen Robotics | pollen-robotics/reachy_mini | Apache-2.0 | used: Reachy Mini (`robot_no_collision.urdf`, Onshape export; the head's Stewart platform is a closed linkage cut open in the file, so only the body yaw and the two antennas move in the viewer). The robot_descriptions `reachy_description` is the larger Reachy robot, not Reachy Mini |
 | Elite | Elite-Robots CS description | Apache-2.0 | GRI lists only Elite mobile manipulators |
 | FAIR Innovation, JAKA, AUBO, EngineAI | official repos | **no licence file** | not hosted (no licence = no permission); requests drafted in `permission-requests.md` |
 | Kepler, Galbot, Hanwha, Inspire, ABB | — | only third-party copies | not hosted |

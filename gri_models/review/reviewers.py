@@ -63,7 +63,10 @@ EVIDENCE_CRITERIA = {
     'licence_permits_use': 'Gate B. The licence allows public display on a commercial website, conversion to another format, and redistribution of the converted file, with attribution.',
     'dimensions_vs_specs': 'Gate E. Measured height / reach / footprint are consistent with the GRI specs (allow ~15% for pose and measurement definition; "uncertain" if no comparable spec).',
     'dof_vs_specs': 'Gate E. Number of moving joints is consistent with the published degrees of freedom (hands may add finger joints; mimic joints may add more).',
-    'no_fabrication': 'Gate E. Nothing in the listing data claims internal hardware, options or capabilities that the source does not support.',
+    'no_fabrication': 'Gate E. What GRI shows with this model (variant label, component groups, enabled modes, explode note, '
+                      'limitations in model_on_gri) does not present internal hardware, optional equipment or joints that the source '
+                      'files do not contain. Performance figures in the listing (payload, repeatability, speed, protection rating) come '
+                      "from the maker's datasheet and are not judged here.",
 }
 
 
@@ -114,6 +117,7 @@ def evidence_prompt(key: str, facts: dict) -> str:
 
 All facts are in ./facts.json in this folder: read it fully first. It holds the GRI listing identity and specs, the source repository, commit and file, the names written inside the source file, the licence file excerpt, and measurements of the converted model. It contains no verdicts.
 Then verify against primary sources yourself: open the source folder URL (asset.source_folder_url) and, where useful, the repository README / LICENSE pages and the manufacturer's product page (gri_listing.maker_website or photo_source_page). Use webfetch. Do not rely on memory alone for licence terms or model identity.
+licence.detected.file is the copy of the source repository's licence file that ships inside the GRI package (named LICENSE there); licence.licence_file_excerpt shows its text.
 If asset.claims_to_verify is present, it lists checkable statements from the production team (a file with a value, or a page with a quote). They are not evidence until you have opened the file or page and seen the value yourself; a claim you cannot confirm counts for nothing, and a claim that turns out false is a defect.
 
 Evaluate each criterion with pass, fail or uncertain:

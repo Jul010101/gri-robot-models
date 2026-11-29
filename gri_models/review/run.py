@@ -5,8 +5,8 @@ never approves its own output: reviews come from other model families through `o
   python -m gri_models.review.run packets  [filter] [--jobs N] [--force]   evidence packets (renders, facts, viewer test)
   python -m gri_models.review.run refs     [filter]                         re-collect reference images, rebuild the sheet
   python -m gri_models.review.run facts    [filter]                         reload GRI listing data and specs into the packets
-  python -m gri_models.review.run visual   [filter] [--model M] [--max N]
-  python -m gri_models.review.run evidence [filter] [--model M] [--max N]
+  python -m gri_models.review.run visual   [filter] [--model M] [--max N] [--retry-uncertain] [--redo]
+  python -m gri_models.review.run evidence [filter] [--model M] [--max N] [--retry-uncertain] [--redo]
   python -m gri_models.review.run decide   [filter] [--publish] [--site URL]
   python -m gri_models.review.run status
 
@@ -15,7 +15,8 @@ uploads ready versions as immutable files (models/<key>--<version>.glb, table as
 with --publish, asks the website publication service to put them live, smoke-tests the live page and
 rolls back automatically when the smoke test fails. A canary batch runs first (app_settings.autopublish).
 A visual review that was not a pass is redone when new reference images arrive; an evidence review is
-redone when the GRI listing data it compared has changed since (facts -> listing_sha).
+redone when the GRI listing data it compared has changed since (facts -> listing_sha). --redo asks for a
+new review of the filtered keys anyway (for example after a criterion was reworded).
 """
 from __future__ import annotations
 
@@ -116,7 +117,8 @@ def facts(flt: str = '') -> None:
             print(f"{e['key']}: GRI listing data changed", flush=True)
 
 
-def review(role: str, flt: str = '', model: str | None = None, max_n: int = 10_000, retry_uncertain: bool = False) -> None:
+def review(role: str, flt: str = '', model: str | None = None, max_n: int = 10_000, retry_uncertain: bool = False,
+           redo: bool = False) -> None:
     fn = reviewers.visual if role == 'visual' else reviewers.evidence
     n = 0
     for e in entries(flt):
@@ -130,6 +132,8 @@ def review(role: str, flt: str = '', model: str | None = None, max_n: int = 10_0
             prev = None  # new reference images since that review: look again
         if prev and role == 'evidence' and _listing_changed(key, prev):
             prev = None  # GRI listing or specs corrected since that review: check again
+        if redo:
+            prev = None  # explicit request (e.g. after a criterion was reworded): review again
         if prev and not (retry_uncertain and prev['result'].get('verdict') == 'uncertain' and prev['model'] != (model or reviewers.MODELS[role][0])):
             continue
         if n >= max_n:
@@ -388,7 +392,7 @@ def main(argv: list[str]) -> None:
     elif cmd == 'facts':
         facts(flt)
     elif cmd in ('visual', 'evidence'):
-        review(cmd, flt, opt('--model'), int(opt('--max', 10_000)), '--retry-uncertain' in rest_)
+        review(cmd, flt, opt('--model'), int(opt('--max', 10_000)), '--retry-uncertain' in rest_, '--redo' in rest_)
     elif cmd == 'decide':
         decide(flt, '--publish' in rest_, opt('--site', SITE))
     elif cmd == 'status':

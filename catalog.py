@@ -117,6 +117,7 @@ A3_REV = dict(en='AgiBot publishes model files for two A3 body versions (T2.5 an
               zh='智元发布了A3两个机身版本（T2.5与T3.0）的模型文件；此模型采用T3.0版本（头部增加双目相机），细节可能与实际交付的机器人有所不同。')
 X2_ARMS = {'left_shoulder_roll_joint': 0.12, 'right_shoulder_roll_joint': -0.12}
 LINKER = 'git:https://github.com/linker-bot/linkerhand-urdf@49f26021b0a91ff5c33150df22970c07bb548672:'
+LINKER_SIM = 'git:https://github.com/linker-bot/linker-sim-assets@a2fe2a7918392664b3459e15a5f755789ae8d1af:'  # tag v1.0.0
 DOOSAN = 'git:https://github.com/DoosanRobotics/doosan-robot2@243af5d1a071f030818bbcd6e9e5ee23d9edacae:dsr_description2/urdf/'
 TM = 'git:https://github.com/TechmanRobotInc/tmr_ros2@c40bfc0d296337311f311c837861fd6318b00407:tm_description/urdf/'
 DOBOT = 'git:https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4@7807ef8fb31e8f86a76cd474a4a9cddffef6eca9:dobot_rviz/urdf/'
@@ -129,6 +130,8 @@ UBTECH = 'git:https://github.com/UBTECH-Robot/Walker_TienKung_URDF@6901312d8516f
 LEJU = 'git:https://github.com/LejuRobotics/kuavo-ros-opensource@44e6b4b5be5cc194fd62c596524b2b90e52008d6:'
 SHADOW = 'git:https://github.com/shadow-robot/sr_common@172c3d9c3715ee75eb10dfe4ee57e26a342b4529:'
 SHADOW_SERIES = 'https://shadowrobot.com/dexterous-hand-series/'
+REACHY = ('git:https://github.com/pollen-robotics/reachy_mini@a4e5fcac1ef000889386309bd4e23693f9366ba5:'
+          'src/reachy_mini/descriptions/reachy_mini/')
 LEJU_MANUAL = ('https://kuavo.lejurobot.com/manual/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/'
                '%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/')
 LEJU_REV = dict(en='Leju publishes model files for several KUAVO 5 body revisions; this model uses revision 5.5 with the '
@@ -261,6 +264,21 @@ CATALOG += [
            ('https://github.com/shadow-robot/sr_common/blob/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/'
             "sr_description/hand/xacro/process_fingers_parameter.xacro lines 52-54: '<!-- extra_lite hand doesn't have mf -->' "
             "and 'Please use fingers=\"tf ff rf\" instead!'.",)))],
+    # Pollen Robotics (reachy_mini, Apache-2.0; meshes are Git LFS: `git lfs pull --include "src/reachy_mini/
+    # descriptions/reachy_mini/urdf/assets/*.stl"`). The head sits on a six-rod Stewart platform, a closed linkage
+    # that the URDF cuts open, so only the body yaw and the two antennas are animated.
+    dict(gri='pollen-robotics-reachy-mini', cat='service', src=REACHY + 'urdf/robot_no_collision.urdf',
+         variant='Reachy Mini (Pollen Robotics model "reachy_mini"; the wireless and Lite versions share the body)',
+         author='Pollen Robotics (reachy_mini)', origin='maker', ref_pages=['https://pollen-robotics.com/reachy-mini/'],
+         opts=dict(motion=r'yaw_body|(left|right)_antenna',
+                   drop=[dict(body='dummy_torso_yaw', max_faces=12, why='12-triangle placeholder box of a dummy frame')],
+                   parts={r'^body_foot_3dprint$': 'base', r'^(xl_330|head|camera.*|dc15_a01_horn_dummy_[78])$': 'head',
+                          r'^(stewart_link_rod.*|passive_.*|closing_.*)$': 'joint'}),
+         claims=['https://pollen-robotics.com/reachy-mini/ compares Reachy Mini and Reachy Mini Lite and says '
+                 '"Same body and motion" for both versions.',
+                 'https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/'
+                 'descriptions/reachy_mini/urdf/robot_no_collision.urdf has joints stewart_1 to stewart_6 (the six head motors), '
+                 'yaw_body, left_antenna and right_antenna, plus passive joints of the rods.']),
     # Booster Robotics (booster_assets, BSD-3-Clause)
     dict(gri='booster-k1', cat='humanoid', src=BOOSTER + 'K1/K1_22dof.xml', variant='K1 (22 DoF)', author='Booster Robotics (booster_assets)', origin='maker'),
     # AgiBot (agibot_x2_urdf, Mulan PSL v2). The repo has two X2 Ultra revisions; v1.4.0 is the current one
@@ -288,7 +306,7 @@ CATALOG += [
                       ('l20-lite', 'L20 Lite', 'L20lite/right/linkerhand_l20lite_right.urdf'), ('o6', 'O6', 'O6/right/linkerhand_o6_right.urdf'),
                       ('o20', 'O20', 'O20/right/linkerhand_o20_right.urdf'))],
     # The repository's O30 folder holds files named "O30i" (revision 0803); 20 independent joints, as LinkerBot's
-    # O30 page states. L30 is not used: its file has 20 joints, the listed L30 Pro has 17 active + 4 passive.
+    # O30 page states. This repository's L30 file is not used: 20 joints, the listed L30 Pro has 17 active + 4 passive.
     # The file colours its links green, brown and purple and has no thumb-root bellows (independent visual review,
     # 29 Nov 2026): shown in one light neutral finish, both differences disclosed.
     dict(gri='linkerbot-linker-hand-o30', cat='dexterous-hand',
@@ -303,6 +321,24 @@ CATALOG += [
                  '(https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/O30) and has 20 revolute '
                  'joints without mimic joints; LinkerBot\'s O30 page says "Linker Hand O30采用高自由度直驱设计，全手20个关节均可独立运动" '
                  '(https://www.linkerbot.cn/details/LinkerHandO30/).']),
+    # The L30 Pro comes from LinkerBot's newer linker-sim-assets (v1.0.0): its "l30" files have 21 joints, 4 of them
+    # coupled (mimic), i.e. 17 driven + 4 passive, as LinkerBot's L30 Pro page lists (its address says LinkerHandL30).
+    # Independent visual review (29 Nov 2026): no thumb-root bellows, and the palm housing is the link
+    # "wrist_carpal_link0" while "hand_base_link" is the forearm housing. The file's texture is one uniform grey
+    # (16x16 palette, all 128), so the hand is shown in the same light neutral finish as the O30.
+    dict(gri='linkerbot-linker-hand-l30-pro', cat='dexterous-hand', src=LINKER_SIM + 'hands/l30/l30_right.urdf',
+         variant='Linker Hand L30 Pro (right; LinkerBot model file "l30_right", linker-sim-assets v1.0.0)',
+         author='LinkerBot (linker-sim-assets)', origin='maker',
+         opts=dict(upright=True, colour=(0.86, 0.86, 0.86, 1.0),
+                   parts={r'^rh_hand_base_link$': 'wrist', r'^rh_wrist_carpal_link0$': 'palm'}),
+         limits=(dict(en='The rubber bellows around the thumb root is not part of the published model, and the model is '
+                         'shown in one neutral grey instead of the white and silver finish of the product.',
+                      zh='公开的模型不包含拇指根部的橡胶护套，且模型以统一的中性灰色显示，而非产品的白色和银色外观。'),),
+         ref_pages=['https://www.linkerbot.cn/details/LinkerHandL30/'],
+         claims=['hands/l30/l30_right.urdf in LinkerBot\'s linker-sim-assets at tag v1.0.0 '
+                 '(https://github.com/linker-bot/linker-sim-assets/blob/a2fe2a7918392664b3459e15a5f755789ae8d1af/hands/l30/l30_right.urdf) '
+                 'has 21 revolute joints, 4 of which carry a <mimic> tag; LinkerBot\'s page https://www.linkerbot.cn/details/LinkerHandL30/ '
+                 'is titled "Linker Hand L30 Pro" and says "17个主自由度 + 4个被动自由度".']),
     # Doosan Robotics (doosan-robot2 MuJoCo models, Apache-2.0)
     *[dict(gri=f'doosan-robotics-{m}', cat='cobot', src=DOOSAN + f'{m}.urdf', variant=m.upper(), author='Doosan Robotics (doosan-robot2)', origin='maker')
       for m in ('m1013', 'm0617', 'm1509', 'm0609', 'h2017', 'h2515', 'a0509', 'a0912', 'e0509')],
@@ -333,8 +369,10 @@ CATALOG += [
     # KUKA (kuka_robot_descriptions, Apache-2.0; formerly kroshu/, package.xml maintainers have @kuka.com
     # addresses). Only exact type matches: F (foundry), HO, CR, C01 and PA versions are separate products.
     # Pose: the initial joint positions in KUKA's ros2_control xacro (A2 -90 deg, A3 +90 deg, KUKA's home).
+    # Colours: the Blender-exported meshes store linear values (1 0.0999 0 is sRGB 255/89/0, KUKA orange;
+    # 0.0331 is sRGB 51 grey), so they are converted to the display values GRI packages store.
     *[dict(gri=f'kuka-{g}', cat=c, src=KUKA + f, variant=v, author='KUKA (kuka_robot_descriptions)', origin='maker',
-           opts=dict(cfg='ros2_control'))
+           opts=dict(cfg='ros2_control', colours_linear=True))
       for g, c, f, v in (('kr-8-r2100-2-arc-hw', 'industrial-arm', 'kuka_cybertech_support/urdf/kr8_r2100_2_arc_hw.urdf.xacro', 'KR 8 R2100-2 arc HW'),
                          ('kr-16-r2010-2', 'industrial-arm', 'kuka_cybertech_support/urdf/kr16_r2010_2.urdf.xacro', 'KR 16 R2010-2'),
                          ('kr-340-r3400-2', 'industrial-arm', 'kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro', 'KR 340 R3400-2'),
@@ -419,6 +457,7 @@ REJECTED = {
     ('rd:fr3_description', 'fairino-fr3'): 'Franka Research 3, not the FAIRINO FR3',
     ('rd:fr3_mj_description', 'fairino-fr3'): 'Franka Research 3, not the FAIRINO FR3',
     ('menagerie:realsense_d435i', 'intel-realsense-d435'): 'sensor model; folder licence not established',
+    ('rd:reachy_description', 'pollen-robotics-reachy-mini'): 'the larger Reachy robot, not Reachy Mini',
     **{(f'rd:anymal_{v}{s}_description', 'anybotics-anymal-x'): _ANYMAL for v in 'bcd' for s in ('', '_mj')},
     **{(c, 'pal-robotics-tiago-pro-arm'): _TIAGO for c in ('rd:tiago++_mj_description', 'rd:tiago_description',
                                                             'rd:tiago_official_description', 'menagerie:pal_tiago_dual')},

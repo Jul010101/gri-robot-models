@@ -91,6 +91,13 @@ def load_ir(res, opts):
     return mesh_imp.load(res.path, up=opts.get('up', 'y'), unit_scale=opts.get('unit_scale', 1.0))
 
 
+def linear_to_display(rgba):
+    """Linear RGB(A) colour -> display (sRGB) values; alpha unchanged."""
+    c = np.clip(np.asarray(rgba, dtype=float), 0, 1)
+    rgb = np.where(c[:3] <= 0.0031308, c[:3] * 12.92, 1.055 * c[:3] ** (1 / 2.4) - 0.055)
+    return np.concatenate([rgb, c[3:]])
+
+
 def build(entry: dict, render: bool = True) -> dict:
     # 'asset' entries are extra assemblies of one GRI robot (e.g. G1 with Dex3-1 hands), stored under their own key
     slug, cat = entry.get('asset') or entry['gri'], entry['cat']
@@ -103,6 +110,12 @@ def build(entry: dict, render: bool = True) -> dict:
     if opts.get('split'):
         from .processing import split
         opts['parts'] = {**split.split(ir, opts['split']), **(opts.get('parts') or {})}
+    if opts.get('colours_linear'):
+        # some exporters (Blender) write linear colours; GRI packages store display (sRGB) values
+        for b in ir.bodies:
+            for p in b.pieces:
+                p.rgba = linear_to_display(p.rgba)
+        ir.notes.append('colours: the source files store linear colour values; converted to display (sRGB) values')
     if opts.get('colour'):
         # one neutral finish when the source colours misrepresent the product (disclosed as a limitation)
         for b in ir.bodies:
@@ -156,7 +169,14 @@ def build(entry: dict, render: bool = True) -> dict:
             d += 1; p = parent[p]
         depth[k] = d
     joints = []
+    motion = opts.get('motion')  # regex: only these joints are animated (closed linkages would come apart)
+    if motion:
+        held = [j['name'] for j in n['joints'] if not re.fullmatch(motion, j['name'])]
+        ir.notes.append(f'motion: {len(held)} joints of closed linkages are not animated ({", ".join(held[:6])}'
+                        f'{", ..." if len(held) > 6 else ""})')
     for j in n['joints']:
+        if motion and not re.fullmatch(motion, j['name']):
+            continue
         moves = [node_of[k] for k in subtree(j['child']) if k in meshes]
         if not moves:
             continue
