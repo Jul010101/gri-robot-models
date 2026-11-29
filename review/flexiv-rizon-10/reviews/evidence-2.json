@@ -1,0 +1,116 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "e10d7bc90f96",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd825ed52ffeJYVevsKeXmgB3z",
+ "started": "2026-11-29T15:08:52Z",
+ "seconds": 198,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/flexiv-rizon-10-20261129-230852-d86ab3/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/tree/d0ece5a5d2c5/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/blob/d0ece5a5d2c5/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/d0ece5a5d2c5e434b57e21506d4c0e8659438991/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/d0ece5a5d2c5e434b57e21506d4c0e8659438991/urdf/flexiv.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/product/rizon",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/product/rizon#product-parameter",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file flexiv.urdf.xacro lists Rizon10 as a valid robot_type in the single-arm-on-mount category. GRI listing (Flexiv RIZON 10, 7 DOF cobot) matches manufacturer product page specs exactly: 7 axes, 10 kg payload, IP65, any mounting position."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'Rizon 10' corresponds to the file's name_attr 'Rizon10'; spacing difference is cosmetic only."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 confirmed in LICENSE file at repo root; no separate mesh licence or exclusion notices detected."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 Section 2 grants perpetual worldwide license to reproduce, display, create Derivative Works, and distribute in Source or Object form with attribution — covers public display, format conversion, and redistribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Height 1.006 m is plausible for a ~941 mm reach 7-axis cobot (expected range ~950–1100 mm). Zero-pose reach_from_joint2 (777 mm) < rated max reach (941 mm) is expected physics, not a discrepancy."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF confirms exactly 7 revolute joints (joint1–joint7); GRI spec lists 7 DOF. Fixed joints (base_joint, link7_to_flange) correctly excluded from moving count."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Options shown: none. No unsupported hardware claims in source description file. 'Any' mounting position matches manufacturer spec."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/flexivrobotics/flexiv_description/tree/d0ece5a5d2c5/urdf",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/d0ece5a5d2c5e434b57e21506d4c0e8659438991/urdf/flexiv.urdf.xacro",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/d0ece5a5d2c5e434b57e21506d4c0e8659438991/LICENSE",
+   "https://www.flexiv.com/product/rizon"
+  ],
+  "summary": "All criteria pass: the source URDF from Flexiv's official repository correctly identifies RIZON 10 as a 7-axis cobot, Apache-2.0 covers and permits use, and all measured dimensions are consistent with published specs."
+ },
+ "raw": "All primary sources have been verified. Here is my evaluation:\n\n**identity**: ✅ The source file `flexiv.urdf.xacro` explicitly lists `Rizon10` as a valid `robot_type` for the \"single arm on a mount\" configuration. GRI listing says \"Flexiv RIZON 10, cobot, 7 DOF.\" Manufacturer product page confirms RIZON 10: 7 DOF, 10 kg payload, 941 mm reach, IP65, any mounting position. All match exactly — same maker, model, hardware class.\n\n**variant_label**: ✅ Variant label \"Rizon 10\" matches the file's `name_attr: Rizon10` (spacing difference is cosmetic/display only).\n\n**licence_covers_asset**: ✅ Apache-2.0 confirmed from the raw LICENSE file in the repository root (`flexivrobotics/flexiv_description`). No separate mesh licence or exclusion notices found.\n\n**licence_permits_use**: ✅ Section 2 of Apache-2.0 grants \"perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute\" in Source or Object form — covers display, conversion, redistribution with attribution.\n\n**dimensions_vs_specs**: ✅ Measured height 1.006 m is plausible for a 7-axis cobot rated 941 mm reach. The zero-pose reach_from_joint2 (777 mm) being lower than the rated max reach (941 mm) is expected physics — a folded arm cannot exceed its full extension. Within tolerance band.\n\n**dof_vs_specs**: ✅ GRI spec: 7 DOF. Measured: 7 moving revolute joints. URDF confirms exactly joint1–joint7 as revolute, plus fixed joints (base_joint, link7_to_flange). Matches.\n\n**no_fabrication**: ✅ No unsupported hardware claims. Options shown: empty. Mounting \"Any\" matches manufacturer spec \"Installation position: Any.\"\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file flexiv.urdf.xacro lists Rizon10 as a valid robot_type in the single-arm-on-mount category. GRI listing (Flexiv RIZON 10, 7 DOF cobot) matches manufacturer product page specs exactly: 7 axes, 10 kg payload, IP65, any mounting position.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'Rizon 10' corresponds to the file's name_attr 'Rizon10'; spacing difference is cosmetic only.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 confirmed in LICENSE file at repo root; no separate mesh licence or exclusion notices detected.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 Section 2 grants perpetual worldwide license to reproduce, display, create Derivative Works, and distribute in Source or Object form with attribution — covers public display, format conversion, and redistribution.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Height 1.006 m is plausible for a ~941 mm reach 7-axis cobot (expected range ~950–1100 mm). Zero-pose reach_from_joint2 (777 mm) < rated max reach (941 mm) is expected physics, not a discrepancy.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"URDF confirms exactly 7 revolute joints (joint1–joint7); GRI spec lists 7 DOF. Fixed joints (base_joint, link7_to_flange) correctly excluded from moving count.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Options shown: none. No unsupported hardware claims in source description file. 'Any' mounting position matches manufacturer spec.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/flexivrobotics/flexiv_description/tree/d0ece5a5d2c5/urdf\", \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/d0ece5a5d2c5e434b57e21506d4c0e8659438991/urdf/flexiv.urdf.xacro\", \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/d0ece5a5d2c5e434b57e21506d4c0e8659438991/LICENSE\", \"https://www.flexiv.com/product/rizon\"], \"summary\": \"All criteria pass: the source URDF from Flexiv's official repository correctly identifies RIZON 10 as a 7-axis cobot, Apache-2.0 covers and permits use, and all measured dimensions are consistent with published specs.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "957ca722df48",
+ "evidence_basis": "d2e6e46430f3"
+}

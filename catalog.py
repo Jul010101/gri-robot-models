@@ -126,6 +126,13 @@ RAINBOW = 'git:https://github.com/RainbowRobotics/rbpodo_ros2@5e8294a985e7ce5e20
 # rbpodo_description/robots/rb3_1200e_u/README.md (Rainbow's own note, "to be fixed")
 RB3_1200_NOTE = (dict(en="Rainbow Robotics notes that its model places the second axis 169.2 mm above the base, 3.7 mm higher than the 165.5 mm in its drawing.",
                       zh='Rainbow Robotics 说明其模型中第二轴距底座 169.2 毫米，比图纸中的 165.5 毫米高 3.7 毫米。'),)
+# Yaskawa's official ROS 2 support packages: no licence file, but the owner declares the licence in the README badges and
+# in every *_support/package.xml (REP 149 licence tag), so `declared_license` writes those statements next to the text.
+YASKAWA = 'git:https://github.com/Yaskawa-Global/motoman_ros2_support_packages@a77f186048bd3c35fc3bb5142f9d9270dbebe69f:'
+YASKAWA_LICENCE = dict(spdx='BSD-3-Clause', where=[
+    'README.md of Yaskawa-Global/motoman_ros2_support_packages shows the licence badges "license - Apache-2.0" and "license - BSD-3-Clause".',
+    'Every robot package manifest (motoman_<model>_support/package.xml, 40 packages) declares <license>BSD-3-Clause</license>; '
+    'maintainers: Eric Marcil <techsupport@motoman.com> and G.A. vd. Hoorn (TU Delft Robotics Institute).'])
 
 
 def _legs(names, values):
@@ -268,6 +275,12 @@ CATALOG += [
                    ('rb10-1300', 'rb10_1300e_u'), ('rb16-900', 'rb16_900e_u'), ('rb20-1800', 'rb20_1800e_u'),
                    ('rb20-1900', 'rb20_1900es_u'), ('rb30-1400', 'rb30_1400es_u'))
       for v in [g.upper()]],
+    # Yaskawa Motoman (official ROS 2 support packages). The COLLADA meshes carry Yaskawa's colours (light grey covers,
+    # dark blue parts); the xacros paint every link plain blue, so the mesh colours are kept, as RViz shows them.
+    dict(gri='yaskawa-motoman-hc10dtp', cat='cobot', src=YASKAWA + 'motoman_hc10_support/urdf/hc10dtp_b00.xacro',
+         variant='HC10DTP (Yaskawa model file "hc10dtp_b00")', author='Yaskawa (motoman_ros2_support_packages)', origin='maker',
+         declared_license=YASKAWA_LICENCE, opts={'mesh_colours': True},
+         ref_pages=['https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc10dtp']),
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---

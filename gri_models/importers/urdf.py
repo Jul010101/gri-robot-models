@@ -61,7 +61,8 @@ def _resolve(fname: str, base: Path, mesh_dir: Path | None) -> Path | None:
     return next((c for c in cands if c and c.is_file()), None)
 
 
-def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None = None) -> RobotIR:
+def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None = None,
+         mesh_colours: bool = False) -> RobotIR:
     path = Path(path)
     mesh_dir = Path(mesh_dir) if mesh_dir else None
     u = yourdfpy.URDF.load(str(path), build_scene_graph=True, load_meshes=False,
@@ -120,7 +121,10 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
                 if not len(getattr(gm, 'faces', [])):
                     continue
                 v = trimesh.transform_points(np.asarray(gm.vertices, float), Tw)
-                c = col if col is not None else _mesh_color(gm)
+                # mesh_colours: COLLADA files keep their own colours, as RViz shows them (it applies the
+                # URDF material only to meshes without one)
+                mc = _mesh_color(gm) if (mesh_colours or col is None) else None
+                c = mc if mc is not None else col
                 pieces.append(Piece(v, np.asarray(gm.faces, np.int64), np.clip(c if c is not None else GREY, 0, 1)))
         bodies.append(Body(key=link.name, name=link.name, parent=parent_of.get(link.name),
                            origin=T[link.name][:3, 3].copy(), pieces=pieces))

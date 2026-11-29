@@ -31,6 +31,13 @@ Rules:
   from a maker's CAD under other terms; when a repo has REUSE-style `LICENSES/`, the catalog
   names the exact file (`license_file`).
 - A repository without a licence file is "all rights reserved", even when public.
+- Exception, a **declared licence**: the owner states one exact SPDX licence in the repository's
+  own manifests (every `package.xml` `<license>` tag of the packages we use, or the README) but
+  ships no licence file. This counts as a licence grant (Yaskawa `motoman_ros2_support_packages`:
+  40 `package.xml` files say `BSD-3-Clause`). The catalog records the statements in
+  `declared_license`; the build writes a licence file that says what was declared and where, then
+  the standard text (`gri_models/license_texts/`). Not enough: `TODO` tags (FAIRINO, JAKA),
+  unversioned names such as `BSD` (AUBO), or a licence declared only by a third party.
 - Community copies of a maker's model (e.g. a lab re-upload) inherit the maker's terms; if those
   are unknown, the package is held.
 - Converting to GLB, simplifying and recolouring is an adaptation: the package keeps the original

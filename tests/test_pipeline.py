@@ -193,3 +193,31 @@ def test_weld_keeps_imprinted_colours_apart():
     assert len(out.vertices) == 7  # nothing merged across the colour boundary
     same = weld(trimesh.Trimesh(vertices=v, faces=f, vertex_colors=np.full((7, 4), 200, np.uint8), process=False))
     assert len(same.vertices) == 5  # same colour: duplicates merge as before
+
+
+def test_urdf_mesh_colours_win_only_when_asked(tmp_path):
+    d = tmp_path / 'paint_description'
+    (d / 'meshes').mkdir(parents=True)
+    box = trimesh.creation.box(extents=[0.1, 0.1, 0.1])
+    box.visual.vertex_colors = [200, 30, 30, 255]
+    box.export(d / 'meshes' / 'red.ply')
+    p = d / 'robot.urdf'
+    p.write_text('<?xml version="1.0"?><robot name="paint">'
+                 '<material name="blue"><color rgba="0.1 0.1 0.8 1"/></material>'
+                 '<link name="base_link"><visual><geometry><mesh filename="package://paint_description/meshes/red.ply"/>'
+                 '</geometry><material name="blue"/></visual></link></robot>')
+    urdf_colour = urdf.load(p).bodies[0].pieces[0].rgba
+    mesh_colour = urdf.load(p, mesh_colours=True).bodies[0].pieces[0].rgba
+    assert urdf_colour[2] > urdf_colour[0]  # default: the URDF material wins
+    assert mesh_colour[0] > mesh_colour[2]  # as RViz shows it: the mesh keeps its own colour
+
+
+def test_declared_license_records_where_it_was_declared(tmp_path, monkeypatch):
+    from gri_models import build
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    out = build.declared_license({'spdx': 'BSD-3-Clause', 'where': ['package.xml: <license>BSD-3-Clause</license>']})
+    text = out.read_text()
+    assert text.startswith('BSD-3-Clause, as declared by the repository owner')
+    assert '- package.xml: <license>BSD-3-Clause</license>' in text
+    assert 'Redistribution and use in source and binary forms' in text
+    assert policy.detect_spdx(text) == 'BSD-3-Clause'

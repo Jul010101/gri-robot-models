@@ -5,6 +5,7 @@ Usage: .venv/bin/python -m gri_models.build [slug-filter] [--no-render]
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -36,6 +37,21 @@ def gri_height(slug: str) -> float | None:
         return None
 
 
+def declared_license(d: dict) -> Path:
+    """Licence file for a repository that declares its licence only in manifests (package.xml, README).
+
+    `d` = {'spdx', 'where': [statements quoting where the owner declares it], 'holder'}. The text
+    says exactly what was declared and where, then reproduces the standard licence text."""
+    text = (f"{d['spdx']}, as declared by the repository owner; the repository has no separate licence file.\n"
+            + ''.join(f'- {w}\n' for w in d['where'])
+            + f"Copyright notice: {d.get('holder') or 'none is given in the repository.'}\n\n"
+            + (Path(__file__).parent / 'license_texts' / f"{d['spdx']}.txt").read_text())
+    out = ROOT / 'cache' / 'licenses' / f"{d['spdx'].lower()}-{hashlib.sha256(text.encode()).hexdigest()[:10]}.txt"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    return out
+
+
 def initial_pose(path):
     """Joint positions from the maker's ros2_control block (state_interface position initial_value)."""
     from lxml import etree
@@ -56,7 +72,7 @@ def load_ir(res, opts):
     if res.fmt == 'urdf':
         if cfg == 'ros2_control':
             cfg = initial_pose(res.path)
-        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=cfg)
+        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')))
     if res.fmt == 'xacro':
         from .importers import xacro
         args = {**(res.xacro_args or {}), **(opts.get('xacro_args') or {})}
@@ -64,9 +80,9 @@ def load_ir(res, opts):
         out.parent.mkdir(parents=True, exist_ok=True)
         path = xacro.expand(res.path, res.repo_dir, args, out, res.packages)
         if cfg != 'ros2_control':
-            return urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg)
+            return urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')))
         cfg = initial_pose(path)
-        ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg)
+        ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')))
         ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
         return ir
     return mesh_imp.load(res.path, up=opts.get('up', 'y'), unit_scale=opts.get('unit_scale', 1.0))
@@ -142,7 +158,10 @@ def build(entry: dict, render: bool = True) -> dict:
     if entry.get('license_file'):  # e.g. REUSE-style repos with a LICENSES/ folder instead of one LICENSE
         res.license_file = res.repo_dir / entry['license_file']
         res.license_text = res.license_file.read_text(errors='ignore')
-    spdx = spdx_of(res, entry.get('license'))
+    elif entry.get('declared_license'):
+        res.license_file = declared_license(entry['declared_license'])
+        res.license_text = res.license_file.read_text()
+    spdx = spdx_of(res, entry.get('license') or (entry.get('declared_license') or {}).get('spdx'))
     lic_status = license_status(spdx)
     fid = entry.get('fidelity', 3)
     w, h, d = n['size']
