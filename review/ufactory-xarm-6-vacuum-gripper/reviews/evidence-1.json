@@ -1,0 +1,135 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4145764ef596",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7474ec3ffePjOHk8pasDVoUZ",
+ "started": "2026-11-29T19:12:02Z",
+ "seconds": 34,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/blob/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The recorded expansion uses robot_type=xarm and dof=6; xarm_device_macro.xacro selects the XArm6 robot model for those arguments. UFACTORY identifies xArm 6 as the 6-axis, 5 kg, 700 mm model (facts.json; maker product page)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "facts.json records add_vacuum_gripper=true and a vacuum-gripper link. The source macro attaches the xArm vacuum gripper under that option when the other grippers are disabled; UFACTORY lists the Vacuum Gripper as compatible with xArm."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository's root BSD licence covers the repository; the description and meshes are inside it. No separate restrictive mesh licence or exclusion was identified in the opened source folders. The package.xml licence field is unfinished, but does not state a conflicting restriction."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository licence permits redistribution and use 'with or without modification' in source and binary forms. Preserve its copyright notice, conditions and disclaimer with redistribution, and avoid implying endorsement."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "UFACTORY specifies a Ø126 mm footprint; facts.json measures the root-link extent as 155 × 126 mm, so one dimension exceeds the stated diameter by 23%, potentially due to geometry or measurement definition. The 371 mm joint-to-geometry measurement is in a folded zero pose and is not comparable to the 700 mm maximum reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "facts.json reports six revolute moving joints; UFACTORY specifies six degrees of freedom for xArm 6."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The recorded six joints, vacuum-gripper link and external component groups are consistent with the configured source. The explode note describes visual separation of documented links, not internal disassembly (facts.json; xarm_device_macro.xacro)."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "https://www.ufactory.cc/products/ufactory-xarm-series"
+  ],
+  "summary": "The configured asset matches the xArm 6 and its vacuum-gripper option, and the repository licence permits the intended use; the available dimensions do not establish a conclusive size comparison."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The recorded expansion uses robot_type=xarm and dof=6; xarm_device_macro.xacro selects the XArm6 robot model for those arguments. UFACTORY identifies xArm 6 as the 6-axis, 5 kg, 700 mm model (facts.json; maker product page).\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"facts.json records add_vacuum_gripper=true and a vacuum-gripper link. The source macro attaches the xArm vacuum gripper under that option when the other grippers are disabled; UFACTORY lists the Vacuum Gripper as compatible with xArm.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The repository's root BSD licence covers the repository; the description and meshes are inside it. No separate restrictive mesh licence or exclusion was identified in the opened source folders. The package.xml licence field is unfinished, but does not state a conflicting restriction.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository licence permits redistribution and use 'with or without modification' in source and binary forms. Preserve its copyright notice, conditions and disclaimer with redistribution, and avoid implying endorsement.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"UFACTORY specifies a Ø126 mm footprint; facts.json measures the root-link extent as 155 × 126 mm, so one dimension exceeds the stated diameter by 23%, potentially due to geometry or measurement definition. The 371 mm joint-to-geometry measurement is in a folded zero pose and is not comparable to the 700 mm maximum reach.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"facts.json reports six revolute moving joints; UFACTORY specifies six degrees of freedom for xArm 6.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The recorded six joints, vacuum-gripper link and external component groups are consistent with the configured source. The explode note describes visual separation of documented links, not internal disassembly (facts.json; xarm_device_macro.xacro).\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description\",\"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/meshes\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/package.xml\",\"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE\",\"https://www.ufactory.cc/products/ufactory-xarm-series\"],\"summary\":\"The configured asset matches the xArm 6 and its vacuum-gripper option, and the repository licence permits the intended use; the available dimensions do not establish a conclusive size comparison.\"}",
+ "sandbox": true,
+ "listing_sha": "42cdcb3474b8",
+ "evidence_basis": "a584374d4de3"
+}

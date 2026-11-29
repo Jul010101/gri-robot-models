@@ -42,9 +42,10 @@ CATALOG = [
          opts=dict(parts={r'^(left|right)_hand_link$': 'arm'})),  # forearm link with a rounded end, no hand (visual review)
     dict(gri='fourier-n1', cat='humanoid', src='menagerie:fourier_n1/n1.xml', variant='N1', author='Fourier / Google DeepMind', origin='lab',
          opts=dict(split=[dict(body='torso_link', name='head shell', part='head', above=0.055)])),  # head shell is inside the torso mesh
-    # The EDU depth camera and foot-end force sensors are not in the model: the configurator names them under the 3D view.
+    # The EDU depth camera, the foot-end force sensors and the hand-held controller (standard on X and EDU) are not in the
+    # model: the configurator names them under the 3D view.
     dict(gri='unitree-go2', cat='quadruped', src='menagerie:unitree_go2/go2.xml', variant='Go2', author=MJ, origin='lab',
-         not_shown=['depth-camera', 'foot-force']),
+         not_shown=['controller', 'depth-camera', 'foot-force']),
     dict(gri='boston-dynamics-spot', cat='quadruped', src='menagerie:boston_dynamics_spot/spot.xml', variant='Spot (no arm)', author=MJ, origin='lab'),
     dict(gri='anybotics-anymal', cat='quadruped', src='menagerie:anybotics_anymal_c/anymal_c.xml', variant='ANYmal C', author='ANYbotics / Google DeepMind', origin='lab'),
     dict(gri='universal-robots-ur5e', cat='cobot', src='menagerie:universal_robots_ur5e/ur5e.xml', variant='UR5e', author=MJ, origin='lab'),
@@ -73,6 +74,18 @@ CATALOG = [
     dict(gri='unitree-b2', cat='quadruped', src='rd:b2_description', variant='B2 (standing pose)', author='Unitree Robotics (unitree_ros)', origin='maker',
          opts=dict(cfg={f'{l}_{j}_joint': v for l in ('FL', 'FR', 'RL', 'RR') for j, v in (('thigh', 0.8), ('calf', -1.5))})),
     dict(gri='ufactory-xarm-6', cat='cobot', src='rd:xarm6_description', variant='xArm 6', author='UFACTORY (xarm_ros2)', origin='maker'),
+    # Configurator assemblies: UFACTORY's xArm page lists Gripper G2, BIO Gripper G2 and the Vacuum
+    # Gripper as official accessories, and xarm_ros2 draws each of them on the arm (xacro arguments
+    # add_gripper / add_bio_gripper / add_vacuum_gripper, gripper_version G2).
+    *[dict(gri='ufactory-xarm-6', asset=f'ufactory-xarm-6-{k}', cat='cobot', src='rd:xarm6_description',
+           variant=f'xArm 6 with the {name} (UFACTORY model files, xacro argument {arg})',
+           author='UFACTORY (xarm_ros2)', origin='maker', options=[k],
+           ref_pages=['https://www.ufactory.cc/products/ufactory-xarm-series'],
+           opts=dict(xacro_args={arg: 'true', **extra},
+                     parts={r'^link[45]$': 'wrist', r'^link6$': 'flange'}))  # same groups as the bare arm
+      for k, name, arg, extra in (('gripper-g2', 'Gripper G2', 'add_gripper', {'gripper_version': 'G2'}),
+                                  ('bio-gripper-g2', 'BIO Gripper G2', 'add_bio_gripper', {'gripper_version': 'G2'}),
+                                  ('vacuum-gripper', 'Vacuum Gripper', 'add_vacuum_gripper', {}))],
     dict(gri='ufactory-850', cat='cobot', src='rd:xarm6_description', variant='UFACTORY 850', author='UFACTORY (xarm_ros2)', origin='maker',
          opts=dict(xacro_args={'robot_type': 'uf850', 'dof': '6'}), ref_pages=['https://www.ufactory.cc/products/ufactory-850']),
     dict(gri='flexiv-rizon-10', cat='cobot', src='rd:rizon10_description', variant='Rizon 10', author='Flexiv (flexiv_description)', origin='maker',
