@@ -22,6 +22,7 @@ from .sources.resolve import resolve, spdx_of
 ROOT = Path(__file__).resolve().parents[1]
 ROBOTS = ROOT / 'robots'
 FACE_BUDGET = 220_000
+GENERIC_DIRS = {'urdf', 'mjcf', 'xml', 'robot', 'robots', 'model', 'models', 'description', 'right', 'left'}
 r4 = lambda a: [round(float(x), 4) for x in a]
 
 
@@ -116,6 +117,8 @@ def build(entry: dict, render: bool = True) -> dict:
     w, h, d = n['size']
     src_name = 'MuJoCo Menagerie' if entry['src'].startswith('menagerie:') else res.repo_url.split('github.com/')[-1]
     folder = entry['src'].split(':', 1)[1].split('/')[0] if entry['src'].startswith('menagerie:') else res.path.parent.name
+    if folder.lower() in GENERIC_DIRS:  # '.../urdf/m1013.urdf' -> 'm1013', not 'urdf'
+        folder = res.path.name.split('.')[0]
     attribution = (res.license_text.strip().splitlines() or [''])[0][:160]
     if res.license_file:
         shutil.copy(res.license_file, out_dir / 'LICENSE')

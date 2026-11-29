@@ -1,0 +1,53 @@
+"""Write the website's third-party licence file from the built packages.
+
+Usage: .venv/bin/python -m gri_models.licenses [out]
+       (default: ~/Projects/GlobalRobotIndex/public/licenses/3d-models.txt)
+
+One section per source licence (same repository + same licence text), listing the GRI models
+that use it, followed by the licence text exactly as shipped in robots/<slug>/LICENSE.
+"""
+import json
+import sys
+from collections import OrderedDict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = Path.home() / 'Projects/GlobalRobotIndex/public/licenses/3d-models.txt'
+BAR = '=' * 66
+
+
+def sections():
+    groups = OrderedDict()
+    for mf in sorted((ROOT / 'robots').glob('*/manifest.json')):
+        m = json.loads(mf.read_text())
+        if m['verification']['status'] != 'auto-checked':
+            continue
+        lic = mf.parent / 'LICENSE'
+        text = lic.read_text(errors='replace').strip() if lic.exists() else ''
+        repo = m['provenance'].get('repository') or m.get('source_url')
+        name = m['source'].split(' / ')[0]
+        if 'mujoco_menagerie' in (repo or ''):  # Menagerie licences differ per folder
+            name, repo = m['source'], m.get('source_url')
+        key = (name, repo, text)
+        groups.setdefault(key, []).append(m['slug'])
+    return groups
+
+
+def main():
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
+    parts = [
+        'Global Robot Index - third-party 3D model licences',
+        '3D models are converted from public engineering descriptions: MuJoCo Menagerie',
+        '(https://github.com/google-deepmind/mujoco_menagerie), robot_descriptions.py and the',
+        "manufacturers' own repositories. Each model keeps its original licence, reproduced below.",
+        'Conversion (format, simplification, compression) by Global Robot Index (gri-models).',
+        '',
+    ]
+    for (source, url, text), slugs in sections().items():
+        parts += [BAR, f'{source}  ({url})', 'Used for: ' + ', '.join(slugs), BAR, text or '(licence text not found)', '']
+    out.write_text('\n'.join(parts) + '\n')
+    print(f'{out}: {len(sections())} sections')
+
+
+if __name__ == '__main__':
+    main()
