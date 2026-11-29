@@ -397,6 +397,11 @@ def refresh_specs(entry: dict) -> bool:
         facts['asset'].pop('claims_to_verify', None)
         facts['asset'].update(claims(entry))
         names_changed = True
+    a = assembly_facts(entry).get('configurator_assembly')
+    if a != facts['asset'].get('configurator_assembly'):
+        facts['asset'].pop('configurator_assembly', None)
+        facts['asset'].update(assembly_facts(entry))
+        names_changed = True
     changed = listing_sha(facts) != before
     if changed or names_changed:
         (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))

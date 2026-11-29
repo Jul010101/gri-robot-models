@@ -1,0 +1,155 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "c49271871549",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd75d3772ffe7SnihKJ4XoNcnK",
+ "started": "2026-11-29T18:48:06Z",
+ "seconds": 173,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "finish"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/abb-irb-4600-20261130-024806-8bd320/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826c/abb_irb4600_support/urdf/irb4600_60_205.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/blob/noetic-devel/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/ros-industrial/abb/blob/noetic-devel/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://new.abb.com/products/robotics/industrial-robots/irb-4600",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/noetic-devel/abb_irb4600_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/urdf/irb4600_60_205_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/noetic-devel/abb_irb4600_support/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/noetic-devel/abb_irb4600_support/meshes/irb4600_60_205",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "finish",
+   "target": null,
+   "ok": false,
+   "note": "No tool named \"finish\" is currently available. Please use a tool from the available tool list."
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file irb4600_60_205.xacro defines robot name 'abb_irb4600_60_205', confirming ABB IRB 4600 family, 60kg payload class. package.xml states 'ROS-Industrial support for the ABB IRB 4600 (and variants)'. Matches GRI listing maker (ABB Robotics), model (IRB 4600)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'IRB 4600-60/2.05' matches source file name 'irb4600_60_205.xacro', robot name 'abb_irb4600_60_205', and package.xml variant listing (20/2.50, 40/2.55, 60/2.05)."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 LICENSE file exists in abb_irb4600_support/ directory covering all files including meshes/irb4600_60_205/ subdirectory. No separate restrictive mesh licence or exclusion found. package.xml declares <license>Apache-2.0</license>."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits commercial use, modification (derivatives), redistribution, and patent use with attribution requirement. No NC or ND restrictions. Verified against full license text from https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/LICENSE."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.727m and reach-from-joint2 1.578m are consistent with a robot rated at ~2.05m reach (IRB 4600-60/2.05). Zero-pose dimensions are naturally shorter than full working envelope. Model's limitation note discloses variant-specific size differences from family specs."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source xacro defines exactly 6 revolute joints (joint_1 through joint_6) for the manipulator. Measured model also shows 6 moving revolute joints. Standard IRB 4600 is a 6-axis robot."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base, arm×4, wrist, flange) correspond to the mechanical links defined in the source URDF. No internal hardware, optional equipment, or extra joints shown beyond what irb4600_60_205_macro.xacro specifies. Meshes are from meshes/irb4600_60_205/ matching the variant."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826c/abb_irb4600_support/urdf/irb4600_60_205.xacro",
+   "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/LICENSE",
+   "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/package.xml",
+   "https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/README.md",
+   "https://github.com/ros-industrial/abb/tree/noetic-devel/abb_irb4600_support/meshes",
+   "https://github.com/ros-industrial/abb/tree/noetic-devel/abb_irb4600_support/meshes/irb4600_60_205",
+   "https://new.abb.com/products/robotics/industrial-robots/irb-4600",
+   "facts.json"
+  ],
+  "summary": "The ABB IRB 4600-60/2.05 model is correctly identified, licensed under Apache-2.0 which covers all meshes and permits use with attribution, dimensions are consistent with the variant specs, DOF matches at 6 revolute joints, and no hardware beyond the source files is fabricated."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file irb4600_60_205.xacro defines robot name 'abb_irb4600_60_205', confirming ABB IRB 4600 family, 60kg payload class. package.xml states 'ROS-Industrial support for the ABB IRB 4600 (and variants)'. Matches GRI listing maker (ABB Robotics), model (IRB 4600).\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'IRB 4600-60/2.05' matches source file name 'irb4600_60_205.xacro', robot name 'abb_irb4600_60_205', and package.xml variant listing (20/2.50, 40/2.55, 60/2.05).\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Apache-2.0 LICENSE file exists in abb_irb4600_support/ directory covering all files including meshes/irb4600_60_205/ subdirectory. No separate restrictive mesh licence or exclusion found. package.xml declares <license>Apache-2.0</license>.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 explicitly permits commercial use, modification (derivatives), redistribution, and patent use with attribution requirement. No NC or ND restrictions. Verified against full license text from https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/LICENSE.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.727m and reach-from-joint2 1.578m are consistent with a robot rated at ~2.05m reach (IRB 4600-60/2.05). Zero-pose dimensions are naturally shorter than full working envelope. Model's limitation note discloses variant-specific size differences from family specs.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Source xacro defines exactly 6 revolute joints (joint_1 through joint_6) for the manipulator. Measured model also shows 6 moving revolute joints. Standard IRB 4600 is a 6-axis robot.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Component groups (base, arm×4, wrist, flange) correspond to the mechanical links defined in the source URDF. No internal hardware, optional equipment, or extra joints shown beyond what irb4600_60_205_macro.xacro specifies. Meshes are from meshes/irb4600_60_205/ matching the variant.\"}}, \"defects\": [], \"sources_checked\": [\"https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826c/abb_irb4600_support/urdf/irb4600_60_205.xacro\", \"https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/LICENSE\", \"https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/abb_irb4600_support/package.xml\", \"https://raw.githubusercontent.com/ros-industrial/abb/noetic-devel/README.md\", \"https://github.com/ros-industrial/abb/tree/noetic-devel/abb_irb4600_support/meshes\", \"https://github.com/ros-industrial/abb/tree/noetic-devel/abb_irb4600_support/meshes/irb4600_60_205\", \"https://new.abb.com/products/robotics/industrial-robots/irb-4600\", \"facts.json\"], \"summary\": \"The ABB IRB 4600-60/2.05 model is correctly identified, licensed under Apache-2.0 which covers all meshes and permits use with attribution, dimensions are consistent with the variant specs, DOF matches at 6 revolute joints, and no hardware beyond the source files is fabricated.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "3fa1208e9cd5",
+ "evidence_basis": "485c044c8830"
+}

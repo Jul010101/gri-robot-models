@@ -1,0 +1,139 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "9baae4a28fb9",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd756babbffe0v3lAdNMyiXuhO",
+ "started": "2026-11-29T18:55:11Z",
+ "seconds": 303,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-omnipicker-20261130-025511-bff2da/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_228aa1ad60014XWDlGs8UTO8dY",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-omnipicker-20261130-025511-bff2da",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-omnipicker-20261130-025511-bff2da/view.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-omnipicker-20261130-025511-bff2da/refs.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file X2-Ultra_omnipicker.urdf (robot name 'X2-Ultra') from AgibotTech repo matches GRI listing 'AGIBOT X2 Ultra'; manufacturer page confirms 'AGIBOT X2 Ultra (New Version)'"
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'X2 Ultra (New Version) with OmniPicker grippers' matches file X2-Ultra_omnipicker.urdf in dir X2_URDF-v1.4.0/ as documented in repo README"
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Mulan PSL v2 grants irrevocable license on all contributions without mesh exclusions (Section 1: reproduce, use, modify, distribute any Contribution)"
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Permissive terms — allows public display, conversion, redistribution with only attribution required; no NC/ND/all-rights-reserved clauses"
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Height 1.319 m vs spec 1.31 m = ~0.7% difference, well within 15% tolerance. Weight 39 kg matches spec."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "Model has 35 moving revolute joints counted from URDF; GRI spec claims dof_total: 47. Manufacturer page lists '47 Total DOF' with 'Hands: 10 active + 6 passive' referring to optional dexterous OmniHand — this model uses OmniPicker grippers only (2 claw joints), not dexterous hands."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups and modes reflect only URDF content; no unsupported hardware or equipment presented as standard"
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "dof_vs_specs fails: model has 35 moving joints but GRI spec claims 47 DoF (26% gap). Spec likely includes optional dexterous hand DOF not present in OmniPicker variant.",
+    "where": "GRI spec dof_total field vs URDF joint count",
+    "fix_hint": "Either list the correct body+gripper DOF (~35-37) or clarify that 47 total applies only with optional dexterous hand option."
+   }
+  ],
+  "sources_checked": [
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2-Ultra_omnipicker.urdf",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "https://www.agibot.com/products/X2",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-omnipicker-20261130-025511-bff2da/facts.json"
+  ],
+  "summary": "Identity, variant, license, dimensions, and no-fabrication checks pass; the listing's claimed 47 DoF does not match the model's actual 35 moving joints because it includes dexterous-hand DOF that this OmniPicker variant lacks."
+ },
+ "raw": "pec 131 cm = 1.31 m. Difference ~0.7%, well within the allowed ~15% tolerance. Weight: measured 39 kg (from source link inertia) matches spec \"≈39 kg\".\n\n**dof_vs_specs**: Fail. Model has exactly **35 moving (revolute) joints** counted from the full URDF file. The GRI spec claims `dof_total: 47`. This discrepancy of 12 DoF (~26%) is not plausibly due to pose/measurement definition variance. The manufacturer page states \"47 Total DOF\" with \"Hands: 10 active · 6 passive\" referring to the optional dexterous OmniHand. This URDF uses OmniPicker grippers (only 2 revolute claw joints), not dexterous hands — explaining the lower count but creating a spec mismatch.\n\n**no_fabrication**: Pass. Listed component groups (torso/leg/foot/head/arm/gripper) and modes (orbit/explode/parts/joints) reflect only URDF content. No unsupported internal hardware or optional equipment presented as standard. The DOF spec discrepancy is captured under dof_vs_specs.\n\n```json\n{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file X2-Ultra_omnipicker.urdf (robot name 'X2-Ultra') from AgibotTech repo matches GRI listing 'AGIBOT X2 Ultra'; manufacturer page confirms 'AGIBOT X2 Ultra (New Version)'\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label 'X2 Ultra (New Version) with OmniPicker grippers' matches file X2-Ultra_omnipicker.urdf in dir X2_URDF-v1.4.0/ as documented in repo README\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Mulan PSL v2 grants irrevocable license on all contributions without mesh exclusions (Section 1: reproduce, use, modify, distribute any Contribution)\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Permissive terms — allows public display, conversion, redistribution with only attribution required; no NC/ND/all-rights-reserved clauses\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Height 1.319 m vs spec 1.31 m = ~0.7% difference, well within 15% tolerance. Weight 39 kg matches spec.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"Model has 35 moving revolute joints counted from URDF; GRI spec claims dof_total: 47. Manufacturer page lists '47 Total DOF' with 'Hands: 10 active + 6 passive' referring to optional dexterous OmniHand — this model uses OmniPicker grippers only (2 claw joints), not dexterous hands.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Component groups and modes reflect only URDF content; no unsupported hardware or equipment presented as standard\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"dof_vs_specs fails: model has 35 moving joints but GRI spec claims 47 DoF (26% gap). Spec likely includes optional dexterous hand DOF not present in OmniPicker variant.\",\n      \"where\": \"GRI spec dof_total field vs URDF joint count\",\n      \"fix_hint\": \"Either list the correct body+gripper DOF (~35-37) or clarify that 47 total applies only with optional dexterous hand option.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2-Ultra_omnipicker.urdf\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md\",\n    \"https://www.agibot.com/products/X2\",\n    \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-omnipicker-20261130-025511-bff2da/facts.json\"\n  ],\n  \"summary\": \"Identity, variant, license, dimensions, and no-fabrication checks pass; the listing's claimed 47 DoF does not match the model's actual 35 moving joints because it includes dexterous-hand DOF that this OmniPicker variant lacks.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "710dd094829d",
+ "evidence_basis": "36267ed3a4ec"
+}

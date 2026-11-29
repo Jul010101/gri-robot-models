@@ -1,0 +1,126 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "9baae4a28fb9",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7510504ffeVkU36j7T0MyQFr",
+ "started": "2026-11-29T19:01:25Z",
+ "seconds": 92,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": false,
+   "note": "Request timed out"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source folder identifies the file as the X2 Ultra new-version gripper variant, matching the maker’s X2 Ultra (New Version) product page and the listing’s product family. The measured 1.319 m height is consistent with the maker’s approximately 1.31 m specification."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source folder README explicitly calls X2-Ultra_omnipicker.urdf the new-version gripper variant. The maker lists OmniPicker as an optional X2 accessory, with compatibility dependent on the order and delivery plan."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The source folder README lists the URDF and STL meshes as project files and says the project is licensed under Mulan PSL v2. The inspected mesh directory contains no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository’s Mulan PSL v2 licence grants reproduction, use, modification and distribution with or without modification. Section 4 requires supplying the licence and retaining specified notices; it does not prohibit commercial use or derivatives."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.319 m versus the maker’s approximately 1.31 m. The recorded pelvis footprint and posed overall extents are not directly comparable to the maker’s standing dimensions or arm reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The maker specifies 31 body DoF. The source joint list has 31 body joints plus four revolute gripper joints, consistent with the reported 35 moving joints. The listing’s 47 total refers instead to optional dexterous hands."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The stated groups, gripper option and joint mode correspond to source links and joints. The explode note describes visual separation rather than a physical disassembly procedure; no unsupported internal hardware is asserted in the supplied model presentation."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0",
+   "https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md",
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/meshes",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "https://www.agibot.com/products/X2"
+  ],
+  "summary": "The source supports the X2 Ultra new-version OmniPicker configuration, its measured height and body joints, and permissive redistribution under the repository licence."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source folder identifies the file as the X2 Ultra new-version gripper variant, matching the maker’s X2 Ultra (New Version) product page and the listing’s product family. The measured 1.319 m height is consistent with the maker’s approximately 1.31 m specification.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source folder README explicitly calls X2-Ultra_omnipicker.urdf the new-version gripper variant. The maker lists OmniPicker as an optional X2 accessory, with compatibility dependent on the order and delivery plan.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The source folder README lists the URDF and STL meshes as project files and says the project is licensed under Mulan PSL v2. The inspected mesh directory contains no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository’s Mulan PSL v2 licence grants reproduction, use, modification and distribution with or without modification. Section 4 requires supplying the licence and retaining specified notices; it does not prohibit commercial use or derivatives.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured height is 1.319 m versus the maker’s approximately 1.31 m. The recorded pelvis footprint and posed overall extents are not directly comparable to the maker’s standing dimensions or arm reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker specifies 31 body DoF. The source joint list has 31 body joints plus four revolute gripper joints, consistent with the reported 35 moving joints. The listing’s 47 total refers instead to optional dexterous hands.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The stated groups, gripper option and joint mode correspond to source links and joints. The explode note describes visual separation rather than a physical disassembly procedure; no unsupported internal hardware is asserted in the supplied model presentation.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f9/X2_URDF-v1.4.0\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md\",\n    \"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/meshes\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf\",\n    \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE\",\n    \"https://www.agibot.com/products/X2\"\n  ],\n  \"summary\": \"The source supports the X2 Ultra new-version OmniPicker configuration, its measured height and body joints, and permissive redistribution under the repository licence.\"\n}",
+ "sandbox": true,
+ "listing_sha": "710dd094829d",
+ "evidence_basis": "9732c6729bf1"
+}

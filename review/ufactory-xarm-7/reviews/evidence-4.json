@@ -1,0 +1,112 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "1ddfcd6336a5",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd7521a6affePM1mVJpDjuQRkJ",
+ "started": "2026-11-29T19:00:14Z",
+ "seconds": 30,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/xarm7.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.us/product/ufactory-xarm-7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/assets",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source README identifies a UFACTORY xArm7, and xarm7.xml contains seven arm joints. The maker identifies the xArm 7 as a 7-axis, 3.5 kg-payload arm, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source XML includes xarm_gripper_base_link, fingers and knuckles, consistent with “xArm 7 with gripper.”"
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The source README states that the model is released under BSD-3-Clause; the asset directory contains the referenced meshes and no separate licence file."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The source licence permits redistribution and use with or without modification, subject to notice and disclaimer preservation and its non-endorsement condition."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 0.505 m is a geometry distance from joint 2 in the shipped pose, not maximum reach; it cannot be directly compared with the listed 0.700 m reach. No comparable height or footprint spec is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The XML has seven arm joints plus six gripper joints, consistent with the maker's seven arm axes and the measured total of 13 moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The displayed base, seven arm components and seven gripper components correspond to source bodies. The explode note limits the view to visual separation, and the source contains the displayed joints."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/assets",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/LICENSE",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/xarm7.xml",
+   "https://www.ufactory.us/product/ufactory-xarm-7"
+  ],
+  "summary": "The model matches the xArm 7 with gripper and has a permissive source licence, although the supplied pose measurement does not establish maximum reach."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source README identifies a UFACTORY xArm7, and xarm7.xml contains seven arm joints. The maker identifies the xArm 7 as a 7-axis, 3.5 kg-payload arm, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source XML includes xarm_gripper_base_link, fingers and knuckles, consistent with “xArm 7 with gripper.”\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The source README states that the model is released under BSD-3-Clause; the asset directory contains the referenced meshes and no separate licence file.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The source licence permits redistribution and use with or without modification, subject to notice and disclaimer preservation and its non-endorsement condition.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured 0.505 m is a geometry distance from joint 2 in the shipped pose, not maximum reach; it cannot be directly compared with the listed 0.700 m reach. No comparable height or footprint spec is supplied.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The XML has seven arm joints plus six gripper joints, consistent with the maker's seven arm axes and the measured total of 13 moving joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The displayed base, seven arm components and seven gripper components correspond to source bodies. The explode note limits the view to visual separation, and the source contains the displayed joints.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/assets\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/LICENSE\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/ufactory_xarm7/xarm7.xml\",\n    \"https://www.ufactory.us/product/ufactory-xarm-7\"\n  ],\n  \"summary\": \"The model matches the xArm 7 with gripper and has a permissive source licence, although the supplied pose measurement does not establish maximum reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "128feeb5feca",
+ "evidence_basis": "1eb46a03b459"
+}
