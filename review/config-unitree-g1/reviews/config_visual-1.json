@@ -1,0 +1,65 @@
+{
+ "role": "config_visual",
+ "version": "ef0d5f7b82ed",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dda9ec5cfffextyVt0pW6kopi2",
+ "started": "2026-11-29T03:37:38Z",
+ "seconds": 35,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "glob",
+  "read",
+  "read",
+  "read",
+  "glob",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "assembly_geometry_matches": {
+    "result": "fail",
+    "note": "The lock-waist Dex3 assembly is labelled as a 1-DoF waist, but its source retains the three-axis waist geometry with roll and pitch fixed. Unitree's repository describes that model as having three waist DoF with the waist locked, not as the basic one-joint waist."
+   },
+   "selection_mapping": {
+    "result": "uncertain",
+    "note": "The mappings generally preserve the selected hand and match the recorded option sets, but the lock-waist assembly is not an exact hardware match for a one-joint waist. The evidence does not establish whether it is the closest available representation for every affected selection."
+   },
+   "captions_honest": {
+    "result": "fail",
+    "note": "Selections showing unitree-g1-29dof-lock-waist-dex3 omit the distinction between a locked three-axis waist and the selected basic one-joint waist. For example, selections.json lines 345–358 calls the selection exact and lists no differences."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The renders show the G1 form, and the source descriptions identify the models as Unitree G1; MuJoCo Menagerie says its G1 model is derived from Unitree's rev 1.0 description."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The Dex3 lock-waist assembly is presented as a basic 1-DoF-waist G1, although its source retains waist roll and pitch links as fixed joints. Unitree's repository lists this locked-waist model with three waist DoF.",
+    "where": "facts.json:157–165; assemblies.png, lock-waist Dex3 row; selections.json:345–358 and other rows showing unitree-g1-29dof-lock-waist-dex3",
+    "fix_hint": "Use a model of the actual one-joint waist where available. Otherwise label the assembly as a locked three-axis waist and disclose the hardware difference in affected selections; do not mark them exact."
+   }
+  ],
+  "sources_checked": [
+   "review/config-unitree-g1/config.json",
+   "review/config-unitree-g1/selections.json",
+   "review/config-unitree-g1/facts.json",
+   "attached assemblies.png",
+   "https://www.unitree.com/g1",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1",
+   "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/g1_description",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_29dof_lock_waist_with_hand_rev_1_0.urdf"
+  ],
+  "summary": "The configurator misrepresents a locked three-axis waist assembly as an exact basic one-joint-waist configuration."
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"assembly_geometry_matches\": {\n      \"result\": \"fail\",\n      \"note\": \"The lock-waist Dex3 assembly is labelled as a 1-DoF waist, but its source retains the three-axis waist geometry with roll and pitch fixed. Unitree's repository describes that model as having three waist DoF with the waist locked, not as the basic one-joint waist.\"\n    },\n    \"selection_mapping\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The mappings generally preserve the selected hand and match the recorded option sets, but the lock-waist assembly is not an exact hardware match for a one-joint waist. The evidence does not establish whether it is the closest available representation for every affected selection.\"\n    },\n    \"captions_honest\": {\n      \"result\": \"fail\",\n      \"note\": \"Selections showing unitree-g1-29dof-lock-waist-dex3 omit the distinction between a locked three-axis waist and the selected basic one-joint waist. For example, selections.json lines 345–358 calls the selection exact and lists no differences.\"\n    },\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The renders show the G1 form, and the source descriptions identify the models as Unitree G1; MuJoCo Menagerie says its G1 model is derived from Unitree's rev 1.0 description.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The Dex3 lock-waist assembly is presented as a basic 1-DoF-waist G1, although its source retains waist roll and pitch links as fixed joints. Unitree's repository lists this locked-waist model with three waist DoF.\",\n      \"where\": \"facts.json:157–165; assemblies.png, lock-waist Dex3 row; selections.json:345–358 and other rows showing unitree-g1-29dof-lock-waist-dex3\",\n      \"fix_hint\": \"Use a model of the actual one-joint waist where available. Otherwise label the assembly as a locked three-axis waist and disclose the hardware difference in affected selections; do not mark them exact.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"review/config-unitree-g1/config.json\",\n    \"review/config-unitree-g1/selections.json\",\n    \"review/config-unitree-g1/facts.json\",\n    \"attached assemblies.png\",\n    \"https://www.unitree.com/g1\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1\",\n    \"https://github.com/unitreerobotics/unitree_ros/tree/master/robots/g1_description\",\n    \"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_29dof_lock_waist_with_hand_rev_1_0.urdf\"\n  ],\n  \"summary\": \"The configurator misrepresents a locked three-axis waist assembly as an exact basic one-joint-waist configuration.\"\n}"
+}

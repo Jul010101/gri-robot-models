@@ -13,7 +13,10 @@ import trimesh
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def write_glb(meshes: dict[str, tuple], node_of: dict[str, str], raw: Path, out: Path, face_budget: int) -> int:
+def write_glb(meshes: dict[str, tuple], node_of: dict[str, str], raw: Path, out: Path, face_budget: int,
+              max_error: float | None = None) -> int:
+    """max_error: gltfpack -se (simplification error, fraction of mesh size; default 0.01). Lower it
+    when thin real parts (antennas, rods) collapse into needles."""
     scene = trimesh.Scene()
     total = 0
     for k, (v, f, c) in meshes.items():
@@ -28,7 +31,8 @@ def write_glb(meshes: dict[str, tuple], node_of: dict[str, str], raw: Path, out:
     out.parent.mkdir(parents=True, exist_ok=True)
     scene.export(raw)
     si = min(1.0, face_budget / max(total, 1))
-    subprocess.run(['npx', 'gltfpack', '-i', str(raw), '-o', str(out), '-cc', '-kn', '-noq', '-si', f'{si:.3f}'],
+    se = ['-se', f'{max_error:g}'] if max_error else []
+    subprocess.run(['npx', 'gltfpack', '-i', str(raw), '-o', str(out), '-cc', '-kn', '-noq', '-si', f'{si:.3f}', *se],
                    cwd=ROOT, check=True, capture_output=True)
     return int(total * si)
 

@@ -40,9 +40,34 @@ def _geom(m, d, g):
     return v @ R.T + d.geom_xpos[g], f
 
 
+def _tex_mean(m, g, mat):
+    """Mean texture colour seen by a geom (textures are not shipped; their average colour is)."""
+    ids = np.atleast_1d(m.mat_texid[mat])
+    t = next((int(i) for i in ids if i >= 0), -1)
+    if t < 0:
+        return None
+    w, h, nc = int(m.tex_width[t]), int(m.tex_height[t]), int(m.tex_nchannel[t])
+    img = m.tex_data[m.tex_adr[t]: m.tex_adr[t] + w * h * nc].reshape(h, w, nc)[..., :3].astype(float) / 255
+    mid = m.geom_dataid[g]
+    if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH and mid >= 0 and m.mesh_texcoordnum[mid] > 0 \
+            and m.tex_type[t] == mujoco.mjtTexture.mjTEXTURE_2D:
+        a, n = m.mesh_texcoordadr[mid], m.mesh_texcoordnum[mid]
+        uv = m.mesh_texcoord[a:a + n]
+        x = np.clip((uv[:, 0] % 1) * w, 0, w - 1).astype(int)
+        y = np.clip((uv[:, 1] % 1) * h, 0, h - 1).astype(int)
+        return img[y, x].mean(0)
+    return img.reshape(-1, 3).mean(0)
+
+
 def _rgba(m, g):
     mat = m.geom_matid[g]
-    return np.clip(m.mat_rgba[mat] if mat >= 0 else m.geom_rgba[g], 0, 1)
+    if mat < 0:
+        return np.clip(m.geom_rgba[g], 0, 1)
+    c = np.array(m.mat_rgba[mat], float)
+    tex = _tex_mean(m, g, mat)
+    if tex is not None:
+        c[:3] *= tex
+    return np.clip(c, 0, 1)
 
 
 def load(path: str | Path, keyframe: int | None = 0, cfg: dict | None = None) -> RobotIR:

@@ -1,0 +1,88 @@
+{
+ "role": "visual",
+ "version": "2a50662f6cef",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dda9fecadffeDv5rBJdRWSYk94",
+ "started": "2026-11-29T03:36:23Z",
+ "seconds": 30,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "glob",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The five-digit hand, exposed wrist linkage and large dark forearm housing with silver end ring correspond to the official photo. The source-model render also matches the delivered geometry."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The hand, wrist and forearm housing have plausible relative proportions compared with the official photo, allowing for its curled pose."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "front.png shows four fingers and one thumb, with no visible duplication."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The major visible hand, wrist and forearm housing are present. The wrench in the photo is an accessory, and fine cables and surface details are simplified in the engineering model."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "In front.png and perspective.png the digits, palm, wrist linkage and housing appear connected in their expected positions."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The predominantly dark hand and housing with metallic wrist and end ring are consistent with the photo; simplified shading is acceptable."
+   },
+   "parts_labels": {
+    "result": "fail",
+    "note": "parts.png labels the entire large forearm actuator housing as 'wrist', not just the wrist linkage. This misidentifies a substantial and visually distinct part."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "exploded-perspective.png separates the finger links, thumb, palm, wrist linkage and housing in a recognisable arrangement."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The exploded view shows separated exterior links and shells rather than apparent invented motors, boards or gears."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The forearm actuator housing is coloured and labelled as wrist.",
+    "where": "review/shadow-robot-shadow-dexterous-hand/renders/parts.png",
+    "fix_hint": "Give the forearm housing its own forearm or actuator-housing group, reserving 'wrist' for the wrist linkage."
+   }
+  ],
+  "sources_checked": [
+   "review/shadow-robot-shadow-dexterous-hand/renders/front.png",
+   "review/shadow-robot-shadow-dexterous-hand/renders/perspective.png",
+   "review/shadow-robot-shadow-dexterous-hand/renders/parts.png",
+   "review/shadow-robot-shadow-dexterous-hand/renders/exploded-perspective.png",
+   "review/shadow-robot-shadow-dexterous-hand/refs/01-photo.jpg",
+   "review/shadow-robot-shadow-dexterous-hand/refs/05-upstream.jpg"
+  ],
+  "summary": "The model visually matches the Shadow Dexterous Hand, but its parts map misleadingly labels the entire forearm housing as wrist."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The five-digit hand, exposed wrist linkage and large dark forearm housing with silver end ring correspond to the official photo. The source-model render also matches the delivered geometry.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The hand, wrist and forearm housing have plausible relative proportions compared with the official photo, allowing for its curled pose.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"front.png shows four fingers and one thumb, with no visible duplication.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The major visible hand, wrist and forearm housing are present. The wrench in the photo is an accessory, and fine cables and surface details are simplified in the engineering model.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"In front.png and perspective.png the digits, palm, wrist linkage and housing appear connected in their expected positions.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The predominantly dark hand and housing with metallic wrist and end ring are consistent with the photo; simplified shading is acceptable.\"},\"parts_labels\":{\"result\":\"fail\",\"note\":\"parts.png labels the entire large forearm actuator housing as 'wrist', not just the wrist linkage. This misidentifies a substantial and visually distinct part.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"exploded-perspective.png separates the finger links, thumb, palm, wrist linkage and housing in a recognisable arrangement.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The exploded view shows separated exterior links and shells rather than apparent invented motors, boards or gears.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The forearm actuator housing is coloured and labelled as wrist.\",\"where\":\"review/shadow-robot-shadow-dexterous-hand/renders/parts.png\",\"fix_hint\":\"Give the forearm housing its own forearm or actuator-housing group, reserving 'wrist' for the wrist linkage.\"}],\"sources_checked\":[\"review/shadow-robot-shadow-dexterous-hand/renders/front.png\",\"review/shadow-robot-shadow-dexterous-hand/renders/perspective.png\",\"review/shadow-robot-shadow-dexterous-hand/renders/parts.png\",\"review/shadow-robot-shadow-dexterous-hand/renders/exploded-perspective.png\",\"review/shadow-robot-shadow-dexterous-hand/refs/01-photo.jpg\",\"review/shadow-robot-shadow-dexterous-hand/refs/05-upstream.jpg\"],\"summary\":\"The model visually matches the Shadow Dexterous Hand, but its parts map misleadingly labels the entire forearm housing as wrist.\"}"
+}

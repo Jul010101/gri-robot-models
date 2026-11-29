@@ -15,12 +15,12 @@ FIELDS = {
                  'leg': ['walking_speed_ms', 'actuation', 'locomotion', 'peak_joint_torque_nm'], 'foot': ['locomotion']},
     'quadruped': {'head': ['max_slope_deg'], 'body': ['runtime_h', 'payload_kg', 'weight_kg'],
                   'leg': ['max_speed_ms', 'max_step_cm', 'dof'], 'foot': ['max_slope_deg', 'max_step_cm']},
-    'cobot': {'base': ['mounting', 'controller'], 'joint': ['joint_speed_dps', 'dof', 'force_sensing'],
+    'cobot': {'base': ['mounting', 'controller'], 'arm': ['joint_speed_dps', 'dof', 'force_sensing'],
               'wrist': ['repeatability_mm', 'max_tcp_speed_ms'], 'flange': ['payload_kg', 'reach_mm']},
     'dexterous-hand': {'thumb': ['active_dof', 'fingertip_force_n'], 'fingers': ['dof', 'fingertip_force_n', 'tactile_sensing'],
                        'palm': ['grip_force_n', 'payload_kg', 'tactile_sensing'], 'wrist': ['drive', 'weight_kg']},
     'mobile-manipulator': {'arm': ['payload_kg', 'reach_mm'], 'base': ['base_payload_kg', 'runtime_h'],
-                           'gripper': ['payload_kg'], 'head': []},
+                           'gripper': ['payload_kg'], 'head': [], 'torso': []},
 }
 # categories that share a part scheme
 SCHEME = {'industrial-arm': 'cobot', 'industrial-robot': 'cobot', 'robot-arm': 'cobot', 'gripper': 'dexterous-hand'}
@@ -45,11 +45,12 @@ def classify(cat: str, name: str, depth: int, maxdepth: int) -> str:
         if re.search(r'head|camera|face', n): return 'head'
         return 'body'
     if cat == 'cobot':
-        if re.search(r'gripper|finger|hand|flange|tool|ee|tcp|end', n) and depth >= maxdepth - 1: return 'flange'
+        if re.search(r'gripper|finger|knuckle|jaw', n): return 'gripper'
+        if re.search(r'hand|flange|tool|ee|tcp|end', n) and depth >= maxdepth - 1: return 'flange'
         if depth == 0: return 'base'
         if depth >= maxdepth: return 'flange'
         if depth >= maxdepth - 2: return 'wrist'
-        return 'joint'
+        return 'arm'
     if cat == 'dexterous-hand':
         if re.search(r'th(proximal|middle|distal|base|hub)|thumb|_th', n): return 'thumb'
         if re.search(r'ff|mf|rf|lf|finger|index|middle|ring|little', n): return 'fingers'
@@ -57,17 +58,47 @@ def classify(cat: str, name: str, depth: int, maxdepth: int) -> str:
         return 'wrist'
     if cat == 'mobile-manipulator':
         if re.search(r'gripper|finger|grasp|hand', n): return 'gripper'
-        if re.search(r'head|camera|pan|tilt', n): return 'head'
-        if re.search(r'arm|lift|shoulder|elbow|wrist|telescop', n): return 'arm'
+        if re.search(r'head|pan|tilt', n): return 'head'
+        if re.search(r'torso|lift|mast|column', n): return 'torso'
+        if re.search(r'arm|shoulder|elbow|wrist|telescop', n): return 'arm'
         return 'base'
     return 'body'
 
 
-def assign(cat: str, names: dict[str, str], gdepth: dict[str, int], overrides: dict[str, str] | None = None) -> dict[str, str]:
-    """body key -> part. overrides: {regex on body name: part}."""
+LIMBS = {'arm', 'leg', 'hand', 'foot', 'gripper', 'head'}
+# part a link falls back to when its name says nothing
+DEFAULT = {'humanoid': 'torso', 'quadruped': 'body', 'mobile-manipulator': 'base'}
+
+
+def _refine(cat: str, out: dict[str, str], parent: dict[str, str | None], fixed: set[str]) -> None:
+    """Link names are inconsistent (Shank_Left, end_effector_link, rubber_tip...); use the tree as
+    well: an unnamed link hanging off a limb belongs to that limb, and a humanoid link that carries
+    two or more finger links is the palm."""
+    kids: dict[str, list[str]] = {}
+    for k, p in parent.items():
+        if p is not None:
+            kids.setdefault(p, []).append(k)
+    for _ in range(4):
+        for k in out:
+            p = parent.get(k)
+            if k in fixed or p is None or p not in out:
+                continue
+            if out[k] == DEFAULT[cat] and out[p] in LIMBS:
+                out[k] = out[p]
+            if cat == 'humanoid' and out[k] == 'arm' and sum(out.get(c) == 'hand' for c in kids.get(k, [])) >= 2:
+                out[k] = 'hand'
+
+
+def assign(cat: str, names: dict[str, str], gdepth: dict[str, int], overrides: dict[str, str] | None = None,
+           parent: dict[str, str | None] | None = None) -> dict[str, str]:
+    """body key -> part. overrides: {regex on body name: part}; parent: geometry-tree parent (body keys)."""
     maxd = max(gdepth.values(), default=0)
-    out = {}
+    out, fixed = {}, set()
     for k, nm in names.items():
         part = next((p for rx, p in (overrides or {}).items() if re.search(rx, nm, re.I)), None)
+        if part:
+            fixed.add(k)
         out[k] = part or classify(cat, nm, gdepth[k], maxd)
+    if parent and scheme(cat) in DEFAULT:
+        _refine(scheme(cat), out, parent, fixed)
     return out

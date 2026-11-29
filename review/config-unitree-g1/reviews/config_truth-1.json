@@ -1,0 +1,93 @@
+{
+ "role": "config_truth",
+ "version": "ef0d5f7b82ed",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dda9f538fffekI4sgaxImB1T0I",
+ "started": "2026-11-29T03:37:02Z",
+ "seconds": 36,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "glob",
+  "glob",
+  "glob",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Unitree's G1 page identifies the two models as G1 and G1 EDU."
+   },
+   "editions_supported": {
+    "result": "pass",
+    "note": "The G1 and G1 EDU names, summaries and edition prices match the table at https://www.unitree.com/g1."
+   },
+   "options_supported": {
+    "result": "fail",
+    "note": "The fixed-hands description is not established by the cited table, and several purported verbatim quotes contain table interpretations or separators not present in the source text."
+   },
+   "availability_by_edition": {
+    "result": "fail",
+    "note": "fixed-hands is marked standard in both editions, but Unitree's hand row does not state that standard fixed hands are supplied in either edition."
+   },
+   "rules_supported": {
+    "result": "pass",
+    "note": "The sole rule, dex3-tactile requires dex3-1, follows from Unitree's statement that Dex3-1 can optionally be installed with tactile sensor arrays."
+   },
+   "prices_supported": {
+    "result": "pass",
+    "note": "Unitree lists G1 at US $13.5K excluding tax and shipping and G1 EDU as contact sales. No option price is asserted in the supplied configuration."
+   },
+   "nothing_invented": {
+    "result": "fail",
+    "note": "The fixed-hands standard-equipment claim is unsupported, and multiple reachable selections show unselected physical options in the 3D assembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "fixed-hands is described as standard hands with no finger joints and marked standard in both editions. The cited Unitree table gives '/' for G1 hand degrees of freedom and an optional three-finger hand for G1 EDU; it does not identify the standard hand hardware in either edition.",
+    "where": "review/config-unitree-g1/config.json:44-64",
+    "fix_hint": "Obtain manufacturer documentation for the standard hand hardware and edition availability, or remove the unsupported standard-equipment claim."
+   },
+   {
+    "severity": "minor",
+    "issue": "The cited source_quote for fixed-hands adds '(G1)' and '(G1 EDU)' and combines table cells into a sentence; depth-lidar adds '(both models)'. These are interpretations, not verbatim source text.",
+    "where": "review/config-unitree-g1/config.json:58,200",
+    "fix_hint": "Quote the actual manufacturer text and identify the table columns separately from the quotation."
+   },
+   {
+    "severity": "minor",
+    "issue": "The source_quote fields for waist-3dof and compute-module insert a slash between table cells, presenting a reconstructed table row as a verbatim quote. Unitree's page displays separate model columns rather than those quoted strings.",
+    "where": "review/config-unitree-g1/config.json:130,176",
+    "fix_hint": "Use exact excerpts from each relevant table cell, with column labels outside the quotation."
+   },
+   {
+    "severity": "major",
+    "issue": "Reachable G1 EDU selections without wrist-2dof show assemblies containing the extra wrist joints; selections with wrist-2dof but without waist-3dof show the extra waist joints. For example, selections.json:228-242 shows dex3-1 without wrist-2dof but displays unitree-g1-29dof-lock-waist-dex3, whose joint list includes wrist pitch and yaw; selections.json:413-430 shows wrist-2dof without waist-3dof but displays unitree-g1-29dof, whose joint list includes waist roll and pitch.",
+    "where": "review/config-unitree-g1/selections.json:228-242,413-430; review/config-unitree-g1/facts.json:111-150,157-207",
+    "fix_hint": "Display a matching assembly for each selection, or clearly disclose the extra visible hardware and avoid presenting it as the selected configuration."
+   }
+  ],
+  "sources_checked": [
+   "review/config-unitree-g1/config.json",
+   "review/config-unitree-g1/selections.json",
+   "review/config-unitree-g1/facts.json",
+   "https://www.unitree.com",
+   "https://www.unitree.com/g1",
+   "https://globalrobotindex.com/en/robots/unitree-g1 (returned HTTP 429)"
+  ],
+  "summary": "The configurator fails because it asserts undocumented standard hand equipment, misquotes some source material, and shows extra unselected joints in several reachable configurations."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Unitree's G1 page identifies the two models as G1 and G1 EDU.\"},\"editions_supported\":{\"result\":\"pass\",\"note\":\"The G1 and G1 EDU names, summaries and edition prices match the table at https://www.unitree.com/g1.\"},\"options_supported\":{\"result\":\"fail\",\"note\":\"The fixed-hands description is not established by the cited table, and several purported verbatim quotes contain table interpretations or separators not present in the source text.\"},\"availability_by_edition\":{\"result\":\"fail\",\"note\":\"fixed-hands is marked standard in both editions, but Unitree's hand row does not state that standard fixed hands are supplied in either edition.\"},\"rules_supported\":{\"result\":\"pass\",\"note\":\"The sole rule, dex3-tactile requires dex3-1, follows from Unitree's statement that Dex3-1 can optionally be installed with tactile sensor arrays.\"},\"prices_supported\":{\"result\":\"pass\",\"note\":\"Unitree lists G1 at US $13.5K excluding tax and shipping and G1 EDU as contact sales. No option price is asserted in the supplied configuration.\"},\"nothing_invented\":{\"result\":\"fail\",\"note\":\"The fixed-hands standard-equipment claim is unsupported, and multiple reachable selections show unselected physical options in the 3D assembly.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"fixed-hands is described as standard hands with no finger joints and marked standard in both editions. The cited Unitree table gives '/' for G1 hand degrees of freedom and an optional three-finger hand for G1 EDU; it does not identify the standard hand hardware in either edition.\",\"where\":\"review/config-unitree-g1/config.json:44-64\",\"fix_hint\":\"Obtain manufacturer documentation for the standard hand hardware and edition availability, or remove the unsupported standard-equipment claim.\"},{\"severity\":\"minor\",\"issue\":\"The cited source_quote for fixed-hands adds '(G1)' and '(G1 EDU)' and combines table cells into a sentence; depth-lidar adds '(both models)'. These are interpretations, not verbatim source text.\",\"where\":\"review/config-unitree-g1/config.json:58,200\",\"fix_hint\":\"Quote the actual manufacturer text and identify the table columns separately from the quotation.\"},{\"severity\":\"minor\",\"issue\":\"The source_quote fields for waist-3dof and compute-module insert a slash between table cells, presenting a reconstructed table row as a verbatim quote. Unitree's page displays separate model columns rather than those quoted strings.\",\"where\":\"review/config-unitree-g1/config.json:130,176\",\"fix_hint\":\"Use exact excerpts from each relevant table cell, with column labels outside the quotation.\"},{\"severity\":\"major\",\"issue\":\"Reachable G1 EDU selections without wrist-2dof show assemblies containing the extra wrist joints; selections with wrist-2dof but without waist-3dof show the extra waist joints. For example, selections.json:228-242 shows dex3-1 without wrist-2dof but displays unitree-g1-29dof-lock-waist-dex3, whose joint list includes wrist pitch and yaw; selections.json:413-430 shows wrist-2dof without waist-3dof but displays unitree-g1-29dof, whose joint list includes waist roll and pitch.\",\"where\":\"review/config-unitree-g1/selections.json:228-242,413-430; review/config-unitree-g1/facts.json:111-150,157-207\",\"fix_hint\":\"Display a matching assembly for each selection, or clearly disclose the extra visible hardware and avoid presenting it as the selected configuration.\"}],\"sources_checked\":[\"review/config-unitree-g1/config.json\",\"review/config-unitree-g1/selections.json\",\"review/config-unitree-g1/facts.json\",\"https://www.unitree.com\",\"https://www.unitree.com/g1\",\"https://globalrobotindex.com/en/robots/unitree-g1 (returned HTTP 429)\"],\"summary\":\"The configurator fails because it asserts undocumented standard hand equipment, misquotes some source material, and shows extra unselected joints in several reachable configurations.\"}"
+}

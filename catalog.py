@@ -25,7 +25,8 @@ CATALOG = [
     dict(gri='unitree-g1', cat='humanoid', src='menagerie:unitree_g1/g1_with_hands.xml', variant='G1 29-DoF with 3-finger hands', author=MJ, origin='lab',
          options=['dex3-1', 'waist-3dof', 'wrist-2dof']),  # robot_options keys this geometry shows
     dict(gri='unitree-h1', cat='humanoid', src='menagerie:unitree_h1/h1.xml', variant='H1', author=MJ, origin='lab'),
-    dict(gri='apptronik-apollo', cat='humanoid', src='menagerie:apptronik_apollo/apptronik_apollo.xml', variant='Apollo', author='Apptronik / Google DeepMind', origin='lab'),
+    dict(gri='apptronik-apollo', cat='humanoid', src='menagerie:apptronik_apollo/apptronik_apollo.xml', variant='Apollo', author='Apptronik / Google DeepMind', origin='lab',
+         opts={'max_error': 0.004}),  # keeps the thin rod on the torso from collapsing into a needle
     dict(gri='booster-t1', cat='humanoid', src='menagerie:booster_t1/t1.xml', variant='T1', author='Booster Robotics / Google DeepMind', origin='lab'),
     dict(gri='fourier-n1', cat='humanoid', src='menagerie:fourier_n1/n1.xml', variant='N1', author='Fourier / Google DeepMind', origin='lab'),
     dict(gri='unitree-go2', cat='quadruped', src='menagerie:unitree_go2/go2.xml', variant='Go2', author=MJ, origin='lab'),
@@ -139,9 +140,10 @@ CATALOG += [
 G1 = UROS + 'g1_description/'
 CATALOG += [
     dict(gri='unitree-g1', asset='unitree-g1-23dof', cat='humanoid', src=G1 + 'g1_23dof_rev_1_0.urdf', variant='G1 23-DoF (rev 1.0)',
-         author='Unitree Robotics (unitree_ros)', origin='maker', options=['fixed-hands']),
+         author='Unitree Robotics (unitree_ros)', origin='maker', options=[]),
     dict(gri='unitree-g1', asset='unitree-g1-29dof', cat='humanoid', src=G1 + 'g1_29dof_rev_1_0.urdf', variant='G1 29-DoF (rev 1.0)',
-         author='Unitree Robotics (unitree_ros)', origin='maker', options=['fixed-hands', 'waist-3dof', 'wrist-2dof']),
-    dict(gri='unitree-g1', asset='unitree-g1-29dof-lock-waist-dex3', cat='humanoid', src=G1 + 'g1_29dof_lock_waist_with_hand_rev_1_0.urdf',
-         variant='G1 with Dex3-1 hands, 1-DoF waist (rev 1.0)', author='Unitree Robotics (unitree_ros)', origin='maker', options=['dex3-1', 'wrist-2dof']),
+         author='Unitree Robotics (unitree_ros)', origin='maker', options=['waist-3dof', 'wrist-2dof']),
 ]
+# Not used: g1_29dof_lock_waist*.urdf keep the 3-axis waist hardware with roll/pitch locked, so they are not the
+# 1-DoF waist of the standard G1 (independent config review, 30 Nov 2026). No Unitree file combines Dex3-1 hands
+# with the 1-DoF waist or the 5-DoF arm; those selections show the closest assembly and the caption says so.

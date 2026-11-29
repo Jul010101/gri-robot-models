@@ -1,6 +1,9 @@
 {
  "schema": "gri-robot-package/1",
  "slug": "ufactory-xarm-7",
+ "robot": "ufactory-xarm-7",
+ "asset": false,
+ "options": [],
  "category": "cobot",
  "variant": "xArm 7 with gripper",
  "model": {
@@ -54,7 +57,7 @@
   {
    "node": "b2",
    "name": "link1",
-   "part": "joint",
+   "part": "arm",
    "parent": "b1",
    "ex": [
     0.0526,
@@ -71,7 +74,7 @@
   {
    "node": "b3",
    "name": "link2",
-   "part": "joint",
+   "part": "arm",
    "parent": "b2",
    "ex": [
     0.0301,
@@ -88,7 +91,7 @@
   {
    "node": "b4",
    "name": "link3",
-   "part": "joint",
+   "part": "arm",
    "parent": "b3",
    "ex": [
     0.0151,
@@ -105,7 +108,7 @@
   {
    "node": "b5",
    "name": "link4",
-   "part": "joint",
+   "part": "arm",
    "parent": "b4",
    "ex": [
     0.1158,
@@ -122,7 +125,7 @@
   {
    "node": "b6",
    "name": "link5",
-   "part": "joint",
+   "part": "arm",
    "parent": "b5",
    "ex": [
     0.3073,
@@ -139,7 +142,7 @@
   {
    "node": "b7",
    "name": "link6",
-   "part": "joint",
+   "part": "arm",
    "parent": "b6",
    "ex": [
     0.4017,
@@ -156,7 +159,7 @@
   {
    "node": "b8",
    "name": "link7",
-   "part": "joint",
+   "part": "arm",
    "parent": "b7",
    "ex": [
     0.4536,
@@ -173,7 +176,7 @@
   {
    "node": "b9",
    "name": "xarm_gripper_base_link",
-   "part": "wrist",
+   "part": "gripper",
    "parent": "b8",
    "ex": [
     0.4555,
@@ -190,7 +193,7 @@
   {
    "node": "b10",
    "name": "left_outer_knuckle",
-   "part": "wrist",
+   "part": "gripper",
    "parent": "b9",
    "ex": [
     0.4535,
@@ -207,7 +210,7 @@
   {
    "node": "b11",
    "name": "left_finger",
-   "part": "flange",
+   "part": "gripper",
    "parent": "b10",
    "ex": [
     0.4535,
@@ -224,7 +227,7 @@
   {
    "node": "b12",
    "name": "left_inner_knuckle",
-   "part": "wrist",
+   "part": "gripper",
    "parent": "b9",
    "ex": [
     0.4535,
@@ -241,7 +244,7 @@
   {
    "node": "b13",
    "name": "right_outer_knuckle",
-   "part": "wrist",
+   "part": "gripper",
    "parent": "b9",
    "ex": [
     0.4533,
@@ -258,7 +261,7 @@
   {
    "node": "b14",
    "name": "right_finger",
-   "part": "flange",
+   "part": "gripper",
    "parent": "b13",
    "ex": [
     0.4533,
@@ -275,7 +278,7 @@
   {
    "node": "b15",
    "name": "right_inner_knuckle",
-   "part": "wrist",
+   "part": "gripper",
    "parent": "b9",
    "ex": [
     0.4535,
@@ -307,7 +310,7 @@
    ]
   },
   {
-   "part": "joint",
+   "part": "arm",
    "nodes": [
     "b2",
     "b3",
@@ -329,12 +332,14 @@
    ]
   },
   {
-   "part": "wrist",
+   "part": "gripper",
    "nodes": [
     "b9",
     "b10",
+    "b11",
     "b12",
     "b13",
+    "b14",
     "b15"
    ],
    "anchor": [
@@ -342,26 +347,7 @@
     0.3515,
     0.0097
    ],
-   "fields": [
-    "repeatability_mm",
-    "max_tcp_speed_ms"
-   ]
-  },
-  {
-   "part": "flange",
-   "nodes": [
-    "b11",
-    "b14"
-   ],
-   "anchor": [
-    0.2302,
-    0.2824,
-    -0.0574
-   ],
-   "fields": [
-    "payload_kg",
-    "reach_mm"
-   ]
+   "fields": []
   }
  ],
  "joints": [
@@ -749,7 +735,7 @@
   "origin": "lab",
   "converted": {
    "tool": "gri-models 0.1.0",
-   "at": "2026-11-29T00:30:42Z"
+   "at": "2026-11-29T02:55:55Z"
   },
   "ai": {
    "used": false
@@ -776,7 +762,7 @@
     "id": "parts",
     "ok": true,
     "level": "block",
-    "detail": "4 parts"
+    "detail": "3 parts"
    },
    {
     "id": "explode-finite",

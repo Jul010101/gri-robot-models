@@ -1,0 +1,95 @@
+{
+ "role": "visual",
+ "version": "465193ee1921",
+ "model": "openai/gpt-6.2-astra",
+ "family": "gpt",
+ "session": "ses_ddad01376ffebdQffu5iobb177",
+ "started": "2026-11-29T02:43:47Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "glob",
+  "glob",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The projecting horizontal visor beneath the domed brow, recessed chest sides, round shoulder caps and cylindrical waist in perspective.png match reference.jpg."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Head size, shoulder span and shoulder-to-waist length agree with the photo. The leg lengths look plausible in front.png, though the photo crops them out."
+   },
+   "limb_count": {
+    "result": "uncertain",
+    "note": "front.png and perspective.png show two arms, two legs and two feet without duplication. Both arms end in round tips; reference.jpg stops above the tips, so finger count cannot be verified."
+   },
+   "completeness": {
+    "result": "uncertain",
+    "note": "The visible head, chest, waist and arm shells have counterparts in the model. The reference crop does not establish whether the modeled hand ends, lower-body covers and feet are complete."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "In front.png and perspective.png the shoulders meet the chest, the legs meet the hips and the ankles meet the feet. The round tips sit on the forearms in closeup-hand.png; no assembled part visibly floats."
+   },
+   "mesh_quality": {
+    "result": "fail",
+    "note": "closeup-head.png shows long, irregular triangular streaks across the visor housing below the regular vent slots. These mar the surface without breaking its silhouette; the image alone does not establish the cause."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The assembled dark grey is consistent with the reference finish. The visor lacks the photo's bright rim, but its projecting shape remains visible in perspective.png."
+   },
+   "parts_labels": {
+    "result": "fail",
+    "note": "In parts.png, brown means torso, yet both shins, the main head shell and both round hand tips are brown. Only the narrow visor is red for head."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "In exploded-perspective.png the visor stays near the head, the shoulders flank the chest, and each shin and foot remains below its corresponding knee. The limb chains remain readable."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "exploded-perspective.png shows shells, joint-shaped links and end pieces, not a speculative cutaway with boards, gears or motor internals."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The part map identifies several non-torso surfaces as torso, including almost the entire head and both shins.",
+    "where": "renders/parts.png",
+    "fix_hint": "Map the head shell to head, shins to leg and terminal hand pieces to hand; regenerate the map and check both sides against the legend."
+   },
+   {
+    "severity": "minor",
+    "issue": "Angular streaks cross the visor housing where the reference shows a smooth surface.",
+    "where": "renders/closeup-head.png",
+    "fix_hint": "Inspect the visor faces for overlap or shading errors and verify the corrected surface in the same close-up."
+   }
+  ],
+  "sources_checked": [
+   "sheet.png",
+   "reference.jpg",
+   "review/fourier-n1/renders/front.png",
+   "review/fourier-n1/renders/perspective.png",
+   "review/fourier-n1/renders/parts.png",
+   "review/fourier-n1/renders/closeup-head.png",
+   "review/fourier-n1/renders/closeup-hand.png",
+   "review/fourier-n1/renders/exploded-perspective.png"
+  ],
+  "summary": "The model is recognisable as the Fourier N1, but the part map misleadingly labels the head shell, shins and hand tips as torso and should be corrected before publication."
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\"result\": \"pass\", \"note\": \"The projecting horizontal visor beneath the domed brow, recessed chest sides, round shoulder caps and cylindrical waist in perspective.png match reference.jpg.\"},\n    \"proportions\": {\"result\": \"pass\", \"note\": \"Head size, shoulder span and shoulder-to-waist length agree with the photo. The leg lengths look plausible in front.png, though the photo crops them out.\"},\n    \"limb_count\": {\"result\": \"uncertain\", \"note\": \"front.png and perspective.png show two arms, two legs and two feet without duplication. Both arms end in round tips; reference.jpg stops above the tips, so finger count cannot be verified.\"},\n    \"completeness\": {\"result\": \"uncertain\", \"note\": \"The visible head, chest, waist and arm shells have counterparts in the model. The reference crop does not establish whether the modeled hand ends, lower-body covers and feet are complete.\"},\n    \"attachment\": {\"result\": \"pass\", \"note\": \"In front.png and perspective.png the shoulders meet the chest, the legs meet the hips and the ankles meet the feet. The round tips sit on the forearms in closeup-hand.png; no assembled part visibly floats.\"},\n    \"mesh_quality\": {\"result\": \"fail\", \"note\": \"closeup-head.png shows long, irregular triangular streaks across the visor housing below the regular vent slots. These mar the surface without breaking its silhouette; the image alone does not establish the cause.\"},\n    \"materials\": {\"result\": \"pass\", \"note\": \"The assembled dark grey is consistent with the reference finish. The visor lacks the photo's bright rim, but its projecting shape remains visible in perspective.png.\"},\n    \"parts_labels\": {\"result\": \"fail\", \"note\": \"In parts.png, brown means torso, yet both shins, the main head shell and both round hand tips are brown. Only the narrow visor is red for head.\"},\n    \"exploded_view\": {\"result\": \"pass\", \"note\": \"In exploded-perspective.png the visor stays near the head, the shoulders flank the chest, and each shin and foot remains below its corresponding knee. The limb chains remain readable.\"},\n    \"no_invented_internals\": {\"result\": \"pass\", \"note\": \"exploded-perspective.png shows shells, joint-shaped links and end pieces, not a speculative cutaway with boards, gears or motor internals.\"}\n  },\n  \"defects\": [\n    {\"severity\": \"major\", \"issue\": \"The part map identifies several non-torso surfaces as torso, including almost the entire head and both shins.\", \"where\": \"renders/parts.png\", \"fix_hint\": \"Map the head shell to head, shins to leg and terminal hand pieces to hand; regenerate the map and check both sides against the legend.\"},\n    {\"severity\": \"minor\", \"issue\": \"Angular streaks cross the visor housing where the reference shows a smooth surface.\", \"where\": \"renders/closeup-head.png\", \"fix_hint\": \"Inspect the visor faces for overlap or shading errors and verify the corrected surface in the same close-up.\"}\n  ],\n  \"sources_checked\": [\"sheet.png\", \"reference.jpg\", \"review/fourier-n1/renders/front.png\", \"review/fourier-n1/renders/perspective.png\", \"review/fourier-n1/renders/parts.png\", \"review/fourier-n1/renders/closeup-head.png\", \"review/fourier-n1/renders/closeup-hand.png\", \"review/fourier-n1/renders/exploded-perspective.png\"],\n  \"summary\": \"The model is recognisable as the Fourier N1, but the part map misleadingly labels the head shell, shins and hand tips as torso and should be corrected before publication.\"\n}"
+}

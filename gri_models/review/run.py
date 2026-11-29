@@ -1,0 +1,280 @@
+"""Independent review loop for built packages. Production (this toolkit, run by the production agent)
+never approves its own output: reviews come from other model families through `opencode run`
+(agent `reviewer`, fresh session, evidence files only), and publication is decided by the gates.
+
+  python -m gri_models.review.run packets  [filter] [--jobs N] [--force]   evidence packets (renders, facts, viewer test)
+  python -m gri_models.review.run refs     [filter]                         re-collect reference images, rebuild the sheet
+  python -m gri_models.review.run visual   [filter] [--model M] [--max N]
+  python -m gri_models.review.run evidence [filter] [--model M] [--max N]
+  python -m gri_models.review.run decide   [filter] [--publish] [--site URL]
+  python -m gri_models.review.run status
+
+decide: evaluates gates A-H for the current version, records the stage (asset_states/asset_events),
+uploads ready versions as immutable files (models/<key>--<version>.glb, table asset_versions) and,
+with --publish, asks the website publication service to put them live, smoke-tests the live page and
+rolls back automatically when the smoke test fails. A canary batch runs first (app_settings.autopublish).
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from . import gates, reviewers, state
+
+ROOT = Path(__file__).resolve().parents[2]
+SECRETS = Path.home() / '.config' / 'opencode' / 'secrets'
+SITE = 'https://globalrobotindex.com'
+MAX_ATTEMPTS = 3
+LIMIT_WORDS = ('usage limit', 'rate limit', 'quota', 'free usage', 'insufficient')
+
+
+def _secret(name: str, env: str) -> str | None:
+    if os.environ.get(env):
+        return os.environ[env]
+    p = SECRETS / name
+    return p.read_text().strip() if p.exists() else None
+
+
+def entries(flt: str = '') -> list[dict]:
+    sys.path.insert(0, str(ROOT))
+    from catalog import CATALOG
+    want = [f for f in flt.split(',') if f] or ['']
+    out = []
+    for e in CATALOG:
+        key = e.get('asset') or e['gri']
+        if (ROOT / 'robots' / key / 'manifest.json').exists() and any(key == f[1:] if f.startswith('=') else f in key for f in want):
+            out.append({**e, 'key': key})
+    return out
+
+
+def _packet(e: dict) -> str:
+    from .evidence import build
+    t = time.time()
+    try:
+        build(e)
+        return f"{e['key']} ok {round(time.time() - t)}"
+    except Exception as x:  # noqa: BLE001 - one broken package must not stop the batch
+        return f"{e['key']} FAILED {type(x).__name__}: {x}"
+
+
+def fresh(key: str) -> bool:
+    """Evidence packet newer than the built model (rebuilds invalidate it)."""
+    d, glb = ROOT / 'review' / key, ROOT / 'robots' / key / 'model.glb'
+    return (d / 'sheet.png').exists() and (d / 'facts.json').exists() and (d / 'sheet.png').stat().st_mtime > glb.stat().st_mtime
+
+
+def packets(flt: str = '', jobs: int = 1, force: bool = False) -> None:
+    todo = [e for e in entries(flt) if force or not fresh(e['key'])]
+    if jobs <= 1:
+        for e in todo:
+            print(_packet(e), flush=True)
+        return
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(jobs) as ex:
+        for line in ex.map(_packet, todo):
+            print(line, flush=True)
+
+
+def review(role: str, flt: str = '', model: str | None = None, max_n: int = 10_000, retry_uncertain: bool = False) -> None:
+    fn = reviewers.visual if role == 'visual' else reviewers.evidence
+    n = 0
+    for e in entries(flt):
+        key = e['key']
+        if not fresh(key):
+            print(f'{key}: evidence packet missing or older than the model', flush=True)
+            continue
+        v = state.version(key)
+        prev = gates.latest(key, role, v)
+        if prev and not (retry_uncertain and prev['result'].get('verdict') == 'uncertain' and prev['model'] != (model or reviewers.MODELS[role][0])):
+            continue
+        if n >= max_n:
+            break
+        n += 1
+        rec = fn(key, model)
+        r = rec['result'] or {}
+        bad = [f"{c}={x.get('result')}" for c, x in (r.get('criteria') or {}).items() if x.get('result') != 'pass']
+        print(f"{key}: {r.get('verdict', 'NO RESULT')} {rec['seconds']}s {rec['model']} tools={len(rec['tools_used'])} "
+              f"{' '.join(bad)} {'; '.join(rec['errors'])[:200]}", flush=True)
+        if any(w in ' '.join(rec['errors']).lower() for w in LIMIT_WORDS):
+            print('reviewer quota reached: stopping this batch (items stay awaiting_review)', flush=True)
+            return
+
+
+def _robot_id(slug: str) -> str | None:
+    rows = state.rest('GET', f'robots?select=id&slug=eq.{slug}')
+    return rows[0]['id'] if rows else None
+
+
+def stage_version(key: str, v: str, robot_id: str) -> None:
+    """Upload this exact version as immutable files and record it (idempotent)."""
+    from ..publish import db_meta, upload
+    if state.rest('GET', f'asset_versions?select=id&key=eq.{key}&version=eq.{v}'):
+        return
+    d = ROOT / 'robots' / key
+    m = json.loads((d / 'manifest.json').read_text())
+    meta = db_meta(m)
+    url = upload(f'models/{key}--{v}.glb', (d / 'model.glb').read_bytes(), 'model/gltf-binary').split('?')[0]
+    # the reviewed perspective render of this exact file doubles as the static fallback image
+    pv = next((p for p in (ROOT / 'review' / key / 'renders' / 'perspective.png', d / 'preview.png') if p.exists()), None)
+    if pv:
+        meta['preview_url'] = upload(f'models/previews/{key}--{v}.png', pv.read_bytes(), 'image/png').split('?')[0]
+    state.upsert('asset_versions', [{'key': key, 'robot_id': robot_id, 'version': v, 'glb_url': url, 'meta': meta,
+                                     'source': m['source'], 'source_url': m['source_url'], 'license': m['license']}], 'key,version')
+
+
+def _http(method: str, url: str, body: dict | None = None, headers: dict | None = None, timeout: int = 60):
+    h = dict(headers or {})
+    bypass = _secret('gri-fw-bypass', 'GRI_FW_BYPASS')
+    if bypass:
+        h['x-gri-bypass'] = bypass
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        h['content-type'] = 'application/json'
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as x:
+        return x.code, x.read()
+
+
+def service(site: str, key: str, action: str, version: str | None = None, reason: str | None = None) -> dict:
+    tok = _secret('gri-publish-token', 'GRI_PUBLISH_TOKEN')
+    if not tok:
+        return {'ok': False, 'message': 'GRI_PUBLISH_TOKEN missing'}
+    code, raw = _http('POST', f'{site}/api/models/publish', {'key': key, 'action': action, 'version': version,
+                                                             'reason': reason, 'actor': 'review.run'},
+                      {'authorization': f'Bearer {tok}'})
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return {'ok': False, 'message': f'HTTP {code}'}
+
+
+def smoke(site: str, key: str, slug: str, v: str) -> str | None:
+    """None when the live robot page serves this version and the GLB downloads; else the problem."""
+    want = f'/models/{key}--{v}.glb'
+    err = 'not checked'
+    for _ in range(6):
+        code, raw = _http('GET', f'{site}/en/robots/{slug}?smoke={v}')
+        body = raw.decode(errors='replace')
+        if code != 200:
+            err = f'robot page HTTP {code}'
+        elif key == slug and want not in body:
+            err = 'robot page does not serve the new version yet'
+        elif 'id="model3d"' not in body and key == slug:
+            err = 'crawlable model section missing'
+        else:
+            code, raw = _http('GET', f'{site}{want}', timeout=120)
+            local = (ROOT / 'robots' / key / 'model.glb').stat().st_size
+            if code != 200:
+                err = f'GLB HTTP {code}'
+            elif len(raw) != local:
+                err = f'GLB size {len(raw)} != {local}'
+            else:
+                return None
+        time.sleep(10)
+    return err
+
+
+def _autopublish() -> dict:
+    rows = state.rest('GET', 'app_settings?select=value&key=eq.autopublish')
+    return rows[0]['value'] if rows else {'enabled': False}
+
+
+def decide(flt: str = '', do_publish: bool = False, site: str = SITE) -> None:
+    cfg = _autopublish()
+    done = state.rest('GET', "asset_events?select=key&to_stage=eq.published&actor=like.pipeline*")
+    canary_left = max(0, int(cfg.get('canary', 5)) - len({r['key'] for r in done}))
+    budget = canary_left if canary_left else int(cfg.get('max_per_run', 100))
+    for e in entries(flt):
+        key, slug = e['key'], e['gri']
+        v = state.version(key)
+        rid = _robot_id(slug)
+        if not rid:
+            print(f'{key}: robot not in GRI', flush=True)
+            continue
+        kind = 'assembly' if e.get('asset') else 'model'
+        g, stage, reason = gates.evaluate(key, v)
+        cur = state.get(key) or {}
+        if cur.get('stage') == 'published' and cur.get('version') == v:
+            print(f'{key}: live ({v})', flush=True)
+            continue
+        attempts = int(cur.get('attempts') or 0)
+        if stage == 'corrections_required':
+            if cur.get('version') != v or cur.get('stage') != 'corrections_required':
+                attempts += 1
+            if attempts >= MAX_ATTEMPTS:
+                reason = f'quarantined after {attempts} failed reviews: {reason}'
+        state.transition(key, kind, rid, stage, version=v, gates=g, reason=reason, attempts=attempts,
+                         evidence={'reviews': [r['model'] for r in (gates.latest(key, 'visual', v), gates.latest(key, 'evidence', v)) if r]})
+        line = f"{key}: {stage} {''.join(k if x['pass'] else ('?' if x['pass'] is None else '-') for k, x in g.items())}"
+        if stage == 'ready_to_publish':
+            stage_version(key, v, rid)
+            if do_publish and cfg.get('enabled') and budget > 0:
+                r = service(site, key, 'publish', v)
+                line += f" -> {r.get('message')}"
+                if r.get('ok') and r.get('changed', True):
+                    budget -= 1
+                    problem = smoke(site, key, slug, v)
+                    if problem:
+                        rb = service(site, key, 'rollback', reason=f'smoke test failed: {problem}')
+                        line += f' SMOKE FAILED ({problem}) -> {rb.get("message")}'
+                    else:
+                        line += ' smoke ok'
+        print(line, flush=True)
+        if do_publish and canary_left and budget <= 0:
+            print('canary batch done: check the smoke results, then run again for the rest', flush=True)
+            do_publish = False
+
+
+def status() -> None:
+    rows = state.rest('GET', 'asset_states?select=key,stage,attempts,reason&order=key')
+    by: dict[str, list] = {}
+    for r in rows:
+        by.setdefault(r['stage'], []).append(r)
+    for s, rs in sorted(by.items()):
+        print(f'{s}: {len(rs)}')
+        if s not in ('published', 'ready_to_publish'):
+            for r in rs:
+                print(f"   {r['key']}: {(r['reason'] or '')[:160]}")
+
+
+def main(argv: list[str]) -> None:
+    if not argv:
+        print(__doc__)
+        return
+    cmd, rest_ = argv[0], argv[1:]
+    pos = [a for i, a in enumerate(rest_) if not a.startswith('--') and (i == 0 or rest_[i - 1] not in ('--model', '--max', '--site', '--jobs'))]
+    flt = pos[0] if pos else ''
+
+    def opt(name, default=None):
+        return rest_[rest_.index(name) + 1] if name in rest_ else default
+    if cmd == 'packets':
+        packets(flt, int(opt('--jobs', 1)), '--force' in rest_)
+    elif cmd == 'refs':
+        from .evidence import refresh_refs
+        for e in entries(flt):
+            if fresh(e['key']):
+                try:
+                    print(e['key'], ' '.join(r['kind'] for r in refresh_refs(e)) or 'none', flush=True)
+                except Exception as x:  # noqa: BLE001
+                    print(e['key'], 'FAILED', type(x).__name__, x, flush=True)
+    elif cmd in ('visual', 'evidence'):
+        review(cmd, flt, opt('--model'), int(opt('--max', 10_000)), '--retry-uncertain' in rest_)
+    elif cmd == 'decide':
+        decide(flt, '--publish' in rest_, opt('--site', SITE))
+    elif cmd == 'status':
+        status()
+    else:
+        print(__doc__)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

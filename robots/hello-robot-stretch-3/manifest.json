@@ -1,6 +1,9 @@
 {
  "schema": "gri-robot-package/1",
  "slug": "hello-robot-stretch-3",
+ "robot": "hello-robot-stretch-3",
+ "asset": false,
+ "options": [],
  "category": "mobile-manipulator",
  "variant": "Stretch 3",
  "model": {
@@ -12,7 +15,7 @@
   "ground": "y=0",
   "nodes": 31,
   "faces": 220000,
-  "bytes": 1118612
+  "bytes": 1119236
  },
  "height_m": 1.41,
  "size_m": [
@@ -21,7 +24,7 @@
   1.41
  ],
  "faces": 220000,
- "bytes": 1118612,
+ "bytes": 1119236,
  "fidelity": {
   "level": 3,
   "key": "engineering-description",
@@ -54,7 +57,7 @@
   {
    "node": "b3",
    "name": "link_mast",
-   "part": "base",
+   "part": "torso",
    "parent": "b1",
    "ex": [
     0.0607,
@@ -173,7 +176,7 @@
   {
    "node": "b10",
    "name": "link_lift",
-   "part": "arm",
+   "part": "torso",
    "parent": "b1",
    "ex": [
     0.0701,
@@ -360,7 +363,7 @@
   {
    "node": "b21",
    "name": "link_SG3_aruco_d405",
-   "part": "base",
+   "part": "gripper",
    "parent": "b20",
    "ex": [
     0.2251,
@@ -377,7 +380,7 @@
   {
    "node": "b22",
    "name": "link_d405",
-   "part": "base",
+   "part": "gripper",
    "parent": "b21",
    "ex": [
     0.2193,
@@ -411,7 +414,7 @@
   {
    "node": "b27",
    "name": "rubber_tip_left",
-   "part": "base",
+   "part": "gripper",
    "parent": "b26",
    "ex": [
     0.2466,
@@ -462,7 +465,7 @@
   {
    "node": "b30",
    "name": "rubber_tip_right",
-   "part": "base",
+   "part": "gripper",
    "parent": "b29",
    "ex": [
     0.2065,
@@ -567,26 +570,34 @@
    "part": "base",
    "nodes": [
     "b1",
-    "b3",
     "b5",
     "b6",
     "b7",
     "b8",
-    "b9",
-    "b21",
-    "b22",
-    "b27",
-    "b30"
+    "b9"
    ],
    "anchor": [
-    0.1114,
-    0.1596,
-    0.0055
+    0.1169,
+    0.1725,
+    -0.125
    ],
    "fields": [
     "base_payload_kg",
     "runtime_h"
    ]
+  },
+  {
+   "part": "torso",
+   "nodes": [
+    "b3",
+    "b10"
+   ],
+   "anchor": [
+    0.0459,
+    0.7359,
+    -0.26
+   ],
+   "fields": []
   },
   {
    "part": "head",
@@ -606,7 +617,6 @@
   {
    "part": "arm",
    "nodes": [
-    "b10",
     "b11",
     "b12",
     "b13",
@@ -632,9 +642,13 @@
    "part": "gripper",
    "nodes": [
     "b20",
+    "b21",
+    "b22",
     "b26",
+    "b27",
     "b28",
     "b29",
+    "b30",
     "b31"
    ],
    "anchor": [
@@ -1219,7 +1233,7 @@
   "origin": "lab",
   "converted": {
    "tool": "gri-models 0.1.0",
-   "at": "2026-11-29T00:31:09Z"
+   "at": "2026-11-29T02:56:16Z"
   },
   "ai": {
    "used": false
@@ -1246,7 +1260,7 @@
     "id": "parts",
     "ok": true,
     "level": "block",
-    "detail": "4 parts"
+    "detail": "5 parts"
    },
    {
     "id": "explode-finite",
@@ -1264,7 +1278,7 @@
     "id": "size",
     "ok": true,
     "level": "block",
-    "detail": "1092 KB"
+    "detail": "1093 KB"
    },
    {
     "id": "licence",

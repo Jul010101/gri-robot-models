@@ -1,0 +1,197 @@
+"""Independent reviewers (Agent B visual, Agent C evidence), run as fresh, read-only OpenCode sessions
+on models from other families than the production agent, through subscriptions or local models only.
+
+  opencode run --agent reviewer -m <model> --format json --archived -f <images> "<prompt>"
+
+The reviewer sees the evidence packet (review/<key>/) and the acceptance criteria. It never sees the
+production agent's conclusions. Each run is stored in review/<key>/reviews/<role>-<n>.json.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# role -> reviewer models in order of preference; all zero-additional-cost (ChatGPT subscription,
+# OpenCode free tier, local Ollama). The production agent is Anthropic Claude: never used here.
+MODELS = {
+    'visual': ['openai/gpt-6.1-terra', 'opencode/nemotron-3.5-super-vl-free'],
+    # local Qwen first choice for family diversity, but on the shared GPU it timed out (663 s, socket
+    # reset) and the free OpenCode tier is rate-limited: GPT in a separate session, second opinion local
+    'evidence': ['openai/gpt-6.1-terra', 'ollama/qwen3.8-flash-next:125b-mlx'],
+    'config': ['openai/gpt-6.1-terra', 'ollama/qwen3.8-flash-next:125b-mlx'],
+}
+
+# Bump when prompts or criteria change: reviews made under an older protocol no longer count.
+PROTOCOL = 2
+
+VISUAL_CRITERIA = {
+    'identity': ('The model shows this robot family and hardware generation as seen in the references that really show it '
+                 '(link and cover shapes, head/body design, distinctive features); pose differences are expected. Sister models '
+                 'that differ mainly in size (UR5e vs UR10e, CR5 vs CR10) cannot be told apart in photos: the exact size variant '
+                 'is checked separately by the evidence reviewer from the source files and measurements, so do not mark identity '
+                 'uncertain for that reason alone. Fail when the model contradicts a true reference (other design or generation).'),
+    'proportions': 'Relative proportions (link lengths relative to each other, head/body/limb ratios) are plausible and match the true references; absolute size is checked from measurements.',
+    'limb_count': 'Correct number of arms, legs, fingers, wheels; nothing duplicated.',
+    'completeness': 'No visible component of the real robot is missing (head, hands, feet, base, tool flange, covers...).',
+    'attachment': 'Every component is attached in the right place; nothing floats, intersects badly or is rotated wrongly in the assembled views.',
+    'mesh_quality': 'No severe mesh artifacts: holes, spikes, inverted or shredded surfaces, z-fighting duplicates.',
+    'materials': 'Colours are not misleading (dark robot not shown bright, missing colour shown as black blobs, etc.). Flat grey is acceptable.',
+    'parts_labels': "Component groups in the part-map image are labelled sensibly (e.g. what is coloured 'leg' is a leg).",
+    'exploded_view': 'The exploded views separate the robot into recognisable pieces that clearly belong together; nothing flies off to an unrelated place.',
+    'no_invented_internals': 'Nothing suggests internal hardware (motors, boards, gears) that is not in the source; only exterior shells/links are shown.',
+}
+
+EVIDENCE_CRITERIA = {
+    'identity': 'Gate A. The source asset describes exactly the robot of the GRI listing (same maker, model, size/payload class and hardware generation). Compare the listing name with the file/robot names inside the source, the repository, and the specs.',
+    'variant_label': 'The variant label and options shown are what the source file actually contains.',
+    'licence_covers_asset': 'Gate B. The licence in the repository applies to the mesh/description files used (no separate restrictive mesh licence, no notice that meshes are excluded).',
+    'licence_permits_use': 'Gate B. The licence allows public display on a commercial website, conversion to another format, and redistribution of the converted file, with attribution.',
+    'dimensions_vs_specs': 'Gate E. Measured height / reach / footprint are consistent with the GRI specs (allow ~15% for pose and measurement definition; "uncertain" if no comparable spec).',
+    'dof_vs_specs': 'Gate E. Number of moving joints is consistent with the published degrees of freedom (hands may add finger joints; mimic joints may add more).',
+    'no_fabrication': 'Gate E. Nothing in the listing data claims internal hardware, options or capabilities that the source does not support.',
+}
+
+
+def _criteria(c: dict) -> str:
+    return '\n'.join(f'- "{k}": {v}' for k, v in c.items())
+
+
+def _schema(c: dict) -> str:
+    items = ', '.join(f'"{k}": {{"result": "pass|fail|uncertain", "note": "..."}}' for k in c)
+    return ('{"verdict": "pass|fail|uncertain", "criteria": {' + items + '}, '
+            '"defects": [{"severity": "critical|major|minor", "issue": "...", "where": "view or file", "fix_hint": "..."}], '
+            '"sources_checked": ["urls or files you actually opened"], "summary": "one sentence"}')
+
+
+def visual_prompt(key: str, facts: dict, renders: list[str]) -> str:
+    g = facts['gri_listing']
+    sub = {k: facts[k] for k in ('measured',)} | {'model_on_gri': facts['model_on_gri'],
+                                                    'variant_label': facts['asset']['variant_label'],
+                                                    'viewer_test_failures': [c for c in facts['technical_checks']['viewer'] if not c['ok']]}
+    refs = facts.get('reference_images') or []
+    refs_txt = '\n'.join(f"- {r['file']}: {r['kind']} from {r['page'] or r['image_url']}"
+                         + (' (' + r['note'][r['note'].index('WARNING'):] + ')' if 'WARNING' in (r.get('note') or '') else '')
+                         for r in refs) or '- none found'
+    return f"""Independent VISUAL review of a 3D robot model before it is published on Global Robot Index.
+
+Robot listing: {g['maker']} {g['name']} (category: {g['category']}). Listing: {g['page']}
+Attached: sheet.png (all views of the delivered model, rendered from the exact file the website serves) and the reference images below.
+Full-size 800 px renders are in ./renders/: {', '.join(renders)}. Open any of them with the read tool when you need detail; you MUST open at least front.png, perspective.png and parts.png.
+Reference images (attached, also in ./refs/), with where each came from:
+{refs_txt}
+Kinds: "photo" = GRI's listing photo cut out from the maker's site; "maker" = image found on the maker's own page; "commons" = Wikimedia Commons search hit; "upstream" = render shipped by the authors of the source model (same engineering model, so it checks the conversion, NOT the identity). Any reference can show another variant, an accessory or a costume: say so instead of failing the model for it, and judge identity only on references that really show this product. If no reference really shows this robot, identity is "uncertain".
+Model data (no verdicts): {json.dumps(sub, ensure_ascii=False)}
+
+Fidelity level 3 means an engineering description (URDF/MJCF) from the maker or a lab: simplified exterior link shells are normal; colours are often flat grey; a different pose than the photo is normal (models are shown in their zero/home pose). Judge geometry and identity, not marketing appearance. The renders come from a simple CPU z-buffer rasteriser with flat shading: isolated pixel speckles along silhouettes or thin parts are a render limitation, not mesh damage; call mesh damage only when the same defect is visible in two views.
+
+Evaluate each criterion with pass, fail or uncertain:
+{_criteria(VISUAL_CRITERIA)}
+
+A "fail" needs a concrete defect you can point to in a named view. Use severity critical for wrong robot / wrong generation / missing or duplicated limbs / broken geometry; major for clearly misleading parts or exploded views; minor for cosmetic issues.
+verdict = "fail" if any criterion fails with a critical or major defect; "uncertain" if identity or completeness cannot be judged; otherwise "pass".
+
+Reply with only this JSON:
+{_schema(VISUAL_CRITERIA)}"""
+
+
+def evidence_prompt(key: str, facts: dict) -> str:
+    return f"""Independent EVIDENCE review (identity, licence, product truth) of a 3D robot model before publication on Global Robot Index.
+
+All facts are in ./facts.json in this folder: read it fully first. It holds the GRI listing identity and specs, the source repository, commit and file, the names written inside the source file, the licence file excerpt, and measurements of the converted model. It contains no verdicts.
+Then verify against primary sources yourself: open the source folder URL (asset.source_folder_url) and, where useful, the repository README / LICENSE pages and the manufacturer's product page (gri_listing.maker_website or photo_source_page). Use webfetch. Do not rely on memory alone for licence terms or model identity.
+
+Evaluate each criterion with pass, fail or uncertain:
+{_criteria(EVIDENCE_CRITERIA)}
+
+Rules: a robot with a similar name but a different generation, size class or payload is a FAIL for identity (for example UR5 vs UR5e, ANYmal C vs ANYmal X, CR5 vs CR5A). Missing licence, non-commercial (NC), no-derivatives (ND) or "all rights reserved" terms are a FAIL for licence_permits_use. Licences that only require attribution / notice preservation (Apache-2.0, BSD, MIT, CC-BY) are acceptable.
+verdict = "fail" if identity or any licence criterion fails, or any criterion fails with a critical defect; "uncertain" if identity or licence cannot be established; otherwise "pass".
+
+Reply with only this JSON:
+{_schema(EVIDENCE_CRITERIA)}"""
+
+
+def _parse(texts: list[str]) -> dict | None:
+    for t in reversed(texts):
+        s, e = t.find('{'), t.rfind('}')
+        while s != -1 and e > s:
+            try:
+                r = json.loads(t[s:e + 1])
+                if isinstance(r, dict) and 'verdict' in r:
+                    return r
+            except json.JSONDecodeError:
+                pass
+            s = t.find('{', s + 1)
+    m = re.search(r'```json\s*(\{.*?\})\s*```', '\n'.join(texts), re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def run(role: str, key: str, prompt: str, files: list[Path], model: str | None = None, timeout: int = 1500,
+        version: str | None = None, folder: Path | None = None, required: tuple[str, ...] = ()) -> dict:
+    """One reviewer session. `required` = files the reviewer must open itself (else the review is invalid)."""
+    out = folder or ROOT / 'review' / key
+    model = model or MODELS.get(role, MODELS['config'])[0]
+    cmd = ['opencode', 'run', '--agent', 'reviewer', '-m', model, '--format', 'json', '--archived',
+           '--title', f'GRI {role} review {key}']
+    for f in files:
+        cmd += ['-f', str(f)]
+    cmd.append(prompt)
+    t0 = time.time()
+    try:
+        p = subprocess.run(cmd, cwd=out, capture_output=True, text=True, timeout=timeout)
+        lines = p.stdout.splitlines()
+    except subprocess.TimeoutExpired as e:
+        lines = (e.stdout or b'').decode(errors='replace').splitlines() if isinstance(e.stdout, bytes) else (e.stdout or '').splitlines()
+    evs = []
+    for ln in lines:
+        try:
+            evs.append(json.loads(ln))
+        except json.JSONDecodeError:
+            pass
+    texts = [e['part']['text'] for e in evs if e.get('type') == 'text' and e.get('part', {}).get('text')]
+    errors = [e.get('error', {}).get('message', '') for e in evs if e.get('type') == 'error']
+    calls = [e['part'] for e in evs if e.get('type') == 'tool_use' and e.get('part')]
+    tools = [c.get('tool') for c in calls]
+    tool_log = []
+    for c in calls:
+        st = c.get('state') or {}
+        inp = st.get('input') or {}
+        tool_log.append({'tool': c.get('tool'), 'target': inp.get('path') or inp.get('filePath') or inp.get('url') or inp.get('pattern'),
+                         'ok': st.get('status') != 'error', 'note': None if st.get('status') != 'error' else str(st.get('error') or st.get('output'))[:200]})
+    result = _parse(texts)
+    if version is None:
+        from .state import version as _v
+        version = _v(key)
+    rec = {'role': role, 'protocol': PROTOCOL, 'version': version, 'model': model,
+           'family': model.split('/')[1].split('-')[0].split(':')[0],
+           'session': next((e.get('sessionID') for e in evs if e.get('sessionID')), None),
+           'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(t0)), 'seconds': round(time.time() - t0),
+           'tools_used': tools, 'tool_log': tool_log, 'errors': errors, 'result': result, 'raw': texts[-1][-4000:] if texts else ''}
+    opened = {Path(str(t['target'])).as_posix().removeprefix('./') for t in tool_log if t['ok'] and t['tool'] == 'read' and t['target']}
+    missing = [r for r in required if not any(o == r or o.endswith('/' + r) for o in opened)]
+    if missing:
+        rec['invalid'] = 'required files not opened: ' + ', '.join(missing)
+    d = out / 'reviews'
+    d.mkdir(exist_ok=True)
+    n = len(list(d.glob(f'{role}-*.json'))) + 1
+    (d / f'{role}-{n}.json').write_text(json.dumps(rec, indent=1, ensure_ascii=False))
+    return rec
+
+
+def visual(key: str, model: str | None = None) -> dict:
+    out = ROOT / 'review' / key
+    facts = json.loads((out / 'facts.json').read_text())
+    renders = sorted(p.name for p in (out / 'renders').glob('*.png'))
+    files = [out / 'sheet.png'] + [out / r['file'] for r in facts.get('reference_images') or [] if (out / r['file']).exists()]
+    return run('visual', key, visual_prompt(key, facts, renders), files, model,
+               required=('renders/front.png', 'renders/perspective.png', 'renders/parts.png'))
+
+
+def evidence(key: str, model: str | None = None) -> dict:
+    out = ROOT / 'review' / key
+    facts = json.loads((out / 'facts.json').read_text())
+    return run('evidence', key, evidence_prompt(key, facts), [], model, required=('facts.json',))

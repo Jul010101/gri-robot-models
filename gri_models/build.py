@@ -1,6 +1,7 @@
 """Build GRI robot packages: source model -> robots/<slug>/{model.glb, manifest.json, LICENSE, preview.png}.
 
 Usage: .venv/bin/python -m gri_models.build [slug-filter] [--no-render]
+(filter: comma-separated substrings of key or source; '=key' matches one key exactly)
 """
 from __future__ import annotations
 
@@ -62,7 +63,7 @@ def build(entry: dict, render: bool = True) -> dict:
     names = {b.key: b.name for b in ir.bodies}
     gparent = explode.geo_parent_map(parent, set(meshes))
     gdepth = explode.geo_depth(gparent)
-    part_of = segmentation.assign(cat, {k: names[k] for k in meshes}, gdepth, opts.get('parts'))
+    part_of = segmentation.assign(cat, {k: names[k] for k in meshes}, gdepth, opts.get('parts'), gparent)
     cent = {k: v.mean(0) for k, (v, _, _) in meshes.items()}
     ex = explode.vectors(gparent, cent, xpos, opts.get('explode', 1.0))
     keys = list(meshes)
@@ -71,7 +72,8 @@ def build(entry: dict, render: bool = True) -> dict:
     out_dir = ROBOTS / slug
     out_dir.mkdir(parents=True, exist_ok=True)
     glb = out_dir / 'model.glb'
-    faces = export.write_glb(meshes, node_of, ROOT / 'cache' / 'raw' / f'{slug}.glb', glb, opts.get('faces', FACE_BUDGET))
+    faces = export.write_glb(meshes, node_of, ROOT / 'cache' / 'raw' / f'{slug}.glb', glb, opts.get('faces', FACE_BUDGET),
+                             opts.get('max_error'))
 
     bodies = [{'node': node_of[k], 'name': names[k], 'part': part_of[k], 'parent': node_of.get(gparent[k]),
                'ex': r4(ex[k]), 'c': r4(cent[k]), 'faces': int(len(meshes[k][1]))} for k in keys]
@@ -156,7 +158,7 @@ def main(argv):
     render = '--no-render' not in argv
     for e in CATALOG:
         key = e.get('asset') or e['gri']
-        if flt and not any(f in key or f in e['src'] for f in flt.split(',')):
+        if flt and not any(key == f[1:] if f.startswith('=') else (f in key or f in e['src']) for f in flt.split(',')):
             continue
         t = time.time()
         try:

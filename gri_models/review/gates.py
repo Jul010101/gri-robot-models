@@ -1,0 +1,133 @@
+"""Mandatory publication gates A-H. Every gate must pass; nothing averages out a failure.
+
+A identity      evidence reviewer AND visual reviewer say this is the exact robot/generation
+B licensing     deterministic licence policy AND evidence reviewer (coverage + permitted use)
+C geometry      build + viewer geometry checks AND visual reviewer (no critical/major defect)
+D function      headless viewer test (load, ids, selection, explode/joints reversible) AND visual exploded view
+E product truth evidence reviewer (variant, dimensions, DoF, no fabrication) AND no internals below fidelity 3
+F independence  both reviews exist, on this exact version, by non-production model families, without conflict
+G performance   size, faces, draw calls, GPU memory budgets
+H transparency  source, commit, licence, fidelity label and the public licence notice are in place
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from . import reviewers
+
+ROOT = Path(__file__).resolve().parents[2]
+LICENCE_FILE = Path.home() / 'Projects' / 'GlobalRobotIndex' / 'public' / 'licenses' / '3d-models.txt'
+PRODUCTION_FAMILIES = {'claude', 'anthropic'}
+
+GEOMETRY_CHECKS = {'finite-geometry', 'scale-matches-manifest', 'grounded', 'nodes-present', 'duplicate-geometry',
+                   'vertex-colours'}
+FUNCTION_CHECKS = {'loads', 'unique-ids', 'selectable', 'rest-is-original', 'explode-separates', 'explode-in-frame',
+                   'explode-reversible', 'joints-valid', 'joint-motion-in-frame', 'joints-reversible'}
+PERF_CHECKS = {'face-budget', 'draw-calls', 'mobile-memory'}
+
+
+def latest(key: str, role: str, version: str | None = None) -> dict | None:
+    d = ROOT / 'review' / key / 'reviews'
+    recs = []
+    for f in sorted(d.glob(f'{role}-*.json'), key=lambda p: int(p.stem.split('-')[-1])) if d.exists() else []:
+        r = json.loads(f.read_text())
+        if r.get('invalid') or r.get('protocol', 1) < reviewers.PROTOCOL:
+            continue  # reviewer skipped required files, or made under an older protocol
+        if r.get('result') and (version is None or r.get('version') == version):
+            recs.append(r)
+    return recs[-1] if recs else None
+
+
+def _crit(rev: dict | None, name: str) -> str:
+    if not rev:
+        return 'missing'
+    return ((rev['result'].get('criteria') or {}).get(name) or {}).get('result', 'uncertain')
+
+
+def _serious(rev: dict | None) -> list[str]:
+    if not rev:
+        return []
+    return [f"{d.get('severity')}: {d.get('issue')}" for d in rev['result'].get('defects') or []
+            if d.get('severity') in ('critical', 'major')]
+
+
+def _g(ok: bool | None, note: str, by: list[str]) -> dict:
+    return {'pass': ok, 'note': note[:600], 'by': by}
+
+
+def evaluate(key: str, version: str) -> tuple[dict, str, str]:
+    """-> (gates, stage, reason)."""
+    d = ROOT / 'robots' / key
+    m = json.loads((d / 'manifest.json').read_text())
+    vc = json.loads((ROOT / 'review' / key / 'viewer-check.json').read_text())
+    vchk = {c['id']: c for c in vc.get('checks', [])}
+    build = {c['id']: c for c in m['verification']['checks']}
+    vis, evi = latest(key, 'visual', version), latest(key, 'evidence', version)
+    vby = [vis['model']] if vis else []
+    eby = [evi['model']] if evi else []
+    det = ['pipeline']
+
+    def failed(ids, src):
+        return [f"{i}: {src[i]['detail']}" for i in ids if i in src and not src[i]['ok'] and src[i]['level'] == 'block']
+
+    G = {}
+    # A identity
+    a = (_crit(evi, 'identity'), _crit(vis, 'identity'))
+    G['A'] = _g(True if a == ('pass', 'pass') else (False if 'fail' in a else None),
+                f'evidence reviewer: {a[0]}; visual reviewer: {a[1]}', eby + vby)
+    # B licensing
+    pol = m['license_info']['status'] in ('allowed', 'share-alike')
+    lb = (_crit(evi, 'licence_covers_asset'), _crit(evi, 'licence_permits_use'))
+    G['B'] = _g(False if not pol or 'fail' in lb else (True if lb == ('pass', 'pass') else None),
+                f"policy {m['license_info']['spdx']} -> {m['license_info']['status']}; reviewer coverage {lb[0]}, use {lb[1]}", det + eby)
+    # C geometry
+    bad = failed(GEOMETRY_CHECKS, vchk) + failed(['component-boundaries', 'meshes-complete', 'plausible-scale', 'explode-finite'], build)
+    vc_names = ['proportions', 'limb_count', 'completeness', 'attachment', 'mesh_quality', 'materials']
+    vr = {n: _crit(vis, n) for n in vc_names}
+    serious = _serious(vis)
+    G['C'] = _g(False if (bad or serious or 'fail' in vr.values()) else (True if all(v == 'pass' for v in vr.values()) else None),
+                '; '.join(bad + serious) or f'visual: {vr}', det + vby)
+    # D technical functionality
+    badd = failed(FUNCTION_CHECKS, vchk)
+    ev = _crit(vis, 'exploded_view') if 'explode' in m['modes'] else 'pass'
+    G['D'] = _g(False if badd or ev == 'fail' else (True if ev == 'pass' else None),
+                '; '.join(badd) or f'viewer test passed; visual exploded view {ev}', det + vby)
+    # E product truth
+    names = ['variant_label', 'dimensions_vs_specs', 'dof_vs_specs', 'no_fabrication']
+    er = {n: _crit(evi, n) for n in names}
+    internals = _crit(vis, 'no_invented_internals')
+    hard_fail = m['fidelity']['level'] <= 2 and 'internals' in m['modes']
+    e_fail = hard_fail or 'fail' in er.values() or internals == 'fail' or any(
+        d.get('severity') == 'critical' for d in ((evi or {}).get('result') or {}).get('defects') or [])
+    e_pass = er['variant_label'] == 'pass' and er['no_fabrication'] == 'pass' and internals == 'pass'
+    G['E'] = _g(False if e_fail else (True if e_pass else None), f'evidence: {er}; visual internals: {internals}', eby + vby)
+    # F independence
+    fam = {r['family'] for r in (vis, evi) if r}
+    conflict = {vis['result']['verdict'], evi['result']['verdict']} == {'pass', 'fail'} if vis and evi else False
+    f_ok = bool(vis and evi) and not (fam & PRODUCTION_FAMILIES) and vis.get('session') != evi.get('session') and not conflict
+    G['F'] = _g(f_ok if (vis and evi) else None,
+                f"visual {vis['model'] + ' ' + vis['result']['verdict'] if vis else 'missing'}; evidence "
+                f"{evi['model'] + ' ' + evi['result']['verdict'] if evi else 'missing'}" + ('; reviewers disagree' if conflict else ''),
+                vby + eby)
+    # G performance
+    badg = failed(PERF_CHECKS, vchk) + ([] if m['bytes'] <= 2_500_000 else [f"size {m['bytes']} bytes"])
+    G['G'] = _g(not badg, '; '.join(badg) or f"{m['bytes'] // 1024} KB, {vc.get('stats', {}).get('faces')} faces", det)
+    # H transparency
+    notice = LICENCE_FILE.exists() and key in LICENCE_FILE.read_text()
+    h_ok = all([m.get('source'), m.get('source_url'), m.get('license'), m['provenance'].get('commit'), m['fidelity'].get('label')]) and notice
+    G['H'] = _g(h_ok, 'source, commit, licence, fidelity label and public licence notice present' if h_ok
+                else f'missing provenance field or licence notice (notice listed: {notice})', det)
+
+    # stage
+    if G['B']['pass'] is False:
+        return G, 'licensing_blocked', G['B']['note']
+    if not vis or not evi:
+        return G, 'awaiting_review', 'independent reviews missing for this version'
+    hard = [k for k, g in G.items() if g['pass'] is False]
+    if hard:
+        return G, 'corrections_required', '; '.join(f"{k}: {G[k]['note']}" for k in hard)
+    open_ = [k for k, g in G.items() if g['pass'] is None]
+    if open_:
+        return G, 'evidence_insufficient', '; '.join(f"{k}: {G[k]['note']}" for k in open_)
+    return G, 'ready_to_publish', 'all gates passed'

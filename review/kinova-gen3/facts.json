@@ -1,0 +1,346 @@
+{
+ "key": "kinova-gen3",
+ "gri_listing": {
+  "slug": "kinova-gen3",
+  "name": "Gen3",
+  "maker": "Kinova",
+  "maker_website": "https://www.kinovarobotics.com",
+  "family": "Gen3",
+  "category": "cobot",
+  "page": "https://globalrobotindex.com/en/robots/kinova-gen3",
+  "photo_source_page": null
+ },
+ "gri_specs": [
+  {
+   "field_key": "payload_kg",
+   "value_num": 4.0,
+   "unit": "kg",
+   "grade": "C"
+  },
+  {
+   "field_key": "reach_mm",
+   "value_num": 891.0,
+   "unit": "mm",
+   "grade": "C"
+  },
+  {
+   "field_key": "weight_kg",
+   "value_num": 7.2,
+   "unit": "kg",
+   "grade": "C"
+  },
+  {
+   "field_key": "dof",
+   "value_num": 6.0,
+   "unit": "axes",
+   "grade": "C"
+  },
+  {
+   "field_key": "power_w",
+   "value_num": 36.0,
+   "unit": "W",
+   "grade": "C"
+  }
+ ],
+ "asset": {
+  "variant_label": "Gen3 7-DoF",
+  "options_shown": [],
+  "source_repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "file_in_repository": "kinova_gen3/gen3.xml",
+  "format": "mjcf",
+  "source_folder_url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3",
+  "publisher_type": "lab",
+  "names_inside_file": {
+   "file": "gen3.xml",
+   "name_attr": "gen3",
+   "links": [
+    "base_link",
+    "shoulder_link",
+    "half_arm_1_link",
+    "half_arm_2_link",
+    "forearm_link",
+    "spherical_wrist_1_link",
+    "spherical_wrist_2_link",
+    "bracelet_link"
+   ],
+   "joints": [
+    null,
+    "joint_1",
+    "joint_2",
+    "joint_3",
+    "joint_4",
+    "joint_5",
+    "joint_6",
+    "joint_7"
+   ]
+  },
+  "import_notes": []
+ },
+ "licence": {
+  "detected": {
+   "spdx": "BSD-3-Clause",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "Copyright (c) 2018, Kinova inc."
+  },
+  "licence_file_excerpt": "Copyright (c) 2018, Kinova inc.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "base",
+    "components": 1
+   },
+   {
+    "part": "arm",
+    "components": 4
+   },
+   {
+    "part": "wrist",
+    "components": 2
+   },
+   {
+    "part": "flange",
+    "components": 1
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure."
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.kinovarobotics.com/uploads/_1200x630_crop_center-center_82_none/kinova-robotics-og-image.png?mtime=1762270665",
+   "page": "https://www.kinovarobotics.com/product/gen3-robots",
+   "note": "image published on the maker's page (product shot, may be a variant)"
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.kinovarobotics.com/uploads/_800x418_crop_center-center_82_none/kinova-robotics-og-image.png?mtime=1762270665",
+   "page": "https://www.kinovarobotics.com/product/gen3-robots",
+   "note": "image published on the maker's page (product shot, may be a variant)"
+  },
+  {
+   "file": "refs/03-upstream.jpg",
+   "kind": "upstream",
+   "image_url": "gen3.png",
+   "page": "menagerie:kinova_gen3/gen3.xml",
+   "note": "render shipped with the source model by its authors (same engineering model, not a photo)"
+  }
+ ],
+ "measured": {
+  "height_m": 0.737,
+  "footprint_m": [
+   0.506,
+   0.115
+  ],
+  "moving_joints": 7,
+  "components": 8,
+  "joint_types": [
+   "continuous",
+   "revolute"
+  ],
+  "reach_from_joint2_m": 0.51,
+  "reach_note": "farthest geometry point from the 2nd joint axis in the shipped (zero) pose"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "446 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.737 m"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "457484 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "8 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.506 x 0.737 x 0.115 m vs manifest h 0.737"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "86948 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "8 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "8/8 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 0.56 m from centre (size 0.74 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "7 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 0.48 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "2.4 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 86948,
+   "verts": 43511,
+   "meshes": 8,
+   "bytes": 457484,
+   "size": [
+    0.5059234499931335,
+    0.7372217774391174,
+    0.11525481194257736
+   ],
+   "minY": -0.043041169238623174,
+   "gpuMB": 2.4
+  }
+ }
+}

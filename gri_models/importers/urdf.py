@@ -18,6 +18,10 @@ def _mesh_color(geom) -> np.ndarray | None:
         if vis is not None and vis.kind == 'vertex':
             return np.asarray(vis.vertex_colors, float).mean(0) / 255
         mat = getattr(vis, 'material', None)
+        if getattr(vis, 'uv', None) is not None and (getattr(mat, 'image', None) is not None
+                                                      or getattr(mat, 'baseColorTexture', None) is not None):
+            # textures are not shipped; keep the mean colour the texture shows on this mesh
+            return np.asarray(vis.to_color().vertex_colors, float).mean(0) / 255
         if mat is not None:
             c = getattr(mat, 'main_color', None)
             if c is None and hasattr(mat, 'baseColorFactor'):

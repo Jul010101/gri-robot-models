@@ -1,6 +1,9 @@
 {
  "schema": "gri-robot-package/1",
  "slug": "kinova-gen3-lite",
+ "robot": "kinova-gen3-lite",
+ "asset": false,
+ "options": [],
  "category": "cobot",
  "variant": "Gen3 lite with 2-finger gripper",
  "model": {
@@ -54,7 +57,7 @@
   {
    "node": "n1",
    "name": "shoulder_link",
-   "part": "joint",
+   "part": "arm",
    "parent": "n0",
    "ex": [
     0.0178,
@@ -71,7 +74,7 @@
   {
    "node": "n2",
    "name": "arm_link",
-   "part": "joint",
+   "part": "arm",
    "parent": "n1",
    "ex": [
     0.0176,
@@ -88,7 +91,7 @@
   {
    "node": "n3",
    "name": "forearm_link",
-   "part": "joint",
+   "part": "arm",
    "parent": "n2",
    "ex": [
     0.0177,
@@ -105,7 +108,7 @@
   {
    "node": "n4",
    "name": "lower_wrist_link",
-   "part": "joint",
+   "part": "arm",
    "parent": "n3",
    "ex": [
     0.0245,
@@ -122,7 +125,7 @@
   {
    "node": "n5",
    "name": "upper_wrist_link",
-   "part": "joint",
+   "part": "arm",
    "parent": "n4",
    "ex": [
     0.0736,
@@ -139,7 +142,7 @@
   {
    "node": "n6",
    "name": "gripper_base_link",
-   "part": "wrist",
+   "part": "gripper",
    "parent": "n5",
    "ex": [
     0.0751,
@@ -156,7 +159,7 @@
   {
    "node": "n7",
    "name": "right_finger_prox_link",
-   "part": "flange",
+   "part": "gripper",
    "parent": "n6",
    "ex": [
     0.0748,
@@ -173,7 +176,7 @@
   {
    "node": "n8",
    "name": "right_finger_dist_link",
-   "part": "flange",
+   "part": "gripper",
    "parent": "n7",
    "ex": [
     0.0747,
@@ -190,7 +193,7 @@
   {
    "node": "n9",
    "name": "left_finger_prox_link",
-   "part": "flange",
+   "part": "gripper",
    "parent": "n6",
    "ex": [
     0.0749,
@@ -207,7 +210,7 @@
   {
    "node": "n10",
    "name": "left_finger_dist_link",
-   "part": "flange",
+   "part": "gripper",
    "parent": "n9",
    "ex": [
     0.0749,
@@ -239,7 +242,7 @@
    ]
   },
   {
-   "part": "joint",
+   "part": "arm",
    "nodes": [
     "n1",
     "n2",
@@ -259,23 +262,9 @@
    ]
   },
   {
-   "part": "wrist",
+   "part": "gripper",
    "nodes": [
-    "n6"
-   ],
-   "anchor": [
-    0.0325,
-    0.9181,
-    0.0
-   ],
-   "fields": [
-    "repeatability_mm",
-    "max_tcp_speed_ms"
-   ]
-  },
-  {
-   "part": "flange",
-   "nodes": [
+    "n6",
     "n7",
     "n8",
     "n9",
@@ -286,10 +275,7 @@
     0.9654,
     0.0405
    ],
-   "fields": [
-    "payload_kg",
-    "reach_mm"
-   ]
+   "fields": []
   }
  ],
  "joints": [
@@ -577,7 +563,7 @@
   "origin": "maker",
   "converted": {
    "tool": "gri-models 0.1.0",
-   "at": "2026-11-29T00:33:03Z"
+   "at": "2026-11-29T02:56:39Z"
   },
   "ai": {
    "used": false
@@ -604,7 +590,7 @@
     "id": "parts",
     "ok": true,
     "level": "block",
-    "detail": "4 parts"
+    "detail": "3 parts"
    },
    {
     "id": "explode-finite",

@@ -1,0 +1,283 @@
+"""Review packet for one built package: the evidence an independent reviewer receives.
+
+review/<key>/
+  view.json            what the website viewer reads (same fields as the DB meta)
+  viewer-check.json    headless viewer test (website loader + explode/joint maths, scripts/model-check.ts)
+  renders/*.png        800 px views drawn from the delivered GLB (front, rear, left, right, two
+                       perspectives, exploded, part map, close-ups)
+  sheet.png            1600 x 1200 contact sheet of the renders + up to two reference images
+  refs/, refs.json     reference images with their origin (see references.py)
+  facts.json           identity, source, licence, specs and measurements; no production verdicts
+
+CPU only (matplotlib + Pillow); never calls sips or other macOS image services.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
+
+from ..sources.gri_db import rest  # noqa: E402
+from . import raster, references  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = Path.home() / 'Projects' / 'GlobalRobotIndex'
+BG = '#d3d7dd'
+LIGHT = np.array([0.35, 0.6, 0.72]) / np.linalg.norm([0.35, 0.6, 0.72])
+VIEWS = [('front', -90, 0), ('rear', 90, 0), ('left', 180, 0), ('right', 0, 0),
+         ('perspective', -50, 18), ('perspective-rear', 130, 18)]
+CLOSE = ['hand', 'gripper', 'fingers', 'flange', 'wrist', 'head', 'foot', 'sensor']
+PALETTE = (np.array(plt.get_cmap('tab10').colors) * 255).astype(np.uint8)
+
+
+def view_of(m: dict) -> dict:
+    return {'cat': m['category'], 'height': m['height_m'], 'width': m['size_m'][0], 'depth': m['size_m'][1],
+            'modes': m['modes'], 'bodies': [{k: b[k] for k in ('node', 'ex', 'c')} for b in m['bodies']],
+            'parts': m['parts'], 'joints': m['joints']}
+
+
+def viewer_check(glb: Path, m: dict, out: Path) -> dict:
+    (out / 'view.json').write_text(json.dumps(view_of(m)))
+    p = subprocess.run(['node', '--no-warnings', '--experimental-strip-types', 'scripts/model-check.ts', str(glb),
+                        str(out / 'view.json'), '--dump', str(out / 'dump')],
+                       cwd=SITE, capture_output=True, text=True, timeout=600)
+    line = (p.stdout.strip().splitlines() or ['{}'])[-1]
+    try:
+        r = json.loads(line)
+    except json.JSONDecodeError:
+        r = {'checks': [{'id': 'loads', 'ok': False, 'level': 'block', 'detail': (p.stderr or line)[-300:]}], 'stats': {}}
+    (out / 'viewer-check.json').write_text(json.dumps(r, indent=1))
+    return r
+
+
+def load_dump(out: Path):
+    meta = json.loads((out / 'dump.json').read_text())
+    raw = (out / 'dump.bin').read_bytes()
+    n = meta['verts']
+    V = np.frombuffer(raw[:n * 12], dtype=np.float32).reshape(n, 3).astype(np.float64)
+    C = np.frombuffer(raw[n * 12:n * 15], dtype=np.uint8).reshape(n, 3)
+    return V, C, meta['pieces']
+
+
+def _project(V, yaw, pitch):
+    y, p = np.radians(yaw), np.radians(pitch)
+    c, s = np.cos(y), np.sin(y)
+    R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    cp, sp = np.cos(p), np.sin(p)
+    P = np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]])
+    return V @ (P @ R).T
+
+
+AX_W, AX_H, SS = 800, 760, 2   # axes size in the 800 x 800 figure, supersampling
+
+
+def draw(ax, V, C, yaw, pitch, frame=None):
+    W = _project(V, yaw, pitch)
+    tri = W.reshape(-1, 3, 3)
+    nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    nl = np.linalg.norm(nrm, axis=1, keepdims=True)
+    keep = nl[:, 0] > 0
+    shade = 0.32 + 0.68 * np.abs((nrm[keep] / nl[keep]) @ LIGHT)
+    col = np.clip(C.reshape(-1, 3, 3)[keep, 0, :] / 255.0 * shade[:, None], 0, 1)
+    tri = tri[keep]
+    pts = (frame if frame is not None else tri[:, :, :2].reshape(-1, 2))
+    lo, hi = pts.min(0), pts.max(0)
+    pad = 0.06 * max(hi - lo)
+    lo, hi = lo - pad, hi + pad
+    # equal aspect filling the axes exactly, so raster pixels map 1:1 to the limits
+    w, h = hi - lo
+    if w / h < AX_W / AX_H:
+        w = h * AX_W / AX_H
+    else:
+        h = w * AX_H / AX_W
+    mid = (lo + hi) / 2
+    x0, x1, y0, y1 = mid[0] - w / 2, mid[0] + w / 2, mid[1] - h / 2, mid[1] + h / 2
+    Wp, Hp = AX_W * SS, AX_H * SS
+    s = Wp / (x1 - x0)
+    img = raster.zbuffer((tri[:, :, 0] - x0) * s, (y1 - tri[:, :, 1]) * s, tri[:, :, 2], col, Wp, Hp,
+                         np.array(matplotlib.colors.to_rgb(BG)))
+    ax.imshow(img, extent=(x0, x1, y0, y1), interpolation='antialiased')
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    ax.axis('off')
+
+
+def _save(path: Path, V, C, yaw, pitch, title, frame=None, legend=None):
+    fig = plt.figure(figsize=(8, 8), dpi=100, facecolor=BG)
+    ax = fig.add_axes([0, 0, 1, 0.95])
+    ax.set_facecolor(BG)
+    draw(ax, V, C, yaw, pitch, frame)
+    fig.text(0.02, 0.965, title, fontsize=13, color='#222')
+    if legend:
+        for i, (name, rgb) in enumerate(legend):
+            fig.text(0.02, 0.92 - i * 0.032, '\u25A0 ' + name, fontsize=12, color=np.array(rgb) / 255)
+    fig.savefig(path, facecolor=BG)
+    plt.close(fig)
+
+
+def renders(out: Path, m: dict) -> list[tuple[str, Path]]:
+    V, C, pieces = load_dump(out)
+    rd = out / 'renders'
+    rd.mkdir(exist_ok=True)
+    files = []
+    name = m.get('variant') or m['slug']
+    for v, yaw, pitch in VIEWS:
+        f = rd / f'{v}.png'
+        _save(f, V, C, yaw, pitch, f'{name} - {v} (assembled)')
+        files.append((v, f))
+    # exploded exactly as the viewer opens it at full slider (k = 1)
+    off = np.zeros_like(V)
+    for p in pieces:
+        off[p['start']:p['start'] + p['count']] = p['ex']
+    if 'explode' in m['modes']:
+        for v, yaw, pitch in [('exploded-front', -90, 0), ('exploded-perspective', -50, 18)]:
+            f = rd / f'{v}.png'
+            _save(f, V + off, C, yaw, pitch, f'{name} - {v} (viewer explode slider at 100%)')
+            files.append((v, f))
+    # part map: every component group in its own colour, as labelled in the viewer
+    parts = sorted({p['part'] for p in pieces})
+    PC = np.zeros_like(C)
+    for p in pieces:
+        PC[p['start']:p['start'] + p['count']] = PALETTE[parts.index(p['part']) % len(PALETTE)]
+    f = rd / 'parts.png'
+    _save(f, V, PC, -50, 18, f'{name} - component groups as labelled', legend=[(q or '(none)', PALETTE[i % 10]) for i, q in enumerate(parts)])
+    files.append(('parts', f))
+    # close-ups of the smallest meaningful groups (hands, grippers, flange, head)
+    shown = 0
+    for part in CLOSE:
+        sel = [p for p in pieces if p['part'] == part]
+        if not sel or shown == 2:
+            continue
+        idx = np.concatenate([np.arange(p['start'], p['start'] + p['count']) for p in sel])
+        fr = _project(V[idx], -50, 18)[:, :2]
+        f = rd / f'closeup-{part}.png'
+        _save(f, V, C, -50, 18, f'{name} - close-up: {part}', frame=fr)
+        files.append((f'closeup-{part}', f))
+        shown += 1
+    return files
+
+
+def sheet(out: Path, files: list[tuple[str, Path]], refs: list[dict], title: str) -> Path:
+    tiles = [(n, p) for n, p in files][:12 - min(len(refs), 2)] + \
+        [(f"reference: {r['kind']}", out / r['file']) for r in refs[:2]]
+    cols, tw = 4, 400
+    rows = (len(tiles) + cols - 1) // cols
+    S = Image.new('RGB', (cols * tw, rows * tw + 36), (211, 215, 221))
+    d = ImageDraw.Draw(S)
+    d.text((10, 10), title, fill=(20, 20, 20))
+    for i, (n, p) in enumerate(tiles):
+        im = Image.open(p).convert('RGB')
+        im.thumbnail((tw - 8, tw - 28))
+        x, y = (i % cols) * tw, (i // cols) * tw + 36
+        S.paste(im, (x + (tw - im.width) // 2, y + 22))
+        d.text((x + 6, y + 4), n, fill=(20, 20, 20))
+    f = out / 'sheet.png'
+    S.save(f)
+    return f
+
+
+def robot_row(slug: str) -> dict:
+    rows = rest('GET', f'robots?select=id,slug,name_en,model_family,category_slug,image_url,image_source_url,'
+                        f'companies(name_en,website)&slug=eq.{slug}')
+    return rows[0] if rows else {}
+
+
+def specs(robot_id: str) -> list[dict]:
+    rows = rest('GET', f'robot_specs?select=field_key,value_num,value_max,value_text,unit,grade&robot_id=eq.{robot_id}&is_current=eq.true')
+    return [{k: v for k, v in r.items() if v is not None} for r in rows]
+
+
+def model_names(entry: dict) -> dict:
+    """Names written inside the source file (robot / model name, link and joint names)."""
+    from ..sources.resolve import resolve
+    try:
+        res = resolve(entry['src'])
+        p = res.path
+        if res.fmt == 'xacro':
+            c = ROOT / 'cache' / 'xacro' / f"{entry.get('asset') or entry['gri']}.urdf"
+            p = c if c.exists() else p
+        from lxml import etree
+        root = etree.parse(str(p)).getroot()
+        tag = 'link' if root.tag == 'robot' else 'body'
+        return {'file': res.path.name, 'name_attr': root.get('name') or root.get('model'),
+                'links': [e.get('name') for e in root.iter(tag)][:60],
+                'joints': [e.get('name') for e in root.iter('joint')][:60]}
+    except Exception as e:  # source not cached: reviewer still has the repository link
+        return {'error': str(e)[:200]}
+
+
+def measured(V, m: dict) -> dict:
+    out = {'height_m': m['height_m'], 'footprint_m': [m['size_m'][0], m['size_m'][1]],
+           'moving_joints': len(m['joints']), 'components': len(m['bodies']),
+           'joint_types': sorted({j['type'] for j in m['joints']})}
+    if m['category'] in ('cobot', 'industrial-arm') and len(m['joints']) > 1:
+        sh = np.array(sorted(m['joints'], key=lambda j: j['depth'])[1]['origin'])
+        out['reach_from_joint2_m'] = round(float(np.linalg.norm(V - sh, axis=1).max()), 3)
+        out['reach_note'] = 'farthest geometry point from the 2nd joint axis in the shipped (zero) pose'
+    return out
+
+
+def build(entry: dict) -> Path:
+    key = entry.get('asset') or entry['gri']
+    d = ROOT / 'robots' / key
+    m = json.loads((d / 'manifest.json').read_text())
+    out = ROOT / 'review' / key
+    out.mkdir(parents=True, exist_ok=True)
+    chk = viewer_check(d / 'model.glb', m, out)
+    robot = robot_row(m.get('robot') or key)
+    (out / 'reference.jpg').unlink(missing_ok=True)
+    refs = references.collect(entry, robot, out)
+    files = renders(out, m) if (out / 'dump.json').exists() else []
+    V, _, _ = load_dump(out) if files else (np.zeros((1, 3)), None, None)
+    company = robot.get('companies') or {}
+    facts = {
+        'key': key,
+        'gri_listing': {'slug': robot.get('slug'), 'name': robot.get('name_en'), 'maker': company.get('name_en'),
+                        'maker_website': company.get('website'), 'family': robot.get('model_family'),
+                        'category': robot.get('category_slug'),
+                        'page': f"https://globalrobotindex.com/en/robots/{robot.get('slug')}",
+                        'photo_source_page': robot.get('image_source_url')},
+        'gri_specs': specs(robot['id']) if robot.get('id') else [],
+        'asset': {'variant_label': m.get('variant'), 'options_shown': m.get('options', []),
+                  'source_repository': m['provenance']['repository'], 'commit': m['provenance']['commit'],
+                  'file_in_repository': m['provenance']['file'], 'format': m['provenance']['format'],
+                  'source_folder_url': m['source_url'], 'publisher_type': m['provenance']['origin'],
+                  'names_inside_file': model_names(entry), 'import_notes': m['provenance'].get('import_notes', [])},
+        'licence': {'detected': m['license_info'], 'licence_file_excerpt': (d / 'LICENSE').read_text(errors='replace')[:2500]
+                    if (d / 'LICENSE').exists() else None},
+        'model_on_gri': {'fidelity': m['fidelity'], 'modes_enabled': m['modes'],
+                         'component_groups': [{'part': p['part'], 'components': len(p['nodes'])} for p in m['parts']],
+                         'explode_note': m.get('explode_note')},
+        'reference_images': refs,
+        'measured': measured(V, m),
+        'technical_checks': {'build': [c for c in m['verification']['checks']],
+                             'viewer': chk.get('checks', []), 'stats': chk.get('stats', {})},
+    }
+    (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))
+    sheet(out, files, refs, f"{facts['gri_listing']['maker']} {facts['gri_listing']['name']} - {m.get('variant') or key}")
+    for f in ('dump.bin',):
+        (out / f).unlink(missing_ok=True)
+    return out
+
+
+def refresh_refs(entry: dict) -> list[dict]:
+    """Collect the reference images again and rebuild the sheet, keeping the existing renders."""
+    key = entry.get('asset') or entry['gri']
+    out = ROOT / 'review' / key
+    facts = json.loads((out / 'facts.json').read_text())
+    m = json.loads((ROOT / 'robots' / key / 'manifest.json').read_text())
+    refs = references.collect(entry, robot_row(m.get('robot') or key), out)
+    facts['reference_images'] = refs
+    (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))
+    order = [v for v, _, _ in VIEWS] + ['exploded-front', 'exploded-perspective', 'parts']
+    rd = out / 'renders'
+    files = [(n, rd / f'{n}.png') for n in order if (rd / f'{n}.png').exists()]
+    files += [(p.stem, p) for p in sorted(rd.glob('closeup-*.png'))]
+    sheet(out, files, refs, f"{facts['gri_listing']['maker']} {facts['gri_listing']['name']} - {m.get('variant') or key}")
+    return refs
