@@ -1,0 +1,108 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "d3042f2d14ec",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd8934a69ffeOd0KMjeeszzDMy",
+ "started": "2026-11-29T13:09:25Z",
+ "seconds": 104,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-20261129-210925-eab2a5/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0/X2-Ultra.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/X2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-20261129-210925-eab2a5/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/agibot-x2-ultra-20261129-210925-eab2a5/refs/06-upstream.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file X2-Ultra.xml in AgibotTech/agibot_x2_urdf has <mujoco model=\"X2-Ultra\">; repo README lists 'X2 Ultra (new version)' with nameplate 'X2 Ultra -N'; GRI listing is 'AGIBOT X2 Ultra'. All match the same product from the same maker. Manufacturer website at agibot.com/products/X2 confirms this model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label states '31 body DoF without the optional dexterous hands'. Source file has exactly 31 joints (no hand/forefinger meshes). Repository explicitly separates variants into X2-Ultra.xml, X2-Ultra_omnihand.urdf, and X2-Ultra_omnipicker.urdf. Rendered model confirms no dexterous hands attached."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Mulan PSL v2 (detected in LICENSE file of the source repository) applies to all 'Contribution(s)' — i.e., the project files including URDF/MJCF mesh description files. No separate restrictive mesh licence or exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Mulan PSL v2 is a permissive license analogous to Apache-2.0/BSD: grants perpetual, worldwide, royalty-free, non-exclusive, irrevocable copyright and patent licences to reproduce, use, modify, and distribute. No NC or ND restrictions. Attribution/notice preservation required, which GRI can fulfill."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.319 m aligns with manufacturer spec of ~1.31 m standing height and dimensions 1310 mm within the ~15% tolerance band. Weight spec (39 kg) matches manufacturer site. No contradictory dimension specs in the GRI data."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Measured 31 moving joints = 31 body DoF, matching '31 Body DOF' on the manufacturer page and the label's claim of no dexterous hands. GRI spec lists 47 total DoF (body 31 + hands 10 active + 6 passive). The listing variant correctly excludes optional hand joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source model is a plain humanoid with no fabricated internal hardware, options, or capabilities. All GRI specs (3 kg payload, 2 m/s walking speed, ~39 kg weight, low-inertia PMSM actuators, -10 to 40 °C operating range) are sourced from manufacturer's public page, not invented."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b/X2_URDF-v1.4.0 (source folder listing)",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/LICENSE (license text)",
+   "https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/X2_URDF-v1.4.0/X2-Ultra.xml (model source)",
+   "https://www.agibot.com/products/X2 (manufacturer product page with specs and model name)"
+  ],
+  "summary": "Identity, licence, dimensions, DoF, and variant label all match between the GRI listing, the upstream MuJoCo source file, and the manufacturer's public specifications; no fabrication or restrictive licence terms were found."
+ },
+ "raw": "The rendered image confirms a humanoid robot with \"AGIBOT\" branding on the chest, matching the described X2 Ultra model. No dexterous hands are visible — only simple end-effectors consistent with the base variant. All visual evidence aligns with the listing.\n\nAll criteria evaluated against source repository, license file, manufacturer website, and measured model data. Every check passes.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file X2-Ultra.xml in AgibotTech/agibot_x2_urdf has <mujoco model=\\\"X2-Ultra\\\">; repo README lists 'X2 Ultra (new version)' with nameplate 'X2 Ultra -N'; GRI listing is 'AGIBOT X2 Ultra'. All match the same product from the same maker. Manufacturer website at agibot.com/products/X2 confirms this model.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Label states '31 body DoF without the optional dexterous hands'. Source file has exactly 31 joints (no hand/forefinger meshes). Repository explicitly separates variants into X2-Ultra.xml, X2-Ultra_omnihand.urdf, and X2-Ultra_omnipicker.urdf. Rendered model confirms no dexterous hands attached.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"Mulan PSL v2 (detected in LICENSE file of the source repository) applies to all 'Contribution(s)' — i.e., the project files including URDF/MJCF mesh description files. No separate restrictive mesh licence or exclusion notice found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Mulan PSL v2 is a permissive license analogous to Apache-2.0/BSD: grants perpetual, worldwide, royalty-free, non-exclusive, irrevocable copyright and patent licences to reproduce, use, modify, and distribute. No NC or ND restrictions. Attribution/notice preservation required, which GRI can fulfill.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.319 m aligns with manufacturer spec of ~1.31 m standing height and dimensions 1310 mm within the ~15% tolerance band. Weight spec (39 kg) matches manufacturer site. No contradictory dimension specs in the GRI data.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured 31 moving joints = 31 body DoF, matching '31 Body DOF' on the manufacturer page and the label's claim of no dexterous hands. GRI spec lists 47 total DoF (body 31 + hands 10 active + 6 passive). The listing variant correctly excludes optional hand joints.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source model is a plain humanoid with no fabricated internal hardware, options, or capabilities. All GRI specs (3 kg payload, 2 m/s walking speed, ~39 kg weight, low-inertia PMSM actuators, -10 to 40 °C operating range) are sourced from manufacturer's public page, not invented.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b/X2_URDF-v1.4.0 (source folder listing)\", \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/LICENSE (license text)\", \"https://raw.githubusercontent.com/AgibotTech/agibot_x2_urdf/575cc6b/X2_URDF-v1.4.0/X2-Ultra.xml (model source)\", \"https://www.agibot.com/products/X2 (manufacturer product page with specs and model name)\"], \"summary\": \"Identity, licence, dimensions, DoF, and variant label all match between the GRI listing, the upstream MuJoCo source file, and the manufacturer's public specifications; no fabrication or restrictive licence terms were found.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "b691918e7249"
+}

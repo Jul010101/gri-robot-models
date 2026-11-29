@@ -129,10 +129,13 @@ CATALOG += [
     # Booster Robotics (booster_assets, BSD-3-Clause)
     dict(gri='booster-k1', cat='humanoid', src=BOOSTER + 'K1/K1_22dof.xml', variant='K1 (22 DoF)', author='Booster Robotics (booster_assets)', origin='maker'),
     # AgiBot (agibot_x2_urdf, Mulan PSL v2). The repo has two X2 Ultra revisions; v1.4.0 is the current one
-    # (nameplate 'X2 Ultra -N', upgraded motors, reinforced structure).
+    # (nameplate 'X2 Ultra -N', upgraded motors, reinforced structure). AgiBot's X2 page sells it as
+    # 'X2 Ultra (New Version)': 31 body DoF, dexterous hands optional (+16 DoF = the 47 on the page).
+    # The repo also has X2-Ultra_omnihand / _omnipicker files: candidates for an official configurator.
     dict(gri='agibot-x2-ultra', cat='humanoid', src=AGIBOT + 'X2_URDF-v1.4.0/X2-Ultra.xml',
-         variant='X2 Ultra, current revision (nameplate "X2 Ultra -N", AgiBot model files v1.4.0)',
-         author='AgiBot (agibot_x2_urdf)', origin='maker', refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png']),
+         variant='X2 Ultra (New Version), 31 body DoF without the optional dexterous hands (nameplate "X2 Ultra -N", AgiBot model files v1.4.0)',
+         author='AgiBot (agibot_x2_urdf)', origin='maker', refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png'],
+         ref_pages=['https://www.agibot.com/products/X2']),
     # LinkerBot (linkerhand-urdf, Apache-2.0)
     *[dict(gri=f'linkerbot-linker-hand-{g}', cat='dexterous-hand', src=LINKER + p, variant=f'Linker Hand {v} (right)', author='LinkerBot (linkerhand-urdf)',
            origin='maker', opts=dict(upright=True), ref_pages=[f"https://www.linkerbot.cn/details/LinkerHand{v.replace(' ', '')}/"])
