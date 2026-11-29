@@ -1,0 +1,113 @@
+{
+ "role": "config_visual",
+ "protocol": 3,
+ "version": "bb8c1ac0541e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd8730ae3ffeehQi79fSpLugfd",
+ "started": "2026-11-29T13:44:38Z",
+ "seconds": 24,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/g1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "assemblies.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "assembly_geometry_matches": {
+    "result": "pass",
+    "note": "The renders and joint lists match the listed hand, waist and wrist options: base has three-finger hands and the extra joints; the other two have non-articulated five-finger rubber hands, with extra waist and wrist joints only on the 29-DoF assembly (assemblies.png; facts.json)."
+   },
+   "selection_mapping": {
+    "result": "pass",
+    "note": "Each selection maps to a sensible closest available assembly for its hand, waist and wrist configuration. No separate assembly is provided for tactile sensors or the compute module."
+   },
+   "captions_honest": {
+    "result": "fail",
+    "note": "Selections with tactile arrays or the compute module do not disclose that those selected options are not represented in the 3D assembly. For example, selections.json lines 87–104 marks the tactile-equipped selection exact and captions it only '3D view: G1 29-DoF with 3-finger hands.' The base assembly's option set and source model do not include tactile arrays (facts.json; g1_with_hands.xml)."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The renders show the same G1 body, and the source models identify the 23-DoF and hand-equipped 29-DoF versions as G1 rev 1.0 (assemblies.png; manufacturer URDF; MuJoCo XML)."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "Captions and exact-match flags omit selected hardware not represented in the models. In particular, tactile-equipped selections are treated identically to selections without tactile arrays; selections with the optional compute module likewise receive no disclosure that it is not represented.",
+    "where": "selections.json, including lines 87–104 and 11–26; facts.json assembly option sets",
+    "fix_hint": "Mark these selections as not exact and name the unrepresented tactile arrays and/or compute module in the caption, or supply verified models that represent them."
+   }
+  ],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "assemblies.png",
+   "https://www.unitree.com/g1",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml"
+  ],
+  "summary": "The configurator fails because captions imply exact 3D matches for selections containing hardware not represented by the available assemblies."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"assembly_geometry_matches\":{\"result\":\"pass\",\"note\":\"The renders and joint lists match the listed hand, waist and wrist options: base has three-finger hands and the extra joints; the other two have non-articulated five-finger rubber hands, with extra waist and wrist joints only on the 29-DoF assembly (assemblies.png; facts.json).\"},\"selection_mapping\":{\"result\":\"pass\",\"note\":\"Each selection maps to a sensible closest available assembly for its hand, waist and wrist configuration. No separate assembly is provided for tactile sensors or the compute module.\"},\"captions_honest\":{\"result\":\"fail\",\"note\":\"Selections with tactile arrays or the compute module do not disclose that those selected options are not represented in the 3D assembly. For example, selections.json lines 87–104 marks the tactile-equipped selection exact and captions it only '3D view: G1 29-DoF with 3-finger hands.' The base assembly's option set and source model do not include tactile arrays (facts.json; g1_with_hands.xml).\"},\"identity\":{\"result\":\"pass\",\"note\":\"The renders show the same G1 body, and the source models identify the 23-DoF and hand-equipped 29-DoF versions as G1 rev 1.0 (assemblies.png; manufacturer URDF; MuJoCo XML).\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"Captions and exact-match flags omit selected hardware not represented in the models. In particular, tactile-equipped selections are treated identically to selections without tactile arrays; selections with the optional compute module likewise receive no disclosure that it is not represented.\",\"where\":\"selections.json, including lines 87–104 and 11–26; facts.json assembly option sets\",\"fix_hint\":\"Mark these selections as not exact and name the unrepresented tactile arrays and/or compute module in the caption, or supply verified models that represent them.\"}],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"assemblies.png\",\"https://www.unitree.com/g1\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml\"],\"summary\":\"The configurator fails because captions imply exact 3D matches for selections containing hardware not represented by the available assemblies.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf"
+}

@@ -1,0 +1,130 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "fd16e10b0ce9",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd864a4b7ffecccZWualHbNmOc",
+ "started": "2026-11-29T14:00:22Z",
+ "seconds": 61,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-flange.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/rear.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The curved main arm, upper joint housing, straight forearm and black wrist match the M-20iD/25 maker photo (refs/01-photo.jpg; renders/perspective.png)."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The relative lengths and shapes of the curved main arm and forearm are plausible against the maker photo."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One industrial arm is visible, with no duplicated arm or wrist."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The base, arm links, wrist, tool flange and external cable are represented (renders/perspective.png; refs/01-photo.jpg)."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The assembled links and cable appear connected in front and perspective views."
+   },
+   "mesh_quality": {
+    "result": "fail",
+    "note": "The flange face has conspicuous jagged turquoise triangular patches in closeup-flange.png; the same discolored ring is visible in perspective.png. The localized artifact is cosmetic rather than a broken arm."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The yellow arm and dark base and wrist broadly match the maker photo."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In parts.png, base, arm, wrist and flange colors are assigned to sensible regions."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "In exploded-perspective.png the separated base, arm, upper assembly and wrist remain recognizably aligned."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The visible pieces look like robot links and their existing exterior details, not added internal hardware."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "Jagged turquoise patches interrupt the tool-flange face, consistent with a localized surface or overlapping-mesh artifact.",
+    "where": "renders/closeup-flange.png and renders/perspective.png",
+    "fix_hint": "Inspect the flange mesh and overlapping faces or materials at the tool face."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/closeup-flange.png",
+   "renders/exploded-perspective.png",
+   "renders/rear.png",
+   "refs/01-photo.jpg"
+  ],
+  "summary": "The model matches the M-20iD family and is complete, with a minor localized flange-surface artifact."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The curved main arm, upper joint housing, straight forearm and black wrist match the M-20iD/25 maker photo (refs/01-photo.jpg; renders/perspective.png).\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The relative lengths and shapes of the curved main arm and forearm are plausible against the maker photo.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One industrial arm is visible, with no duplicated arm or wrist.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The base, arm links, wrist, tool flange and external cable are represented (renders/perspective.png; refs/01-photo.jpg).\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The assembled links and cable appear connected in front and perspective views.\"},\"mesh_quality\":{\"result\":\"fail\",\"note\":\"The flange face has conspicuous jagged turquoise triangular patches in closeup-flange.png; the same discolored ring is visible in perspective.png. The localized artifact is cosmetic rather than a broken arm.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The yellow arm and dark base and wrist broadly match the maker photo.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In parts.png, base, arm, wrist and flange colors are assigned to sensible regions.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"In exploded-perspective.png the separated base, arm, upper assembly and wrist remain recognizably aligned.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The visible pieces look like robot links and their existing exterior details, not added internal hardware.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"Jagged turquoise patches interrupt the tool-flange face, consistent with a localized surface or overlapping-mesh artifact.\",\"where\":\"renders/closeup-flange.png and renders/perspective.png\",\"fix_hint\":\"Inspect the flange mesh and overlapping faces or materials at the tool face.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/closeup-flange.png\",\"renders/exploded-perspective.png\",\"renders/rear.png\",\"refs/01-photo.jpg\"],\"summary\":\"The model matches the M-20iD family and is complete, with a minor localized flange-surface artifact.\"}",
+ "sandbox": true,
+ "listing_sha": "20c2cb3fd471"
+}

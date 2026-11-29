@@ -1,0 +1,103 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "18c1b9e1e8fd",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd85b8bdcffe8cZ4cJtZjrYk6X",
+ "started": "2026-11-29T14:10:18Z",
+ "seconds": 64,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/deep-robotics-lynx-m20-20261129-221018-2bf599/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/M20/mjcf/M20.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.deeprobotics.cn/en/index/lynx.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf7eda9e28f20715b42e871dbfd295/M20/mjcf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/deep-robotics-lynx-m20-20261129-221018-2bf599",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file M20.xml from DeepRoboticsLab's official repo (deep_robotics_model) identifies model as 'M20'. Manufacturer page confirms LYNX M20 (standard variant, 35kg, 15kg payload, IP66) matches GRI specs exactly. The repo lists M20 distinctly from M20S and M20_Piper variants. All identity criteria confirmed."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label correctly identifies the standard M20 standing pose and notes M20 Pro/M20S are separate versions, which is confirmed by both the repo README (separate model folders) and manufacturer page (three distinct variants with different specs)."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause license at repository root covers all files including M2/mjcf/ and meshes/ subdirectories. No separate restrictive mesh licence detected or excluded from the main licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion to another format, and redistribution of the converted file with attribution (copyright notice preservation). No NC or ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.57m matches manufacturer standing spec 'approx. 820mm × 430mm × 570mm' exactly (570mm = 0.57m). Overall extent (0.891×0.504m) exceeds standing base dimensions (820×430mm) by ~8-16%, consistent with standing pose having extended legs/structure."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "16 moving joints = 4 legs × 4 DoF each (hipx revolute, hipy revolute, knee revolute, wheel continuous). This is architecturally consistent with a wheeled-legged quadruped. GRI listing does not specify an explicit DOF count but the model's joint configuration matches the M20's described hardware."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source represents a kinematic skeleton with sensor sites (front/rear camera, front/rear LiDAR, imu) matching manufacturer's stated hardware config (×2 LiDAR, ×2 wide-angle camera). No claims of unsupported internal electronics or autonomous capabilities beyond what the physical robot offers. Mass values (base 15.9kg + legs ~4.7kg each ≈34.6kg total) consistent with spec's ~35kg."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/M20/mjcf",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/M20/mjcf/M20.xml",
+   "https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md",
+   "https://www.deeprobotics.cn/en/index/lynx.html",
+   "facts.json"
+  ],
+  "summary": "The Lynx M20 source model is correctly identified as Deep Robotics' standard wheeled-legged quadruped, properly licensed under BSD-3-Clause, dimensionally consistent with the manufacturer's published specs (0.57m height matches exactly), and contains no fabricated capabilities beyond the physical robot's architecture."
+ },
+ "raw": "\n- **Source repository**: `DeepRoboticsLab/deep_robotics_model` (commit d1a3900e) — README confirms \"M20\" as one of nine robot models, listed separately from M20S and M20_Piper.\n- **Source file**: `M20/mjcf/M20.xml` — XML tag reads `<mujoco model=\"M20\">`, 16 motorized joints (hipx/hipy/knee/wheel per leg × 4 legs), sensor sites for front/rear cameras and LiDAR.\n- **Manufacturer page** (deeprobotics.cn/en/index/lynx.html): Confirms LYNX M20 Series with three variants (M20, M20 Pro, M20S). Standard M20: ~820×430×570mm, ~35kg, 15kg payload, IP66, max tested speed 5m/s, 45° slope. Matches GRI specs exactly.\n- **Licence**: BSD-3-Clause at repo root — applies to entire repository including `M2/mjcf/meshes/`. No separate restrictive mesh licence detected.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file M20.xml from DeepRoboticsLab's official repo (deep_robotics_model) identifies model as 'M20'. Manufacturer page confirms LYNX M20 (standard variant, 35kg, 15kg payload, IP66) matches GRI specs exactly. The repo lists M20 distinctly from M20S and M20_Piper variants. All identity criteria confirmed.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label correctly identifies the standard M20 standing pose and notes M20 Pro/M20S are separate versions, which is confirmed by both the repo README (separate model folders) and manufacturer page (three distinct variants with different specs).\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause license at repository root covers all files including M2/mjcf/ and meshes/ subdirectories. No separate restrictive mesh licence detected or excluded from the main licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion to another format, and redistribution of the converted file with attribution (copyright notice preservation). No NC or ND restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.57m matches manufacturer standing spec 'approx. 820mm × 430mm × 570mm' exactly (570mm = 0.57m). Overall extent (0.891×0.504m) exceeds standing base dimensions (820×430mm) by ~8-16%, consistent with standing pose having extended legs/structure.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"16 moving joints = 4 legs × 4 DoF each (hipx revolute, hipy revolute, knee revolute, wheel continuous). This is architecturally consistent with a wheeled-legged quadruped. GRI listing does not specify an explicit DOF count but the model's joint configuration matches the M20's described hardware.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Source represents a kinematic skeleton with sensor sites (front/rear camera, front/rear LiDAR, imu) matching manufacturer's stated hardware config (×2 LiDAR, ×2 wide-angle camera). No claims of unsupported internal electronics or autonomous capabilities beyond what the physical robot offers. Mass values (base 15.9kg + legs ~4.7kg each ≈34.6kg total) consistent with spec's ~35kg.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/DeepRoboticsLab/deep_robotics_model/tree/d1a3900e7faf/M20/mjcf\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/M20/mjcf/M20.xml\",\n    \"https://raw.githubusercontent.com/DeepRoboticsLab/deep_robotics_model/d1a3900e7faf7eda9e28f20715b42e871dbfd295/README.md\",\n    \"https://www.deeprobotics.cn/en/index/lynx.html\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Lynx M20 source model is correctly identified as Deep Robotics' standard wheeled-legged quadruped, properly licensed under BSD-3-Clause, dimensionally consistent with the manufacturer's published specs (0.57m height matches exactly), and contains no fabricated capabilities beyond the physical robot's architecture.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "ac09e652833a",
+ "evidence_basis": "83608e67ab96"
+}

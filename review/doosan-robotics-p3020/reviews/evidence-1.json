@@ -1,0 +1,117 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "76843c8b3c25",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd85a9391ffewy69IZT8PAgwOv",
+ "started": "2026-11-29T14:11:22Z",
+ "seconds": 57,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-p3020-20261129-221122-1c0102/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/p3020.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.doosanrobotics.com/en/product-solutions/product/p-series/p3020/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/NOTICE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/DoosanRobotics/doosan-robot2/blob/243af5d1a071f030818bbcd6e9e5ee23d9edacae/NOTICE)"
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/doosan-robotics-p3020-20261129-221122-1c0102/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "GRI listing identifies 'Doosan Robotics P3020' with 30 kg payload and 2030 mm reach. Source URDF at dsr_description2/urdf/p3020.urdf declares <robot name=\"p3020\"> from the maker's own GitHub repo (DoosanRobotics/doosan-robot2). Manufacturer page confirms P3020: 30 kg payload, 2030 mm reach, ±0.1 mm repeatability. All three sources agree on maker, model name, and class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'P3020' matches the base URDF filename (p3020.urdf). Color variants exist in-repo (.blue.urdf, .white.urdf) but these are cosmetic; no additional functional options are indicated. options_shown is empty which is consistent with a standard base variant."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "LICENSE at repo root is Apache-2.0 with no NOTICE file (confirmed 404). The license covers the entire 'Work' without excluding mesh files, URDF descriptions, or any other assets. No separate restrictive mesh licence or notice restricting reuse of model data was found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 grants perpetual, worldwide, royalty-free permission to reproduce, publicly display, and distribute the Work in Source or Object form with attribution (preserve copyright and license notices). This covers public display on a commercial website, conversion to another format, and redistribution of the converted file."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach from joint2 = 2.031 m; GRI spec reach = 2030 mm (2.030 m). Difference is ~0.5%, well within the 15% tolerance band. Measured height = 2.424 m, but no published spec exists for this dimension, so height comparison is uncertain."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "URDF defines 6 joints: joint_1 (revolute), joint_2 (revolute), joint_3 (revolute), joint_4 (fixed dummy), joint_5 (revolute), joint_6 (revolute). That is 5 moving joints, matching the manufacturer's description of a '5-axis structure optimized for palletizing'. The fixed joint_4 is a kinematic bridge link with no motion."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source file contains only the arm's URDF links and joints describing a 6-link serial manipulator. No internal hardware, gripper end-effectors, or optional capabilities are claimed beyond what the URDF supports. The manufacturer page lists basic components (controller, teach pendant) and optional accessories (Direct Teaching Button, Cockpit), none of which contradict the base model."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071/dsr_description2/urdf",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/p3020.urdf",
+   "https://www.doosanrobotics.com/en/product-solutions/product/p-series/p3020/",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE",
+   "https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md"
+  ],
+  "summary": "All criteria pass: the source URDF (p3020.urdf) from Doosan Robotics' official GitHub repository is confirmed as the P3020 cobot matching GRI specs, licensed under Apache-2.0 which covers and permits all required uses."
+ },
+ "raw": "```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"GRI listing identifies 'Doosan Robotics P3020' with 30 kg payload and 2030 mm reach. Source URDF at dsr_description2/urdf/p3020.urdf declares <robot name=\\\"p3020\\\"> from the maker's own GitHub repo (DoosanRobotics/doosan-robot2). Manufacturer page confirms P3020: 30 kg payload, 2030 mm reach, ±0.1 mm repeatability. All three sources agree on maker, model name, and class.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Variant label 'P3020' matches the base URDF filename (p3020.urdf). Color variants exist in-repo (.blue.urdf, .white.urdf) but these are cosmetic; no additional functional options are indicated. options_shown is empty which is consistent with a standard base variant.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"LICENSE at repo root is Apache-2.0 with no NOTICE file (confirmed 404). The license covers the entire 'Work' without excluding mesh files, URDF descriptions, or any other assets. No separate restrictive mesh licence or notice restricting reuse of model data was found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"Apache-2.0 grants perpetual, worldwide, royalty-free permission to reproduce, publicly display, and distribute the Work in Source or Object form with attribution (preserve copyright and license notices). This covers public display on a commercial website, conversion to another format, and redistribution of the converted file.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured reach from joint2 = 2.031 m; GRI spec reach = 2030 mm (2.030 m). Difference is ~0.5%, well within the 15% tolerance band. Measured height = 2.424 m, but no published spec exists for this dimension, so height comparison is uncertain.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"URDF defines 6 joints: joint_1 (revolute), joint_2 (revolute), joint_3 (revolute), joint_4 (fixed dummy), joint_5 (revolute), joint_6 (revolute). That is 5 moving joints, matching the manufacturer's description of a '5-axis structure optimized for palletizing'. The fixed joint_4 is a kinematic bridge link with no motion.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"The source file contains only the arm's URDF links and joints describing a 6-link serial manipulator. No internal hardware, gripper end-effectors, or optional capabilities are claimed beyond what the URDF supports. The manufacturer page lists basic components (controller, teach pendant) and optional accessories (Direct Teaching Button, Cockpit), none of which contradict the base model.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/DoosanRobotics/doosan-robot2/tree/243af5d1a071/dsr_description2/urdf\", \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/dsr_description2/urdf/p3020.urdf\", \"https://www.doosanrobotics.com/en/product-solutions/product/p-series/p3020/\", \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/LICENSE\", \"https://raw.githubusercontent.com/DoosanRobotics/doosan-robot2/243af5d1a071f030818bbcd6e9e5ee23d9edacae/README.md\"], \"summary\": \"All criteria pass: the source URDF (p3020.urdf) from Doosan Robotics' official GitHub repository is confirmed as the P3020 cobot matching GRI specs, licensed under Apache-2.0 which covers and permits all required uses.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "bfb3fb219e9e",
+ "evidence_basis": "3a1a8bd28b8f"
+}

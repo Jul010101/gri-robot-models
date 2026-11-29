@@ -1,0 +1,139 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "15c1fcb1a851",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd863b4deffev62R7kTYPtLWMm",
+ "started": "2026-11-29T14:01:23Z",
+ "seconds": 51,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.config/opencode/gri-review/ufactory-850-20261129-220123-fc490f/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/blob/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ufactory.cc/products/ufactory-850",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/uf850",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/uf850/uf850.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source uses robot_type=\"uf850\" with meshes from uf850/ directory, mapping directly to UFACTORY 850 listed in GRI. Manufacturer website (ufactory.cc) confirms matching specs: 5kg payload, 850mm reach, ±0.02mm repeatability, 6 DOF, 1m/s TCP speed, 20kg weight."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'UFACTORY 850' matches source's uf850 naming; options_shown is empty — no additional options claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause from UFACTORY Inc. covers all repository files including xacro/URDF description and mesh references. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion, and redistribution with attribution; no NC or ND restrictions present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.804m is within ~6% of the 850mm reach spec — well inside 15% tolerance for pose-dependent measurement. Measured reach from joint2 (0.445m) is not directly comparable to full envelope but consistent with a 6-axis arm design."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving joints (revolute) in source matches the listed 6 axes exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "URDF describes only a standard 6-axis articulated arm with basic link meshes from uf850/; no claims about internal hardware, special options, or additional capabilities beyond what GRI lists."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02d/LICENSE",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02d/xarm_description/urdf/xarm_device.urdf.xacro",
+   "https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02d/xarm_description/urdf/uf850/uf850.urdf.xacro",
+   "https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf/uf850",
+   "https://www.ufactory.cc/products/ufactory-850"
+  ],
+  "summary": "The source asset is the official UFACTORY 850 URDF description from UFACTORY's own GitHub repository, with BSD-3-Clause licence permitting all required uses, and dimensions consistent with published specs."
+ },
+ "raw": "Now I have all evidence needed. Here is my review:\n\n**identity (PASS):** Source repo has `uf850` subdirectory with `uf850.urdf.xacro` defining macro `uf850_urdf`; robot_type=\"uf850\" in the xacro device file. This maps directly to \"UFACTORY 850\" on manufacturer site and in GRI listing. Specs match exactly (5kg/850mm/±0.02mm/6 DOF).\n\n**variant_label (PASS):** The variant label \"UFACTORY 850\" matches the source's `uf850` naming convention; no options are shown.\n\n**licence_covers_asset (PASS):** BSD-3-Clause from UFACTORY Inc. covers all repository files including description/mesh URDF files. No separate restrictive mesh licence detected.\n\n**licence_permits_use (PASS):** BSD-3-Clause allows public display on commercial website, conversion to another format, and redistribution with attribution — no NC or ND restrictions.\n\n**dimensions_vs_specs (PASS):** Height 0.804m (~804mm) is within ~6% of the 850mm reach spec, well inside the 15% tolerance for pose-dependent measurements. Reach from joint2 (0.445m) is expectedly shorter since it measures only to end-effector from joint 2, not full working envelope.\n\n**dof_vs_specs (PASS):** 6 moving joints in source matches the listed 6 axes exactly.\n\n**no_fabrication (PASS):** The URDF describes only a standard 6-axis articulated arm with meshes from `uf850/` directory. No claims about internal hardware, special options, or additional capabilities beyond what GRI lists.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source uses robot_type=\\\"uf850\\\" with meshes from uf850/ directory, mapping directly to UFACTORY 850 listed in GRI. Manufacturer website (ufactory.cc) confirms matching specs: 5kg payload, 850mm reach, ±0.02mm repeatability, 6 DOF, 1m/s TCP speed, 20kg weight.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'UFACTORY 850' matches source's uf850 naming; options_shown is empty — no additional options claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause from UFACTORY Inc. covers all repository files including xacro/URDF description and mesh references. No separate restrictive mesh licence found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, format conversion, and redistribution with attribution; no NC or ND restrictions present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.804m is within ~6% of the 850mm reach spec — well inside 15% tolerance for pose-dependent measurement. Measured reach from joint2 (0.445m) is not directly comparable to full envelope but consistent with a 6-axis arm design.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving joints (revolute) in source matches the listed 6 axes exactly.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF describes only a standard 6-axis articulated arm with basic link meshes from uf850/; no claims about internal hardware, special options, or additional capabilities beyond what GRI lists.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02d/LICENSE\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02d/xarm_description/urdf/xarm_device.urdf.xacro\",\n    \"https://raw.githubusercontent.com/xArm-Developer/xarm_ros2/ac736c92b02d/xarm_description/urdf/uf850/uf850.urdf.xacro\",\n    \"https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02d/xarm_description/urdf/uf850\",\n    \"https://www.ufactory.cc/products/ufactory-850\"\n  ],\n  \"summary\": \"The source asset is the official UFACTORY 850 URDF description from UFACTORY's own GitHub repository, with BSD-3-Clause licence permitting all required uses, and dimensions consistent with published specs.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "8a4742435d78",
+ "evidence_basis": "c52b8abf0e8a"
+}

@@ -1,0 +1,95 @@
+{
+ "role": "config_truth",
+ "protocol": 3,
+ "version": "bb8c1ac0541e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd8736090ffe0bxuUissUBa0w6",
+ "started": "2026-11-29T13:44:16Z",
+ "seconds": 21,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/g1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Unitree’s G1 page identifies both G1 and G1 EDU in the same model table."
+   },
+   "editions_supported": {
+    "result": "pass",
+    "note": "The manufacturer lists 23 DoF, no secondary development and an 8-month warranty for G1; 23–43 DoF, secondary development and an 18-month warranty for G1 EDU. Its listed prices match the rows."
+   },
+   "options_supported": {
+    "result": "pass",
+    "note": "The cited G1 page contains the quoted hand, tactile array, waist, wrist, compute, sensor and battery specifications. Ellipses in the stored quotations join separate portions of the page."
+   },
+   "availability_by_edition": {
+    "result": "uncertain",
+    "note": "The table places the hand, waist, wrist and compute entries under G1 EDU and the sensor and battery under both models. However, for compute-module it says 'Multiple brands and models available such as Orin' without explicitly establishing whether the module itself is optional; selections.json permits G1 EDU both with and without it."
+   },
+   "rules_supported": {
+    "result": "pass",
+    "note": "The sole rule, dex3-tactile requires dex3-1, follows from Unitree’s statement that 'Dex3-1 can optionally be installed with tactile sensor arrays'."
+   },
+   "prices_supported": {
+    "result": "pass",
+    "note": "Unitree lists G1 at US $13.5K excluding tax and shipping and G1 EDU as 'Contact sales'. No option prices are asserted in config.json."
+   },
+   "nothing_invented": {
+    "result": "uncertain",
+    "note": "Each named edition and option appears on the manufacturer’s G1 page, but the page does not explicitly establish the optionality of compute-module or validate every independently selectable combination in selections.json."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "https://www.unitree.com",
+   "https://www.unitree.com/g1"
+  ],
+  "summary": "The listed editions and named options are documented by Unitree, but compute-module optionality and every reachable combination cannot be confirmed from the cited page."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Unitree’s G1 page identifies both G1 and G1 EDU in the same model table.\"},\"editions_supported\":{\"result\":\"pass\",\"note\":\"The manufacturer lists 23 DoF, no secondary development and an 8-month warranty for G1; 23–43 DoF, secondary development and an 18-month warranty for G1 EDU. Its listed prices match the rows.\"},\"options_supported\":{\"result\":\"pass\",\"note\":\"The cited G1 page contains the quoted hand, tactile array, waist, wrist, compute, sensor and battery specifications. Ellipses in the stored quotations join separate portions of the page.\"},\"availability_by_edition\":{\"result\":\"uncertain\",\"note\":\"The table places the hand, waist, wrist and compute entries under G1 EDU and the sensor and battery under both models. However, for compute-module it says 'Multiple brands and models available such as Orin' without explicitly establishing whether the module itself is optional; selections.json permits G1 EDU both with and without it.\"},\"rules_supported\":{\"result\":\"pass\",\"note\":\"The sole rule, dex3-tactile requires dex3-1, follows from Unitree’s statement that 'Dex3-1 can optionally be installed with tactile sensor arrays'.\"},\"prices_supported\":{\"result\":\"pass\",\"note\":\"Unitree lists G1 at US $13.5K excluding tax and shipping and G1 EDU as 'Contact sales'. No option prices are asserted in config.json.\"},\"nothing_invented\":{\"result\":\"uncertain\",\"note\":\"Each named edition and option appears on the manufacturer’s G1 page, but the page does not explicitly establish the optionality of compute-module or validate every independently selectable combination in selections.json.\"}},\"defects\":[],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"https://www.unitree.com\",\"https://www.unitree.com/g1\"],\"summary\":\"The listed editions and named options are documented by Unitree, but compute-module optionality and every reachable combination cannot be confirmed from the cited page.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf"
+}

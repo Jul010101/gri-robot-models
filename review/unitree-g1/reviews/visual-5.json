@@ -1,0 +1,131 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "f9a3d3993be3",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd8459966ffeNLQVqxC77xX231",
+ "started": "2026-11-29T14:34:16Z",
+ "seconds": 20,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-commons.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-hand.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The head frame, tapered torso, waist, hip and leg shapes match the G1 family shown in refs/01-photo.jpg and refs/05-commons.jpg."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Head, torso and limb proportions are plausible compared with the references, allowing for pose."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "Two arms, two legs and three digits per hand are visible; the hands differ from some reference configurations."
+   },
+   "completeness": {
+    "result": "fail",
+    "note": "The dark face visor visible in refs/05-commons.jpg is absent in renders/front.png. This omission is disclosed to visitors."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The assembled components appear connected and correctly oriented in front.png and perspective.png."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe recurring holes, spikes or shredded surfaces are evident in the assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The simplified grey shells and dark head, hip and feet are not misleading for an engineering model."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In renders/parts.png, arm, hand, leg and foot colours correspond to those components; the head and pelvis are grouped with the torso."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "In renders/exploded-perspective.png, separated links remain arranged in recognisable body order."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "No visibly added motors, boards, gears or decorative internal hardware are apparent in the renders."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The dark face visor is missing, leaving the face area open; the limitation is already disclosed.",
+    "where": "renders/front.png; comparison with refs/05-commons.jpg",
+    "fix_hint": "If a suitable source mesh is available, include the visor; otherwise retain the visitor-facing limitation."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "renders/closeup-hand.png",
+   "refs/01-photo.jpg",
+   "refs/05-commons.jpg"
+  ],
+  "summary": "The model recognisably depicts a G1 and is suitable at engineering-description fidelity, with the disclosed missing visor as a minor completeness defect."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The head frame, tapered torso, waist, hip and leg shapes match the G1 family shown in refs/01-photo.jpg and refs/05-commons.jpg.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"Head, torso and limb proportions are plausible compared with the references, allowing for pose.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"Two arms, two legs and three digits per hand are visible; the hands differ from some reference configurations.\"},\"completeness\":{\"result\":\"fail\",\"note\":\"The dark face visor visible in refs/05-commons.jpg is absent in renders/front.png. This omission is disclosed to visitors.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The assembled components appear connected and correctly oriented in front.png and perspective.png.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe recurring holes, spikes or shredded surfaces are evident in the assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The simplified grey shells and dark head, hip and feet are not misleading for an engineering model.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In renders/parts.png, arm, hand, leg and foot colours correspond to those components; the head and pelvis are grouped with the torso.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"In renders/exploded-perspective.png, separated links remain arranged in recognisable body order.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"No visibly added motors, boards, gears or decorative internal hardware are apparent in the renders.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The dark face visor is missing, leaving the face area open; the limitation is already disclosed.\",\"where\":\"renders/front.png; comparison with refs/05-commons.jpg\",\"fix_hint\":\"If a suitable source mesh is available, include the visor; otherwise retain the visitor-facing limitation.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"renders/closeup-hand.png\",\"refs/01-photo.jpg\",\"refs/05-commons.jpg\"],\"summary\":\"The model recognisably depicts a G1 and is suitable at engineering-description fidelity, with the disclosed missing visor as a minor completeness defect.\"}",
+ "sandbox": true,
+ "listing_sha": "a742417e120c",
+ "evidence_basis": "d2580357f298"
+}

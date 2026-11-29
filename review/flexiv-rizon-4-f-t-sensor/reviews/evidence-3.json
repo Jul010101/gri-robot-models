@@ -1,0 +1,197 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "be4204ce7793",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd8534882ffen3n0JvO4GpamMv",
+ "started": "2026-11-29T14:19:20Z",
+ "seconds": 63,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/product/rizon",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/robot_types.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/visual_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/visual_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/common/flexiv_robot.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/meshes/Rizon4s",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository supports Rizon4s as a single arm. Its flange offset is 43 mm longer than Rizon4's, matching the 43 mm difference between Flexiv's published RIZON 4 and Rizon 4 + F/T Sensor reaches. Flexiv lists the latter as a 4 kg, seven-axis robot. This supports the identification, although the repository pages checked do not explicitly equate the two names."
+   },
+   "variant_label": {
+    "result": "uncertain",
+    "note": "The expansion uses Rizon4s, and its kinematic flange offset is 0.124 m versus 0.081 m for Rizon4. However, the checked sources do not establish that only the flange link differs, or explicitly identify the sensor geometry. The separate load_mounted_ft_sensor option defaults to false and is not supported for Rizon4s."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository's package.xml declares Apache License 2.0, and the root contains that licence. The checked Rizon4s mesh directory and repository documentation disclose no separate mesh restriction or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display and distribution of derivative works in source or object form; section 4 permits redistribution with modifications subject to licence-copy, change-notice and applicable notice-preservation conditions."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "Flexiv publishes 919 mm maximum reach, whereas facts.json reports 763 mm from joint 2 to the farthest geometry in the shipped pose. These are different pose and measurement definitions, so the approximately 17% difference is not a reliable maximum-reach comparison. No comparable height or footprint specification was established."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "facts.json reports seven moving revolute joints; Flexiv publishes seven degrees of freedom for Rizon 4 + F/T Sensor."
+   },
+   "no_fabrication": {
+    "result": "fail",
+    "note": "The listing records 1.0 m/s as maximum TCP speed, but Flexiv calls 1.0 m/s the typical TCP linear speed. The checked product page does not establish it as a maximum."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "Typical TCP speed is presented as maximum TCP speed without supporting evidence.",
+    "where": "facts.json: gri_specs.max_tcp_speed_ms",
+    "fix_hint": "Label 1.0 m/s as typical TCP linear speed, or obtain a manufacturer-supported maximum before populating the maximum field."
+   },
+   {
+    "severity": "minor",
+    "issue": "The label's assertion that only the flange link differs is not established by the checked source, and the sensor geometry is not explicitly identified.",
+    "where": "facts.json: asset.variant_label",
+    "fix_hint": "Remove the unverified exclusivity claim and describe the confirmed 43 mm flange-offset difference; clarify how the F/T sensor is represented."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/urdf",
+   "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa",
+   "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/meshes",
+   "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/meshes/Rizon4s",
+   "https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa/LICENSE",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/package.xml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/common/flexiv_robot.xacro",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/robot_types.yaml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/visual_parameters.yaml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/visual_parameters.yaml",
+   "https://www.flexiv.com/product/rizon"
+  ],
+  "summary": "The identity and licence gates pass on the available evidence, but the listing mislabels typical speed as maximum and should qualify its variant description."
+ },
+ "raw": "y documentation disclose no separate mesh restriction or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display and distribution of derivative works in source or object form; section 4 permits redistribution with modifications subject to licence-copy, change-notice and applicable notice-preservation conditions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"Flexiv publishes 919 mm maximum reach, whereas facts.json reports 763 mm from joint 2 to the farthest geometry in the shipped pose. These are different pose and measurement definitions, so the approximately 17% difference is not a reliable maximum-reach comparison. No comparable height or footprint specification was established.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"facts.json reports seven moving revolute joints; Flexiv publishes seven degrees of freedom for Rizon 4 + F/T Sensor.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"fail\",\n      \"note\": \"The listing records 1.0 m/s as maximum TCP speed, but Flexiv calls 1.0 m/s the typical TCP linear speed. The checked product page does not establish it as a maximum.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"Typical TCP speed is presented as maximum TCP speed without supporting evidence.\",\n      \"where\": \"facts.json: gri_specs.max_tcp_speed_ms\",\n      \"fix_hint\": \"Label 1.0 m/s as typical TCP linear speed, or obtain a manufacturer-supported maximum before populating the maximum field.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The label's assertion that only the flange link differs is not established by the checked source, and the sensor geometry is not explicitly identified.\",\n      \"where\": \"facts.json: asset.variant_label\",\n      \"fix_hint\": \"Remove the unverified exclusivity claim and describe the confirmed 43 mm flange-offset difference; clarify how the F/T sensor is represented.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/urdf\",\n    \"https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa\",\n    \"https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/meshes\",\n    \"https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa/meshes/Rizon4s\",\n    \"https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa/LICENSE\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/package.xml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/common/flexiv_robot.xacro\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/robot_types.yaml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/default_kinematics.yaml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/default_kinematics.yaml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/visual_parameters.yaml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/visual_parameters.yaml\",\n    \"https://www.flexiv.com/product/rizon\"\n  ],\n  \"summary\": \"The identity and licence gates pass on the available evidence, but the listing mislabels typical speed as maximum and should qualify its variant description.\"\n}",
+ "sandbox": true,
+ "listing_sha": "f4585cdb31a0",
+ "evidence_basis": "0b9b07498de9"
+}

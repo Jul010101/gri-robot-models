@@ -36,17 +36,39 @@ def gri_height(slug: str) -> float | None:
         return None
 
 
+def initial_pose(path):
+    """Joint positions from the maker's ros2_control block (state_interface position initial_value)."""
+    from lxml import etree
+    out = {}
+    for rc in etree.parse(str(path)).getroot().iter('ros2_control'):
+        for j in rc.iter('joint'):
+            for s in j.findall('state_interface'):
+                p = s.find('param[@name="initial_value"]')
+                if s.get('name') == 'position' and p is not None and p.text:
+                    out[j.get('name')] = float(p.text)
+    return out
+
+
 def load_ir(res, opts):
+    cfg = opts.get('cfg')
     if res.fmt == 'mjcf':
-        return mjcf.load(res.path, keyframe=opts.get('keyframe', 0), cfg=opts.get('cfg'))
+        return mjcf.load(res.path, keyframe=opts.get('keyframe', 0), cfg=cfg)
     if res.fmt == 'urdf':
-        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=opts.get('cfg'))
+        if cfg == 'ros2_control':
+            cfg = initial_pose(res.path)
+        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=cfg)
     if res.fmt == 'xacro':
         from .importers import xacro
         args = {**(res.xacro_args or {}), **(opts.get('xacro_args') or {})}
         out = ROOT / 'cache' / 'xacro' / f"{opts.get('_slug', res.path.stem)}.urdf"
         out.parent.mkdir(parents=True, exist_ok=True)
-        return urdf.load(xacro.expand(res.path, res.repo_dir, args, out, res.packages), mesh_dir=res.mesh_dir, cfg=opts.get('cfg'))
+        path = xacro.expand(res.path, res.repo_dir, args, out, res.packages)
+        if cfg != 'ros2_control':
+            return urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg)
+        cfg = initial_pose(path)
+        ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg)
+        ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
+        return ir
     return mesh_imp.load(res.path, up=opts.get('up', 'y'), unit_scale=opts.get('unit_scale', 1.0))
 
 

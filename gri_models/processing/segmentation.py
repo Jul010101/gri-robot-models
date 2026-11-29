@@ -33,6 +33,7 @@ def scheme(cat: str) -> str:
 def classify(cat: str, name: str, depth: int, maxdepth: int) -> str:
     cat, n = scheme(cat), name.lower()
     if cat == 'humanoid':
+        if re.search(r'chest', n): return 'torso'
         if re.search(r'head|neck|camera|lidar|eye|^h[12]$', n): return 'head'
         if re.search(r'hand|finger|thumb|palm|index|middle|ring|pinky|little|gripper|_th_|_ff|_mf|_rf', n): return 'hand'
         if re.search(r'ankle|foot|toe|sole', n): return 'foot'

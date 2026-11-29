@@ -1,0 +1,102 @@
+{
+ "role": "config_truth",
+ "protocol": 3,
+ "version": "2d1fdbd17afc",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd870370affewcnf28ccRO5tr1",
+ "started": "2026-11-29T13:47:44Z",
+ "seconds": 17,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/g1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Unitree’s G1 page identifies both G1 and G1 EDU in its model table."
+   },
+   "editions_supported": {
+    "result": "pass",
+    "note": "Unitree lists G1 at 23 degrees of freedom with an 8-month warranty, and G1 EDU at 23–43 with secondary development and an 18-month warranty. Its prices are $13.5K and contact sales, respectively."
+   },
+   "options_supported": {
+    "result": "pass",
+    "note": "The cited G1 page describes the hands, tactile arrays, additional waist and wrist degrees of freedom, computing module, sensors, and battery in the corresponding rows."
+   },
+   "availability_by_edition": {
+    "result": "fail",
+    "note": "compute-module is marked standard in g1-edu, but Unitree lists multiple brands and models under accessories without stating that a high-computing-power module is standard."
+   },
+   "rules_supported": {
+    "result": "pass",
+    "note": "The dex3-tactile requires dex3-1 rule follows Unitree’s statement that Dex3-1 can optionally be installed with tactile sensor arrays."
+   },
+   "prices_supported": {
+    "result": "pass",
+    "note": "Unitree publishes US $13.5K excluding tax and shipping for G1 and says contact sales for G1 EDU; option prices are null."
+   },
+   "nothing_invented": {
+    "result": "fail",
+    "note": "compute-module is represented as standard equipment for G1 EDU without a manufacturer statement establishing that status. Unitree lists the hardware options individually and does not document a restriction contradicting the reachable combinations."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "compute-module: standard_in includes g1-edu, although the cited manufacturer page says only that multiple brands and models of high-computing-power module are available; it does not say one is standard.",
+    "where": "config.json:139-154; selections.json:13-18 and G1 EDU selections",
+    "fix_hint": "Do not present the module as standard unless Unitree confirms that status; represent its availability without asserting standard equipment."
+   }
+  ],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "https://www.unitree.com",
+   "https://www.unitree.com/g1"
+  ],
+  "summary": "The manufacturer supports the listed editions and hardware, but the configurator asserts an unsubstantiated standard computing module for G1 EDU."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Unitree’s G1 page identifies both G1 and G1 EDU in its model table.\"},\"editions_supported\":{\"result\":\"pass\",\"note\":\"Unitree lists G1 at 23 degrees of freedom with an 8-month warranty, and G1 EDU at 23–43 with secondary development and an 18-month warranty. Its prices are $13.5K and contact sales, respectively.\"},\"options_supported\":{\"result\":\"pass\",\"note\":\"The cited G1 page describes the hands, tactile arrays, additional waist and wrist degrees of freedom, computing module, sensors, and battery in the corresponding rows.\"},\"availability_by_edition\":{\"result\":\"fail\",\"note\":\"compute-module is marked standard in g1-edu, but Unitree lists multiple brands and models under accessories without stating that a high-computing-power module is standard.\"},\"rules_supported\":{\"result\":\"pass\",\"note\":\"The dex3-tactile requires dex3-1 rule follows Unitree’s statement that Dex3-1 can optionally be installed with tactile sensor arrays.\"},\"prices_supported\":{\"result\":\"pass\",\"note\":\"Unitree publishes US $13.5K excluding tax and shipping for G1 and says contact sales for G1 EDU; option prices are null.\"},\"nothing_invented\":{\"result\":\"fail\",\"note\":\"compute-module is represented as standard equipment for G1 EDU without a manufacturer statement establishing that status. Unitree lists the hardware options individually and does not document a restriction contradicting the reachable combinations.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"compute-module: standard_in includes g1-edu, although the cited manufacturer page says only that multiple brands and models of high-computing-power module are available; it does not say one is standard.\",\"where\":\"config.json:139-154; selections.json:13-18 and G1 EDU selections\",\"fix_hint\":\"Do not present the module as standard unless Unitree confirms that status; represent its availability without asserting standard equipment.\"}],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"https://www.unitree.com\",\"https://www.unitree.com/g1\"],\"summary\":\"The manufacturer supports the listed editions and hardware, but the configurator asserts an unsubstantiated standard computing module for G1 EDU.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf"
+}

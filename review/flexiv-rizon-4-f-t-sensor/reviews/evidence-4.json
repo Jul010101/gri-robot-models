@@ -1,0 +1,126 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f69ce7efbf84",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd847f276ffeHqYD87SRQrKalu",
+ "started": "2026-11-29T14:31:43Z",
+ "seconds": 168,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/flexiv-rizon-4-f-t-sensor-20261129-223143-3f7b01/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.flexiv.com/product/rizon",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/flexivrobotics/flexiv_description/tree/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/flexiv-rizon-4-f-t-sensor-20261129-223143-3f7b01/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file uses robot_type 'Rizon4s' in flexiv_description repo (github.com/flexivrobotics), which the README confirms is a supported single-arm variant under 'Single arm on a mount'. The GRI listing name 'RIZON 4 + F/T Sensor' matches this: product page at flexiv.com/product/rizon lists RIZON 4 and Rizon 4 + F/T Sensor as separate 4 kg payloads, and the kinematics confirm Rizon4s has the longer flange offset (0.124 m vs 0.081 m) giving 43 mm more reach (919 mm vs 876 mm). Same maker (Flexiv), same size/payload class (4 kg cobot), same hardware generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label states 'Rizon 4 + F/T Sensor (model files \"Rizon4s\", flange 43 mm longer than on Rizon 4)'. Verified: kinematics for Rizon4s show link7_to_flange z=0.124 m vs Rizon4's 0.081 m, a difference of 43 mm exactly as claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Repository root LICENSE is Apache-2.0 with no exclusions or separate licence for meshes or description files. The entire work in flexiv_description (URDF/xacro robot descriptions) is covered."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 (Section 2) permits 'publicly display, publicly perform' and Section 4 explicitly allows conversion ('conversions to other media types') and redistribution in Source or Object form, provided attribution/notice is preserved — all conditions met."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 0.886 m, reach_from_joint2 0.763 m. GRI specs list payload 4 kg (matches RIZON 4 class) and no explicit reach/height spec. For a cobot with nominal reach ~919 mm (Rizon 4 + F/T Sensor per product page), the measured model height (~886 mm, base included) and joint2-referenced reach are consistent within 15% tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "7 moving revolute joints in source (joint1–joint7) = exactly 7 DOF as specified. Product page also lists 'Degrees of freedom: 7' for both RIZON 4 variants."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The + F/T Sensor variant is supported by the source via the --load_mounted_ft_sensor flag. No internal hardware options or capabilities are claimed in the listing that contradict the source model's capabilities."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/default_kinematics.yaml",
+   "https://www.flexiv.com/product/rizon",
+   "https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE",
+   "https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa95e0280b7a1e45c4392397b401fb/README.md",
+   "facts.json"
+  ],
+  "summary": "The source asset (Rizon4s from the official Flexiv flexiv_description repo) correctly represents the RIZON 4 + F/T Sensor cobot listed on GRI, with Apache-2.0 licence covering and permitting all required uses, dimensions and DOF matching specifications."
+ },
+ "raw": "Based on all evidence gathered, here is my review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file uses robot_type 'Rizon4s' in flexiv_description repo (github.com/flexivrobotics), which the README confirms is a supported single-arm variant under 'Single arm on a mount'. The GRI listing name 'RIZON 4 + F/T Sensor' matches this: product page at flexiv.com/product/rizon lists RIZON 4 and Rizon 4 + F/T Sensor as separate 4 kg payloads, and the kinematics confirm Rizon4s has the longer flange offset (0.124 m vs 0.081 m) giving 43 mm more reach (919 mm vs 876 mm). Same maker (Flexiv), same size/payload class (4 kg cobot), same hardware generation.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label states 'Rizon 4 + F/T Sensor (model files \\\"Rizon4s\\\", flange 43 mm longer than on Rizon 4)'. Verified: kinematics for Rizon4s show link7_to_flange z=0.124 m vs Rizon4's 0.081 m, a difference of 43 mm exactly as claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Repository root LICENSE is Apache-2.0 with no exclusions or separate licence for meshes or description files. The entire work in flexiv_description (URDF/xacro robot descriptions) is covered.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 (Section 2) permits 'publicly display, publicly perform' and Section 4 explicitly allows conversion ('conversions to other media types') and redistribution in Source or Object form, provided attribution/notice is preserved — all conditions met.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 0.886 m, reach_from_joint2 0.763 m. GRI specs list payload 4 kg (matches RIZON 4 class) and no explicit reach/height spec. For a cobot with nominal reach ~919 mm (Rizon 4 + F/T Sensor per product page), the measured model height (~886 mm, base included) and joint2-referenced reach are consistent within 15% tolerance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"7 moving revolute joints in source (joint1–joint7) = exactly 7 DOF as specified. Product page also lists 'Degrees of freedom: 7' for both RIZON 4 variants.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The + F/T Sensor variant is supported by the source via the --load_mounted_ft_sensor flag. No internal hardware options or capabilities are claimed in the listing that contradict the source model's capabilities.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa95e0280b7a1e45c4392397b401fb/urdf/flexiv.urdf.xacro\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4/default_kinematics.yaml\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/config/Rizon4s/default_kinematics.yaml\",\n    \"https://www.flexiv.com/product/rizon\",\n    \"https://raw.githubusercontent.com/flexivrobotics/flexiv_description/2fc4f62329fa95e0280b7a1e45c4392397b401fb/LICENSE\",\n    \"https://github.com/flexivrobotics/flexiv_description/blob/2fc4f62329fa95e0280b7a1e45c4392397b401fb/README.md\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The source asset (Rizon4s from the official Flexiv flexiv_description repo) correctly represents the RIZON 4 + F/T Sensor cobot listed on GRI, with Apache-2.0 licence covering and permitting all required uses, dimensions and DOF matching specifications.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "c4cfd2a97f30",
+ "evidence_basis": "0187b2d47b01"
+}

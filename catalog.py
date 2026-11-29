@@ -79,12 +79,12 @@ CATALOG = [
     # its description calls them Rizon4s / Rizon10s and only the flange link (link7) differs:
     # 43 mm longer, which is exactly the extra reach Flexiv publishes for the F/T versions.
     dict(gri='flexiv-rizon-4-f-t-sensor', cat='cobot', src=FLEXIV + 'urdf/flexiv.urdf.xacro',
-         variant='Rizon 4 + F/T Sensor (model files "Rizon4s"; only the flange link differs from Rizon 4)',
+         variant='Rizon 4 + F/T Sensor (model files "Rizon4s", flange 43 mm longer than on Rizon 4)',
          author='Flexiv (flexiv_description)', origin='maker',
          claims=[FT_CLAIM.format(n=4, z='0.124', r='876 mm', rs='919 mm'), FT_PAGE],
          opts=dict(xacro_args={'robot_type': 'Rizon4s'}, cfg=dict(joint4=1.57))),
     dict(gri='flexiv-rizon-10-f-t-sensor', cat='cobot', src=FLEXIV + 'urdf/flexiv.urdf.xacro',
-         variant='Rizon 10 + F/T Sensor (model files "Rizon10s"; only the flange link differs from Rizon 10)',
+         variant='Rizon 10 + F/T Sensor (model files "Rizon10s", flange 43 mm longer than on Rizon 10)',
          author='Flexiv (flexiv_description)', origin='maker',
          # the listing's own photo was the Flexiv controller box (rejected 29 Nov 2026); the arm is the Rizon 10
          ref_images=[dict(url='https://oss-flexiv-web-com.flexiv.com/image/index/rizon.png?x-oss-process=image/resize,w_2000,limit_0/format,jpg/interlace,1/quality,Q_90',
@@ -111,6 +111,7 @@ UMJ = 'git:https://github.com/unitreerobotics/unitree_mujoco@1eb6642e3f3fdfb7fb1
 DEEP = 'git:https://github.com/DeepRoboticsLab/deep_robotics_model@d1a3900e7faf7eda9e28f20715b42e871dbfd295:'
 BOOSTER = 'git:https://github.com/BoosterRobotics/booster_assets@12a97516f57469078707afb587a5f84c1cb110d1:robots/'
 AGIBOT = 'git:https://github.com/AgibotTech/agibot_x2_urdf@575cc6b988f976c23550e0db85aa1e5475d3652d:'
+X2_ARMS = {'left_shoulder_roll_joint': 0.12, 'right_shoulder_roll_joint': -0.12}
 LINKER = 'git:https://github.com/linker-bot/linkerhand-urdf@49f26021b0a91ff5c33150df22970c07bb548672:'
 DOOSAN = 'git:https://github.com/DoosanRobotics/doosan-robot2@243af5d1a071f030818bbcd6e9e5ee23d9edacae:dsr_description2/urdf/'
 TM = 'git:https://github.com/TechmanRobotInc/tmr_ros2@c40bfc0d296337311f311c837861fd6318b00407:tm_description/urdf/'
@@ -118,6 +119,7 @@ DOBOT = 'git:https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4@7807ef8fb31e8f86a7
 FANUC_ALL = 'git:https://github.com/FANUC-CORPORATION/fanuc_description@fb40c9803a826ba68c7c8e28ba904a25efa7fcd2:'
 FANUC = FANUC_ALL + 'fanuc_crx_description/robot/'
 ROKAE = 'git:https://github.com/RokaeRobot/rokae_ros2@d6a508c38513d4c39b2f10f14275d0e26df7fb43:rokae_description/urdf/'
+KUKA = 'git:https://github.com/kuka-ros/kuka_robot_descriptions@5ddbc41ce8726fd680bcc19562d78bcabfbdf96d:'
 
 
 def _legs(names, values):
@@ -164,7 +166,9 @@ CATALOG += [
     # (nameplate 'X2 Ultra -N', upgraded motors, reinforced structure). AgiBot's X2 page sells it as
     # 'X2 Ultra (New Version)': 31 body DoF, dexterous hands optional (+16 DoF = the 47 on the page).
     # The repo also has X2-Ultra_omnihand / _omnipicker files: candidates for an official configurator.
-    dict(gri='agibot-x2-ultra', cat='humanoid', src=AGIBOT + 'X2_URDF-v1.4.0/X2-Ultra.xml',
+    # X2_ARMS: arms 7 degrees out from the zero pose; in the zero pose the OmniHand thumbs cut into the thighs
+    # (independent visual review, 29 Nov 2026). Same pose for all three files so the configurator swap is steady.
+    dict(gri='agibot-x2-ultra', cat='humanoid', src=AGIBOT + 'X2_URDF-v1.4.0/X2-Ultra.xml', opts=dict(cfg=X2_ARMS),
          variant='X2 Ultra (New Version), 31 body DoF without the optional dexterous hands (nameplate "X2 Ultra -N", AgiBot model files v1.4.0)',
          author='AgiBot (agibot_x2_urdf)', origin='maker', refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png'],
          ref_pages=['https://www.agibot.com/products/X2']),
@@ -201,6 +205,18 @@ CATALOG += [
     # ROKAE (rokae_ros2, Apache-2.0)
     dict(gri='rokae-sr3-3-0-7c', cat='cobot', src=ROKAE + 'xMateSR3.urdf.xacro', variant='xMate SR3', author='ROKAE (rokae_ros2)', origin='maker'),
     dict(gri='rokae-sr5-5-0-9c', cat='cobot', src=ROKAE + 'xMateSR5.urdf.xacro', variant='xMate SR5', author='ROKAE (rokae_ros2)', origin='maker'),
+    # KUKA (kuka_robot_descriptions, Apache-2.0; formerly kroshu/, package.xml maintainers have @kuka.com
+    # addresses). Only exact type matches: F (foundry), HO, CR, C01 and PA versions are separate products.
+    # Pose: the initial joint positions in KUKA's ros2_control xacro (A2 -90 deg, A3 +90 deg, KUKA's home).
+    *[dict(gri=f'kuka-{g}', cat=c, src=KUKA + f, variant=v, author='KUKA (kuka_robot_descriptions)', origin='maker',
+           opts=dict(cfg='ros2_control'))
+      for g, c, f, v in (('kr-8-r2100-2-arc-hw', 'industrial-arm', 'kuka_cybertech_support/urdf/kr8_r2100_2_arc_hw.urdf.xacro', 'KR 8 R2100-2 arc HW'),
+                         ('kr-16-r2010-2', 'industrial-arm', 'kuka_cybertech_support/urdf/kr16_r2010_2.urdf.xacro', 'KR 16 R2010-2'),
+                         ('kr-340-r3400-2', 'industrial-arm', 'kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro', 'KR 340 R3400-2'),
+                         ('lbr-iisy-3-r760', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy3_r760.urdf.xacro', 'LBR iisy 3 R760'),
+                         ('lbr-iisy-8-r930', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy8_r930.urdf.xacro', 'LBR iisy 8 R930'),
+                         ('lbr-iisy-11-r1300', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy11_r1300.urdf.xacro', 'LBR iisy 11 R1300'),
+                         ('lbr-iisy-15-r930', 'cobot', 'kuka_lbr_iisy_support/urdf/lbr_iisy15_r930.urdf.xacro', 'LBR iisy 15 R930'))],
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---
@@ -220,7 +236,7 @@ CATALOG += [
     *[dict(gri='agibot-x2-ultra', asset=f'agibot-x2-ultra-{k}', cat='humanoid', src=AGIBOT + f'X2_URDF-v1.4.0/X2-Ultra_{k}.urdf',
            variant=v, author='AgiBot (agibot_x2_urdf)', origin='maker', options=[o],
            refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png'], ref_pages=['https://www.agibot.com/products/X2'],
-           opts={'parts': {r'^[LR]_(omnipicker_base_link|hand_(narrow|wide).*)$': 'gripper'}} if k == 'omnipicker' else {})
+           opts={'cfg': X2_ARMS, **({'parts': {r'^[LR]_(omnipicker_base_link|hand_(narrow|wide).*)$': 'gripper'}} if k == 'omnipicker' else {})})
       for k, o, v in (('omnihand', 'dexterous-hands', 'X2 Ultra (New Version) with OmniHand dexterous hands (AgiBot model file X2-Ultra_omnihand)'),
                       ('omnipicker', 'omnipicker', 'X2 Ultra (New Version) with OmniPicker grippers (AgiBot model file X2-Ultra_omnipicker)'))],
 ]

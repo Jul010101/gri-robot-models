@@ -1,0 +1,106 @@
+{
+ "role": "config_visual",
+ "protocol": 3,
+ "version": "c230ab4ba532",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd86e33caffePe7z8zl4qmSCx8",
+ "started": "2026-11-29T13:49:56Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "assemblies.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/g1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "assembly_geometry_matches": {
+    "result": "pass",
+    "note": "The renders show three-finger hands only on base; the other two show five-finger rubber hands. The joint lists in facts.json match the stated waist, wrist and dexterous-hand options."
+   },
+   "selection_mapping": {
+    "result": "pass",
+    "note": "All 13 selections map to an exact assembly or a sensible closest available assembly; selections with Dex3-1 use the only assembly with those hands."
+   },
+   "captions_honest": {
+    "result": "pass",
+    "note": "Each non-exact selection identifies the mismatch, including omitted tactile arrays and unselected extra waist or wrist joints."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The renders share the G1 appearance, and the opened source models identify the 23-DoF and hand-equipped assemblies as G1 rev 1.0 models."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "assemblies.png",
+   "https://www.unitree.com/g1",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml"
+  ],
+  "summary": "The available assemblies, selection mappings and captions are consistent with the documented G1 options and the supplied renders."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"assembly_geometry_matches\":{\"result\":\"pass\",\"note\":\"The renders show three-finger hands only on base; the other two show five-finger rubber hands. The joint lists in facts.json match the stated waist, wrist and dexterous-hand options.\"},\"selection_mapping\":{\"result\":\"pass\",\"note\":\"All 13 selections map to an exact assembly or a sensible closest available assembly; selections with Dex3-1 use the only assembly with those hands.\"},\"captions_honest\":{\"result\":\"pass\",\"note\":\"Each non-exact selection identifies the mismatch, including omitted tactile arrays and unselected extra waist or wrist joints.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The renders share the G1 appearance, and the opened source models identify the 23-DoF and hand-equipped assemblies as G1 rev 1.0 models.\"}},\"defects\":[],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"assemblies.png\",\"https://www.unitree.com/g1\",\"https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/robots/g1_description/g1_23dof_rev_1_0.urdf\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/unitree_g1/g1_with_hands.xml\"],\"summary\":\"The available assemblies, selection mappings and captions are consistent with the documented G1 options and the supplied renders.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf"
+}
