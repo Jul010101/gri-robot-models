@@ -111,8 +111,11 @@ def main(argv: list[str]) -> None:
               f"{' -> ' + ', '.join(row.get('affected', [])) if row.get('affected') else ''}", flush=True)
     (ROOT / 'registry' / 'upstream.json').write_text(json.dumps(report, indent=1) + '\n')
     if jobs and '--no-jobs' not in argv:
-        from .worker import enqueue
-        n = sum(enqueue(j['key'], j['task'], j['priority'], j['payload']) for j in jobs)
+        from .worker import enqueue, rest
+        # a head that was already checked (job done: rebuilt or found without visual change) is not filed again
+        done = {(r['key'], (r.get('payload') or {}).get('head')) for r in
+                rest('GET', 'asset_jobs?select=key,payload&task=eq.discover&state=eq.done&key=like.upstream:*') or []}
+        n = sum(enqueue(j['key'], j['task'], j['priority'], j['payload']) for j in jobs if (j['key'], j['payload']['head']) not in done)
         print(f'filed {n} discover job(s)')
     if '--no-coverage' not in argv:
         coverage('--no-jobs' not in argv)

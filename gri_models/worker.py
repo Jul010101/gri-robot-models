@@ -36,7 +36,7 @@ PY = str(ROOT / '.venv' / 'bin' / 'python')
 CHAIN = {'build': 'evidence', 'evidence': 'review_visual', 'review_visual': 'review_evidence', 'review_evidence': 'gates'}
 HEAVY = {'build', 'evidence'}
 RUNNABLE = {'build', 'evidence', 'review_visual', 'review_evidence', 'gates', 'monitor'}
-TIMEOUT = {'build': 1200, 'evidence': 1200, 'review_visual': 2400, 'review_evidence': 2400, 'gates': 900, 'monitor': 900}
+TIMEOUT = {'build': 1200, 'evidence': 1200, 'review_visual': 2400, 'review_evidence': 2400, 'gates': 2400, 'monitor': 900}
 FAIL = re.compile(r'\b(FAILED|ERROR|NO RESULT|Traceback)\b')
 DEFAULTS = {
     'name': socket.gethostname().split('.')[0], 'poll_seconds': 60, 'max_load': 14.0, 'min_free_disk_gb': 50,
@@ -139,7 +139,8 @@ def command(job: dict) -> list[str]:
         cmd = [PY, '-m', 'gri_models.review.run', t.split('_')[1], f'={k}']
         return cmd + (['--model', p['model']] if p.get('model') else [])
     if t == 'gates':
-        return [PY, '-m', 'gri_models.review.run', 'decide', f'={k}'] + ([] if p.get('publish') is False else ['--publish'])
+        flt = [] if k == 'all' else [f'={k}']
+        return [PY, '-m', 'gri_models.review.run', 'decide', *flt] + ([] if p.get('publish') is False else ['--publish'])
     if t == 'monitor':
         return [PY, '-m', 'gri_models.monitor']
     raise ValueError(t)
@@ -171,11 +172,13 @@ def run(cfg: dict, job: dict) -> None:
 
 
 def schedule_monitor(cfg: dict) -> None:
-    """File the upstream check once a day (the job itself runs like any other)."""
+    """File the upstream check once a day (the job itself runs like any other), plus one pass over
+    every package's gates, which publishes models whose GRI listing has gone live since."""
     stamp = ROOT / 'cache' / 'monitor.last'
     if stamp.exists() and time.time() - stamp.stat().st_mtime < cfg.get('monitor_hours', 24) * 3600:
         return
     enqueue('monitor', 'monitor', 2)
+    enqueue('all', 'gates', 3)
     stamp.parent.mkdir(parents=True, exist_ok=True)
     stamp.touch()
 
