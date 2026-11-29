@@ -30,6 +30,14 @@ FT_CLAIM = ('The flange offset link7_to_flange z is 0.081 m in ' + FT_RAW + 'Riz
             'and {rs} for "Rizon {n} + F/T Sensor" (43 mm more).')
 FT_PAGE = ('https://www.flexiv.com/product/rizon compares "RIZON 4", "Rizon 4 + F/T Sensor", "RIZON 10" and '
            '"Rizon 10 + F/T Sensor" (reach, weight, force sensing accuracy).')
+FRANKA = 'git:https://github.com/frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:'
+# Franka publishes three FR3 arm revisions (fr3 = Arm3R, fr3v2, fr3v2_1) whose differences its README calls subtle;
+# Menagerie's FR3 and the configurator assemblies all use the first one, and visitors are told so.
+FR3_REV = dict(en='Franka publishes model files for three FR3 arm revisions with subtle differences (fr3, fr3v2 and fr3v2_1); '
+               'this model uses the first, fr3, which may differ in details from the arm you receive.',
+               zh='Franka为FR3机械臂的三个版本（fr3、fr3v2和fr3v2_1）发布了模型文件，差异细微；此模型采用最早的fr3版本，'
+               '细节可能与实际交付的机械臂有所不同。')
+FR3_HOME = {'fr3_joint4': -1.57079, 'fr3_joint6': 1.57079, 'fr3_joint7': -0.7853}  # Menagerie's 'home' keyframe
 # UFACTORY's files draw the arm (and a gripper when chosen), not the control box that runs it
 # (independent configurator review, 30 Nov 2026: the caption must say so; the wording must
 # also hold for the gripper models, evidence review 30 Nov 2026).
@@ -73,7 +81,20 @@ CATALOG = [
     # --- MuJoCo Menagerie, added with the universal pipeline ---
     dict(gri='shadow-robot-dex-ee', cat='dexterous-hand', src='menagerie:shadow_dexee/shadow_dexee.xml', variant='DEX-EE', author='Shadow Robot / Google DeepMind', origin='lab', opts=dict(upright=True),
          ref_pages=['https://shadowrobot.com/dex-ee_series/']),  # the maker's DEX-EE page (home page shows the five-finger hand)
-    dict(gri='franka-robotics-franka-research-3', cat='cobot', src='menagerie:franka_fr3/fr3.xml', variant='FR3', author='Franka Robotics / Google DeepMind', origin='lab'),
+    dict(gri='franka-robotics-franka-research-3', cat='cobot', src='menagerie:franka_fr3/fr3.xml', variant='FR3', author='Franka Robotics / Google DeepMind', origin='lab',
+         limits=(FR3_REV,)),
+    # FR3 with Franka's own end effectors, from Franka's franka_description at the same arm revision as Menagerie's FR3
+    # (Menagerie converted fr3 from it). Configurator assemblies; the arm meshes store linear colours (Blender 3.6),
+    # the end-effector meshes display values, so only the arm links are converted.
+    *[dict(gri='franka-robotics-franka-research-3', asset=f'franka-robotics-franka-research-3-{k}', cat='cobot',
+           src=FRANKA + 'robots/fr3/fr3.urdf.xacro', variant=f'FR3 with the {name} (Franka model file fr3, end effector "{k.replace("-", "_")}")',
+           author='Franka Robotics (franka_description)', origin='maker', options=[k], limits=(FR3_REV,),
+           ref_pages=['https://franka.de/accessories', 'https://franka.de/franka-research-3'],
+           opts=dict(xacro_args={'robot_type': 'fr3', 'hand': 'true', 'ee_id': k.replace('-', '_')}, cfg=FR3_HOME,
+                     colours_linear=r'^fr3_link\d$',  # part groups as in Menagerie's FR3, so the swap keeps the labels
+                     parts={r'^fr3_link[1-4]$': 'arm', r'^fr3_link[56]$': 'wrist', r'^fr3_link7$': 'flange',
+                            r'^fr3_(hand|leftfinger|rightfinger|cobot_pump)': 'gripper'}))
+      for k, name in (('franka-hand', 'Franka Hand'), ('cobot-pump', 'Cobot Pump'))],
 
     # --- Maker-published descriptions (robot_descriptions.py index) ---
     dict(gri='unitree-b2', cat='quadruped', src='rd:b2_description', variant='B2 (standing pose)', author='Unitree Robotics (unitree_ros)', origin='maker',

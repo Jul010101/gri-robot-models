@@ -1,0 +1,656 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "franka-robotics-franka-research-3-franka-hand",
+ "robot": "franka-robotics-franka-research-3",
+ "asset": true,
+ "options": [
+  "franka-hand"
+ ],
+ "category": "cobot",
+ "variant": "FR3 with the Franka Hand (Franka model file fr3, end effector \"franka_hand\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 11,
+  "faces": 220000,
+  "bytes": 1118900
+ },
+ "height_m": 0.813,
+ "size_m": [
+  0.809,
+  0.259,
+  0.813
+ ],
+ "faces": 220000,
+ "bytes": 1118900,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "fr3_link0",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2936,
+    0.0763,
+    0.003
+   ],
+   "faces": 63170
+  },
+  {
+   "node": "n1",
+   "name": "fr3_link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0428,
+    0.1932,
+    0.03
+   ],
+   "c": [
+    -0.2508,
+    0.2695,
+    0.033
+   ],
+   "faces": 8028
+  },
+  {
+   "node": "n2",
+   "name": "fr3_link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0428,
+    0.3212,
+    -0.0356
+   ],
+   "c": [
+    -0.2508,
+    0.3974,
+    -0.0326
+   ],
+   "faces": 8028
+  },
+  {
+   "node": "n3",
+   "name": "fr3_link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0952,
+    0.5465,
+    -0.0576
+   ],
+   "c": [
+    -0.1984,
+    0.6228,
+    -0.0545
+   ],
+   "faces": 21566
+  },
+  {
+   "node": "n4",
+   "name": "fr3_link4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.1539,
+    0.6032,
+    0.0525
+   ],
+   "c": [
+    -0.1397,
+    0.6795,
+    0.0555
+   ],
+   "faces": 21566
+  },
+  {
+   "node": "n5",
+   "name": "fr3_link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.3672,
+    0.6485,
+    -0.0698
+   ],
+   "c": [
+    0.1081,
+    0.7321,
+    -0.0865
+   ],
+   "faces": 27145
+  },
+  {
+   "node": "n6",
+   "name": "fr3_link6",
+   "part": "wrist",
+   "parent": "n5",
+   "ex": [
+    0.5447,
+    0.6935,
+    0.0248
+   ],
+   "c": [
+    0.2857,
+    0.7771,
+    0.0081
+   ],
+   "faces": 44837
+  },
+  {
+   "node": "n7",
+   "name": "fr3_link7",
+   "part": "flange",
+   "parent": "n6",
+   "ex": [
+    0.5892,
+    0.562,
+    0.0157
+   ],
+   "c": [
+    0.3302,
+    0.6456,
+    -0.001
+   ],
+   "faces": 37958
+  },
+  {
+   "node": "n8",
+   "name": "fr3_hand",
+   "part": "gripper",
+   "parent": "n7",
+   "ex": [
+    0.531,
+    0.5385,
+    0.0169
+   ],
+   "c": [
+    0.272,
+    0.6221,
+    0.0001
+   ],
+   "faces": 7078
+  },
+  {
+   "node": "n9",
+   "name": "fr3_leftfinger",
+   "part": "gripper",
+   "parent": "n8",
+   "ex": [
+    0.575,
+    0.4538,
+    0.017
+   ],
+   "c": [
+    0.3159,
+    0.5374,
+    0.0002
+   ],
+   "faces": 624
+  },
+  {
+   "node": "n10",
+   "name": "fr3_rightfinger",
+   "part": "gripper",
+   "parent": "n8",
+   "ex": [
+    0.5512,
+    0.4538,
+    0.0171
+   ],
+   "c": [
+    0.2921,
+    0.5374,
+    0.0003
+   ],
+   "faces": 624
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.2936,
+    0.0763,
+    0.003
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    -0.2508,
+    0.3974,
+    -0.0326
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    0.2857,
+    0.7771,
+    0.0081
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    0.3302,
+    0.6456,
+    -0.001
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  },
+  {
+   "part": "gripper",
+   "nodes": [
+    "n8",
+    "n9",
+    "n10"
+   ],
+   "anchor": [
+    0.2921,
+    0.5374,
+    0.0003
+   ],
+   "fields": []
+  }
+ ],
+ "joints": [
+  {
+   "name": "fr3_joint1",
+   "type": "revolute",
+   "origin": [
+    -0.2505,
+    0.333,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9007,
+    2.9007
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n10",
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_joint2",
+   "type": "revolute",
+   "origin": [
+    -0.2505,
+    0.333,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.8361,
+    1.8361
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n10",
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_joint3",
+   "type": "revolute",
+   "origin": [
+    -0.2505,
+    0.649,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9007,
+    2.9007
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n10",
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_joint4",
+   "type": "revolute",
+   "origin": [
+    -0.168,
+    0.649,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "limit": [
+    -3.077,
+    -0.1169
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n10",
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_joint5",
+   "type": "revolute",
+   "origin": [
+    0.216,
+    0.7315,
+    0.0003
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "limit": [
+    -2.8763,
+    2.8763
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n10",
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_joint6",
+   "type": "revolute",
+   "origin": [
+    0.216,
+    0.7315,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "limit": [
+    0.4398,
+    4.6216
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7",
+    "n8",
+    "n10",
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_joint7",
+   "type": "revolute",
+   "origin": [
+    0.304,
+    0.7315,
+    0.0003
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.0508,
+    3.0508
+   ],
+   "depth": 8,
+   "child": "n7",
+   "moves": [
+    "n7",
+    "n8",
+    "n10",
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_finger_joint1",
+   "type": "prismatic",
+   "origin": [
+    0.304,
+    0.5661,
+    0.0003
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    0.0001
+   ],
+   "limit": [
+    0.0,
+    0.04
+   ],
+   "depth": 11,
+   "child": "n9",
+   "moves": [
+    "n9"
+   ]
+  },
+  {
+   "name": "fr3_finger_joint2",
+   "type": "prismatic",
+   "origin": [
+    0.304,
+    0.5661,
+    0.0003
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0001
+   ],
+   "limit": [
+    0.0,
+    0.04
+   ],
+   "depth": 11,
+   "child": "n10",
+   "moves": [
+    "n10"
+   ],
+   "mimic": {
+    "joint": "fr3_finger_joint1",
+    "multiplier": 1.0,
+    "offset": 0.0
+   }
+  }
+ ],
+ "source": "frankarobotics/franka_description / fr3",
+ "source_url": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449ed/robots/fr3",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/frankarobotics/franka_description",
+  "commit": "7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+  "file": "robots/fr3/fr3.urdf.xacro",
+  "format": "xacro",
+  "author": "Franka Robotics (franka_description)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.1.0",
+   "at": "2026-11-29T20:00:51Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "colours: the source files store linear colour values; converted to display (sRGB) values for fr3_link0, fr3_link1, fr3_link2, fr3_link3, fr3_link4, fr3_link5, fr3_link6, fr3_link7, fr3_link8"
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Franka publishes model files for three FR3 arm revisions with subtle differences (fr3, fr3v2 and fr3v2_1); this model uses the first, fr3, which may differ in details from the arm you receive.",
+   "zh": "Franka为FR3机械臂的三个版本（fr3、fr3v2和fr3v2_1）发布了模型文件，差异细微；此模型采用最早的fr3版本，细节可能与实际交付的机械臂有所不同。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "11 nodes in GLB, 11 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "5 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1092 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "colours: the source files store linear colour values; converted to display (sRGB) values for fr3_link0, fr3_link1, fr3_link2, fr3_link3, fr3_link4, fr3_link5, fr3_link6, fr3_link7, fr3_link8"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.813 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

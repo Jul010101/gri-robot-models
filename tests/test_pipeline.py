@@ -260,6 +260,33 @@ def test_linear_colours_become_display_values():
     assert np.allclose(linear_to_display([0.03310477, 0.03310477, 0.03310477])[:3] * 255, 51, atol=0.5)
 
 
+def test_linear_colours_only_for_matching_links(tmp_path, monkeypatch):
+    from gri_models import build
+    # Franka: the arm files store linear colours, the hand file display values
+    for n in ('link0', 'hand'):
+        trimesh.creation.box(extents=[0.05, 0.05, 0.2]).export(tmp_path / f'{n}.stl')
+    u = tmp_path / 'robot.urdf'
+    u.write_text(textwrap.dedent('''\
+        <?xml version="1.0"?><robot name="r">
+          <material name="dark"><color rgba="0.0331 0.0331 0.0331 1"/></material>
+          <link name="link0"><visual><geometry><mesh filename="link0.stl"/></geometry><material name="dark"/></visual></link>
+          <link name="hand"><visual><geometry><mesh filename="hand.stl"/></geometry><material name="dark"/></visual></link>
+          <joint name="j" type="fixed"><parent link="link0"/><child link="hand"/><origin xyz="0 0 0.2"/></joint>
+        </robot>'''))
+    seen = {}
+    real = build.linear_to_display
+    monkeypatch.setattr(build, 'linear_to_display', lambda c: seen.setdefault(len(seen), real(c)))
+    ir = build.load_ir(build.resolve(f'file:{u}'), {})
+    names = {b.name for b in ir.bodies}
+    assert names == {'link0', 'hand'}
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    monkeypatch.setattr(build, 'ROBOTS', tmp_path / 'robots')
+    m = build.build(dict(gri='t-colour', cat='cobot', src=f'file:{u}', variant='t', author='t', origin='lab',
+                         license='MIT', opts=dict(colours_linear=r'^link\d$')), render=False)
+    assert len(seen) == 1  # only link0's piece was converted
+    assert any(n.endswith('for link0') for n in m['provenance']['import_notes'])
+
+
 def test_urdf_package_folder_next_to_the_urdf(tmp_path):
     # onshape-to-robot exports write package://assets/x.stl with assets/ beside the URDF
     (tmp_path / 'deep' / 'urdf' / 'assets').mkdir(parents=True)

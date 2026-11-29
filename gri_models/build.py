@@ -136,11 +136,18 @@ def build(entry: dict, render: bool = True) -> dict:
         from .processing import split
         opts['parts'] = {**split.split(ir, opts['split']), **(opts.get('parts') or {})}
     if opts.get('colours_linear'):
-        # some exporters (Blender) write linear colours; GRI packages store display (sRGB) values
+        # some exporters (Blender) write linear colours; GRI packages store display (sRGB) values.
+        # A regex limits the conversion to matching links when one model mixes both (Franka arm vs hand files).
+        only = opts['colours_linear'] if isinstance(opts['colours_linear'], str) else None
+        done = []
         for b in ir.bodies:
+            if only and not re.search(only, b.name):
+                continue
+            done.append(b.name)
             for p in b.pieces:
                 p.rgba = linear_to_display(p.rgba)
-        ir.notes.append('colours: the source files store linear colour values; converted to display (sRGB) values')
+        ir.notes.append('colours: the source files store linear colour values; converted to display (sRGB) values'
+                        + (f' for {", ".join(done)}' if only else ''))
     if opts.get('colour'):
         # one neutral finish when the source colours misrepresent the product (disclosed as a limitation)
         for b in ir.bodies:
