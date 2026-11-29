@@ -111,6 +111,10 @@ UMJ = 'git:https://github.com/unitreerobotics/unitree_mujoco@1eb6642e3f3fdfb7fb1
 DEEP = 'git:https://github.com/DeepRoboticsLab/deep_robotics_model@d1a3900e7faf7eda9e28f20715b42e871dbfd295:'
 BOOSTER = 'git:https://github.com/BoosterRobotics/booster_assets@12a97516f57469078707afb587a5f84c1cb110d1:robots/'
 AGIBOT = 'git:https://github.com/AgibotTech/agibot_x2_urdf@575cc6b988f976c23550e0db85aa1e5475d3652d:'
+AGIBOT_A3 = 'git:https://github.com/AgibotTech/A3-A3U-robot-model@589f508ff357447c610a3f3004419035ddc8f153:'
+A3_REV = dict(en='AgiBot publishes model files for two A3 body versions (T2.5 and T3.0); this model uses T3.0, which adds a stereo camera '
+                 'to the head and may differ in details from the robot you receive.',
+              zh='智元发布了A3两个机身版本（T2.5与T3.0）的模型文件；此模型采用T3.0版本（头部增加双目相机），细节可能与实际交付的机器人有所不同。')
 X2_ARMS = {'left_shoulder_roll_joint': 0.12, 'right_shoulder_roll_joint': -0.12}
 LINKER = 'git:https://github.com/linker-bot/linkerhand-urdf@49f26021b0a91ff5c33150df22970c07bb548672:'
 DOOSAN = 'git:https://github.com/DoosanRobotics/doosan-robot2@243af5d1a071f030818bbcd6e9e5ee23d9edacae:dsr_description2/urdf/'
@@ -122,6 +126,14 @@ ROKAE = 'git:https://github.com/RokaeRobot/rokae_ros2@d6a508c38513d4c39b2f10f142
 KUKA = 'git:https://github.com/kuka-ros/kuka_robot_descriptions@5ddbc41ce8726fd680bcc19562d78bcabfbdf96d:'
 CYBERDOG = 'git:https://github.com/MiRoboticsLab/cyberdog_simulator@da6383903b9591e15432284e9356d840fd334c66:cyberdog_robot/cyberdog_description/'
 UBTECH = 'git:https://github.com/UBTECH-Robot/Walker_TienKung_URDF@6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e:'
+LEJU = 'git:https://github.com/LejuRobotics/kuavo-ros-opensource@44e6b4b5be5cc194fd62c596524b2b90e52008d6:'
+SHADOW = 'git:https://github.com/shadow-robot/sr_common@172c3d9c3715ee75eb10dfe4ee57e26a342b4529:'
+SHADOW_SERIES = 'https://shadowrobot.com/dexterous-hand-series/'
+LEJU_MANUAL = ('https://kuavo.lejurobot.com/manual/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/'
+               '%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/')
+LEJU_REV = dict(en='Leju publishes model files for several KUAVO 5 body revisions; this model uses revision 5.5 with the '
+                   'two-finger grippers, which may differ in details from the robot you receive.',
+                zh='乐聚发布了多个KUAVO 5机身版本的模型文件；此模型采用带二指夹爪的5.5版本，细节可能与实际交付的机器人有所不同。')
 RAINBOW = 'git:https://github.com/RainbowRobotics/rbpodo_ros2@5e8294a985e7ce5e20e70564c2681130afc5f502:rbpodo_description/'
 # rbpodo_description/robots/rb3_1200e_u/README.md (Rainbow's own note, "to be fixed")
 RB3_1200_NOTE = (dict(en="Rainbow Robotics notes that its model places the second axis 169.2 mm above the base, 3.7 mm higher than the 165.5 mm in its drawing.",
@@ -190,7 +202,11 @@ CATALOG += [
                  'https://raw.githubusercontent.com/MiRoboticsLab/cyberdog_simulator/da6383903b9591e15432284e9356d840fd334c66/'
                  'cyberdog_robot/cyberdog_description/xacro/const.xacro: body_mass 4.03, abad 0.354, hip 0.482, knee 0.116, rotor 0.0567 kg '
                  '(4 legs x 3 links + 12 rotors: about 8.5 kg in total); compare with the weight Xiaomi publishes for CyberDog 2.'],
-         opts=dict(cfg=_legs(('FL', 'FR', 'RL', 'RR'), (('hip_joint', 0.8), ('knee_joint', -1.5))))),
+         # the head shell is part of body.dae and the feet are part of the knee meshes; the camera, IMU and
+         # foot links only carry 1 mm boxes or 9 mm spheres, so they are grouped with body and legs
+         # (independent visual review, 29 Nov 2026)
+         opts=dict(cfg=_legs(('FL', 'FR', 'RL', 'RR'), (('hip_joint', 0.8), ('knee_joint', -1.5))),
+                   parts={r'^(base_link|imu_link|\w+_camera_link)$': 'body', r'_foot$': 'leg'})),
     # UBTECH (Walker_TienKung_URDF, OpenAtom Open Hardware Licence 1.0). The 'with hands' file has 42 active
     # joints (54 revolute, 12 of them mimic finger joints): legs 6x2, waist 1, head 3, arms 7x2, hands 6x2 =
     # the joint breakdown of the 'Embodied Intelligence' Walker TienKung listing (TK2301), not the TK2101
@@ -202,6 +218,49 @@ CATALOG += [
                  "'Walker TienKung is a full-size humanoid robot under UBTECH.'",
                  'urdf/tiangong2.0_pro_with_hands.urdf at the same commit: 54 revolute joints, 12 of them with a <mimic> '
                  'element (coupled finger joints), so 42 independently driven joints; links sum to about 69 kg.']),
+    # Leju Robotics (kuavo-ros-opensource, MIT). The model readme groups biped5x as the 5th-generation humanoid
+    # and lists biped_s200053 / biped_s200055 as the 53 / 55 bodies with the two-finger gripper (二指夹爪);
+    # Leju's KUAVO 5 Advanced Edition manual: 29 DoF without end effectors (head 2, arms 7x2, legs 6x2,
+    # waist 1) and the two-finger gripper as standard, which the biped5x files have (12 + 1 + 14 + 2).
+    # The manual names no body revision, so the latest gripper file (55) is used and disclosed.
+    # KUAVO 4Pro (22 DoF, 5-DoF arms) has no matching file; KUAVO 5-W: chassis revision 62 vs 63 undecided.
+    dict(gri='leju-kuavo-5', cat='humanoid', src=LEJU + 'src/kuavo_assets/models/biped_s200055/urdf/biped_s200055.urdf',
+         variant='KUAVO 5 Advanced Edition with two-finger grippers (Leju model file "biped_s200055", body revision 5.5)',
+         author='Leju Robotics (kuavo-ros-opensource)', origin='maker', limits=(LEJU_REV,),
+         refs=['src/kuavo_assets/models/biped_s55/kuavo_5.5.png'], ref_pages=[LEJU_MANUAL],
+         # the wrist cameras sit on the grippers and the waist camera on the torso, not on the head
+         # (independent visual review, 29 Nov 2026)
+         opts=dict(parts={r'^(camera_[lr]_base|[lr]_d405_camera(_connect)?)$': 'hand',
+                          r'^waist_camera(_base)?$': 'torso'}),
+         claims=['https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/44e6b4b5be5cc194fd62c596524b2b90e52008d6/'
+                 "src/kuavo_assets/models/readme.md: section '#5代人形' lists 'biped_s200053 | 二指夹爪' and "
+                 "'biped_s200055 | 二指夹爪 | ... | 55 机身，末端为 lejuclaw'.",
+                 LEJU_MANUAL + ": 'KUAVO机器人5代进阶版包含头、躯干、手臂、腿部，腰部全身总共29个自由度（不含末端）' and "
+                 "'手臂标配末端二指爪'; the file has 29 body joints (leg_l1-6, leg_r1-6, waist_yaw, zarm_l1-7, zarm_r1-7, "
+                 "zhead_1-2) plus 8 gripper linkage joints."]),
+    # Shadow Robot (sr_common): the Lite hands are Shadow's "hand_g" (fixed wrist, 4-joint thumb, 4-joint
+    # fingers). Shadow relicensed the repository from GPL-2.0 to BSD-3-Clause in Sept 2022 (commit bda95932
+    # replaced LICENSE; the xacros carry BSD headers); sr_description/package.xml still has an old 'GPL' tag.
+    # Extra Lite = no middle finger (Shadow's own xacro: "extra_lite hand doesn't have mf"). The Super Lite
+    # keeps one finger, but no Shadow file or page says which one, so it is not built.
+    *[dict(gri=f'shadow-robot-shadow-dexterous-hand-{k}', cat='dexterous-hand', src=SHADOW + 'sr_description/robots/sr_hand.urdf.xacro',
+           variant=f'Shadow Dexterous Hand {name} (right; Shadow model "hand_g", fingers {fingers})',
+           author='Shadow Robot (sr_common)', origin='maker', ref_pages=[SHADOW_SERIES],
+           ref_images=[dict(url='https://shadowrobot.com/wp-content/uploads/2022/10/dexterous-series.png',
+                            page=SHADOW_SERIES,
+                            note="Shadow's series image: from left, Lite (3 fingers + thumb), Extra Lite "
+                                 "(2 fingers + thumb), Super Lite (1 finger + thumb), each on its forearm housing")],
+           claims=[SHADOW_SERIES + f": the comparison table lists the {name} with '{dof}' and 'No. of Fingers' "
+                   f"'{nf} + 1 (thumb)', 'No. of Finger Joints 4', 'No. of Thumb Joints 4', 'No. of Wrist Joints 0'.",
+                   *extra],
+           opts=dict(upright=True, xacro_args={'hand_type': 'hand_g', 'hand_version': 'G1M5', 'side': 'right',
+                                               'fingers': fingers}))
+      for k, name, fingers, dof, nf, extra in (
+          ('lite', 'Lite', 'th ff mf rf', '13 DOF across 16 joints', 3, ()),
+          ('extra-lite', 'Extra Lite', 'th ff rf', '10 DOF across 12 joints', 2,
+           ('https://github.com/shadow-robot/sr_common/blob/172c3d9c3715ee75eb10dfe4ee57e26a342b4529/'
+            "sr_description/hand/xacro/process_fingers_parameter.xacro lines 52-54: '<!-- extra_lite hand doesn't have mf -->' "
+            "and 'Please use fingers=\"tf ff rf\" instead!'.",)))],
     # Booster Robotics (booster_assets, BSD-3-Clause)
     dict(gri='booster-k1', cat='humanoid', src=BOOSTER + 'K1/K1_22dof.xml', variant='K1 (22 DoF)', author='Booster Robotics (booster_assets)', origin='maker'),
     # AgiBot (agibot_x2_urdf, Mulan PSL v2). The repo has two X2 Ultra revisions; v1.4.0 is the current one
@@ -214,6 +273,14 @@ CATALOG += [
          variant='X2 Ultra (New Version), 31 body DoF without the optional dexterous hands (nameplate "X2 Ultra -N", AgiBot model files v1.4.0)',
          author='AgiBot (agibot_x2_urdf)', origin='maker', refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png'],
          ref_pages=['https://www.agibot.com/products/X2']),
+    # AgiBot A3 (A3-A3U-robot-model, Mulan PSL v2). Two base versions, a3_t2d5 and a3_t3d0: same 31 joints, same
+    # meshes; T3.0 adds a stereo camera link to the head (the folder also holds unused table-tennis paddle meshes).
+    # AgiBot's A3 page does not say which version ships, so the newer file is used and the choice is disclosed.
+    dict(gri='agibot-a3', cat='humanoid', src=AGIBOT_A3 + 'a3_t3d0/urdf/model.urdf', limits=(A3_REV,),
+         variant='A3, body version T3.0 (AgiBot model file a3_t3d0)', author='AgiBot (A3-A3U-robot-model)', origin='maker',
+         ref_pages=['https://www.agibot.com/products/A3'],
+         claims=['README_EN.md of the repository lists "a3_t2d5/ Base A3 T2.5 model" and "a3_t3d0/ Base A3 T3.0 model"; '
+                 'both model.urdf files have the same 31 revolute joints, and a3_t3d0 adds the fixed link std_head_stereo_camera_Link.']),
     # LinkerBot (linkerhand-urdf, Apache-2.0)
     *[dict(gri=f'linkerbot-linker-hand-{g}', cat='dexterous-hand', src=LINKER + p, variant=f'Linker Hand {v} (right)', author='LinkerBot (linkerhand-urdf)',
            origin='maker', opts=dict(upright=True), ref_pages=[f"https://www.linkerbot.cn/details/LinkerHand{v.replace(' ', '')}/"])

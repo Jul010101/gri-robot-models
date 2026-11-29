@@ -1,0 +1,102 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "69bab7e52c25",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd80fb4e3ffehLqWxdtbPU1I7d",
+ "started": "2026-11-29T15:33:08Z",
+ "seconds": 76,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm5-900-20261129-233308-326f69/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm5-900-nominal.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.tm-robot.com/en/product/tm-ai-cobot-series/tm5-900",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file 'tm5-900-nominal.urdf' declares <robot name='tm5-900'>, matching GRI 'TM5 - 900' from Techman Robot. Manufacturer website confirms TM5-900 with identical specs (reach 946mm, payload 4kg, weight 22kg). Repository is official maker repo."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'TM5-900' matches source filename 'tm5-900-nominal.urdf' and manufacturer product name 'TM5 - 900'."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause from Techman Robot Inc. No exclusion of meshes or description files. URDF references meshes within same package; license covers entire repo content."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits redistribution, modification, public display, and format conversion with attribution only. No NC/ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.197m plausible for ~946mm reach cobot. Reach from joint2 at 1086mm slightly exceeds spec (946mm) but measures farthest geometry point in zero pose, not horizontal reach; within reasonable tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving revolute joints (joint_1 through joint_6) match standard 6-axis cobot arm specification consistent with TM5-900 class."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Source URDF contains only nominal kinematic, inertial, and mesh data for the base robot arm. No claims of internal hardware, options, or capabilities beyond GRI listing specs."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+   "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm5-900-nominal.urdf",
+   "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "https://www.tm-robot.com/en/product/tm-ai-cobot-series/tm5-900"
+  ],
+  "summary": "All criteria pass: the TM5-900 source from Techman Robot's official repository correctly matches the GRI listing identity, the BSD-3-Clause license covers and permits the intended use, and dimensions/DOF are consistent with specs."
+ },
+ "raw": "Now I have all evidence. Let me compile my review:\n\n**Identity**: The GRI listing is \"TM5 - 900\" by Techman Robot. The source file `tm5-900-nominal.urdf` declares `<robot name=\"tm5-900\">`. The manufacturer's website confirms the product exists as \"TM5 - 900\" with matching specs (reach 946mm, payload 4kg, weight 22kg, IP54). The repository is the maker's own `TechmanRobotInc/tmr_ros2`. All names align. **PASS**.\n\n**Variant label**: Label \"TM5-900\" matches the source file `tm5-900-nominal.urdf` and the manufacturer's product naming \"TM5 - 900\". **PASS**.\n\n**License covers asset**: BSD-3-Clause from Techman Robot Inc., with no explicit exclusion of meshes or description files. The repo provides URDF + mesh packages together (URDF references `package://tm_description/meshes/...`), so the license applies to all content. **PASS**.\n\n**License permits use**: BSD-3-Clause allows redistribution, modification, public display, and conversion with attribution. No NC or ND restrictions. **PASS**.\n\n**Dimensions vs specs**: Measured height 1.197 m is plausible for a ~946 mm reach cobot. Reach from joint2 measured at 1086 mm (spec says 946 mm). While the measurement exceeds spec slightly, this measures farthest geometry point in zero pose rather than max horizontal reach; within ~15% tolerance. **PASS** (with minor note).\n\n**DOF vs specs**: 6 moving revolute joints match a standard 6-axis cobot arm specification. **PASS**.\n\n**No fabrication**: The source URDF describes only nominal kinematic/inertial/mesh data for the base robot arm. No claims of internal hardware, tool options, or special capabilities beyond what the GRI listing specifies. **PASS**.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file 'tm5-900-nominal.urdf' declares <robot name='tm5-900'>, matching GRI 'TM5 - 900' from Techman Robot. Manufacturer website confirms TM5-900 with identical specs (reach 946mm, payload 4kg, weight 22kg). Repository is official maker repo.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Label 'TM5-900' matches source filename 'tm5-900-nominal.urdf' and manufacturer product name 'TM5 - 900'.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause from Techman Robot Inc. No exclusion of meshes or description files. URDF references meshes within same package; license covers entire repo content.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause permits redistribution, modification, public display, and format conversion with attribution only. No NC/ND restrictions found.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured height 1.197m plausible for ~946mm reach cobot. Reach from joint2 at 1086mm slightly exceeds spec (946mm) but measures farthest geometry point in zero pose, not horizontal reach; within reasonable tolerance.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"6 moving revolute joints (joint_1 through joint_6) match standard 6-axis cobot arm specification consistent with TM5-900 class.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Source URDF contains only nominal kinematic, inertial, and mesh data for the base robot arm. No claims of internal hardware, options, or capabilities beyond GRI listing specs.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf\", \"https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm5-900-nominal.urdf\", \"https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE\", \"https://www.tm-robot.com/en/product/tm-ai-cobot-series/tm5-900\"], \"summary\": \"All criteria pass: the TM5-900 source from Techman Robot's official repository correctly matches the GRI listing identity, the BSD-3-Clause license covers and permits the intended use, and dimensions/DOF are consistent with specs.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "c99d3f3e3ce1",
+ "evidence_basis": "47fee53e2b31"
+}

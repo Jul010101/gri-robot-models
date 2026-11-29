@@ -1,11 +1,13 @@
 """URDF importer (also used for Xacro once expanded): links, visuals and joints at the zero pose."""
 from __future__ import annotations
 
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
 import trimesh
 import yourdfpy
+from lxml import etree
 
 from ..ir import Body, Joint, Piece, RobotIR
 
@@ -68,8 +70,17 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
          mesh_colours: bool = False, packages: dict | None = None) -> RobotIR:
     path = Path(path)
     mesh_dir = Path(mesh_dir) if mesh_dir else None
-    u = yourdfpy.URDF.load(str(path), build_scene_graph=True, load_meshes=False,
-                           build_collision_scene_graph=False, load_collision_meshes=False)
+    kw = dict(build_scene_graph=True, load_meshes=False, build_collision_scene_graph=False, load_collision_meshes=False)
+    try:
+        u = yourdfpy.URDF.load(str(path), **kw)
+    except ValueError as e:
+        # collision shapes yourdfpy cannot parse (e.g. <capsule>) are not needed for the visual model
+        if 'Unknown tag' not in str(e):
+            raise
+        tree = etree.parse(str(path))
+        for c in tree.getroot().iter('collision'):
+            c.getparent().remove(c)
+        u = yourdfpy.URDF.load(BytesIO(etree.tostring(tree)), **kw)
     if cfg:
         u.update_cfg([cfg.get(n, 0.0) for n in u.actuated_joint_names])
     mats = {m.name: m for m in (u.robot.materials or [])}

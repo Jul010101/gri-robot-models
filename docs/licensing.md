@@ -38,6 +38,11 @@ Rules:
   `declared_license`; the build writes a licence file that says what was declared and where, then
   the standard text (`gri_models/license_texts/`). Not enough: `TODO` tags (FAIRINO, JAKA),
   unversioned names such as `BSD` (AUBO), or a licence declared only by a third party.
+- When statements conflict, the owner's licence file wins only if the owner's own history shows
+  it is the newer decision. Shadow Robot relicensed `sr_common` from GPL-2.0 to BSD-3-Clause in
+  September 2022 (commit `bda95932` replaced `LICENSE`, the xacros carry BSD headers); the old
+  unversioned `GPL` tag left in `sr_description/package.xml` does not override that. Without
+  such evidence the package is held.
 - Community copies of a maker's model (e.g. a lab re-upload) inherit the maker's terms; if those
   are unknown, the package is held.
 - Converting to GLB, simplifying and recolouring is an adaptation: the package keeps the original

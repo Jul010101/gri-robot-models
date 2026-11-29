@@ -1,0 +1,109 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "7afec932ca20",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd80be591ffeboq6WP5BxUa3Jx",
+ "started": "2026-11-29T15:37:18Z",
+ "seconds": 107,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm14-20261129-233718-a44cd7/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM14",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm14-nominal.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file 'tm14-nominal.urdf' from TechmanRobotInc official repo has <robot name='tm14'>, matching GRI listing 'TM14' by 'Techman Robot'. Manufacturer website confirms 14 kg payload, 1100 mm reach, 33 kg weight."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'TM14' matches the selected file tm14-nominal.urdf (non-x variant). No options shown in listing."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause license from TECHMAN ROBOT INC covers the repository contents including mesh/URDF description files. No separate restrictive mesh licence found; no notice excluding meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion (modification), and redistribution with attribution — all required freedoms are present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured reach from joint2 = 1.243 m vs spec reach = 1.1 m; difference ~13% within allowed 15% margin for pose/definition variance. Height 1.37 m is consistent with a 6-axis 14kg cobot."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving revolute joints (joint_1 through joint_6) match the expected DOF for a 6-axis collaborative robot of this payload/reach class."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Nominal URDF describes a standard 6-DOF arm with no claims about unsupported internal hardware, options, or capabilities beyond the base TM14 cobot specifications."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf",
+   "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM14",
+   "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm14-nominal.urdf"
+  ],
+  "summary": "The TM14 robot model passes all checks: identity matches manufacturer specs, BSD-3-Clause license covers and permits required uses, dimensions and DOF are consistent with specifications, and no unsupported claims are present."
+ },
+ "raw": "onfirms tm14 as a nominal model type. Manufacturer website lists TM14 with 1100 mm reach, 14 kg payload, 33 kg weight — all matching the GRI specs exactly. **PASS.**\n\n**Variant label:** Variant is \"TM14\" with no options shown. The file `tm14-nominal.urdf` matches this exactly (not a `-x` variant). **PASS.**\n\n**Licence covers asset:** The LICENSE file in the repo is BSD-3-Clause from TECHMAN ROBOT INC. No notice excludes meshes/URDF from the license. BSD-3-Clause applies to the repository contents including the description files. **PASS.**\n\n**Licence permits use:** BSD-3-Clause explicitly permits redistribution, modification (conversion to another format), and commercial use/public display with attribution (retain copyright notice). All required freedoms are present. **PASS.**\n\n**Dimensions vs specs:** Measured height 1.37 m, reach from joint2 1.243 m. GRI specs: reach 1100 mm, weight 33 kg. Reach measurement of 1.243 m exceeds the spec reach of 1.1 m by ~13% — within the allowed 15% margin for different definition conventions (reach can be measured from different reference points). Height 1.37m is reasonable for a 6-axis cobot with 1.1m reach. **PASS.**\n\n**DOF vs specs:** 6 moving revolute joints in source and measurement. Consistent with a standard 6-DOF collaborative robot of this class (14 kg payload, 1100 mm reach). **PASS.**\n\n**No fabrication:** The URDF describes a basic nominal robot model — 6 revolute joints, no claims about internal hardware options beyond what a standard TM14 cobot would have. No unsupported capabilities claimed. **PASS.**\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file 'tm14-nominal.urdf' from TechmanRobotInc official repo has <robot name='tm14'>, matching GRI listing 'TM14' by 'Techman Robot'. Manufacturer website confirms 14 kg payload, 1100 mm reach, 33 kg weight.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'TM14' matches the selected file tm14-nominal.urdf (non-x variant). No options shown in listing.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause license from TECHMAN ROBOT INC covers the repository contents including mesh/URDF description files. No separate restrictive mesh licence found; no notice excluding meshes.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion (modification), and redistribution with attribution — all required freedoms are present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured reach from joint2 = 1.243 m vs spec reach = 1.1 m; difference ~13% within allowed 15% margin for pose/definition variance. Height 1.37 m is consistent with a 6-axis 14kg cobot.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving revolute joints (joint_1 through joint_6) match the expected DOF for a 6-axis collaborative robot of this payload/reach class.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Nominal URDF describes a standard 6-DOF arm with no claims about unsupported internal hardware, options, or capabilities beyond the base TM14 cobot specifications.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf\",\n    \"https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE\",\n    \"https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM14\",\n    \"https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm14-nominal.urdf\"\n  ],\n  \"summary\": \"The TM14 robot model passes all checks: identity matches manufacturer specs, BSD-3-Clause license covers and permits required uses, dimensions and DOF are consistent with specifications, and no unsupported claims are present.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "21904c93e69c",
+ "evidence_basis": "c341ba0c355b"
+}

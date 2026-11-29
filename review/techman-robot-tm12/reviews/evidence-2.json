@@ -1,0 +1,138 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b6812550340a",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd80e8c6fffe7aTQOpzCF2mwIn",
+ "started": "2026-11-29T15:34:24Z",
+ "seconds": 174,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm12-20261129-233424-2b7718/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM12",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d2963/tm_description/urdf/tm12-nominal.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311c837861fd6318b00407/tm_description/urdf/tm12-nominal.urdf",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311c837861fd6318b00407/tm_description/urdf/tm12-nominal.urdf)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311c837861fd6318b00407/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311c837861fd6318b00407/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm12-nominal.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d296337311f311c837861fd6318b00407/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm12-nominal.urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file 'tm12-nominal.urdf' declares <robot name='tm12'>. GRI listing: 'TM12' by Techman Robot. Manufacturer page confirms TM12 model in TM AI Cobot Series with 1300mm reach, 12kg payload, 33kg weight, IP54. All match exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'TM12' matches the file name (tm12-nominal.urdf), robot name attribute (tm12), and manufacturer product page. Options shown is empty, consistent."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause in LICENSE file covers the entire repository including tm_description/meshes/tm12/ where visual/collision meshes reside. No exclusion notice for mesh files found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion (derivative works), redistribution with attribution. No NC or ND restrictions. All rights listed in the listing are covered."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Reach spec 1300mm; measured reach_from_joint2_m = 1437mm (+10.5%, within ~15% tolerance). Height 1.57m is consistent for a 6-axis cobot class. Base footprint 0.203x0.203m reasonable. No contradictory dimension specs found."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file has exactly 6 revolute moving joints (joint_1 through joint_6). Standard TM12 is a 6-DOF articulated cobot. Matches specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "No special hardware options, internal components or fabricated capabilities claimed in GRI listing beyond what the nominal model supports. All specs (reach, payload, weight, IP54, collision detection, ISO compliance) are standard for a TM12 cobot."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf (source folder listing)",
+   "https://github.com/TechmanRobotInc/tmr_ros2/raw/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm12-nominal.urdf (raw URDF content)",
+   "https://github.com/TechmanRobotInc/tmr_ros2/raw/c40bfc0d296337311f311c837861fd6318b00407/LICENSE (BSD-3-Clause licence file)",
+   "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM12 (manufacturer product page)"
+  ],
+  "summary": "The Techman Robot TM12 model is correctly identified from the maker's own repository, the BSD-3-Clause licence covers and permits all required uses, and all measured dimensions and DOF are consistent with published specs within tolerance."
+ },
+ "raw": "All evidence reviewed. The TM12 robot model from Techman Robot matches perfectly across GRI listing, source file (`tm12-nominal.urdf` with `<robot name=\"tm12\">`), and manufacturer's product page (1300mm reach, 12kg payload, 33kg weight, IP54). The BSD-3-Clause license covers the entire repository including meshes. All dimensions are consistent within ~15% tolerance. No fabrication issues detected.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file 'tm12-nominal.urdf' declares <robot name='tm12'>. GRI listing: 'TM12' by Techman Robot. Manufacturer page confirms TM12 model in TM AI Cobot Series with 1300mm reach, 12kg payload, 33kg weight, IP54. All match exactly.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'TM12' matches the file name (tm12-nominal.urdf), robot name attribute (tm12), and manufacturer product page. Options shown is empty, consistent.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause in LICENSE file covers the entire repository including tm_description/meshes/tm12/ where visual/collision meshes reside. No exclusion notice for mesh files found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion (derivative works), redistribution with attribution. No NC or ND restrictions. All rights listed in the listing are covered.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Reach spec 1300mm; measured reach_from_joint2_m = 1437mm (+10.5%, within ~15% tolerance). Height 1.57m is consistent for a 6-axis cobot class. Base footprint 0.203x0.203m reasonable. No contradictory dimension specs found.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file has exactly 6 revolute moving joints (joint_1 through joint_6). Standard TM12 is a 6-DOF articulated cobot. Matches specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"No special hardware options, internal components or fabricated capabilities claimed in GRI listing beyond what the nominal model supports. All specs (reach, payload, weight, IP54, collision detection, ISO compliance) are standard for a TM12 cobot.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf (source folder listing)\",\n    \"https://github.com/TechmanRobotInc/tmr_ros2/raw/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm12-nominal.urdf (raw URDF content)\",\n    \"https://github.com/TechmanRobotInc/tmr_ros2/raw/c40bfc0d296337311f311c837861fd6318b00407/LICENSE (BSD-3-Clause licence file)\",\n    \"https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM12 (manufacturer product page)\"\n  ],\n  \"summary\": \"The Techman Robot TM12 model is correctly identified from the maker's own repository, the BSD-3-Clause licence covers and permits all required uses, and all measured dimensions and DOF are consistent with published specs within tolerance.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "70e86c83b010",
+ "evidence_basis": "567c74cfaae6"
+}

@@ -44,14 +44,17 @@ maker + model name. Licence status of candidates: 209 allowed, 57 review, 3 shar
 | Galaxea | userguide-galaxea/robot_descriptions | **no licence** | not hosted |
 | Yaskawa | Yaskawa-Global/motoman_ros2_support_packages | BSD-3-Clause declared in 40 package.xml files (no licence file) | used: HC10DTP (`hc10dtp_b00`); ~26 more files match GRI listings still in review |
 | Astribot | Astribot-Dev/astribot_descriptions | Apache-2.0 (release manifest: licence clearance approved) | used: S1 (MJCF, meshes via Git LFS) |
-| RobotEra | roboterax/models | BSD-3-Clause | used: STAR1 with XHAND1 hands (55 joints, upright pose from the README) |
+| RobotEra | roboterax/models | BSD-3-Clause | used: STAR1 with XHAND1 hands (55 joints, upright pose from the README). roboterax/xhand1-pro-u (MIT) describes the XHAND1 Pro-U (16 active + 4 coupled axes), not the 12-DoF XHAND1 listed by GRI: not used |
 | Robotiq | robotiq/robotiq-ros | BSD-3-Clause (grippers/LICENSE) | used: Hand-E; duplicate GRI listing `robotiq-hand-e-gripper` carries 2F/vacuum data (data issue) |
 | Hello Robot | hello-robot/stretch4_urdf | Clear BSD | used: Stretch 4 (SE4, SG4 gripper) |
 | Kawasaki | Kawasaki-Robotics/khi_robot | code BSD, meshes under KHI CAD terms (page unreachable) | held: see permission-requests.md |
 | Galbot | GalaxyGeneralRobotics/galbot_s1_description | Apache-2.0 | not used: model is Galbot S1, GRI lists Galbot G1 |
 | AgiBot D1 | AgibotTech/agibot_D1_Edu-Ultra | BSD-3-Clause | not used: repository has no model files |
+| AgiBot A3 | AgibotTech/A3-A3U-robot-model | Mulan PSL v2 (`LICENSE.txt`; GitHub shows NOASSERTION) | used: A3 body version T3.0 (`a3_t3d0`; T2.5 has the same joints and meshes minus the head stereo camera; version disclosed as a limitation). A3 Ultra files held until the listing is published |
+| AgiBot Genie G2 | AgibotTech/genie_sim_robot_model | Apache-2.0 | later: GRI listing `agibot-g2` is in review |
+| Shadow Robot (Lite series) | shadow-robot/sr_common | BSD-3-Clause (relicensed from GPL-2.0 in Sept 2022; see licensing.md) | used: Dexterous Hand Lite (`hand_g`, fingers th ff mf rf, 16 joints) and Extra Lite (th ff rf, 12 joints; Shadow's xacro: no middle finger). Held: Super Lite (one finger, which one is not documented) |
 | PAL TIAGo Pro | pal-robotics/tiago_pro_robot | Apache-2.0 | later: depends on many PAL xacro packages |
-| Leju | LejuRobotics/kuavo-ros-opensource | MIT | held: many hardware versions (biped_v3_arm_s45..s63, kuavo_v40..v45), mapping to the GRI listings not established |
+| Leju | LejuRobotics/kuavo-ros-opensource | MIT (root LICENSE, Leju copyright) | used: KUAVO 5 Advanced Edition = `biped_s200055` (29 body joints as in Leju's manual, two-finger grippers; the 5.3/5.5/5.6 body revisions share joint limits, so the newest gripper file is used and the revision is disclosed as a limitation). Held: KUAVO 4Pro (listing: 5-DoF arms, 22 DoF; every 4pro file has 7-DoF arms) and KUAVO 5-W (files 62 and 63 differ only in the chassis; which one ships is not public) |
 | Elite | Elite-Robots CS description | Apache-2.0 | GRI lists only Elite mobile manipulators |
 | FAIR Innovation, JAKA, AUBO, EngineAI | official repos | **no licence file** | not hosted (no licence = no permission); requests drafted in `permission-requests.md` |
 | Kepler, Galbot, Hanwha, Inspire, ABB | — | only third-party copies | not hosted |

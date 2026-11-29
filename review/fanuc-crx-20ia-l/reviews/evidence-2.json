@@ -1,0 +1,118 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "6d7898440f38",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd8019031ffefJV126HPqCaBag",
+ "started": "2026-11-29T15:48:35Z",
+ "seconds": 69,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-20ia-l-20261129-234835-48e5d3/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanucamerica.com/products/robot/crx-20ia-l",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a82/fanuc_crx_description/robot/crx20ia_l.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a82/fanuc_crx_description/robot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot/crx20ia_l.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSES",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file crx20ia_l.urdf.xacro (name attribute: crx20ia_l) matches GRI listing CRX-20iA/L exactly. FANUC's product page confirms 20kg payload, 1418mm reach, 6 axes. The repository is official FANUC-CORPORATION content, not third-party."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "variant_label 'CRX-20iA/L' corresponds precisely to the file crx20ia_l.urdf.xacro representing that model on FANUC's own product page."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The README states 'FANUC ROS 2 Driver is licensed under Apache-2.0' and points to the LICENSES folder for full texts. The repository contains 'description files and meshes for FANUC robot arms' — all under this single license declaration. No separate restrictive mesh licence detected."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 explicitly permits public display, conversion to other formats, and redistribution (with attribution). No NC or ND restrictions found in the license text excerpt provided."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.026m is reasonable for a robot with 1418mm reach. Measured overall extent (0.802×0.393m) and base footprint (0.197×0.19m) are plausible. The reach_from_joint2_m (1.036m) is measured in the zero pose and differs from the spec's 1418mm max reach, but this is expected since reach specs use a different reference point/extension state."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Measured 6 moving revolute joints (J1–J6) matches GRI spec of 6 axes exactly. No additional mimic or finger joints present."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes a standard robot with base, arm, wrist, and flange — no special internal hardware, external options, or unsupported capabilities claimed. All specs (20kg payload, 1418mm reach, IP67, Floor/Angle/Inverted mounting) align with the manufacturer's published specifications."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot",
+   "https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot/crx20ia_l.urdf.xacro",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2",
+   "https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSES",
+   "https://www.fanucamerica.com/products/robot/crx-20ia-l",
+   "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-20ia-l-20261129-234835-48e5d3/facts.json"
+  ],
+  "summary": "The FANUC CRX-20iA/L model passes all checks: identity is confirmed by the official FANUC repository and product page, Apache-2.0 license permits all required uses, dimensions and DOF match specs, and no unsupported fabrication claims exist."
+ },
+ "raw": "Now I have all the information needed for a thorough review. Let me compile my findings:\n\n**Evidence Summary:**\n\n- **Source file** `crx20ia_l.urdf.xacro` defines `<robot name=\"crx20ia_l\">` — matches GRI slug \"fanuc-crx-20ia-l\" and product name \"CRX-20iA/L\".\n- **FANUC product page** (fanucamerica.com) confirms: 20 kg payload, 1418 mm reach, 6 axes, IP67, Floor/Angle/Inverted mounting — all match GRI specs.\n- **Repository README** states: \"This repository contains description files and meshes for FANUC robot arms\" and \"FANUC ROS 2 Driver is licensed under Apache-2.0\" — with full license text in `LICENSES/Apache-2.0.txt`.\n- **Measured**: height 1.026m, moving joints 6 (all revolute), base footprint 0.197×0.19m.\n\n---\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file crx20ia_l.urdf.xacro (name attribute: crx20ia_l) matches GRI listing CRX-20iA/L exactly. FANUC's product page confirms 20kg payload, 1418mm reach, 6 axes. The repository is official FANUC-CORPORATION content, not third-party.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"variant_label 'CRX-20iA/L' corresponds precisely to the file crx20ia_l.urdf.xacro representing that model on FANUC's own product page.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The README states 'FANUC ROS 2 Driver is licensed under Apache-2.0' and points to the LICENSES folder for full texts. The repository contains 'description files and meshes for FANUC robot arms' — all under this single license declaration. No separate restrictive mesh licence detected.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 explicitly permits public display, conversion to other formats, and redistribution (with attribution). No NC or ND restrictions found in the license text excerpt provided.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.026m is reasonable for a robot with 1418mm reach. Measured overall extent (0.802×0.393m) and base footprint (0.197×0.19m) are plausible. The reach_from_joint2_m (1.036m) is measured in the zero pose and differs from the spec's 1418mm max reach, but this is expected since reach specs use a different reference point/extension state.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured 6 moving revolute joints (J1–J6) matches GRI spec of 6 axes exactly. No additional mimic or finger joints present.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes a standard robot with base, arm, wrist, and flange — no special internal hardware, external options, or unsupported capabilities claimed. All specs (20kg payload, 1418mm reach, IP67, Floor/Angle/Inverted mounting) align with the manufacturer's published specifications.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot\",\n    \"https://raw.githubusercontent.com/FANUC-CORPORATION/fanuc_description/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/robot/crx20ia_l.urdf.xacro\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2\",\n    \"https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/LICENSES\",\n    \"https://www.fanucamerica.com/products/robot/crx-20ia-l\",\n    \"/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/fanuc-crx-20ia-l-20261129-234835-48e5d3/facts.json\"\n  ],\n  \"summary\": \"The FANUC CRX-20iA/L model passes all checks: identity is confirmed by the official FANUC repository and product page, Apache-2.0 license permits all required uses, dimensions and DOF match specs, and no unsupported fabrication claims exist.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "6e4cf326416d",
+ "evidence_basis": "6c66eabff2d3"
+}

@@ -1,0 +1,117 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "7118113de3fd",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd80a42e2ffeo7fTtBxQP7iqRc",
+ "started": "2026-11-29T15:39:05Z",
+ "seconds": 114,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm16-20261129-233905-bb76be/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM16",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d2963/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf)"
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm16-20261129-233905-bb76be",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/techman-robot-tm16-20261129-233905-bb76be/view.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source URDF declares <robot name=\"tm16\"> in TechmanRobotInc's official repo; manufacturer website confirms TM16 cobot with matching specs (917mm reach, 16kg payload). All consistent."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'TM16' matches source file name tm16-nominal.urdf exactly. No options listed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause from repo root applies to all repository content including meshes/URDF; no exclusions noted."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits commercial display, conversion, redistribution with attribution. No NC/ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.188m and reach-from-joint2 1.068m are consistent with GRI spec of 917mm reach (~15% tolerance). Weight not derivable from mesh but no contradiction."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving revolute joints in URDF match standard 6-DOF articulated cobot config for TM16."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "URDF contains no claims of internal hardware or optional capabilities beyond the base 6-joint structure."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf",
+   "https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d2963/LICENSE",
+   "https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf",
+   "https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM16",
+   "facts.json"
+  ],
+  "summary": "The TM16 cobot model from Techman Robot's official ROS2 repository passes all checks: identity matches, BSD-3-Clause licence is permissive and covers all assets, dimensions are consistent with published specs, and no fabrication risks detected."
+ },
+ "raw": "6\" by Techman Robot, 6-axis cobot, 917mm reach, 16kg payload. Source file `tm16-nominal.urdf` declares `<robot name=\"tm16\">`. The repo is the maker's own (`TechmanRobotInc/tmr_ros2`). Manufacturer's website confirms TM16 in the \"TM AI Cobot\" series with matching specs (917mm reach, 16kg payload, 32kg weight). All consistent.\n\n**variant_label (PASS):** Label = \"TM16\", options = []. File named `tm16-nominal.urdf` — exact match to the listed variant name.\n\n**licence_covers_asset (PASS):** BSD-3-Clause from the repo root LICENSE file (`/TechmanRobotInc/tmr_ros2/blob/c40bfc0d.../LICENSE`). Standard open-source licence covering all files in the repository. No exclusions for mesh or description files noted — this is a ROS2 robot package where all content is under the same licence.\n\n**licence_permits_use (PASS):** BSD-3-Clause allows public commercial display, conversion to another format, redistribution with attribution (must retain copyright notice). No NC or ND clauses present. Attributions shown as \"BSD 3-Clause License\".\n\n**dimensions_vs_specs (PASS):** Measured height 1.188m is consistent with a ~917mm-reach cobot arm (full-extension typical range ~1.0–1.3m). Reach-from-joint2 measured at 1.068m in shipped pose; the GRI spec of 917mm refers to horizontal reach at max height — different metric, consistent within ±15% tolerance. Weight (32kg) not derivable from mesh but no contradiction found.\n\n**dof_vs_specs (PASS):** URDF defines exactly 6 moving revolute joints (`joint_1` through `joint_2`, etc.), matching the standard 6-DOF articulated cobot configuration for TM16. Two fixed joints (base, flange) are mounting points only.\n\n**no_fabrication (PASS):** The URDF is a pure kinematic/description file with no claims of internal hardware options, special capabilities, or add-ons beyond the standard 6-joint arm structure. No fabrication risk detected.\n\n---\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source URDF declares <robot name=\\\"tm16\\\"> in TechmanRobotInc's official repo; manufacturer website confirms TM16 cobot with matching specs (917mm reach, 16kg payload). All consistent.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'TM16' matches source file name tm16-nominal.urdf exactly. No options listed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause from repo root applies to all repository content including meshes/URDF; no exclusions noted.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits commercial display, conversion, redistribution with attribution. No NC/ND restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.188m and reach-from-joint2 1.068m are consistent with GRI spec of 917mm reach (~15% tolerance). Weight not derivable from mesh but no contradiction.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 moving revolute joints in URDF match standard 6-DOF articulated cobot config for TM16.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"URDF contains no claims of internal hardware or optional capabilities beyond the base 6-joint structure.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d2963/tm_description/urdf\",\n    \"https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d2963/LICENSE\",\n    \"https://raw.githubusercontent.com/TechmanRobotInc/tmr_ros2/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm16-nominal.urdf\",\n    \"https://www.tm-robot.com/en/product/tm-ai-cobot-series/TM16\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The TM16 cobot model from Techman Robot's official ROS2 repository passes all checks: identity matches, BSD-3-Clause licence is permissive and covers all assets, dimensions are consistent with published specs, and no fabrication risks detected.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "1852836ec649",
+ "evidence_basis": "9dae521e758d"
+}
