@@ -99,6 +99,16 @@ the closest model, base model reviewed).
   run (canary), then the rest. After each publication a smoke test loads the live robot page
   (must reference the new file and show the model section) and the GLB (same byte size);
   failure rolls back automatically.
+- Publications go out in batches of 8 without touching the page cache; each batch ends with
+  one `refresh` call, which marks cached pages stale (served while they rebuild in the
+  background, `revalidateTag('index', 'max')`), then smoke tests. Before the first batch and
+  90 s after each one the run checks that the home page and a robot page answer within 12 s;
+  if not, it stops publishing and only records decisions (circuit breaker).
+- Why: on 29 Nov 2026 each of 54 publications expired the whole page cache at once
+  (`expire: 0`). Every visitor and crawler request then rebuilt all listing data together,
+  and the small Supabase instance stopped answering (site and database down for over half
+  an hour). A model whose robot listing is not public (status `review`) stays
+  `ready_to_publish` instead of failing its smoke test.
 - Already-published legacy models stay live until a reviewed version replaces them or a
   critical defect withdraws them.
 
