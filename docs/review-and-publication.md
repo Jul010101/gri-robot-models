@@ -127,7 +127,14 @@ the closest model, base model reviewed).
   and sends heartbeats shown in the admin.
 - `python -m gri_models.monitor` (daily via the worker) compares pinned commits with upstream
   HEAD and files a `discover` job per changed repository with the affected packages. A new
-  upstream version never replaces a published one without passing review again.
+  upstream version never replaces a published one without passing review again. It also
+  files a `discover` job for every published GRI listing that gained a licence-clean robot
+  description in the inventory.
+- Once a day the worker also runs one pass over every package: stale evidence packets are
+  rebuilt, missing visual and evidence reviews are run (packages already reviewed on their
+  current version are skipped), and the gates publish what is ready, including models whose
+  GRI listing went public since. One package failing in that pass does not stop the others; it
+  is tried again the next day.
 
 ## Costs
 

@@ -131,15 +131,15 @@ def claim(cfg: dict, m: dict) -> dict | None:
 
 def command(job: dict) -> list[str]:
     k, t, p = job['key'], job['task'], job.get('payload') or {}
+    flt = [] if k == 'all' else [f'={k}']
     if t == 'build':
         return [PY, '-m', 'gri_models.build', f'={k}']
     if t == 'evidence':
-        return [PY, '-m', 'gri_models.review.run', 'packets', f'={k}']
+        return [PY, '-m', 'gri_models.review.run', 'packets', *flt]
     if t in ('review_visual', 'review_evidence'):
-        cmd = [PY, '-m', 'gri_models.review.run', t.split('_')[1], f'={k}']
+        cmd = [PY, '-m', 'gri_models.review.run', t.split('_')[1], *flt]
         return cmd + (['--model', p['model']] if p.get('model') else [])
     if t == 'gates':
-        flt = [] if k == 'all' else [f'={k}']
         return [PY, '-m', 'gri_models.review.run', 'decide', *flt] + ([] if p.get('publish') is False else ['--publish'])
     if t == 'monitor':
         return [PY, '-m', 'gri_models.monitor']
@@ -149,12 +149,15 @@ def command(job: dict) -> list[str]:
 def run(cfg: dict, job: dict) -> None:
     t0 = time.time()
     log(cfg, f"start #{job['id']} {job['task']} {job['key']} (attempt {job['attempts']})")
+    # A pass over every package gets more time; finished keys are skipped on a retry.
+    limit = TIMEOUT[job['task']] * (8 if job['key'] == 'all' else 1)
     try:
-        r = subprocess.run(['nice', '-n', '10', *command(job)], cwd=ROOT, capture_output=True, text=True, timeout=TIMEOUT[job['task']])
+        r = subprocess.run(['nice', '-n', '10', *command(job)], cwd=ROOT, capture_output=True, text=True, timeout=limit)
         out = (r.stdout + r.stderr)[-4000:]
-        ok = r.returncode == 0 and not FAIL.search(r.stdout)
+        # In a pass over every package one key's failure is left for the next day's pass.
+        ok = r.returncode == 0 and (job['key'] == 'all' or not FAIL.search(r.stdout))
     except subprocess.TimeoutExpired:
-        out, ok = f"timeout after {TIMEOUT[job['task']]} s", False
+        out, ok = f"timeout after {limit} s", False
     secs = round(time.time() - t0)
     if ok:
         rest('PATCH', f"asset_jobs?id=eq.{job['id']}", {'state': 'done', 'result': {'seconds': secs, 'tail': out[-1500:]}, 'updated_at': now()}, 'return=minimal')
@@ -173,12 +176,14 @@ def run(cfg: dict, job: dict) -> None:
 
 def schedule_monitor(cfg: dict) -> None:
     """File the upstream check once a day (the job itself runs like any other), plus one pass over
-    every package's gates, which publishes models whose GRI listing has gone live since."""
+    every package: stale evidence packets are rebuilt, missing reviews are run (keys already
+    reviewed on their current version are skipped), then the gates publish what is ready,
+    including models whose GRI listing has gone live since."""
     stamp = ROOT / 'cache' / 'monitor.last'
     if stamp.exists() and time.time() - stamp.stat().st_mtime < cfg.get('monitor_hours', 24) * 3600:
         return
     enqueue('monitor', 'monitor', 2)
-    enqueue('all', 'gates', 3)
+    enqueue('all', 'evidence', 3)
     stamp.parent.mkdir(parents=True, exist_ok=True)
     stamp.touch()
 
