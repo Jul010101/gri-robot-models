@@ -153,10 +153,10 @@ UMJ = 'git:https://github.com/unitreerobotics/unitree_mujoco@1eb6642e3f3fdfb7fb1
 DEEP = 'git:https://github.com/DeepRoboticsLab/deep_robotics_model@d1a3900e7faf7eda9e28f20715b42e871dbfd295:'
 BOOSTER = 'git:https://github.com/BoosterRobotics/booster_assets@12a97516f57469078707afb587a5f84c1cb110d1:robots/'
 AGIBOT = 'git:https://github.com/AgibotTech/agibot_x2_urdf@575cc6b988f976c23550e0db85aa1e5475d3652d:'
-AGIBOT_A3 = 'git:https://github.com/AgibotTech/A3-A3U-robot-model@589f508ff357447c610a3f3004419035ddc8f153:'
-A3_REV = dict(en='AgiBot publishes model files for two A3 body versions (T2.5 and T3.0); this model uses T3.0, which adds a stereo camera '
-                 'to the head and may differ in details from the robot you receive.',
-              zh='智元发布了A3两个机身版本（T2.5与T3.0）的模型文件；此模型采用T3.0版本（头部增加双目相机），细节可能与实际交付的机器人有所不同。')
+AGIBOT_A3 = 'git:https://github.com/AgibotTech/A3-A3U-robot-model@4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77:'
+A3_REV = dict(en='AgiBot publishes model files for four A3 body versions (T2.0, T2.5, T3.0 and P1.0); this model uses the latest, P1.0, '
+                 'which may differ in details from the robot you receive.',
+              zh='智元发布了A3四个机身版本（T2.0、T2.5、T3.0与P1.0）的模型文件；此模型采用最新的P1.0版本，细节可能与实际交付的机器人有所不同。')
 X2_ARMS = {'left_shoulder_roll_joint': 0.12, 'right_shoulder_roll_joint': -0.12}
 LINKER = 'git:https://github.com/linker-bot/linkerhand-urdf@49f26021b0a91ff5c33150df22970c07bb548672:'
 LINKER_SIM = 'git:https://github.com/linker-bot/linker-sim-assets@a2fe2a7918392664b3459e15a5f755789ae8d1af:'  # tag v1.0.0
@@ -383,14 +383,16 @@ CATALOG += [
          variant='X2 Ultra (New Version), 31 body DoF without the optional dexterous hands (nameplate "X2 Ultra -N", AgiBot model files v1.4.0)',
          author='AgiBot (agibot_x2_urdf)', origin='maker', refs=['X2_URDF-v1.4.0/visual/x2_ultra_new_version.png'],
          ref_pages=['https://www.agibot.com/products/X2']),
-    # AgiBot A3 (A3-A3U-robot-model, Mulan PSL v2). Two base versions, a3_t2d5 and a3_t3d0: same 31 joints, same
-    # meshes; T3.0 adds a stereo camera link to the head (the folder also holds unused table-tennis paddle meshes).
-    # AgiBot's A3 page does not say which version ships, so the newer file is used and the choice is disclosed.
-    dict(gri='agibot-a3', cat='humanoid', src=AGIBOT_A3 + 'a3_t3d0/urdf/model.urdf', limits=(A3_REV,),
-         variant='A3, body version T3.0 (AgiBot model file a3_t3d0)', author='AgiBot (A3-A3U-robot-model)', origin='maker',
+    # AgiBot A3 (A3-A3U-robot-model, Mulan PSL v2). Since 30 Nov 2026 the README lists four base versions,
+    # T2.0 -> T2.5 -> T3.0 -> P1.0 ("P1.0 being the latest version"), all with 31 movable joints; P1.0 keeps
+    # T3.0's head stereo camera. AgiBot's A3 page does not say which version ships, so the latest file is used
+    # and the choice is disclosed (re-pinned from T3.0 after the upstream monitor flagged the change).
+    dict(gri='agibot-a3', cat='humanoid', src=AGIBOT_A3 + 'a3_p1d0/urdf/model.urdf', limits=(A3_REV,),
+         variant='A3, body version P1.0 (AgiBot model file a3_p1d0, the latest of four versions)', author='AgiBot (A3-A3U-robot-model)', origin='maker',
          ref_pages=['https://www.agibot.com/products/A3'],
-         claims=['README_EN.md of the repository lists "a3_t2d5/ Base A3 T2.5 model" and "a3_t3d0/ Base A3 T3.0 model"; '
-                 'both model.urdf files have the same 31 revolute joints, and a3_t3d0 adds the fixed link std_head_stereo_camera_Link.']),
+         claims=['README_EN.md of the repository at the pinned commit lists the A3 versions T2.0, T2.5, T3.0 and "P1.0 (latest)" '
+                 '(a3_p1d0/) and says "The version order is T2.0 -> T2.5 -> T3.0 -> P1.0, with P1.0 being the latest version" and '
+                 '"Without dexterous hands, each model has 31 movable joints"; a3_p1d0/urdf/model.urdf has 31 revolute joints.']),
     # LinkerBot (linkerhand-urdf, Apache-2.0)
     *[dict(gri=f'linkerbot-linker-hand-{g}', cat='dexterous-hand', src=LINKER + p, variant=f'Linker Hand {v} (right)', author='LinkerBot (linkerhand-urdf)',
            origin='maker', opts=dict(upright=True), ref_pages=[f"https://www.linkerbot.cn/details/LinkerHand{v.replace(' ', '')}/"])
