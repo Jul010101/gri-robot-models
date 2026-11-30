@@ -19,7 +19,8 @@ from pathlib import Path
 from . import reviewers
 
 ROOT = Path(__file__).resolve().parents[2]
-LICENCE_FILE = Path.home() / 'Projects' / 'GlobalRobotIndex' / 'public' / 'licenses' / '3d-models.txt'
+from .. import WEBSITE
+LICENCE_FILE = WEBSITE / 'public' / 'licenses' / '3d-models.txt'
 PRODUCTION_FAMILIES = {'claude', 'anthropic'}
 
 GEOMETRY_CHECKS = {'finite-geometry', 'scale-matches-manifest', 'grounded', 'nodes-present', 'duplicate-geometry',

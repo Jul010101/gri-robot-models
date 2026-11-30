@@ -35,7 +35,7 @@ from ..sources.gri_db import rest
 from . import gates, reviewers, state
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE = Path.home() / 'Projects' / 'GlobalRobotIndex'
+from .. import WEBSITE as SITE
 PIPELINE_CONFIGS = ROOT.parent / 'pipeline' / 'configs'
 SRC = 'sources!source_id(url,title)'
 

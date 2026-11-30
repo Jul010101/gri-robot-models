@@ -29,7 +29,7 @@ from ..sources.gri_db import rest  # noqa: E402
 from . import raster, references, state  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE = Path.home() / 'Projects' / 'GlobalRobotIndex'
+from .. import WEBSITE as SITE
 BG = '#d3d7dd'
 LIGHT = np.array([0.35, 0.6, 0.72]) / np.linalg.norm([0.35, 0.6, 0.72])
 VIEWS = [('front', -90, 0), ('rear', 90, 0), ('left', 180, 0), ('right', 0, 0),

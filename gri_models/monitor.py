@@ -23,6 +23,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTAINERS = {'robots', 'unitree_robots', 'urdfs', 'python', 'diff_robot_data'}
 GENERIC = {'urdf', 'mjcf', 'xml', 'meshes', 'robot', 'model', 'models', 'description'}
+# Program code cannot change a model's geometry, joints or licence (Leju's repository
+# filed a job for two .pyc files, 30 Nov 2026). Configuration files (.yaml) still count.
+CODE = ('.pyc', '.py', '.c', '.cc', '.cpp', '.h', '.hpp', '.js', '.ts', '.sh', '.cmake', '.ipynb')
+
+
+def relevant(file: str) -> bool:
+    name = file.rsplit('/', 1)[-1]
+    return not (file.endswith(CODE) or name == 'CMakeLists.txt' or file.startswith('.github/'))
 
 
 def folder(file: str) -> str:
@@ -98,6 +106,8 @@ def main(argv: list[str]) -> None:
         row = {'repository': repo, 'pinned': pinned, 'head': h, 'packages': [k for k, _ in pkgs], 'checked_at': datetime.now(timezone.utc).isoformat()}
         if h and h != pinned:
             files = changed_files(repo, pinned, h)
+            if files is not None:
+                files = [x for x in files if relevant(x)]
             hit = sorted({k for k, f in pkgs if files is None or any(x.startswith(f) for x in files)})
             row.update({'changed': True, 'files_changed': None if files is None else len(files), 'affected': hit})
             if hit:

@@ -9,7 +9,7 @@ owner; the owner only sees exceptions (licence questions, quarantined packages, 
 |---|---|---|---|
 | 01 | Discovery (official repos, upstream changes) | `sources/inventory.py`, `monitor.py` | production agent; monitor files `discover` jobs |
 | 02 | Production (import, normalise, parts, explode, GLB) | `build.py` | production agent / local worker |
-| 03 | Technical validation | `processing/validate.py`, website `scripts/model-check.ts` | deterministic |
+| 03 | Technical validation | `processing/validate.py`, website `scripts/model-check.ts` (website checkout at `$GRI_WEBSITE`, default `~/Projects/GRI/site`) | deterministic |
 | 04 | Independent review (visual + evidence) | `review/reviewers.py` | separate sessions, other model family |
 | 05 | Correction loop | `review/run.py decide` | production agent fixes, reviewers re-check the new version |
 | 06 | Publication | `review/run.py decide --publish` -> `/api/models/publish` | publication service, canary first |

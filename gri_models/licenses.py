@@ -1,7 +1,7 @@
 """Write the website's third-party licence file from the built packages.
 
 Usage: .venv/bin/python -m gri_models.licenses [out]
-       (default: ~/Projects/GRI/site/public/licenses/3d-models.txt)
+       (default: $GRI_WEBSITE/public/licenses/3d-models.txt; GRI_WEBSITE defaults to ~/Projects/GRI/site)
 
 One section per source licence (same repository + same licence text), listing the GRI models
 that use it, followed by the licence text exactly as shipped in robots/<slug>/LICENSE.
@@ -12,7 +12,8 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path.home() / 'Projects/GRI/site/public/licenses/3d-models.txt'
+from . import WEBSITE
+OUT = WEBSITE / 'public' / 'licenses' / '3d-models.txt'
 BAR = '=' * 66
 
 
