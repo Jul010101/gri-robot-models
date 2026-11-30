@@ -1,11 +1,46 @@
-"""Read/write access to the GRI database through the existing pipeline helpers (../pipeline/gri_common.py)."""
+"""Read/write access to the GRI database.
+
+On GRI's own machine this uses the pipeline helpers next to the repository
+(../pipeline/gri_common.py). Elsewhere it reads SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY from the
+environment. Without either, building packages still works: only the GRI-specific steps (height
+check against the GRI listing, review packets, publication) need the database.
+"""
 from __future__ import annotations
 
+import json
+import os
 import sys
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'pipeline'))
-from gri_common import KEY, URL, rest, rest_all, upsert  # noqa: E402,F401
+try:
+    from gri_common import KEY, URL, rest, rest_all, upsert  # noqa: E402,F401
+except Exception:  # not GRI's machine
+    URL, KEY = os.environ.get('SUPABASE_URL', ''), os.environ.get('SUPABASE_SERVICE_ROLE_KEY', '')
+
+    def rest(method, path, body=None, prefer='return=representation'):
+        if not (URL and KEY):
+            raise RuntimeError('GRI database not configured (set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY)')
+        req = urllib.request.Request(f'{URL}/rest/v1/{path}', method=method,
+                                     data=json.dumps(body).encode() if body is not None else None,
+                                     headers={'apikey': KEY, 'Authorization': f'Bearer {KEY}',
+                                              'Content-Type': 'application/json', 'Prefer': prefer})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            txt = r.read()
+            return json.loads(txt) if txt else None
+
+    def rest_all(path):
+        out, off = [], 0
+        while True:
+            page = rest('GET', f'{path}&limit=1000&offset={off}', prefer='') or []
+            out += page
+            if len(page) < 1000:
+                return out
+            off += 1000
+
+    def upsert(table, rows, on):
+        return rest('POST', f'{table}?on_conflict={on}', rows, prefer='resolution=merge-duplicates,return=representation')
 
 
 def robots() -> list[dict]:

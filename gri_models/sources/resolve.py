@@ -1,6 +1,7 @@
 """Turn a catalog source string into a local file + provenance.
 
-  menagerie:<folder>/<file.xml>        google-deepmind/mujoco_menagerie (sparse clone in ../menagerie)
+  menagerie:<folder>/<file.xml>        google-deepmind/mujoco_menagerie at MENAGERIE_COMMIT (sparse clone in
+                                       cache/menagerie, or $GRI_MENAGERIE, or ../menagerie when present)
   rd:<module>[:<file relative to repo>] robot_descriptions.py module (cloned to ~/.cache/robot_descriptions)
   git:<url>@<ref>:<path>               any public git repo (cloned to cache/git/)
   file:<path>                          local file (maker submissions, CAD exports, reconstructions)
@@ -8,6 +9,7 @@
 from __future__ import annotations
 
 import importlib
+import os
 import re
 import subprocess
 from dataclasses import dataclass
@@ -16,8 +18,12 @@ from pathlib import Path
 from ..policy import detect_spdx
 
 ROOT = Path(__file__).resolve().parents[2]
-MEN = ROOT.parent / 'menagerie'
 CACHE = ROOT / 'cache'
+MENAGERIE_URL = 'https://github.com/google-deepmind/mujoco_menagerie'
+MENAGERIE_COMMIT = '79a68d43c43bf2a2b281495be4c0fe7759506db2'
+# GRI's own machine keeps a shared sparse clone next to the repository; a fresh checkout gets its own.
+MEN = Path(os.environ.get('GRI_MENAGERIE') or (ROOT.parent / 'menagerie' if (ROOT.parent / 'menagerie' / '.git').is_dir()
+                                                else CACHE / 'menagerie'))
 
 
 @dataclass
@@ -65,6 +71,10 @@ def resolve(src: str) -> Resolved:
     kind, _, rest = src.partition(':')
     if kind == 'menagerie':
         folder = rest.split('/')[0]
+        if not (MEN / '.git').is_dir():
+            MEN.parent.mkdir(parents=True, exist_ok=True)
+            _git(['clone', '-q', '--filter=blob:none', '--sparse', MENAGERIE_URL + '.git', str(MEN)], MEN.parent)
+            _git(['checkout', '-q', MENAGERIE_COMMIT], MEN)
         if not (MEN / folder).is_dir():
             _git(['sparse-checkout', 'add', folder], MEN)
         p = MEN / rest
