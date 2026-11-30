@@ -1,0 +1,161 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "29074cc8d8e1",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd25f230bffeeMJlPacCC5TDj9",
+ "started": "2026-11-30T18:04:06Z",
+ "seconds": 86,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "glob",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-motomini-20261201-020406-7006ec/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_motomini_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_motomini_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/urdf/motomini.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/meshes/motomini",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial-robots/assembly-handling/motomini-series/motomini",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "glob",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-motomini-20261201-020406-7006ec",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-motomini-20261201-020406-7006ec/view.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-motomini-20261201-020406-7006ec/refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-motomini-20261201-020406-7006ec/sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-motomini-20261201-020406-7006ec/viewer-check.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-motomini-20261201-020406-7006ec/refs.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file motomini.xacro has robot name 'motoman_motomini'; package.xml describes 'Motoman MotoMini (and variants)'; manufacturer page confirms MotoMini with 0.5kg payload, 350mm horizontal reach; all match GRI listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'MotoMINI (Yaskawa model file \"motomini\")' correctly reflects the source URDF name_attr of 'motoman_motomini' as found in motomini.xacro."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "package.xml declares <license>BSD-3-Clause</license>; no separate restrictive licence for meshes/motomini/visual/ files; licence applies to all package contents."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion, and redistribution with attribution; no NC or ND restrictions found in the source repository."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Model height 394mm; size 387×394×137mm; reach_from_joint2 281mm. GRI reach spec is 350mm horizontal (manufacturer confirms). Measured dimensions are consistent with a 350mm-reach 6-axis industrial arm."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "GRI lists 6 axes; model has exactly 6 moving revolute joints (joint_1 through joint_6) as shown in motomini.xacro and confirmed by viewer-check 'joints-valid: 6 moving joints'."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model presents 4 component groups (base, arm, wrist, flange) with 7 meshes corresponding to standard 6-axis industrial arm structure. No fabricated optional equipment or internal hardware shown; all technical checks passed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/urdf",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/urdf/motomini.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/package.xml",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "https://www.motoman.com/en-us/products/robots/industrial-robots/assembly-handling/motomini-series/motomini",
+   "facts.json, refs/*.jpg (manufacturer reference images), sheet.png (spec diagram)"
+  ],
+  "summary": "The Yaskawa MotoMini model passes all checks: identity confirmed by source URDF name and manufacturer specs, BSD-3-Clause licence permits all required uses, dimensions are consistent with published 350mm horizontal reach, and the 6-axis model structure accurately represents a standard industrial arm without fabrication."
+ },
+ "raw": "otomini/visual/). ✓\n\n4. **Licence_PermitUse**: BSD-3-Clause permits public display, conversion, and redistribution with attribution. No NC or ND restrictions. ✓\n\n5. **Dimensions_vs_Specs**: Model measured height 394mm; model size 387×394×137mm. GRI spec reach is 350mm (horizontal). Manufacturer sheet confirms 350mm horizontal reach. Measured dimensions are reasonable for a ~350mm-reach, 6-axis robot. No discrepancy found. ✓\n\n6. **DoF_vs_Specs**: Both GRI and source confirm exactly 6 revolute joints (joint_1 through joint_6). ✓\n\n7. **No_Fabrication**: The model shows 4 component groups (base, arm, wrist, flange) with 7 meshes total, matching a standard 6-axis industrial arm structure. No fabricated optional equipment or internal hardware shown. All technical checks passed. ✓\n\nAll criteria pass. No defects identified.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file motomini.xacro has robot name 'motoman_motomini'; package.xml describes 'Motoman MotoMini (and variants)'; manufacturer page confirms MotoMini with 0.5kg payload, 350mm horizontal reach; all match GRI listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'MotoMINI (Yaskawa model file \\\"motomini\\\")' correctly reflects the source URDF name_attr of 'motoman_motomini' as found in motomini.xacro.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"package.xml declares <license>BSD-3-Clause</license>; no separate restrictive licence for meshes/motomini/visual/ files; licence applies to all package contents.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, format conversion, and redistribution with attribution; no NC or ND restrictions found in the source repository.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Model height 394mm; size 387×394×137mm; reach_from_joint2 281mm. GRI reach spec is 350mm horizontal (manufacturer confirms). Measured dimensions are consistent with a 350mm-reach 6-axis industrial arm.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI lists 6 axes; model has exactly 6 moving revolute joints (joint_1 through joint_6) as shown in motomini.xacro and confirmed by viewer-check 'joints-valid: 6 moving joints'.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model presents 4 component groups (base, arm, wrist, flange) with 7 meshes corresponding to standard 6-axis industrial arm structure. No fabricated optional equipment or internal hardware shown; all technical checks passed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/urdf\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/urdf/motomini.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_motomini_support/package.xml\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md\",\n    \"https://www.motoman.com/en-us/products/robots/industrial-robots/assembly-handling/motomini-series/motomini\",\n    \"facts.json, refs/*.jpg (manufacturer reference images), sheet.png (spec diagram)\"\n  ],\n  \"summary\": \"The Yaskawa MotoMini model passes all checks: identity confirmed by source URDF name and manufacturer specs, BSD-3-Clause licence permits all required uses, dimensions are consistent with published 350mm horizontal reach, and the 6-axis model structure accurately represents a standard industrial arm without fabrication.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "2af3d4a831ec",
+ "evidence_basis": "9968d170d0f7"
+}

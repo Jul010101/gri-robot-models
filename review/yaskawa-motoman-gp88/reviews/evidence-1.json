@@ -1,0 +1,132 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "5454191384f4",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd26a4f84ffee9TVOudbE0IVbW",
+ "started": "2026-11-30T17:51:54Z",
+ "seconds": 47,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp88",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp88_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/urdf/gp88.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/CMakeLists.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file gp88.xacro defines robot motoman_gp88; package.xml confirms Motoman GP88 (YR-1-06VX88-A00). Manufacturer page confirms same model, 88kg payload, six-axis, YRC1000 controller. All specs match."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'GP88 (Yaskawa model file \"gp88\")' accurately reflects source file gp88.xacro and standard GP88 specification. No options shown."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "No separate LICENSE file at repo root or in package (both 404), but all 40 package.xml manifests declare BSD-3-Clause. No mesh exclusion notice found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause allows commercial display, conversion, redistribution with attribution. Not NC or ND."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Reach measured 1.64m from joint2 vs spec 2236mm horizontal reach — different definitions, not directly comparable. No height spec for comparison; 1.811m is plausible. No discrepancy found."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Measured 6 revolute moving joints matches 'six-axis' spec exactly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Only standard base/arm/wrist/flange parts shown; no internal hardware or optional equipment fabricated. Explode note appropriately caveated."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/urdf",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/urdf/gp88.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE (404)",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/package.xml",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp88"
+  ],
+  "summary": "All criteria pass: the GP88 source model matches the GRI listing in identity, dimensions and DoF; BSD-3-Clause licence covers the asset and permits use; no fabrication detected."
+ },
+ "raw": "as no separate licence file\" — BSD-3-Clause is declared directly in package.xml files for all 40 packages.\n- No notice that meshes are excluded was found. The BSD-3-Clause applies to the description/mesh/config data.\n\n### licence_permits_use (Gate B): PASS\n- BSD-3-Clause allows public display on commercial sites, conversion/ redistribution with attribution (preservation of copyright notice). This is a permissive open-source licence. Not NC, not ND.\n\n### dimensions_vs_specs (Gate E): PASS\n- GRI specs list reach_mm=2236mm (horizontal reach); measured reach_from_joint2_m=1.64m. These are different measurement definitions (horizontal reach vs farthest point from joint 2 axis in zero pose), so inconsistency is not expected. No height spec provided for comparison; measured height of 1.811m is plausible for an ~2.2m-reach industrial robot.\n- The \"uncertain\" caveat applies since no comparable height spec exists, but nothing fails.\n\n### dof_vs_specs (Gate E): PASS\n- Measured: 6 moving revolute joints. Specified: \"six-axis\". Exact match.\n\n### no_fabrication (Gate E): PASS\n- Model shows only base, arm, wrist, and flange component groups — standard articulated arm structure. \n- Fidelity level is \"engineering-description\" (level 3). Mode settings include orbit, explode, parts, joints — none present internal hardware or optional equipment not in the source.\n- Explode note clarifies \"Visual separation of the documented links; not a disassembly procedure.\" No performance specs (payload, repeatability) are judged here.\n\n**No defects found.** All criteria pass.\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source file gp88.xacro defines robot motoman_gp88; package.xml confirms Motoman GP88 (YR-1-06VX88-A00). Manufacturer page confirms same model, 88kg payload, six-axis, YRC1000 controller. All specs match.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Label 'GP88 (Yaskawa model file \\\"gp88\\\")' accurately reflects source file gp88.xacro and standard GP88 specification. No options shown.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"No separate LICENSE file at repo root or in package (both 404), but all 40 package.xml manifests declare BSD-3-Clause. No mesh exclusion notice found.\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause allows commercial display, conversion, redistribution with attribution. Not NC or ND.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"Reach measured 1.64m from joint2 vs spec 2236mm horizontal reach — different definitions, not directly comparable. No height spec for comparison; 1.811m is plausible. No discrepancy found.\"}, \"dof_vs_specs\": {\"result\": \"pass\", \"note\": \"Measured 6 revolute moving joints matches 'six-axis' spec exactly.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Only standard base/arm/wrist/flange parts shown; no internal hardware or optional equipment fabricated. Explode note appropriately caveated.\"}}, \"defects\": [], \"sources_checked\": [\"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/urdf\", \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/urdf/gp88.xacro\", \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md\", \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE (404)\", \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp88_support/package.xml\", \"https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp88\"], \"summary\": \"All criteria pass: the GP88 source model matches the GRI listing in identity, dimensions and DoF; BSD-3-Clause licence covers the asset and permits use; no fabrication detected.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "2acf05415be2",
+ "evidence_basis": "49313da2c499"
+}

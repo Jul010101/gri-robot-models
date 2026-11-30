@@ -1,0 +1,173 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "d7a7c3b0bd23",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd2627ea5ffeAcW8ySdqL3pNfg",
+ "started": "2026-11-30T18:00:26Z",
+ "seconds": 79,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/facts.json",
+   "ok": false,
+   "note": "Permission denied: external_directory"
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp225",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp225_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/urdf/gp225.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/urdf/gp225_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/contents/?ref=a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/contents/motoman_gp225_support?ref=a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/yaskawa-motoman-gp225.png?v=1795876686",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/png"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source repo (Yaskawa-Global/motoman_ros2_support_packages) at commit a77f186 is the manufacturer's official repository. Package motoman_gp225_support defines robot 'motoman_gp225' matching GRI listing 'GP225'. Manufacturer page confirms 225kg payload, YRC1000 controller, 2702mm horizontal reach — all consistent with GRI specs."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'GP225 (Yaskawa model file \"gp225\")' matches the actual filename gp225.xacro and robot name motoman_gp225 defined in the xacro."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "package.xml declares <license>BSD-3-Clause</license> for the entire package including meshes. No notice excludes mesh files. The repo has no separate LICENSE text file but BSD-3-Clause is declared in metadata."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause allows public display, format conversion, and redistribution with attribution. No NC or ND restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Model reach_from_joint2=2132mm in zero pose is less than the manufacturer's stated max 2702mm horizontal reach (expected in folded config). Height ~2.25m bounding box is consistent with 3393mm vertical reach spec. No contradictory dimensions."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "GRI lists 6 axes. Model has 6 independent revolute joints (joint_1..joint_6) + 2 mimic/balancer joints (balancer_joint_1, balancer_joint_2 both mimic joint_2), giving exactly 6 effective DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model shows standard links only (base_link, link_1-6, balancer_link_1-2, base, flange) matching source. No internal hardware, optional equipment, or extra joints beyond what package.xml documents. This is the non-spot-welding version as stated."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages (repo README with license badges)",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/urdf/gp225.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/urdf/gp225_macro.xacro",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp225"
+  ],
+  "summary": "The Yaskawa GP225 model is correctly sourced from the manufacturer's official ROS2 support package, the BSD-3-Clause license permits all required uses, dimensions and DoF match specifications, and no fabrication of hardware or features is detected."
+ },
+ "raw": "ce_covers_asset**: PASS — package.xml declares BSD-3-Clause for the entire package including meshes; no notice excludes 3D files\n- **licence_permits_use**: PASS — BSD-3-Clause permits commercial display, conversion, redistribution with attribution\n- **dimensions_vs_specs**: PASS — Model reach_from_joint2 = 2132mm in zero pose (less than manufacturer's max 2702mm horizontal reach, expected for folded configuration); model height ~2.25m consistent with a 3393mm max vertical reach robot; no contradictory dimensions\n- **dof_vs_specs**: PASS — GRI lists 6 axes; model has 6 main revolute joints + 2 mimic/balancer joints (not independent DoF), giving exactly 6 effective axes\n- **no_fabrication**: PASS — Model shows standard links (base, arm, wrist, flange) only; no internal hardware or optional equipment beyond what source describes; package.xml states this is the non-spot-welding version\n\nAll criteria pass. No critical defects found.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source repo (Yaskawa-Global/motoman_ros2_support_packages) at commit a77f186 is the manufacturer's official repository. Package motoman_gp225_support defines robot 'motoman_gp225' matching GRI listing 'GP225'. Manufacturer page confirms 225kg payload, YRC1000 controller, 2702mm horizontal reach — all consistent with GRI specs.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'GP225 (Yaskawa model file \\\"gp225\\\")' matches the actual filename gp225.xacro and robot name motoman_gp225 defined in the xacro.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"package.xml declares <license>BSD-3-Clause</license> for the entire package including meshes. No notice excludes mesh files. The repo has no separate LICENSE text file but BSD-3-Clause is declared in metadata.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause allows public display, format conversion, and redistribution with attribution. No NC or ND restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Model reach_from_joint2=2132mm in zero pose is less than the manufacturer's stated max 2702mm horizontal reach (expected in folded config). Height ~2.25m bounding box is consistent with 3393mm vertical reach spec. No contradictory dimensions.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI lists 6 axes. Model has 6 independent revolute joints (joint_1..joint_6) + 2 mimic/balancer joints (balancer_joint_1, balancer_joint_2 both mimic joint_2), giving exactly 6 effective DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model shows standard links only (base_link, link_1-6, balancer_link_1-2, base, flange) matching source. No internal hardware, optional equipment, or extra joints beyond what package.xml documents. This is the non-spot-welding version as stated.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages (repo README with license badges)\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/urdf/gp225.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp225_support/urdf/gp225_macro.xacro\",\n    \"https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp225\"\n  ],\n  \"summary\": \"The Yaskawa GP225 model is correctly sourced from the manufacturer's official ROS2 support package, the BSD-3-Clause license permits all required uses, dimensions and DoF match specifications, and no fabrication of hardware or features is detected.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "db27337f6d6e",
+ "evidence_basis": "e2940f45e8f6"
+}

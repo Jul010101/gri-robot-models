@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "2043282939d8",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd25bccb6ffefQlSuCcr8Y35Md",
+ "started": "2026-11-30T18:07:45Z",
+ "seconds": 34,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/urdf/gp180_120.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp180-120",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/urdf/gp180_120_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/meshes/gp180_120",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source names the robot motoman_gp180_120; the package identifies it as the GP180-120 standard specification without a spot-welding harness. The maker identifies the GP180-120 as a 120 kg, extended-reach, six-axis robot."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The GP180-120 label matches the source file and package. No optional equipment is claimed; the package specifies that this is the version without a spot-welding harness."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The GP180 support package explicitly describes its 3D models and meshes and declares BSD-3-Clause. The macro references meshes within that package; no separate restrictive mesh licence was found in the inspected package and mesh directories."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits redistribution and modification, including commercial use, subject to notice preservation and non-endorsement. The package manifest declares it, and facts.json describes the BSD notice shipped with the model."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The 2.373 m measured distance is from joint 2 to the farthest geometry point in the shipped pose, whereas the maker's 3.058 m figure is maximum horizontal reach. These are not directly comparable; no comparable height or footprint spec is provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro defines six revolute joints, matching the six measured moving joints and the maker's six-axis specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source macro contains seven visual link meshes and six revolute joints, consistent with the stated component groups and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional hardware is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/urdf",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/README.md",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/urdf/gp180_120.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/urdf/gp180_120_macro.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/package.xml",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/meshes",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/meshes/gp180_120",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp180-120"
+  ],
+  "summary": "The source matches the GP180-120 and carries a permissive package licence, though the supplied measurements do not directly verify its published maximum reach."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source names the robot motoman_gp180_120; the package identifies it as the GP180-120 standard specification without a spot-welding harness. The maker identifies the GP180-120 as a 120 kg, extended-reach, six-axis robot.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The GP180-120 label matches the source file and package. No optional equipment is claimed; the package specifies that this is the version without a spot-welding harness.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The GP180 support package explicitly describes its 3D models and meshes and declares BSD-3-Clause. The macro references meshes within that package; no separate restrictive mesh licence was found in the inspected package and mesh directories.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits redistribution and modification, including commercial use, subject to notice preservation and non-endorsement. The package manifest declares it, and facts.json describes the BSD notice shipped with the model.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The 2.373 m measured distance is from joint 2 to the farthest geometry point in the shipped pose, whereas the maker's 3.058 m figure is maximum horizontal reach. These are not directly comparable; no comparable height or footprint spec is provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro defines six revolute joints, matching the six measured moving joints and the maker's six-axis specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro contains seven visual link meshes and six revolute joints, consistent with the stated component groups and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional hardware is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/urdf\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/README.md\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/urdf/gp180_120.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/urdf/gp180_120_macro.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_gp180_support/package.xml\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/meshes\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp180_support/meshes/gp180_120\",\n    \"https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp180-120\"\n  ],\n  \"summary\": \"The source matches the GP180-120 and carries a permissive package licence, though the supplied measurements do not directly verify its published maximum reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "4a6c194c02c7",
+ "evidence_basis": "9c5cb541b8fa"
+}

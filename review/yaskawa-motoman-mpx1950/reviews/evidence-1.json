@@ -1,0 +1,147 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "bd2b2e8c993f",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd25dd23cffeRHFRoFY7R2HXe8",
+ "started": "2026-11-30T18:05:32Z",
+ "seconds": 74,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-mpx1950-20261201-020532-3cd676/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/painting-dispensing/mpx-series/mpx1950",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_mpx1950_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/urdf/mpx1950.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/contents/?ref=a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/contents/motoman_mpx1950_support?ref=a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/urdf/mpx1950_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/CMakeLists.txt",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file motoman_mpx1950_support/urdf/mpx1950.xacro declares <robot name='motoman_mpx1950'>; package.xml states 'Motoman MPX1950'; manufacturer page (motoman.com/en-us/products/robots/industrial/painting-dispensing/mpx-series/mpx1950) confirms 7.0 kg payload, 6-axis, 1450 mm horizontal reach, DX200-FM controller. All identity fields match the GRI listing exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'MPX1950 (Yaskawa model file \"mpx1950\")' matches the source filename and xacro robot name. No options shown; this is the base MPX1950 edition."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause declared in package.xml for motoman_mpx1950_support. The meshes/ directory (containing visual/collision .dae/.stl files) is part of this package with no separate restrictive mesh licence. No LICENSE file exists at root but the BSD-3-Clause badge and package.xml license tag establish coverage."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display on a commercial site, conversion to another format (GLB), redistribution with attribution. No NC or ND restrictions found. All required freedoms are present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.375m and reach_from_joint2 1.147m in zero pose; GRI spec is 1450mm horizontal reach (maximum working envelope). These are different measurements by definition — the model's scale class is consistent with a ~1.45m reach robot, and differences fall within reasonable tolerance given measurement methodology."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source has exactly 6 revolute joints (joint_1 through joint_6). Measured moving_joints = 6. GRI spec dof = 6 axes. All match."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model component groups (base, arm, wrist, flange) correspond to the 9 URDF links from the source (base_link, link_1–6, base, flange, tool0). No extra hardware, optional equipment, or undocumented joints are presented. The model faithfully represents what the source file contains."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_mpx1950_support/urdf",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/urdf/mpx1950.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/urdf/mpx1950_macro.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/CMakeLists.txt",
+   "https://www.motoman.com/en-us/products/robots/industrial/painting-dispensing/mpx-series/mpx1950"
+  ],
+  "summary": "The Yaskawa Motoman MPX1950 model passes all criteria: identity is confirmed as the correct robot from the maker's official repository, BSD-3-Clause licence covers and permits all required uses, dimensions are consistent with specs within tolerance, DoF matches exactly, and no fabrication of unshown hardware was detected."
+ },
+ "raw": "All checks complete. Here is the final JSON verdict:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file motoman_mpx1950_support/urdf/mpx1950.xacro declares <robot name='motoman_mpx1950'>; package.xml states 'Motoman MPX1950'; manufacturer page (motoman.com/en-us/products/robots/industrial/painting-dispensing/mpx-series/mpx1950) confirms 7.0 kg payload, 6-axis, 1450 mm horizontal reach, DX200-FM controller. All identity fields match the GRI listing exactly.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'MPX1950 (Yaskawa model file \\\"mpx1950\\\")' matches the source filename and xacro robot name. No options shown; this is the base MPX1950 edition.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause declared in package.xml for motoman_mpx1950_support. The meshes/ directory (containing visual/collision .dae/.stl files) is part of this package with no separate restrictive mesh licence. No LICENSE file exists at root but the BSD-3-Clause badge and package.xml license tag establish coverage.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display on a commercial site, conversion to another format (GLB), redistribution with attribution. No NC or ND restrictions found. All required freedoms are present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.375m and reach_from_joint2 1.147m in zero pose; GRI spec is 1450mm horizontal reach (maximum working envelope). These are different measurements by definition — the model's scale class is consistent with a ~1.45m reach robot, and differences fall within reasonable tolerance given measurement methodology.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source has exactly 6 revolute joints (joint_1 through joint_6). Measured moving_joints = 6. GRI spec dof = 6 axes. All match.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model component groups (base, arm, wrist, flange) correspond to the 9 URDF links from the source (base_link, link_1–6, base, flange, tool0). No extra hardware, optional equipment, or undocumented joints are presented. The model faithfully represents what the source file contains.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_mpx1950_support/urdf\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/urdf/mpx1950.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/urdf/mpx1950_macro.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_mpx1950_support/CMakeLists.txt\",\n    \"https://www.motoman.com/en-us/products/robots/industrial/painting-dispensing/mpx-series/mpx1950\"\n  ],\n  \"summary\": \"The Yaskawa Motoman MPX1950 model passes all criteria: identity is confirmed as the correct robot from the maker's official repository, BSD-3-Clause licence covers and permits all required uses, dimensions are consistent with specs within tolerance, DoF matches exactly, and no fabrication of unshown hardware was detected.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "29f69856f3a0",
+ "evidence_basis": "b2df2e5fc18d"
+}

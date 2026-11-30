@@ -266,6 +266,17 @@ YASKAWA_LICENCE = dict(spdx='BSD-3-Clause', where=[
     'README.md of Yaskawa-Global/motoman_ros2_support_packages shows the licence badges "license - Apache-2.0" and "license - BSD-3-Clause".',
     'Every robot package manifest (motoman_<model>_support/package.xml, 40 packages) declares <license>BSD-3-Clause</license>; '
     'maintainers: Eric Marcil <techsupport@motoman.com> and G.A. vd. Hoorn (TU Delft Robotics Institute).'])
+# Facts for the evidence reviewer where the model's zero pose hides the advertised reach (independent evidence
+# review, 1 Dec 2026: the HC30PL stands with its forearm level, so the measured distance from the 2nd joint is
+# shorter than the stretched-out reach Yaskawa publishes).
+YASKAWA_CLAIMS = {
+    'hc30pl': ['In hc30pl_macro.xacro at the pinned commit (https://raw.githubusercontent.com/Yaskawa-Global/'
+               'motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/'
+               'hc30pl_macro.xacro) joint_3 sits 0.820 m above joint_2 and joint_4 0.880 m ahead of joint_3, so the '
+               'arm stretched out reaches 0.820 + 0.880 = 1.700 m from the 2nd joint to the wrist centre, which is '
+               'the 1700 mm horizontal reach on Yaskawa\'s HC30PL page. In the shipped zero pose the upper arm stands '
+               'vertical and the forearm level, so the farthest point measured from the 2nd joint is shorter.'],
+}
 
 
 def _legs(names, values):
@@ -615,7 +626,8 @@ CATALOG += [
     *[dict(gri=f'yaskawa-motoman-{m.replace("_", "-")}', cat='industrial-arm', src=YASKAWA + f'{pkg}/urdf/{m}.xacro',
            variant=f'{name} (Yaskawa model file "{m}")', author='Yaskawa (motoman_ros2_support_packages)', origin='maker',
            declared_license=YASKAWA_LICENCE, opts={'mesh_colours': True},
-           ref_pages=[f'https://www.motoman.com/en-us/products/robots/{page}'])
+           ref_pages=[f'https://www.motoman.com/en-us/products/robots/{page}'],
+           **({'claims': YASKAWA_CLAIMS[m]} if m in YASKAWA_CLAIMS else {}))
       for m, pkg, name, page in (
           ('gp4', 'motoman_gp4_support', 'GP4', 'industrial/assembly-handling/gp-series/gp4'),
           ('gp7', 'motoman_gp7_support', 'GP7', 'industrial/assembly-handling/gp-series/gp7'),

@@ -1,0 +1,140 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "027dae289d6e",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd270b960ffezJ37uwKw3ZowMi",
+ "started": "2026-11-30T17:44:54Z",
+ "seconds": 63,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp20hl-20261201-014454-426e75/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp20hl",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/urdf/gp20hl.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/urdf/gp20hl_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp20hl-20261201-014454-426e75/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file gp20hl.xacro in Yaskawa-Global/motoman_ros2_support_packages defines robot 'motoman_gp20hl', matching the GPI listing exactly. Package.xml confirms 'Motoman GP20HL' with model YR-1-06VXHL20-A00 (STANDARD SPECIFICATION). Maker page at motoman.com confirms same name, 20kg payload, 3124mm reach, YRC1000 controller, 6-axis articulated."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'GP20HL' matches source file and robot name. No options; package.xml describes standard spec only. Model has exactly the 6-link chain with fixed frames that a GP20HL provides."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "README shows Apache-2.0 and BSD-3-Clause badges for repo; package.xml declares <license>BSD-3-Clause</license> for this package. Mesh files are included in the package with no exclusion notice."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause is permissive: allows public display on commercial sites, conversion to other formats, and redistribution with attribution. No NC/ND restrictions present."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 2.06m consistent with GP20HL class (540mm base offset + multi-segment arm). Reach from joint2 2.403m measured vs maker's 3124mm horizontal reach spec — different reference points but no contradiction. No comparable vertical spec height in GRI specs for direct comparison."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "GRI specifies 6 axes. Xacro defines exactly 6 revolute joints (joint_1 through joint_6). Measured count: 6 moving joints, all revolute."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model contains only links and fixed frames from the source URDF. No phantom joints, no internal hardware beyond what exists externally. Component groups (base, arm, wrist, flange) represent standard visible robot parts."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/urdf/gp20hl.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/urdf/gp20hl_macro.xacro",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp20hl",
+   "facts.json (GPI listing identity, specs, measurements)"
+  ],
+  "summary": "The Yaskawa Motoman GP20HL source file is a maker-published ROS-Industrial package that correctly identifies the robot matching the GRI listing in all key dimensions, and its BSD-3-Clause licence permits all required uses."
+ },
+ "raw": "ical/spec height in the 9 GRI specs, full dimensional cross-check is limited, but nothing contradicts the GP20HL class. The arm proportions (540mm base offset, 1812mm upper arm, multiple joints) are consistent with a robot of this class. **PASS**\n\n**DOF vs Specs**: GRI specifies 6 axes. Source defines exactly 6 revolute joints (joint_1 through joint_6). Measured shows 6 moving joints, all revolute. **PASS**\n\n**No Fabrication**: The model contains exactly links and fixed frames from the source: base_link, link_1-6, base, flange, tool0 — no phantom joints, no internal hardware beyond the external arm structure. Component groups (base, arm, wrist, flange) represent standard visible parts. **PASS**\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file gp20hl.xacro in Yaskawa-Global/motoman_ros2_support_packages defines robot 'motoman_gp20hl', matching the GPI listing exactly. Package.xml confirms 'Motoman GP20HL' with model YR-1-06VXHL20-A00 (STANDARD SPECIFICATION). Maker page at motoman.com confirms same name, 20kg payload, 3124mm reach, YRC1000 controller, 6-axis articulated.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label 'GP20HL' matches source file and robot name. No options; package.xml describes standard spec only. Model has exactly the 6-link chain with fixed frames that a GP20HL provides.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"README shows Apache-2.0 and BSD-3-Clause badges for repo; package.xml declares <license>BSD-3-Clause</license> for this package. Mesh files are included in the package with no exclusion notice.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause is permissive: allows public display on commercial sites, conversion to other formats, and redistribution with attribution. No NC/ND restrictions present.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 2.06m consistent with GP20HL class (540mm base offset + multi-segment arm). Reach from joint2 2.403m measured vs maker's 3124mm horizontal reach spec — different reference points but no contradiction. No comparable vertical spec height in GRI specs for direct comparison.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI specifies 6 axes. Xacro defines exactly 6 revolute joints (joint_1 through joint_6). Measured count: 6 moving joints, all revolute.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model contains only links and fixed frames from the source URDF. No phantom joints, no internal hardware beyond what exists externally. Component groups (base, arm, wrist, flange) represent standard visible robot parts.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/urdf/gp20hl.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp20hl_support/urdf/gp20hl_macro.xacro\",\n    \"https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp20hl\",\n    \"facts.json (GPI listing identity, specs, measurements)\"\n  ],\n  \"summary\": \"The Yaskawa Motoman GP20HL source file is a maker-published ROS-Industrial package that correctly identifies the robot matching the GRI listing in all key dimensions, and its BSD-3-Clause licence permits all required uses.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "58a39cc93ed5",
+ "evidence_basis": "e4730c3a5350"
+}

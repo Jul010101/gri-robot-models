@@ -1,26 +1,26 @@
 {
- "generated": "2026-11-30 10:35 UTC",
+ "generated": "2026-11-30 18:27 UTC",
  "totals": {
-  "catalog_entries": 145,
-  "robots_in_catalog": 134,
-  "base_models": 134,
-  "assemblies": 11,
-  "live_packages": 135,
-  "live_robots": 124,
-  "live_current_version": 133,
-  "live_older_version": 2,
-  "live_legacy_files": 1,
+  "catalog_entries": 187,
+  "robots_in_catalog": 165,
+  "base_models": 165,
+  "assemblies": 22,
+  "live_packages": 183,
+  "live_robots": 161,
+  "live_current_version": 183,
+  "live_older_version": 0,
+  "live_legacy_files": 0,
   "live_without_front": 0,
   "live_without_preview": 0,
   "stages": {
-   "published": 133,
-   "ready_to_publish": 7,
-   "evidence_insufficient": 3,
-   "licensing_blocked": 2
+   "published": 183,
+   "licensing_blocked": 2,
+   "evidence_insufficient": 1,
+   "ready_to_publish": 1
   },
   "licences": {
-   "BSD-3-Clause": 50,
-   "Apache-2.0": 72,
+   "BSD-3-Clause": 85,
+   "Apache-2.0": 79,
    "MIT": 15,
    "none": 1,
    "OpenAtom-OHL-1.0": 1,
@@ -30,10 +30,10 @@
   },
   "origins": {
    "lab": 22,
-   "maker": 117,
-   "community": 6
+   "maker": 158,
+   "community": 7
   },
-  "repositories": 39
+  "repositories": 41
  },
  "packages": [
   {
@@ -720,8 +720,11 @@
    "robot": "kinova-gen3",
    "kind": "model",
    "listing": "published",
-   "variant": "Gen3 7-DoF",
-   "options": [],
+   "variant": "Gen3 7-DoF with the vision module",
+   "options": [
+    "edition:gen3-7dof",
+    "vision-module"
+   ],
    "source": {
     "repository": "https://github.com/google-deepmind/mujoco_menagerie",
     "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
@@ -734,7 +737,7 @@
     "status": "allowed"
    },
    "build": {
-    "version": "ee3462535681",
+    "version": "e56d3881e302",
     "checks": "auto-checked",
     "faces": 86948,
     "bytes": 457484,
@@ -747,14 +750,544 @@
     },
     "evidence": {
      "verdict": "pass",
-     "model": "ollama/qwen3.6:35b-mlx",
+     "model": "openai/gpt-6.1-terra",
      "same_file": true
     }
    },
    "stage": "published",
    "reason": "all gates passed",
    "live": {
-    "version": "ee3462535681",
+    "version": "e56d3881e302",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-6dof",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 6-DoF without vision module (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-6dof"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "549ef460cd33",
+    "checks": "auto-checked",
+    "faces": 86474,
+    "bytes": 447812,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "549ef460cd33",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-6dof-2f-85",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 6-DoF without vision module, Robotiq 2F-85 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-6dof",
+    "robotiq-2f-85"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "4c17b46bd663",
+    "checks": "auto-checked",
+    "faces": 132836,
+    "bytes": 678184,
+    "joints": 12
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "4c17b46bd663",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-6dof-2f-140",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 6-DoF without vision module, Robotiq 2F-140 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-6dof",
+    "robotiq-2f-140"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "95fd61b768db",
+    "checks": "auto-checked",
+    "faces": 137582,
+    "bytes": 725336,
+    "joints": 12
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "95fd61b768db",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-6dof-vision",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 6-DoF with the vision module (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-6dof",
+    "vision-module"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "d908aa8998a5",
+    "checks": "auto-checked",
+    "faces": 112520,
+    "bytes": 575668,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "d908aa8998a5",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-6dof-vision-2f-85",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 6-DoF with the vision module, Robotiq 2F-85 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-6dof",
+    "robotiq-2f-85",
+    "vision-module"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "81e43e7a5567",
+    "checks": "auto-checked",
+    "faces": 158882,
+    "bytes": 806048,
+    "joints": 12
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "81e43e7a5567",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-6dof-vision-2f-140",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 6-DoF with the vision module, Robotiq 2F-140 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-6dof",
+    "robotiq-2f-140",
+    "vision-module"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "bb90ab7b1699",
+    "checks": "auto-checked",
+    "faces": 163628,
+    "bytes": 854372,
+    "joints": 12
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "bb90ab7b1699",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-7dof",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 7-DoF without vision module (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-7dof"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "432cb4dc2708",
+    "checks": "auto-checked",
+    "faces": 75529,
+    "bytes": 401416,
+    "joints": 7
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "432cb4dc2708",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-7dof-2f-85",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 7-DoF without vision module, Robotiq 2F-85 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-7dof",
+    "robotiq-2f-85"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "74ad4ce6479d",
+    "checks": "auto-checked",
+    "faces": 121891,
+    "bytes": 634816,
+    "joints": 13
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "74ad4ce6479d",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-7dof-2f-140",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 7-DoF without vision module, Robotiq 2F-140 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-7dof",
+    "robotiq-2f-140"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "dfb4c89940d0",
+    "checks": "auto-checked",
+    "faces": 126637,
+    "bytes": 681752,
+    "joints": 13
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "dfb4c89940d0",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-7dof-vision-2f-85",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 7-DoF with the vision module, Robotiq 2F-85 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-7dof",
+    "robotiq-2f-85",
+    "vision-module"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "88a7b3460e14",
+    "checks": "auto-checked",
+    "faces": 124334,
+    "bytes": 650152,
+    "joints": 13
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "88a7b3460e14",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-gen3-7dof-vision-2f-140",
+   "robot": "kinova-gen3",
+   "kind": "assembly",
+   "listing": "published",
+   "variant": "Gen3 7-DoF with the vision module, Robotiq 2F-140 gripper (Kinova model file gen3.xacro)",
+   "options": [
+    "edition:gen3-7dof",
+    "robotiq-2f-140",
+    "vision-module"
+   ],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_kortex",
+    "commit": "ca433b079d672100cb1d42ee27049da548c08e2c",
+    "file": "kortex_description/robots/gen3.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "907bf571634e",
+    "checks": "auto-checked",
+    "faces": 129080,
+    "bytes": 697256,
+    "joints": 13
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "907bf571634e",
     "current": true,
     "preview": true,
     "front": true
@@ -886,11 +1419,11 @@
      "same_file": true
     }
    },
-   "stage": "ready_to_publish",
+   "stage": "published",
    "reason": "all gates passed",
    "live": {
-    "version": "legacy",
-    "current": false,
+    "version": "169796141cd5",
+    "current": true,
     "preview": true,
     "front": true
    }
@@ -1562,7 +2095,7 @@
    },
    "reviews": {
     "visual": {
-     "verdict": "uncertain",
+     "verdict": "pass",
      "model": "openai/gpt-6.1-terra"
     },
     "evidence": {
@@ -1571,11 +2104,56 @@
      "same_file": true
     }
    },
-   "stage": "evidence_insufficient",
-   "reason": "A: evidence reviewer: pass; visual reviewer: uncertain; C: visual: {'proportions': 'uncertain', 'limb_count': 'pass', 'completeness': 'uncertain', 'attachment': 'pass', 'mesh_quality': 'pass', 'materi",
+   "stage": "published",
+   "reason": "all gates passed",
    "live": {
-    "version": "1e9cbf95a388",
-    "current": false,
+    "version": "496f8f16a833",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "kinova-link-6",
+   "robot": "kinova-link-6",
+   "kind": "model",
+   "listing": "published",
+   "variant": "Link 6 (Kinova model file link6.urdf.xacro, no gripper)",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Kinovarobotics/ros2_link6",
+    "commit": "be13f6ddffd9898eb24675e993b406d628820aa0",
+    "file": "link6_description/urdf/link6.urdf.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "Apache-2.0",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "85cfd4a703d7",
+    "checks": "auto-checked",
+    "faces": 220000,
+    "bytes": 1047436,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "85cfd4a703d7",
+    "current": true,
     "preview": true,
     "front": true
    }
@@ -2876,6 +3454,51 @@
    "reason": "all gates passed",
    "live": {
     "version": "2116a8159212",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "agibot-g2",
+   "robot": "agibot-g2",
+   "kind": "model",
+   "listing": "published",
+   "variant": "AGIBOT G2 with OmniPicker grippers (AgiBot Genie Sim model \"g2_crs_omnipicker\", crs arms)",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/AgibotTech/genie_sim_robot_model",
+    "commit": "fb6de335f6a293605204a17608cf0b22b1fef6de",
+    "file": "robots/genie/g2/g2_crs_omnipicker.urdf.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "Apache-2.0",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "58df164d6eea",
+    "checks": "auto-checked",
+    "faces": 220000,
+    "bytes": 1110444,
+    "joints": 46
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "58df164d6eea",
     "current": true,
     "preview": true,
     "front": true
@@ -4897,6 +5520,141 @@
    }
   },
   {
+   "key": "rokae-cr12-12-1-4c",
+   "robot": "rokae-cr12-12-1-4c",
+   "kind": "model",
+   "listing": "published",
+   "variant": "CR12-12/1.4C (ROKAE model file xMateCR12)",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/RokaeRobot/rokae_ros2",
+    "commit": "d6a508c38513d4c39b2f10f14275d0e26df7fb43",
+    "file": "rokae_description/urdf/xMateCR12.urdf.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "Apache-2.0",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "97b5ffa9229b",
+    "checks": "auto-checked",
+    "faces": 183234,
+    "bytes": 919644,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "97b5ffa9229b",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "rokae-cr18-18-1-0c",
+   "robot": "rokae-cr18-18-1-0c",
+   "kind": "model",
+   "listing": "published",
+   "variant": "CR18-18/1.0C (ROKAE model file xMateCR18)",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/RokaeRobot/rokae_ros2",
+    "commit": "d6a508c38513d4c39b2f10f14275d0e26df7fb43",
+    "file": "rokae_description/urdf/xMateCR18.urdf.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "Apache-2.0",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "52a464a154ac",
+    "checks": "auto-checked",
+    "faces": 183466,
+    "bytes": 923944,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "52a464a154ac",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "rokae-cr20-20-1-8c",
+   "robot": "rokae-cr20-20-1-8c",
+   "kind": "model",
+   "listing": "published",
+   "variant": "CR20-20/1.8C (ROKAE model file xMateCR20)",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/RokaeRobot/rokae_ros2",
+    "commit": "d6a508c38513d4c39b2f10f14275d0e26df7fb43",
+    "file": "rokae_description/urdf/xMateCR20.urdf.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "Apache-2.0",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "100a75e6665c",
+    "checks": "auto-checked",
+    "faces": 217255,
+    "bytes": 1076520,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "100a75e6665c",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
    "key": "kuka-kr-8-r2100-2-arc-hw",
    "robot": "kuka-kr-8-r2100-2-arc-hw",
    "kind": "model",
@@ -4968,7 +5726,7 @@
    },
    "reviews": {
     "visual": {
-     "verdict": "uncertain",
+     "verdict": "pass",
      "model": "openai/gpt-6.1-terra"
     },
     "evidence": {
@@ -4977,9 +5735,14 @@
      "same_file": true
     }
    },
-   "stage": "evidence_insufficient",
-   "reason": "A: evidence reviewer: pass; visual reviewer: uncertain; C: visual: {'proportions': 'uncertain', 'limb_count': 'pass', 'completeness': 'uncertain', 'attachment': 'pass', 'mesh_quality': 'pass', 'materi",
-   "live": null
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "af14d8d3aa31",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
   },
   {
    "key": "kuka-kr-340-r3400-2",
@@ -5107,9 +5870,14 @@
      "same_file": true
     }
    },
-   "stage": "ready_to_publish",
+   "stage": "published",
    "reason": "all gates passed",
-   "live": null
+   "live": {
+    "version": "a49c3b279504",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
   },
   {
    "key": "kuka-lbr-iisy-11-r1300",
@@ -5147,9 +5915,14 @@
      "same_file": true
     }
    },
-   "stage": "ready_to_publish",
+   "stage": "published",
    "reason": "all gates passed",
-   "live": null
+   "live": {
+    "version": "20efd4d27a2b",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
   },
   {
    "key": "kuka-lbr-iisy-15-r930",
@@ -5187,9 +5960,14 @@
      "same_file": true
     }
    },
-   "stage": "ready_to_publish",
+   "stage": "published",
    "reason": "all gates passed",
-   "live": null
+   "live": {
+    "version": "f0f70229f688",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
   },
   {
    "key": "kuka-kr-quantec",
@@ -5822,6 +6600,1086 @@
    }
   },
   {
+   "key": "yaskawa-motoman-gp4",
+   "robot": "yaskawa-motoman-gp4",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP4 (Yaskawa model file \"gp4\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp4_support/urdf/gp4.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "a0a73cfeb154",
+    "checks": "auto-checked",
+    "faces": 38130,
+    "bytes": 208328,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "a0a73cfeb154",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp7",
+   "robot": "yaskawa-motoman-gp7",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP7 (Yaskawa model file \"gp7\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp7_support/urdf/gp7.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "0ea588b9f412",
+    "checks": "auto-checked",
+    "faces": 76756,
+    "bytes": 401200,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "0ea588b9f412",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp8",
+   "robot": "yaskawa-motoman-gp8",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP8 (Yaskawa model file \"gp8\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp8_support/urdf/gp8.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "bdd00146f824",
+    "checks": "auto-checked",
+    "faces": 72498,
+    "bytes": 377592,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "bdd00146f824",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp8l",
+   "robot": "yaskawa-motoman-gp8l",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP8L (Yaskawa model file \"gp8l\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp8l_support/urdf/gp8l.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "73658fdbbb6c",
+    "checks": "auto-checked",
+    "faces": 34138,
+    "bytes": 193452,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "73658fdbbb6c",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp12",
+   "robot": "yaskawa-motoman-gp12",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP12 (Yaskawa model file \"gp12\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp12_support/urdf/gp12.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "8a58c70b4224",
+    "checks": "auto-checked",
+    "faces": 80002,
+    "bytes": 420592,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "8a58c70b4224",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp20hl",
+   "robot": "yaskawa-motoman-gp20hl",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP20HL (Yaskawa model file \"gp20hl\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp20hl_support/urdf/gp20hl.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "027dae289d6e",
+    "checks": "auto-checked",
+    "faces": 34043,
+    "bytes": 197260,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "027dae289d6e",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp25",
+   "robot": "yaskawa-motoman-gp25",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP25 (Yaskawa model file \"gp25\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp25_support/urdf/gp25.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "07d6f2c71ac5",
+    "checks": "auto-checked",
+    "faces": 33301,
+    "bytes": 213524,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "07d6f2c71ac5",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp25-12",
+   "robot": "yaskawa-motoman-gp25-12",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP25-12 (Yaskawa model file \"gp25_12\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp25_support/urdf/gp25_12.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "30aa7878fd9d",
+    "checks": "auto-checked",
+    "faces": 32284,
+    "bytes": 200992,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "30aa7878fd9d",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp35l",
+   "robot": "yaskawa-motoman-gp35l",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP35L (Yaskawa model file \"gp35l\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp35l_support/urdf/gp35l.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "073ac2403544",
+    "checks": "auto-checked",
+    "faces": 40706,
+    "bytes": 228588,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "073ac2403544",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp50",
+   "robot": "yaskawa-motoman-gp50",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP50 (Yaskawa model file \"gp50\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp50_support/urdf/gp50.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "d4f43d404ddd",
+    "checks": "auto-checked",
+    "faces": 69864,
+    "bytes": 371072,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "d4f43d404ddd",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp70l",
+   "robot": "yaskawa-motoman-gp70l",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP70L (Yaskawa model file \"gp70l\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp70l_support/urdf/gp70l.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "f80553f10802",
+    "checks": "auto-checked",
+    "faces": 44256,
+    "bytes": 255196,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "f80553f10802",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp88",
+   "robot": "yaskawa-motoman-gp88",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP88 (Yaskawa model file \"gp88\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp88_support/urdf/gp88.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "5454191384f4",
+    "checks": "auto-checked",
+    "faces": 130249,
+    "bytes": 887532,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "5454191384f4",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp110",
+   "robot": "yaskawa-motoman-gp110",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP110 (Yaskawa model file \"gp110\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp110_support/urdf/gp110.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "15d12a6742eb",
+    "checks": "auto-checked",
+    "faces": 55056,
+    "bytes": 294864,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "15d12a6742eb",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp165r",
+   "robot": "yaskawa-motoman-gp165r",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP165R (Yaskawa model file \"gp165r\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp165r_support/urdf/gp165r.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "b0ff9446035a",
+    "checks": "auto-checked",
+    "faces": 27198,
+    "bytes": 164452,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "b0ff9446035a",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp180",
+   "robot": "yaskawa-motoman-gp180",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP180 (Yaskawa model file \"gp180\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp180_support/urdf/gp180.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "07a32064b06f",
+    "checks": "auto-checked",
+    "faces": 75577,
+    "bytes": 394828,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "07a32064b06f",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp180-120",
+   "robot": "yaskawa-motoman-gp180-120",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP180-120 (Yaskawa model file \"gp180_120\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp180_support/urdf/gp180_120.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "2043282939d8",
+    "checks": "auto-checked",
+    "faces": 84671,
+    "bytes": 435572,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "2043282939d8",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp200r",
+   "robot": "yaskawa-motoman-gp200r",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP200R (Yaskawa model file \"gp200r\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp200r_support/urdf/gp200r.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "8ea47f961c28",
+    "checks": "auto-checked",
+    "faces": 55573,
+    "bytes": 290132,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "8ea47f961c28",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp215",
+   "robot": "yaskawa-motoman-gp215",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP215 (Yaskawa model file \"gp215\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp215_support/urdf/gp215.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "11b5b456b2c6",
+    "checks": "auto-checked",
+    "faces": 15623,
+    "bytes": 92976,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "11b5b456b2c6",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp225",
+   "robot": "yaskawa-motoman-gp225",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP225 (Yaskawa model file \"gp225\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp225_support/urdf/gp225.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "d7a7c3b0bd23",
+    "checks": "auto-checked",
+    "faces": 42482,
+    "bytes": 239420,
+    "joints": 8
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "d7a7c3b0bd23",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-gp250",
+   "robot": "yaskawa-motoman-gp250",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GP250 (Yaskawa model file \"gp250\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_gp250_support/urdf/gp250.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "adba46485746",
+    "checks": "auto-checked",
+    "faces": 20526,
+    "bytes": 118132,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "adba46485746",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-ar2010",
+   "robot": "yaskawa-motoman-ar2010",
+   "kind": "model",
+   "listing": "published",
+   "variant": "AR2010 (Yaskawa model file \"ar2010\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_ar2010_support/urdf/ar2010.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "3e2c4b509e69",
+    "checks": "auto-checked",
+    "faces": 34163,
+    "bytes": 184700,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "3e2c4b509e69",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-motomini",
+   "robot": "yaskawa-motoman-motomini",
+   "kind": "model",
+   "listing": "published",
+   "variant": "MotoMINI (Yaskawa model file \"motomini\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_motomini_support/urdf/motomini.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "29074cc8d8e1",
+    "checks": "auto-checked",
+    "faces": 18910,
+    "bytes": 106144,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "29074cc8d8e1",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-mpx1950",
+   "robot": "yaskawa-motoman-mpx1950",
+   "kind": "model",
+   "listing": "published",
+   "variant": "MPX1950 (Yaskawa model file \"mpx1950\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_mpx1950_support/urdf/mpx1950.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "bd2b2e8c993f",
+    "checks": "auto-checked",
+    "faces": 42442,
+    "bytes": 238140,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "bd2b2e8c993f",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "yaskawa-motoman-hc30pl",
+   "robot": "yaskawa-motoman-hc30pl",
+   "kind": "model",
+   "listing": "published",
+   "variant": "HC30PL (Yaskawa model file \"hc30pl\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+    "commit": "a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+    "file": "motoman_hc20_support/urdf/hc30pl.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "BSD-3-Clause",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "03b8e7c56d42",
+    "checks": "auto-checked",
+    "faces": 34996,
+    "bytes": 202808,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "ollama/qwen3.6:35b-mlx",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "03b8e7c56d42",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
    "key": "astribot-s1",
    "robot": "astribot-s1",
    "kind": "model",
@@ -6182,6 +8040,51 @@
    }
   },
   {
+   "key": "abb-robotics-gofa-crb-15000",
+   "robot": "abb-robotics-gofa-crb-15000",
+   "kind": "model",
+   "listing": "published",
+   "variant": "GoFa CRB 15000-5/0.95 (ROS-Industrial model file \"crb15000_5_95\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/ros-industrial/abb",
+    "commit": "45f4769d826cf3ac62a65495f2db67b78b0c81df",
+    "file": "abb_crb15000_support/urdf/crb15000_5_95.xacro",
+    "format": "xacro",
+    "origin": "community"
+   },
+   "licence": {
+    "spdx": "Apache-2.0",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "bdde2a685270",
+    "checks": "auto-checked",
+    "faces": 52539,
+    "bytes": 314024,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "bdde2a685270",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
    "key": "denso-robotics-hsr-series",
    "robot": "denso-robotics-hsr-series",
    "kind": "model",
@@ -6221,6 +8124,51 @@
    "reason": "all gates passed",
    "live": {
     "version": "73736e8873eb",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
+  },
+  {
+   "key": "denso-robotics-cobotta",
+   "robot": "denso-robotics-cobotta",
+   "kind": "model",
+   "listing": "published",
+   "variant": "COBOTTA (DENSO model files \"cobotta\")",
+   "options": [],
+   "source": {
+    "repository": "https://github.com/DENSORobot/denso_robot_ros2",
+    "commit": "2805694999b0375861e632426b5abc484d9a9936",
+    "file": "denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+    "format": "xacro",
+    "origin": "maker"
+   },
+   "licence": {
+    "spdx": "Apache-2.0",
+    "status": "allowed"
+   },
+   "build": {
+    "version": "9459ca9987d1",
+    "checks": "auto-checked",
+    "faces": 6042,
+    "bytes": 37844,
+    "joints": 6
+   },
+   "reviews": {
+    "visual": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra"
+    },
+    "evidence": {
+     "verdict": "pass",
+     "model": "openai/gpt-6.1-terra",
+     "same_file": true
+    }
+   },
+   "stage": "published",
+   "reason": "all gates passed",
+   "live": {
+    "version": "9459ca9987d1",
     "current": true,
     "preview": true,
     "front": true
@@ -6307,9 +8255,14 @@
      "same_file": true
     }
    },
-   "stage": "ready_to_publish",
+   "stage": "published",
    "reason": "all gates passed",
-   "live": null
+   "live": {
+    "version": "68fb660c6678",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
   },
   {
    "key": "estun-ier20-1760",
@@ -6347,9 +8300,14 @@
      "same_file": true
     }
    },
-   "stage": "ready_to_publish",
+   "stage": "published",
    "reason": "all gates passed",
-   "live": null
+   "live": {
+    "version": "49402ec0b11f",
+    "current": true,
+    "preview": true,
+    "front": true
+   }
   },
   {
    "key": "unitree-g1-23dof",

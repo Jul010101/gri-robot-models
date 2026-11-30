@@ -1,0 +1,146 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "03b8e7c56d42",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd25cb252ffeQSVfnQ8XcYbGgv",
+ "started": "2026-11-30T18:06:46Z",
+ "seconds": 58,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-hc30pl-20261201-020646-30d951/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc30pl",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/motoman_hc20_support/package.xml",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd/motoman_hc20_support/package.xml)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc20_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/urdf/hc30pl.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/urdf/hc30pl_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/urdf/hc20dt_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/getmedia/fcb70105-270f-45e7-a404-e49441a385e7/hc30pl_specs.jpg.aspx",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/jpeg"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file hc30pl.xacro (name motoman_hc30plp) in package motoman_hc20_support correctly identifies the HC30PL; manufacturer page confirms 30kg payload, 1700mm reach, 6-axis"
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label \"HC30PL (Yaskawa model file \\\"hc30pl\\\")\" matches source filename hc30pl.xacro"
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause declared in package.xml for motoman_hc20_support covers all meshes; no separate restrictive mesh licence found"
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, conversion, redistribution with attribution — permissive and acceptable"
+   },
+   "dimensions_vs_specs": {
+    "result": "fail",
+    "note": "Measured reach_from_joint2_m = 1331mm is ~28% below the GRI spec of 1700mm (and maker page's 1700mm horizontal reach). Model does not match spec'd reach dimension."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 revolute joints in source file match GRI's 6 axes specification"
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model contains only the documented links and joints; no unmodelled hardware, optional equipment or extra joints fabricated"
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "Measured reach (1331mm) is ~28% below the specified reach (1700mm), indicating the model's physical dimensions do not match the robot as advertised in specs and on the maker's page",
+    "where": "measured/reach_from_joint2_m vs gri_specs.reach_mm",
+    "fix_hint": "Verify source mesh scaling; check if a different pose or configuration yields the correct reach; confirm whether meshes were correctly exported from the URDF"
+   }
+  ],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc20_support/urdf",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/urdf/hc30pl.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/urdf/hc30pl_macro.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/package.xml",
+   "https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc30pl",
+   "facts.json"
+  ],
+  "summary": "The HC30PL model is correctly identified and properly licensed under BSD-3-Clause, but the measured reach (1331mm) falls ~28% short of the specification (1700mm), causing a critical dimension mismatch."
+ },
+ "raw": "me `motoman_hc30plp` in package `motoman_hc20_support` correctly identifies the HC30PL model. The manufacturer's page confirms: 30kg payload, 1700mm horizontal reach, 6-axis, IP65-67 — all matching GRI specs.\n\n**Variant Label (PASS):** \"HC30PL (Yaskawa model file \\\"hc30pl\\\")\" accurately describes the source file `hc30pl.xacro`.\n\n**Licence covers asset (PASS):** Package.xml declares `<license>BSD-3-Clause</license>` for the entire package. Meshes are within `motoman_hc20_support/meshes/` — no separate restrictive mesh licence found.\n\n**Licence permits use (PASS):** BSD-3-Clause allows public display on a commercial site, conversion, and redistribution with attribution. Permissive and acceptable.\n\n**Dimensions vs specs (FAIL):** Measured `reach_from_joint2_m = 1331mm` is ~28% short of the spec's `reach_mm = 1700mm`. Even allowing generous tolerance, this exceeds any reasonable margin. The model's physical reach does not match the published specification.\n\n**DoF vs specs (PASS):** 6 moving revolute joints in source exactly match GRI's 6 axes.\n\n**No fabrication (PASS):** Model contains exactly the documented links and joints; no unmodelled hardware or optional equipment fabricated.\n\n```json\n{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file hc30pl.xacro (name motoman_hc30plp) in package motoman_hc20_support correctly identifies the HC30PL; manufacturer page confirms 30kg payload, 1700mm reach, 6-axis\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label \\\"HC30PL (Yaskawa model file \\\\\\\"hc30pl\\\\\\\")\\\" matches source filename hc30pl.xacro\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause declared in package.xml for motoman_hc20_support covers all meshes; no separate restrictive mesh licence found\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display, conversion, redistribution with attribution — permissive and acceptable\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"Measured reach_from_joint2_m = 1331mm is ~28% below the GRI spec of 1700mm (and maker page's 1700mm horizontal reach). Model does not match spec'd reach dimension.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"6 revolute joints in source file match GRI's 6 axes specification\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Model contains only the documented links and joints; no unmodelled hardware, optional equipment or extra joints fabricated\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"Measured reach (1331mm) is ~28% below the specified reach (1700mm), indicating the model's physical dimensions do not match the robot as advertised in specs and on the maker's page\",\n      \"where\": \"measured/reach_from_joint2_m vs gri_specs.reach_mm\",\n      \"fix_hint\": \"Verify source mesh scaling; check if a different pose or configuration yields the correct reach; confirm whether meshes were correctly exported from the URDF\"\n    }\n  ],\n  \"sources_checked\": [\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_hc20_support/urdf\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/urdf/hc30pl.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/urdf/hc30pl_macro.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd/motoman_hc20_support/package.xml\",\n    \"https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc30pl\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The HC30PL model is correctly identified and properly licensed under BSD-3-Clause, but the measured reach (1331mm) falls ~28% short of the specification (1700mm), causing a critical dimension mismatch.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "a58f1140e8e7",
+ "evidence_basis": "712d1ca4cbaf"
+}

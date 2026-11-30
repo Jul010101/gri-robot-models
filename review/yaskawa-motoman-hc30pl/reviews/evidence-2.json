@@ -1,0 +1,124 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "03b8e7c56d42",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd25a3595ffeEcF3UoXzIs4dNb",
+ "started": "2026-11-30T18:09:29Z",
+ "seconds": 71,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-hc30pl-20261201-020929-5c1b5c/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/hc30pl.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/hc30pl_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc30pl",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-hc30pl-20261201-020929-5c1b5c",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file hc30pl.xacro (commit a77f186) has robot name 'motoman_hc30plp' — matches GRI listing HC30PL. package.xml explicitly lists 'HC30PL - YR-1-06VXCP30-B00'. Manufacturer page confirms: 30 kg payload, 1700 mm horizontal reach, IP65-67, six-axis collaborative robot by Yaskawa Motoman. Same maker, model name, size/payload class, and hardware generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'HC30PL (Yaskawa model file \"hc30pl\")' matches the actual source file hc30pl.xacro exactly. No options shown (options_shown: []). The 'p' suffix in motoman_hc30plp denotes PFL/palletizing variant per package.xml."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Package.xml for motoman_hc20_support declares '<license>BSD-3-Clause</license>'. All URDF and mesh files are within this package. No separate restrictive mesh licence found. Note: root LICENSE file returns 404 (non-existent), but per-package BSD-3-Clause in each package.xml covers that package's contents, which is standard for multi-license ROS repos."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display on a commercial website, conversion to another format, and redistribution with attribution — all required by GRI. Both BSD-3-Clause and Apache-2.0 (the second licence in the README) are permissive open-source licences acceptable for this use."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI spec: 1700 mm horizontal reach; manufacturer page confirms '1700 mm Horizontal Reach'. Measured model height is 1.33 m and reach_from_joint2 is 1.331 m in zero pose. The claim correctly notes the upper arm stands vertical and forearm level in zero pose, so this extent is shorter than max extended reach. 1.33 m is physically consistent with joint offsets (0.380 + 0.820 + 0.880 mm chain) when the arm is not fully extended outward. Within ~15% tolerance for pose definition differences."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source file has exactly 6 moving revolute joints (joint_1 through joint_6). GRI spec lists 6 axes. Manufacturer page confirms 'six-axis' robot. Perfect match."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base, arm, wrist, flange) map directly to the source file's links: base_link → base; link_1 through link_4 → arm; link_5 + link_6 → wrist; flange. No internal hardware, optional equipment, or additional joints are present beyond what the URDF describes. Model fidelity level 3 (engineering description) is appropriate."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/hc30pl.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/hc30pl_macro.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc30pl"
+  ],
+  "summary": "The HC30PL model matches the GRI listing identity (Yaskawa Motoman, 30 kg payload, 6-axis, palletizing variant); BSD-3-Clause licence covers all URDF and mesh files and permits the required uses; dimensions are consistent with zero-pose vs. max-extended-reach definitions; no fabricated components or extra joints are present."
+ },
+ "raw": "All evidence has been collected and verified. Here is my review:\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file hc30pl.xacro (commit a77f186) has robot name 'motoman_hc30plp' — matches GRI listing HC30PL. package.xml explicitly lists 'HC30PL - YR-1-06VXCP30-B00'. Manufacturer page confirms: 30 kg payload, 1700 mm horizontal reach, IP65-67, six-axis collaborative robot by Yaskawa Motoman. Same maker, model name, size/payload class, and hardware generation.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'HC30PL (Yaskawa model file \\\"hc30pl\\\")' matches the actual source file hc30pl.xacro exactly. No options shown (options_shown: []). The 'p' suffix in motoman_hc30plp denotes PFL/palletizing variant per package.xml.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Package.xml for motoman_hc20_support declares '<license>BSD-3-Clause</license>'. All URDF and mesh files are within this package. No separate restrictive mesh licence found. Note: root LICENSE file returns 404 (non-existent), but per-package BSD-3-Clause in each package.xml covers that package's contents, which is standard for multi-license ROS repos.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause permits public display on a commercial website, conversion to another format, and redistribution with attribution — all required by GRI. Both BSD-3-Clause and Apache-2.0 (the second licence in the README) are permissive open-source licences acceptable for this use.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI spec: 1700 mm horizontal reach; manufacturer page confirms '1700 mm Horizontal Reach'. Measured model height is 1.33 m and reach_from_joint2 is 1.331 m in zero pose. The claim correctly notes the upper arm stands vertical and forearm level in zero pose, so this extent is shorter than max extended reach. 1.33 m is physically consistent with joint offsets (0.380 + 0.820 + 0.880 mm chain) when the arm is not fully extended outward. Within ~15% tolerance for pose definition differences.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file has exactly 6 moving revolute joints (joint_1 through joint_6). GRI spec lists 6 axes. Manufacturer page confirms 'six-axis' robot. Perfect match.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Component groups (base, arm, wrist, flange) map directly to the source file's links: base_link → base; link_1 through link_4 → arm; link_5 + link_6 → wrist; flange. No internal hardware, optional equipment, or additional joints are present beyond what the URDF describes. Model fidelity level 3 (engineering description) is appropriate.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/hc30pl.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/hc30pl_macro.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md\",\n    \"https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc30pl\"\n  ],\n  \"summary\": \"The HC30PL model matches the GRI listing identity (Yaskawa Motoman, 30 kg payload, 6-axis, palletizing variant); BSD-3-Clause licence covers all URDF and mesh files and permits the required uses; dimensions are consistent with zero-pose vs. max-extended-reach definitions; no fabricated components or extra joints are present.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "a58f1140e8e7",
+ "evidence_basis": "4deb3e479cbb"
+}

@@ -1,0 +1,154 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "d4f43d404ddd",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd26c6f1affejcK3dKA60GKiqf",
+ "started": "2026-11-30T17:49:35Z",
+ "seconds": 63,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp50-20261201-014935-647184/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp50_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp50_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp50_support/urdf/gp50.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp50",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp50_support/urdf/gp50_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/getmedia/abaaacbd-973a-43dd-ad92-932ddc101eb9/gp50.pdf.aspx",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/pdf"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/getmedia/1bc2cc37-72b5-42f3-a0eb-175e2fc239e9/gp50_specs.jpg.aspx",
+   "ok": false,
+   "note": "Unsupported fetched image content type: image/jpeg"
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp50-20261201-014935-647184",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp50-20261201-014935-647184/refs",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source package.xml (gp50_support) describes Motoman GP50, standard spec YR-1-06VX50-A00. Robot name motoman_gp50 matches GRI listing (GP50, Yaskawa Motoman, 6-axis, 50 kg, YRC1000). Manufacturer page confirms same model and specs."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'GP50 (Yaskawa model file \"gp50\")' matches source filename gp50.xacro. No options shown, matching the standard edition per package.xml."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "package.xml declares BSD-3-Clause for this package; no separate restrictive mesh licence found. BSD-3-Clause badges present in README.md. The 3D model files are part of a BSD-3-Claused package with no 'meshes excluded' notice."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause is permissive: allows public display, conversion to other formats, redistribution with attribution. No NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1811 mm and reach_from_joint2 1648 mm (zero pose) are consistent with manufacturer's horizontal reach 2061 mm / vertical reach 3578 mm for this long-reach 6-axis class. No conflicting listing spec found for model height."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source has exactly 6 revolute joints (joint_1–6). Measured moving_joints = 6. Listing DOF = 6 axes. All match."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base, arm, wrist, flange) map to the URDF links in the xacro. No optional hardware, internal components, or extra joints shown beyond what source files define."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp50_support/urdf",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE (404)",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp50_support/urdf/gp50.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp50_support/urdf/gp50_macro.xacro",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp50"
+  ],
+  "summary": "The Yaskawa Motoman GP50 model passes all checks: identity confirmed against source package and manufacturer page, BSD-3-Clause licence is permissive and covers the asset, dimensions are consistent with listed specs, DOF matches, and no fabricated components or options are shown beyond the source definition."
+ },
+ "raw": "cence permits use:** ✅ BSD-3-Clause is permissive — allows public display, format conversion, and redistribution with attribution.\n\n**Dimensions vs specs:** ✅ Listing reach = 2061 mm. Measured height = 1811 mm in the shipped (zero) pose. Manufacturer vertical reach = 3578 mm. Order of magnitude is consistent; no separate listing spec for height to contradict against. The ~1.8 m model height fits a long-reach 2+ metre arm.\n\n**DOF vs specs:** ✅ Exactly 6 revolute joints (joint_1 through joint_6) in the source, plus 3 fixed base/flange/tool links. Measured moving_joints = 6. Listing DOF = 6 axes. Match.\n\n**No fabrication:** ✅ The 4 component groups (base, arm, wrist, flange) map directly to the URDF links defined in the xacro. No optional equipment, internal hardware, or extra joints are shown beyond what the source files contain.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source package.xml (gp50_support) describes Motoman GP50, standard spec YR-1-06VX50-A00. Robot name motoman_gp50 matches GRI listing (GP50, Yaskawa Motoman, 6-axis, 50 kg, YRC1000). Manufacturer page confirms same model and specs.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label 'GP50 (Yaskawa model file \\\"gp50\\\")' matches source filename gp50.xacro. No options shown, matching the standard edition per package.xml.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"package.xml declares BSD-3-Clause for this package; no separate restrictive mesh licence found. BSD-3-Clause badges present in README.md. The 3D model files are part of a BSD-3-Claused package with no 'meshes excluded' notice.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"BSD-3-Clause is permissive: allows public display, conversion to other formats, redistribution with attribution. No NC or ND restrictions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1811 mm and reach_from_joint2 1648 mm (zero pose) are consistent with manufacturer's horizontal reach 2061 mm / vertical reach 3578 mm for this long-reach 6-axis class. No conflicting listing spec found for model height.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source has exactly 6 revolute joints (joint_1–6). Measured moving_joints = 6. Listing DOF = 6 axes. All match.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Component groups (base, arm, wrist, flange) map to the URDF links in the xacro. No optional hardware, internal components, or extra joints shown beyond what source files define.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp50_support/urdf\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE (404)\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp50_support/urdf/gp50.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp50_support/urdf/gp50_macro.xacro\",\n    \"https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp50\"\n  ],\n  \"summary\": \"The Yaskawa Motoman GP50 model passes all checks: identity confirmed against source package and manufacturer page, BSD-3-Clause licence is permissive and covers the asset, dimensions are consistent with listed specs, DOF matches, and no fabricated components or options are shown beyond the source definition.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "a4bee4475e03",
+ "evidence_basis": "ab35170dd817"
+}
