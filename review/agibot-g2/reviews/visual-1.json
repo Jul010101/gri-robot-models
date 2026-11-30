@@ -1,0 +1,123 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "58df164d6eea",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd298f9f0ffe2iB6MBBAStvP4D",
+ "started": "2026-11-30T17:00:56Z",
+ "seconds": 23,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/06-video.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The wheeled base, central lift column, upper body and head match the G2 family in refs/01-photo.jpg and refs/06-video.jpg; the arms and grippers differ from the brochure configuration."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Head, torso, arms, lift column and base have plausible relative proportions; the reference pose differs."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "Two arms and two grippers are visible, with a wheeled base rather than legs. The pictured grippers differ from the brochure hands, as disclosed."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "Head, torso, both arms, end effectors, lift structure and wheeled base are present. Exterior detail is simplified."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "In front.png and perspective.png the major components connect in plausible positions without obvious floating or severe intersection."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "The shells are faceted, but no severe holes, spikes or shredded surfaces are apparent in the inspected views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The dark head and base and light torso broadly follow the reference; some dark surfaces lose detail in the shaded render."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In parts.png the head, arms, grippers, torso and base colours correspond sensibly to the legend."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "exploded-perspective.png separates the head, body, arm segments, grippers and wheels into recognisable groups."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "No visibly invented motors, boards or decorative internal hardware are apparent in the inspected renders."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The rendered end effectors are compact grippers rather than the articulated hands in the brochure photo; the visitor-facing limitation identifies the OmniPicker configuration and alternative end effectors.",
+    "where": "renders/front.png and renders/perspective.png compared with refs/01-photo.jpg",
+    "fix_hint": "Keep the variant label and end-effector limitation alongside the viewer."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/01-photo.jpg",
+   "refs/06-video.jpg"
+  ],
+  "summary": "The model is recognisable as the wheeled G2 family, with a disclosed gripper configuration and no major visual defect apparent in the inspected views."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The wheeled base, central lift column, upper body and head match the G2 family in refs/01-photo.jpg and refs/06-video.jpg; the arms and grippers differ from the brochure configuration.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"Head, torso, arms, lift column and base have plausible relative proportions; the reference pose differs.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"Two arms and two grippers are visible, with a wheeled base rather than legs. The pictured grippers differ from the brochure hands, as disclosed.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"Head, torso, both arms, end effectors, lift structure and wheeled base are present. Exterior detail is simplified.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"In front.png and perspective.png the major components connect in plausible positions without obvious floating or severe intersection.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"The shells are faceted, but no severe holes, spikes or shredded surfaces are apparent in the inspected views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The dark head and base and light torso broadly follow the reference; some dark surfaces lose detail in the shaded render.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In parts.png the head, arms, grippers, torso and base colours correspond sensibly to the legend.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"exploded-perspective.png separates the head, body, arm segments, grippers and wheels into recognisable groups.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"No visibly invented motors, boards or decorative internal hardware are apparent in the inspected renders.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The rendered end effectors are compact grippers rather than the articulated hands in the brochure photo; the visitor-facing limitation identifies the OmniPicker configuration and alternative end effectors.\",\"where\":\"renders/front.png and renders/perspective.png compared with refs/01-photo.jpg\",\"fix_hint\":\"Keep the variant label and end-effector limitation alongside the viewer.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/01-photo.jpg\",\"refs/06-video.jpg\"],\"summary\":\"The model is recognisable as the wheeled G2 family, with a disclosed gripper configuration and no major visual defect apparent in the inspected views.\"}",
+ "sandbox": true,
+ "listing_sha": "fef7a313fa82",
+ "evidence_basis": "1ca7e53742f4"
+}

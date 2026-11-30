@@ -21,6 +21,17 @@ ROBOTIQ_PKG = {'robotiq_description': 'git:https://github.com/robotiq/robotiq-ro
 # Kinova's MoveIt "Home" states for the Gen3 (kortex_moveit_config .../gen3.srdf)
 GEN3_HOME = {7: {'joint_1': 0.0, 'joint_2': 0.26, 'joint_3': 3.14, 'joint_4': -2.27, 'joint_5': 0.0, 'joint_6': 0.96, 'joint_7': 1.57},
              6: {'joint_1': 0.0, 'joint_2': 0.261, 'joint_3': -2.27, 'joint_4': 0.0, 'joint_5': 0.96, 'joint_6': 1.5708}}
+# The end-effector interface module is drawn (independent configurator review, 1 Dec 2026, read Menagerie's note that it
+# deleted end_effector_link as the interface being missing).
+GEN3_INTERFACE = ("The end-effector interface module is drawn. Kinova's Gen3 user guide r12.0, page 26: 'The interface module has a "
+                  "connection interface at the end of the arm, and is surrounded on the sides by a bracelet shell. The vision module "
+                  "(when present) is mounted on the top of the bracelet.' The model's last link, bracelet_link, uses Kinova's bracelet "
+                  "mesh (bracelet_with_vision_link or bracelet_no_vision_link). The end_effector_link that Menagerie's README says it "
+                  "deleted is an empty frame in Kinova's own file (kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro, line 440 at "
+                  "commit ca433b079d672100cb1d42ee27049da548c08e2c: <link name=\"${prefix}end_effector_link\" />), placed 61.5 mm from "
+                  "bracelet_link, the 'Last actuator to interface module 61.5' mm of the guide's page 83: "
+                  "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/"
+                  "kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro")
 
 # known differences from the real product, shown next to the viewer (en, zh)
 G1_VISOR = (dict(en='The dark face visor is not part of the published model, so the face area appears open.',
@@ -74,6 +85,7 @@ CATALOG = [
     dict(gri='flexiv-rizon-4', cat='cobot', src='menagerie:flexiv_rizon4/flexiv_rizon4.xml', variant='Rizon 4', author='Flexiv / Google DeepMind', origin='lab'),
     dict(gri='kinova-gen3', cat='cobot', src='menagerie:kinova_gen3/gen3.xml', variant='Gen3 7-DoF with the vision module', author=MJ, origin='lab',
          options=['edition:gen3-7dof', 'vision-module'],  # Menagerie's file uses the bracelet with vision module
+         claims=[GEN3_INTERFACE],
          ref_images=[dict(url='https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/b2aa46b29ae8fadd5b293c57e3500925c61eb8e8/doc/resources/kinova-gen3-7dof-robotiq-2f-85.jpg',
                           page='https://github.com/Kinovarobotics/ros2_kortex',
                           note="photo from Kinova's own ros2_kortex README: Gen3 7DoF with the vision module and a Robotiq 2F-85 gripper "
@@ -90,7 +102,7 @@ CATALOG = [
            ref_images=[dict(url='https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/b2aa46b29ae8fadd5b293c57e3500925c61eb8e8/doc/resources/kinova-gen3-7dof-robotiq-2f-85.jpg',
                             page='https://github.com/Kinovarobotics/ros2_kortex',
                             note="photo from Kinova's own ros2_kortex README: Gen3 7DoF with the vision module and a Robotiq 2F-85 gripper")],
-           ref_pages=['https://www.kinovarobotics.com/product/gen3-robots'],
+           ref_pages=['https://www.kinovarobotics.com/product/gen3-robots'], claims=[GEN3_INTERFACE],
            opts=dict(xacro_args={'dof': str(d), 'vision': 'true' if v else 'false', 'gripper': g},
                      cfg=GEN3_HOME[d], packages=ROBOTIQ_PKG,
                      parts={r'^robotiq': 'gripper', r'^spherical_wrist_\d_link$': 'wrist', r'^bracelet_link$': 'flange'}))
@@ -598,6 +610,37 @@ CATALOG += [
          variant='HC10DTP (Yaskawa model file "hc10dtp_b00")', author='Yaskawa (motoman_ros2_support_packages)', origin='maker',
          declared_license=YASKAWA_LICENCE, opts={'mesh_colours': True},
          ref_pages=['https://www.motoman.com/en-us/products/robots/collaborative/hc-series/hc10dtp']),
+    # Yaskawa industrial arms with an exactly named file in the same repository (1 Dec 2026). The GRI listings'
+    # reach was Yaskawa's vertical reach and has been corrected to the horizontal reach (curated files).
+    *[dict(gri=f'yaskawa-motoman-{m.replace("_", "-")}', cat='industrial-arm', src=YASKAWA + f'{pkg}/urdf/{m}.xacro',
+           variant=f'{name} (Yaskawa model file "{m}")', author='Yaskawa (motoman_ros2_support_packages)', origin='maker',
+           declared_license=YASKAWA_LICENCE, opts={'mesh_colours': True},
+           ref_pages=[f'https://www.motoman.com/en-us/products/robots/{page}'])
+      for m, pkg, name, page in (
+          ('gp4', 'motoman_gp4_support', 'GP4', 'industrial/assembly-handling/gp-series/gp4'),
+          ('gp7', 'motoman_gp7_support', 'GP7', 'industrial/assembly-handling/gp-series/gp7'),
+          ('gp8', 'motoman_gp8_support', 'GP8', 'industrial/assembly-handling/gp-series/gp8'),
+          ('gp8l', 'motoman_gp8l_support', 'GP8L', 'industrial/assembly-handling/gp-series/gp8l'),
+          ('gp12', 'motoman_gp12_support', 'GP12', 'industrial/assembly-handling/gp-series/gp12'),
+          ('gp20hl', 'motoman_gp20hl_support', 'GP20HL', 'industrial/assembly-handling/gp-series/gp20hl'),
+          ('gp25', 'motoman_gp25_support', 'GP25', 'industrial/assembly-handling/gp-series/gp25'),
+          ('gp25_12', 'motoman_gp25_support', 'GP25-12', 'industrial/assembly-handling/gp-series/gp25-12'),
+          ('gp35l', 'motoman_gp35l_support', 'GP35L', 'industrial/assembly-handling/gp-series/gp35l'),
+          ('gp50', 'motoman_gp50_support', 'GP50', 'industrial/assembly-handling/gp-series/gp50'),
+          ('gp70l', 'motoman_gp70l_support', 'GP70L', 'industrial/assembly-handling/gp-series/gp70l'),
+          ('gp88', 'motoman_gp88_support', 'GP88', 'industrial/assembly-handling/gp-series/gp88'),
+          ('gp110', 'motoman_gp110_support', 'GP110', 'industrial/assembly-handling/gp-series/gp110'),
+          ('gp165r', 'motoman_gp165r_support', 'GP165R', 'industrial/assembly-handling/gp-series/gp165r'),
+          ('gp180', 'motoman_gp180_support', 'GP180', 'industrial/assembly-handling/gp-series/gp180'),
+          ('gp180_120', 'motoman_gp180_support', 'GP180-120', 'industrial/assembly-handling/gp-series/gp180-120'),
+          ('gp200r', 'motoman_gp200r_support', 'GP200R', 'industrial/assembly-handling/gp-series/gp200r'),
+          ('gp215', 'motoman_gp215_support', 'GP215', 'industrial/assembly-handling/gp-series/gp215'),
+          ('gp225', 'motoman_gp225_support', 'GP225', 'industrial/assembly-handling/gp-series/gp225'),
+          ('gp250', 'motoman_gp250_support', 'GP250', 'industrial/assembly-handling/gp-series/gp250'),
+          ('ar2010', 'motoman_ar2010_support', 'AR2010', 'industrial/welding-cutting/ar-series/ar2010'),
+          ('motomini', 'motoman_motomini_support', 'MotoMINI', 'industrial-robots/assembly-handling/motomini-series/motomini'),
+          ('mpx1950', 'motoman_mpx1950_support', 'MPX1950', 'industrial/painting-dispensing/mpx-series/mpx1950'),
+          ('hc30pl', 'motoman_hc20_support', 'HC30PL', 'collaborative/hc-series/hc30pl'))],
     # Astribot (official descriptions, Apache-2.0; manifest.json of release v2.1.2: "license_clearance": "approved").
     # Meshes are Git LFS objects: run `git lfs pull --include "astribot_s1/**"` in the cached clone.
     dict(gri='astribot-s1', cat='humanoid', src=ASTRIBOT + 'astribot_s1/model/mjcf/robot/s1.xml',

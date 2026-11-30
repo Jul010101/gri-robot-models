@@ -1,0 +1,144 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "8a58c70b4224",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd271b9a0ffetVIpmBTIYFOQvc",
+ "started": "2026-11-30T17:43:48Z",
+ "seconds": 66,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp12-20261201-014348-e49248/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp12_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp12_support/urdf/gp12.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp12_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp12_support/urdf/gp12_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp12",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp12-20261201-014348-e49248/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp12-20261201-014348-e49248/refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/yaskawa-motoman-gp12-20261201-014348-e49248/refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file gp12.xacro defines robot name motoman_gp12 with 6 revolute joints; package.xml confirms ROS-Industrial support for Motoman GP12 (YR-1-06VXH12-A00). Maker page at motoman.com confirms GP12 is a 6-axis, 12kg payload, 1440mm reach robot. Same maker, model, class, and hardware generation as GRI listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'GP12 (Yaskawa model file gp12)' matches the source file gp12.xacro with name_attr motoman_gp12; no options shown which aligns with standard specification listed in package.xml."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "package.xml for motoman_gp12_support declares license BSD-3-Clause covering configuration data, 3D models and launch files. README.md shows Apache-2.0 and BSD-3-Clause badges; GP12 package specifically uses BSD-3-Clause. No separate restrictive mesh licence found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause permits public display, format conversion, redistribution with attribution. No NC, ND, or all-rights-reserved terms applicable to the model files."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.345m, base footprint 0.438 x 0.303m are consistent with a GP12 rated at 1440mm horizontal reach / 2511mm vertical reach (maker specs). The zero-pose model height is less than full extension reach, as expected."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "6 moving revolute joints (joint_1 through joint_6) in the source file match the 6-axis specification. Fixed joints (base_link-base, joint_6-flange, flange-tool0) are coordinate frames only."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model_on_gri shows 7 components across 4 groups (base, arm, wrist, flange). The source xacro defines exactly the links shown (base_link, link_1-6, base, flange, tool0). No optional hardware or unlisted joints are present. Explode note is accurate."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp12_support/urdf",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp12_support/urdf/gp12.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp12_support/package.xml",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp12"
+  ],
+  "summary": "The GP12 source model matches the GRI listing in identity, licence, dimensions, and DoF with no fabrication concerns."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Source file gp12.xacro defines robot name motoman_gp12 with 6 revolute joints; package.xml confirms ROS-Industrial support for Motoman GP12 (YR-1-06VXH12-A00). Maker page at motoman.com confirms GP12 is a 6-axis, 12kg payload, 1440mm reach robot. Same maker, model, class, and hardware generation as GRI listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"Variant label 'GP12 (Yaskawa model file gp12)' matches the source file gp12.xacro with name_attr motoman_gp12; no options shown which aligns with standard specification listed in package.xml.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"package.xml for motoman_gp12_support declares license BSD-3-Clause covering configuration data, 3D models and launch files. README.md shows Apache-2.0 and BSD-3-Clause badges; GP12 package specifically uses BSD-3-Clause. No separate restrictive mesh licence found.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"BSD-3-Clause permits public display, format conversion, redistribution with attribution. No NC, ND, or all-rights-reserved terms applicable to the model files.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Measured height 1.345m, base footprint 0.438 x 0.303m are consistent with a GP12 rated at 1440mm horizontal reach / 2511mm vertical reach (maker specs). The zero-pose model height is less than full extension reach, as expected.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"6 moving revolute joints (joint_1 through joint_6) in the source file match the 6-axis specification. Fixed joints (base_link-base, joint_6-flange, flange-tool0) are coordinate frames only.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"Model_on_gri shows 7 components across 4 groups (base, arm, wrist, flange). The source xacro defines exactly the links shown (base_link, link_1-6, base, flange, tool0). No optional hardware or unlisted joints are present. Explode note is accurate.\"}},\"defects\":[],\"sources_checked\":[\"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd/motoman_gp12_support/urdf\",\"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp12_support/urdf/gp12.xacro\",\"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_gp12_support/package.xml\",\"https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp12\"],\"summary\":\"The GP12 source model matches the GRI listing in identity, licence, dimensions, and DoF with no fabrication concerns.\"}",
+ "sandbox": true,
+ "listing_sha": "51b57be6cc90",
+ "evidence_basis": "dd9f53995371"
+}

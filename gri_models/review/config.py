@@ -97,7 +97,9 @@ def assemblies(slug: str, assets: list[dict]) -> list[dict]:
                     'joints': [j['name'] for j in m.get('joints') or []], 'model_stage': st.get('stage'),
                     'model_version': state.version(key), 'components': (facts.get('measured') or {}).get('components'),
                     **({'not_shown': sorted(m['not_shown'])} if m.get('not_shown') else {}),
-                    **({'limitations': [x['en'] for x in m['limitations']]} if m.get('limitations') else {})})
+                    **({'limitations': [x['en'] for x in m['limitations']]} if m.get('limitations') else {}),
+                    **({'claims_to_verify': facts['asset']['claims_to_verify']}
+                       if (facts.get('asset') or {}).get('claims_to_verify') else {})})
     return out
 
 
@@ -265,7 +267,9 @@ def _prompt(role: str, facts: dict) -> str:
             "extracted from them in sources/<key>.txt). Read those files as the cited source; every other source you fetch yourself.\n"
             "Each assembly names its source_commit and source_file_at_commit: the exact revision of the maker's model file it "
             "was built from (with xacro_arguments_used when the file is a xacro). Check model files at that commit; a repository's "
-            "default branch may be older or newer.\n")
+            "default branch may be older or newer.\nAn assembly may list claims_to_verify: statements about its source files with the "
+            "file or page that shows them. A claim is not evidence until you open that file or page and see it; an unconfirmed claim "
+            "counts for nothing and a false one is a defect.\n")
     if role == 'config_truth':
         task = ("Verify every edition, option, rule and price against the cited manufacturer page(s) yourself with webfetch "
                 f"(start with the source URLs in config.json and {r['maker_website']}). Report each unsupported row as a defect "

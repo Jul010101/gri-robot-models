@@ -1,0 +1,165 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "58df164d6eea",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd298a06bffeagMznfFDNONXcY",
+ "started": "2026-11-30T17:01:19Z",
+ "seconds": 47,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/g2_crs_omnipicker.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/G2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/genie_sim_robot_model/tree/fb6de335f6a2/robots/genie/g2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/THIRD_PARTY_NOTICES",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/THIRD_PARTY_NOTICES)"
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/robot.yml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/THIRD_PARTY_NOTICES",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/DOCS/OS/g2-user-manual",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository identifies this as a G2 mobile manipulation platform, and its product manual describes the AGIBOT G2 as a wheeled humanoid with two 7-DoF arms. The model's form and 1.795 m height are consistent with the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The pinned g2_crs_omnipicker xacro explicitly selects crs arms and omnipicker for both grippers. The repository's robot.yml also identifies these as defaults."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned THIRD_PARTY_NOTICES section 7 explicitly covers the G2 body, CRS arms and OmniPicker descriptions, meshes and collision geometry under Apache-2.0; the Wuji exception is not the selected gripper."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, derivative works and redistribution, including commercial use, subject to its conditions. The package LICENSE includes the licence and the relevant AgiBot notice; changes and applicable notices must be preserved."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 1.795 m height matches the upper end of the listing's 1.225–1.795 m range. The maker's manual gives 760 × 640 mm, consistent with the measured 755 × 636 mm root footprint."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker's user manual and listing state 25 DoF excluding end effectors. The recorded model joints comprise 5 body, 3 head, 14 arm and 4 steering joints, or 26 before drive wheels and grippers. The one-DoF difference is not explained by the available evidence. The claimed 26-DoF brochure quotation could not be independently checked."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The selected arms and grippers, link groups and joints are supported by the source and recorded expansion. The explode note describes visual link separation rather than internal disassembly, and the limitations identify the chosen variant."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The model has 26 non-wheel-drive, non-gripper moving joints when all four steering joints are counted, while the listing and maker's user manual state 25 DoF excluding end effectors. The claimed conflicting brochure figure was not independently verified.",
+    "where": "GRI DoF specification and joints view",
+    "fix_hint": "Verify the current maker brochure and the manufacturer's DoF counting convention; clarify the discrepancy in the listing or model limitations."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "sheet.png",
+   "refs/02-maker.jpg",
+   "https://github.com/AgibotTech/genie_sim_robot_model/tree/fb6de335f6a2/robots/genie/g2",
+   "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/THIRD_PARTY_NOTICES",
+   "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/g2_crs_omnipicker.urdf.xacro",
+   "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.urdf.xacro",
+   "https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/robot.yml",
+   "https://www.agibot.com/products/G2",
+   "https://www.agibot.com/DOCS/OS/g2-user-manual"
+  ],
+  "summary": "The G2 identity, selected variant and licence are supported, but the one-DoF difference from the maker's manual remains unresolved."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker's repository identifies this as a G2 mobile manipulation platform, and its product manual describes the AGIBOT G2 as a wheeled humanoid with two 7-DoF arms. The model's form and 1.795 m height are consistent with the listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The pinned g2_crs_omnipicker xacro explicitly selects crs arms and omnipicker for both grippers. The repository's robot.yml also identifies these as defaults.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned THIRD_PARTY_NOTICES section 7 explicitly covers the G2 body, CRS arms and OmniPicker descriptions, meshes and collision geometry under Apache-2.0; the Wuji exception is not the selected gripper.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 permits public display, derivative works and redistribution, including commercial use, subject to its conditions. The package LICENSE includes the licence and the relevant AgiBot notice; changes and applicable notices must be preserved.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 1.795 m height matches the upper end of the listing's 1.225–1.795 m range. The maker's manual gives 760 × 640 mm, consistent with the measured 755 × 636 mm root footprint.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The maker's user manual and listing state 25 DoF excluding end effectors. The recorded model joints comprise 5 body, 3 head, 14 arm and 4 steering joints, or 26 before drive wheels and grippers. The one-DoF difference is not explained by the available evidence. The claimed 26-DoF brochure quotation could not be independently checked.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The selected arms and grippers, link groups and joints are supported by the source and recorded expansion. The explode note describes visual link separation rather than internal disassembly, and the limitations identify the chosen variant.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The model has 26 non-wheel-drive, non-gripper moving joints when all four steering joints are counted, while the listing and maker's user manual state 25 DoF excluding end effectors. The claimed conflicting brochure figure was not independently verified.\",\"where\":\"GRI DoF specification and joints view\",\"fix_hint\":\"Verify the current maker brochure and the manufacturer's DoF counting convention; clarify the discrepancy in the listing or model limitations.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"sheet.png\",\"refs/02-maker.jpg\",\"https://github.com/AgibotTech/genie_sim_robot_model/tree/fb6de335f6a2/robots/genie/g2\",\"https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/THIRD_PARTY_NOTICES\",\"https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/g2_crs_omnipicker.urdf.xacro\",\"https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.urdf.xacro\",\"https://raw.githubusercontent.com/AgibotTech/genie_sim_robot_model/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/robot.yml\",\"https://www.agibot.com/products/G2\",\"https://www.agibot.com/DOCS/OS/g2-user-manual\"],\"summary\":\"The G2 identity, selected variant and licence are supported, but the one-DoF difference from the maker's manual remains unresolved.\"}",
+ "sandbox": true,
+ "listing_sha": "fef7a313fa82",
+ "evidence_basis": "1ca7e53742f4"
+}

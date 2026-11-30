@@ -1,0 +1,174 @@
+{
+ "role": "config_truth",
+ "protocol": 3,
+ "version": "af55e8c2d93e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd272cf51ffetg83jm829WNQmq",
+ "started": "2026-11-30T17:42:37Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/guide.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/guide.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "assemblies.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Kinova’s specification sheet identifies the Gen3 ultra lightweight robot and lists 6 DoF and 7 DoF models (sources/sheet.pdf, p. 2)."
+   },
+   "editions_supported": {
+    "result": "pass",
+    "note": "The names and stated weight, reach and mid-range continuous payload match the corresponding columns in sources/sheet.pdf, p. 2; no edition price is shown."
+   },
+   "options_supported": {
+    "result": "pass",
+    "note": "The sheet describes the optional integrated 2D/3D vision module and its sensors; the guide documents both Robotiq grippers as optional and fully supported (sources/sheet.pdf, pp. 1–2; sources/guide.pdf, original p. 97)."
+   },
+   "availability_by_edition": {
+    "result": "fail",
+    "note": "vision-module has an empty standard_in list, but Kinova’s guide says the vision module is standard on the interface module and the robot can be purchased without it (sources/guide.pdf, original p. 26). The specification sheet instead calls vision optional, so the manufacturer documents should be reconciled."
+   },
+   "rules_supported": {
+    "result": "pass",
+    "note": "config.json contains no explicit requires or excludes rules."
+   },
+   "prices_supported": {
+    "result": "pass",
+    "note": "No numeric prices are shown. The cited specification sheet lists no model price and asks visitors to request a demo, so the editions’ not-listed wording fits that source."
+   },
+   "nothing_invented": {
+    "result": "pass",
+    "note": "The cited Kinova documents support both models, vision and both grippers. The guide’s current-firmware matrix lists both models with and without vision and both grippers; no restriction contradicting the reachable vision-plus-gripper combinations was found in the supplied maker pages. The checked model files support the stated vision and joint configurations."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "vision-module is not marked standard in either edition, although Kinova’s user guide states that the vision module is standard and purchase without it is an option. The sheet calls it optional, creating conflicting manufacturer evidence that should not be silently resolved as non-standard.",
+    "where": "config.json, options.vision-module.standard_in; sources/guide.pdf, original p. 26; sources/sheet.pdf, pp. 1–2",
+    "fix_hint": "Clarify the current standard configuration with Kinova, then update standard_in and the default selection or explain the discrepancy using the confirmed source."
+   }
+  ],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "assemblies.png",
+   "sources/guide.pdf",
+   "sources/guide.txt",
+   "sources/sheet.pdf",
+   "sources/sheet.txt",
+   "https://www.kinovarobotics.com",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md"
+  ],
+  "summary": "The configurator fails because its vision-module standard status conflicts with Kinova’s user guide, although Kinova’s specification sheet describes vision as optional."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Kinova’s specification sheet identifies the Gen3 ultra lightweight robot and lists 6 DoF and 7 DoF models (sources/sheet.pdf, p. 2).\"},\"editions_supported\":{\"result\":\"pass\",\"note\":\"The names and stated weight, reach and mid-range continuous payload match the corresponding columns in sources/sheet.pdf, p. 2; no edition price is shown.\"},\"options_supported\":{\"result\":\"pass\",\"note\":\"The sheet describes the optional integrated 2D/3D vision module and its sensors; the guide documents both Robotiq grippers as optional and fully supported (sources/sheet.pdf, pp. 1–2; sources/guide.pdf, original p. 97).\"},\"availability_by_edition\":{\"result\":\"fail\",\"note\":\"vision-module has an empty standard_in list, but Kinova’s guide says the vision module is standard on the interface module and the robot can be purchased without it (sources/guide.pdf, original p. 26). The specification sheet instead calls vision optional, so the manufacturer documents should be reconciled.\"},\"rules_supported\":{\"result\":\"pass\",\"note\":\"config.json contains no explicit requires or excludes rules.\"},\"prices_supported\":{\"result\":\"pass\",\"note\":\"No numeric prices are shown. The cited specification sheet lists no model price and asks visitors to request a demo, so the editions’ not-listed wording fits that source.\"},\"nothing_invented\":{\"result\":\"pass\",\"note\":\"The cited Kinova documents support both models, vision and both grippers. The guide’s current-firmware matrix lists both models with and without vision and both grippers; no restriction contradicting the reachable vision-plus-gripper combinations was found in the supplied maker pages. The checked model files support the stated vision and joint configurations.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"vision-module is not marked standard in either edition, although Kinova’s user guide states that the vision module is standard and purchase without it is an option. The sheet calls it optional, creating conflicting manufacturer evidence that should not be silently resolved as non-standard.\",\"where\":\"config.json, options.vision-module.standard_in; sources/guide.pdf, original p. 26; sources/sheet.pdf, pp. 1–2\",\"fix_hint\":\"Clarify the current standard configuration with Kinova, then update standard_in and the default selection or explain the discrepancy using the confirmed source.\"}],\"sources_checked\":[\"config.json\",\"selections.json\",\"facts.json\",\"assemblies.png\",\"sources/guide.pdf\",\"sources/guide.txt\",\"sources/sheet.pdf\",\"sources/sheet.txt\",\"https://www.kinovarobotics.com\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md\"],\"summary\":\"The configurator fails because its vision-module standard status conflicts with Kinova’s user guide, although Kinova’s specification sheet describes vision as optional.\"}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "d69377d96ce0"
+}

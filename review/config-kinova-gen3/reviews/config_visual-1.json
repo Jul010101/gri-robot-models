@@ -1,0 +1,139 @@
+{
+ "role": "config_visual",
+ "protocol": 3,
+ "version": "f58138951741",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd275f6baffecauKqr4ovLdF5H",
+ "started": "2026-11-30T17:39:10Z",
+ "seconds": 38,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "config.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "selections.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "assemblies.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/guide.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/guide.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "assembly_geometry_matches": {
+    "result": "fail",
+    "note": "The base assembly omits the standard end-effector interface: its source README says the end_effector_link was deleted, and the render shows a plain wrist face. Kinova lists the interface module as a robot component (sources/guide.txt, lines 64–72)."
+   },
+   "selection_mapping": {
+    "result": "pass",
+    "note": "Each selection maps to an assembly with the corresponding edition and listed options. The 7-DoF vision-only selection uses the closest available assembly, although that assembly omits the interface module."
+   },
+   "captions_honest": {
+    "result": "fail",
+    "note": "The 7-DoF vision-only caption calls the view a Gen3 with the vision module without disclosing that the standard end-effector interface is missing; the selection is also marked exact."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The source models identify the arms as Gen3, and the rendered assemblies are consistent with Kinova Gen3 arms."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The base assembly lacks the standard end-effector interface module, but the vision-only selection is marked exact and its caption does not disclose the omission. The source model's README explicitly says end_effector_link was deleted; Kinova's guide lists the interface module as a robot component.",
+    "where": "facts.json assembly base; selections.json gen3-7dof with vision-module; assemblies.png first row",
+    "fix_hint": "Restore the interface module in the 3D assembly, or mark the selection non-exact and explicitly name the missing interface module in its caption and omission metadata."
+   }
+  ],
+  "sources_checked": [
+   "config.json",
+   "selections.json",
+   "facts.json",
+   "assemblies.png",
+   "sources/guide.pdf",
+   "sources/guide.txt",
+   "sources/sheet.pdf",
+   "sources/sheet.txt",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md"
+  ],
+  "summary": "The vision-only 7-DoF view omits the standard end-effector interface without disclosing the omission."
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"assembly_geometry_matches\": {\n      \"result\": \"fail\",\n      \"note\": \"The base assembly omits the standard end-effector interface: its source README says the end_effector_link was deleted, and the render shows a plain wrist face. Kinova lists the interface module as a robot component (sources/guide.txt, lines 64–72).\"\n    },\n    \"selection_mapping\": {\n      \"result\": \"pass\",\n      \"note\": \"Each selection maps to an assembly with the corresponding edition and listed options. The 7-DoF vision-only selection uses the closest available assembly, although that assembly omits the interface module.\"\n    },\n    \"captions_honest\": {\n      \"result\": \"fail\",\n      \"note\": \"The 7-DoF vision-only caption calls the view a Gen3 with the vision module without disclosing that the standard end-effector interface is missing; the selection is also marked exact.\"\n    },\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source models identify the arms as Gen3, and the rendered assemblies are consistent with Kinova Gen3 arms.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The base assembly lacks the standard end-effector interface module, but the vision-only selection is marked exact and its caption does not disclose the omission. The source model's README explicitly says end_effector_link was deleted; Kinova's guide lists the interface module as a robot component.\",\n      \"where\": \"facts.json assembly base; selections.json gen3-7dof with vision-module; assemblies.png first row\",\n      \"fix_hint\": \"Restore the interface module in the 3D assembly, or mark the selection non-exact and explicitly name the missing interface module in its caption and omission metadata.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"config.json\",\n    \"selections.json\",\n    \"facts.json\",\n    \"assemblies.png\",\n    \"sources/guide.pdf\",\n    \"sources/guide.txt\",\n    \"sources/sheet.pdf\",\n    \"sources/sheet.txt\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md\"\n  ],\n  \"summary\": \"The vision-only 7-DoF view omits the standard end-effector interface without disclosing the omission.\"\n}",
+ "sandbox": true,
+ "listing_sha": "b7f343d070bf",
+ "evidence_basis": "473d7af0cc0e"
+}
