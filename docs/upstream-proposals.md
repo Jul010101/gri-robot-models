@@ -14,7 +14,7 @@ never AI-reconstructed geometry.
 | 6 | GRI toolkit itself (`robot-models`) | Publishing the importer/explode/validation toolkit as open source under Apache-2.0 | Lets makers build GRI packages themselves | Repository is self-contained (no secrets; DB access through env) | owner decision |
 | 7 | ros-industrial/abb (`abb_irb2600_support`) | `meshes/irb2600_12_165/visual/link_6.stl` (used by both IRB 2600 files) is a disk 0.63 m wide and 0.34 m long, not the tool flange | Report as an issue with the mesh bounds; a correct flange mesh would let the IRB 2600 be shown | Load the STL: bounds x -0.34..0, y/z -0.315..0.315 m | not submitted |
 
-## Lists that would link to this toolkit (prepared, NOT submitted)
+## Lists that would link to this toolkit
 
 Owner goal (30 Nov 2026): recognition and links for the open-source release. These are curated
 "awesome" lists whose scope covers robot-description converters and model collections. Each entry
@@ -22,8 +22,8 @@ follows the list's own format; submit one pull request per list, from the owner'
 
 | List | Section | Proposed line |
 |---|---|---|
-| [jslee02/awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) (3.1k stars) | Robot Description & Models | `* 🟢 [GRI robot-models](https://github.com/global-robot-index/robot-models) - Converts URDF, Xacro and MJCF robot descriptions into web-ready glTF with part groups, joints, sources and licences; 130+ converted robot models.` |
-| [gbionics/awesome-urdf](https://github.com/gbionics/awesome-urdf) (170 stars) | Tools | `- [GRI robot-models](https://github.com/global-robot-index/robot-models) - Converts URDF/Xacro (and MJCF) into glTF for the web, keeping links, joints and coupled joints, with licence and provenance per model. [Apache-2.0]` |
+| [jslee02/awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) (3.1k stars): **not yet eligible** (its automated bar: repository 6 months old, 100 stars, 3 outside people who opened issues or PRs; suggestions go through its issue form, not PRs) | Robot Description & Models | `* 🟢 [GRI robot-models](https://github.com/global-robot-index/robot-models) - Converts URDF, Xacro and MJCF robot descriptions into web-ready glTF with part groups, joints, sources and licences; 130+ converted robot models.` |
+| [gbionics/awesome-urdf](https://github.com/gbionics/awesome-urdf) (170 stars): **submitted 30 Nov 2026 as [PR #22](https://github.com/gbionics/awesome-urdf/pull/22)** | Tools | `- [GRI robot-models](https://github.com/global-robot-index/robot-models) - Converts URDF/Xacro (and MJCF) into glTF for the web, keeping links, joints and coupled joints, with licence and provenance per model. [Apache-2.0]` |
 
 Not proposed: robot-descriptions/awesome-robot-descriptions lists robot description files, not
 converters, and our GLB packages are derived files whose originals are already listed there.
