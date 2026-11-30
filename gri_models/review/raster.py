@@ -22,9 +22,10 @@ def _grid(k: int) -> np.ndarray:
 
 
 def zbuffer(px: np.ndarray, py: np.ndarray, pz: np.ndarray, rgb: np.ndarray, W: int, H: int,
-            bg: np.ndarray) -> np.ndarray:
+            bg: np.ndarray, with_mask: bool = False):
     """px, py, pz: (n, 3) pixel x, pixel y (row, top = 0) and depth (larger = nearer) per vertex;
-    rgb: (n, 3) float colour per triangle. Returns an (H, W, 3) float image."""
+    rgb: (n, 3) float colour per triangle. Returns an (H, W, 3) float image, plus an (H, W) bool
+    mask of covered pixels when with_mask is set."""
     flat_all, z_all, t_all = [], [], []
     inside = (px.max(1) >= 0) & (px.min(1) < W) & (py.max(1) >= 0) & (py.min(1) < H)
     e = np.stack([np.hypot(px[:, 1] - px[:, 0], py[:, 1] - py[:, 0]),
@@ -68,6 +69,7 @@ def zbuffer(px: np.ndarray, py: np.ndarray, pz: np.ndarray, rgb: np.ndarray, W: 
         t_all.append(np.full(int(ok.sum()), t))
     img = np.empty((H * W, 3))
     img[:] = bg
+    hit = np.zeros(H * W, bool)
     if flat_all:
         flat, z, tid = np.concatenate(flat_all), np.concatenate(z_all), np.concatenate(t_all)
         o = np.lexsort((-z, flat))   # per pixel, nearest first
@@ -75,4 +77,7 @@ def zbuffer(px: np.ndarray, py: np.ndarray, pz: np.ndarray, rgb: np.ndarray, W: 
         first = np.ones(len(flat), bool)
         first[1:] = flat[1:] != flat[:-1]
         img[flat[first]] = rgb[tid[first]]
+        hit[flat[first]] = True
+    if with_mask:
+        return img.reshape(H, W, 3), hit.reshape(H, W)
     return img.reshape(H, W, 3)

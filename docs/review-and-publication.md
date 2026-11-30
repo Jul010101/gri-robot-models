@@ -108,18 +108,28 @@ the closest model, base model reviewed).
 
 ## Publication
 
-- Candidate files are immutable: `models/<key>--<version>.glb` (+ preview), recorded in
-  `asset_versions`. Live rows (`robot_models`, `model_assets`, configurator tables) change only
-  through the publication service, which re-checks stage, version and gates, is idempotent,
-  and supports withdraw and rollback to the previous published version.
+- A release is one version of everything the site shows for a package, all immutable and
+  named after the version: the GLB `models/<key>--<version>.glb`, its metadata (parts, joints,
+  options, limitations, sources, licence), the still image used when WebGL is unavailable
+  (`models/previews/<key>--<version>.png`, the reviewed perspective render) and the front image
+  for the comparison line-up (`models/fronts/<key>--<version>.png`, rendered on the CPU by
+  `review/front.py` with the same camera rules as the site's line-up). The release is recorded
+  in `asset_versions` before it can go live. Live rows (`robot_models`, `model_assets`,
+  configurator tables) change only through the publication service, which re-checks stage,
+  version and gates, is idempotent, and supports withdraw and rollback: a rollback copies the
+  previous release's metadata back, so its own preview and front image come back with it.
 - `decide --publish` publishes at most `app_settings.autopublish.canary` packages on its first
   run (canary), then the rest. After each publication a smoke test loads the live robot page
-  (must reference the new file and show the model section) and the GLB (same byte size);
-  failure rolls back automatically.
+  (must reference the new file and show the model section), the GLB (same byte size) and the
+  release's preview and front images (HTTP 200); failure rolls back automatically.
+- `python -m gri_models.registry` writes `registry/STATUS.md` and `registry/status.json`: one row
+  per package from GRI robot to live file (source commit, licence, build version, reviews of that
+  version, stage, live version, preview and front present), with totals counted from those rows.
 - Publications go out in batches of 8 without touching the page cache; each batch ends with
   one `refresh` call, which marks cached pages stale (served while they rebuild in the
   background, `revalidateTag('index', 'max')`), then smoke tests. Before the first batch and
-  90 s after each one the run checks that the home page and a robot page answer within 12 s;
+  90 s after each one the run checks that the home page and a robot page start answering
+  (first byte) within 8 s;
   if not, it stops publishing and only records decisions (circuit breaker).
 - Why: on 29 Nov 2026 each of 54 publications expired the whole page cache at once
   (`expire: 0`). Every visitor and crawler request then rebuilt all listing data together,
