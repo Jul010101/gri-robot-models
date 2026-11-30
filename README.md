@@ -1,5 +1,7 @@
 # GRI robot-models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24685792.svg)](https://doi.org/10.5281/zenodo.24685792)
+
 **Web-ready 3D models of real robots, built from the files their makers publish.**
 
 This is the toolkit and model library behind the 3D viewer, exploded view, joint motion and
@@ -99,7 +101,8 @@ batches with live checks and rollback
   [globalrobotindex.com/licenses/3d-models.txt](https://globalrobotindex.com/licenses/3d-models.txt).
 
 If this saves you time, please credit **Global Robot Index (globalrobotindex.com)**, ideally
-with a link to the robot's page, and cite it with [`CITATION.cff`](CITATION.cff). You can also
+with a link to the robot's page, and cite it with [`CITATION.cff`](CITATION.cff) or its DOI
+[10.5281/zenodo.24685792](https://doi.org/10.5281/zenodo.24685792) (always the latest release). You can also
 embed the live viewer on your site: every robot page has an "Embed 3D model" snippet.
 
 Robot makers: if your robot is missing or a model needs correcting, open an issue or write to
