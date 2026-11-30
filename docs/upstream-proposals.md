@@ -14,6 +14,20 @@ never AI-reconstructed geometry.
 | 6 | GRI toolkit itself (`robot-models`) | Publishing the importer/explode/validation toolkit as open source under Apache-2.0 | Lets makers build GRI packages themselves | Repository is self-contained (no secrets; DB access through env) | owner decision |
 | 7 | ros-industrial/abb (`abb_irb2600_support`) | `meshes/irb2600_12_165/visual/link_6.stl` (used by both IRB 2600 files) is a disk 0.63 m wide and 0.34 m long, not the tool flange | Report as an issue with the mesh bounds; a correct flange mesh would let the IRB 2600 be shown | Load the STL: bounds x -0.34..0, y/z -0.315..0.315 m | not submitted |
 
+## Lists that would link to this toolkit (prepared, NOT submitted)
+
+Owner goal (30 Nov 2026): recognition and links for the open-source release. These are curated
+"awesome" lists whose scope covers robot-description converters and model collections. Each entry
+follows the list's own format; submit one pull request per list, from the owner's account.
+
+| List | Section | Proposed line |
+|---|---|---|
+| [jslee02/awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) (3.1k stars) | Robot Description & Models | `* 🟢 [gri-robot-models](https://github.com/Jul010101/gri-robot-models) - Converts URDF, Xacro and MJCF robot descriptions into web-ready glTF with part groups, joints, sources and licences; 130+ converted robot models.` |
+| [gbionics/awesome-urdf](https://github.com/gbionics/awesome-urdf) (170 stars) | Tools | `- [gri-robot-models](https://github.com/Jul010101/gri-robot-models) - Converts URDF/Xacro (and MJCF) into glTF for the web, keeping links, joints and coupled joints, with licence and provenance per model. [Apache-2.0]` |
+
+Not proposed: robot-descriptions/awesome-robot-descriptions lists robot description files, not
+converters, and our GLB packages are derived files whose originals are already listed there.
+
 Checklist before any submission: confirm the licence of the files touched, follow the target's
 CONTRIBUTING guide and code style, run its tests, describe the change with the reproduction above,
 and never include GRI-internal data.
