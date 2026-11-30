@@ -1,0 +1,173 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "bdde2a685270",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a40162ffe6RlBbOVKQnSH1J",
+ "started": "2026-11-30T16:48:53Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/urdf/crb15000_5_95.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://new.abb.com/products/robotics/robots/collaborative-robots/gofa",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://new.abb.com/products/robotics/robots/collaborative-robots/gofa)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/urdf/crb15000_5_95_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://new.abb.com/products/robotics/robots/collaborative-robots/gofa-crb-15000",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://new.abb.com/products/robotics/robots/collaborative-robots/gofa-crb-15000)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes/crb15000_5_95",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes/crb15000_5_95/visual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://new.abb.com/products/robotics",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned package identifies its model as ABB GoFa CRB 15000-5/0.95, matching the listing's CRB 15000, 5 kg payload and 950 mm reach. The selected xacro names the robot abb_crb15000_5_95."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the selected xacro and the package's CRB 15000-5/0.95 variant. No optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The support package declares Apache-2.0 for a package explicitly containing 3D models; the referenced visual meshes are within that package. The checked mesh directories contain no separate licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation; facts.json reports that the licence ships with the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 876 mm zero-pose distance from joint 2 is about 8% below the listed 950 mm maximum reach, consistent within the allowance, though the measurements are not identical definitions. No listing height or footprint is available for comparison."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro defines six revolute joints, matching both the measured six moving joints and the listing's six axes."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains seven visual links and six revolute joints, consistent with the component counts and enabled modes. The explode note describes visual link separation rather than internal disassembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The source package warns that this is an early CAD conversion and that geometry and kinematics may deviate from the real robot; the visitor-facing limitations do not mention this.",
+    "where": "model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "Add a caveat that the community model may contain conversion errors or deviations from the real robot."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/urdf",
+   "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support",
+   "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes",
+   "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes/crb15000_5_95",
+   "https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes/crb15000_5_95/visual",
+   "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/urdf/crb15000_5_95.xacro",
+   "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/urdf/crb15000_5_95_macro.xacro",
+   "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/package.xml",
+   "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/LICENSE",
+   "https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/README.md",
+   "https://new.abb.com/products/robotics"
+  ],
+  "summary": "The model matches the listed GoFa variant and its stated licence permits the intended use, but visitors should be told about the source's conversion-accuracy warning."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned package identifies its model as ABB GoFa CRB 15000-5/0.95, matching the listing's CRB 15000, 5 kg payload and 950 mm reach. The selected xacro names the robot abb_crb15000_5_95.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the selected xacro and the package's CRB 15000-5/0.95 variant. No optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The support package declares Apache-2.0 for a package explicitly containing 3D models; the referenced visual meshes are within that package. The checked mesh directories contain no separate licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation; facts.json reports that the licence ships with the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 876 mm zero-pose distance from joint 2 is about 8% below the listed 950 mm maximum reach, consistent within the allowance, though the measurements are not identical definitions. No listing height or footprint is available for comparison.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro defines six revolute joints, matching both the measured six moving joints and the listing's six axes.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains seven visual links and six revolute joints, consistent with the component counts and enabled modes. The explode note describes visual link separation rather than internal disassembly.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The source package warns that this is an early CAD conversion and that geometry and kinematics may deviate from the real robot; the visitor-facing limitations do not mention this.\",\n      \"where\": \"model_on_gri.limitations_shown_to_visitors\",\n      \"fix_hint\": \"Add a caveat that the community model may contain conversion errors or deviations from the real robot.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/urdf\",\n    \"https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support\",\n    \"https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes\",\n    \"https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes/crb15000_5_95\",\n    \"https://github.com/ros-industrial/abb/tree/45f4769d826c/abb_crb15000_support/meshes/crb15000_5_95/visual\",\n    \"https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/urdf/crb15000_5_95.xacro\",\n    \"https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/urdf/crb15000_5_95_macro.xacro\",\n    \"https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/package.xml\",\n    \"https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/abb_crb15000_support/LICENSE\",\n    \"https://raw.githubusercontent.com/ros-industrial/abb/45f4769d826cf3ac62a65495f2db67b78b0c81df/README.md\",\n    \"https://new.abb.com/products/robotics\"\n  ],\n  \"summary\": \"The model matches the listed GoFa variant and its stated licence permits the intended use, but visitors should be told about the source's conversion-accuracy warning.\"\n}",
+ "sandbox": true,
+ "listing_sha": "3049fd82706c",
+ "evidence_basis": "99c1f2f35348"
+}

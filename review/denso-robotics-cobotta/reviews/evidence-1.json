@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "9459ca9987d1",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a34398ffeA3iRNz4BDlp2sb",
+ "started": "2026-11-30T16:49:41Z",
+ "seconds": 37,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.densorobotics.com/products/cobotta/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/cobotta/urdf/denso_robot_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/cobotta",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's ROS2 repository identifies its supplied URDF as COBOTTA, and the selected cobotta macro names a six-joint CVR038A1-NV6-NN. DENSO's product page describes COBOTTA as a compact six-axis arm with 0.5 kg payload, matching the listing's product and class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies COBOTTA and the selected cobotta model files without claiming an accessory. The expanded asset has six arm joints and no gripper."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The descriptions package includes meshes and URDF files according to the repository README; its package.xml declares Apache2.0. The inspected COBOTTA directory shows no separate licence or mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 section 2 permits public display, derivatives and distribution; section 4 requires licence and applicable notice preservation. The package is reported to ship the repository licence."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 391 mm distance from joint 2 to the farthest geometry point is about 1.6% above the listing's 385 mm reach, though the measurement definitions differ. No comparable height or base footprint is given. DENSO's product page separately states 342.5 mm overall arm length, which is not directly the same measurement."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Six moving joints match DENSO's six arm axes. The listing's additional axis is the optional electric gripper, which the source model does not include."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven listed link components, six joint controls and visual-only explode note are consistent with the six-axis arm description; no gripper or internal hardware is claimed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The listing says 6+1 axes, but the displayed model contains only the six arm axes and has no visitor-facing limitation explaining that the optional gripper is absent.",
+    "where": "model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "State that the model is the arm only and does not include the optional electric gripper axis."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf",
+   "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions",
+   "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/cobotta",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/README.md",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/LICENSE",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/package.xml",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/cobotta/urdf/denso_robot_macro.xacro",
+   "https://www.densorobotics.com/products/cobotta/"
+  ],
+  "summary": "The maker-supplied COBOTTA arm model and permissive licence support publication, with a recommended clarification that the optional gripper axis is not modeled."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker's ROS2 repository identifies its supplied URDF as COBOTTA, and the selected cobotta macro names a six-joint CVR038A1-NV6-NN. DENSO's product page describes COBOTTA as a compact six-axis arm with 0.5 kg payload, matching the listing's product and class.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies COBOTTA and the selected cobotta model files without claiming an accessory. The expanded asset has six arm joints and no gripper.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The descriptions package includes meshes and URDF files according to the repository README; its package.xml declares Apache2.0. The inspected COBOTTA directory shows no separate licence or mesh exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache 2.0 section 2 permits public display, derivatives and distribution; section 4 requires licence and applicable notice preservation. The package is reported to ship the repository licence.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 391 mm distance from joint 2 to the farthest geometry point is about 1.6% above the listing's 385 mm reach, though the measurement definitions differ. No comparable height or base footprint is given. DENSO's product page separately states 342.5 mm overall arm length, which is not directly the same measurement.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"Six moving joints match DENSO's six arm axes. The listing's additional axis is the optional electric gripper, which the source model does not include.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The seven listed link components, six joint controls and visual-only explode note are consistent with the six-axis arm description; no gripper or internal hardware is claimed.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The listing says 6+1 axes, but the displayed model contains only the six arm axes and has no visitor-facing limitation explaining that the optional gripper is absent.\",\"where\":\"model_on_gri.limitations_shown_to_visitors\",\"fix_hint\":\"State that the model is the arm only and does not include the optional electric gripper axis.\"}],\"sources_checked\":[\"./facts.json\",\"https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf\",\"https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions\",\"https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/cobotta\",\"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/README.md\",\"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/LICENSE\",\"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/package.xml\",\"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/urdf/denso_robot.urdf.xacro\",\"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/cobotta/urdf/denso_robot_macro.xacro\",\"https://www.densorobotics.com/products/cobotta/\"],\"summary\":\"The maker-supplied COBOTTA arm model and permissive licence support publication, with a recommended clarification that the optional gripper axis is not modeled.\"}",
+ "sandbox": true,
+ "listing_sha": "a71b73779107",
+ "evidence_basis": "b7e9daaf87c1"
+}

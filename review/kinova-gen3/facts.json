@@ -1,5 +1,6 @@
 {
  "key": "kinova-gen3",
+ "model_version": "e56d3881e302",
  "gri_listing": {
   "slug": "kinova-gen3",
   "name": "Gen3",
@@ -12,27 +13,16 @@
  },
  "gri_specs": [
   {
+   "field_key": "dof",
+   "value_num": 6,
+   "value_max": 7,
+   "unit": "axes",
+   "grade": "B"
+  },
+  {
    "field_key": "payload_kg",
    "value_num": 4.0,
    "unit": "kg",
-   "grade": "C"
-  },
-  {
-   "field_key": "reach_mm",
-   "value_num": 891.0,
-   "unit": "mm",
-   "grade": "C"
-  },
-  {
-   "field_key": "weight_kg",
-   "value_num": 7.2,
-   "unit": "kg",
-   "grade": "C"
-  },
-  {
-   "field_key": "dof",
-   "value_num": 6.0,
-   "unit": "axes",
    "grade": "C"
   },
   {
@@ -40,11 +30,28 @@
    "value_num": 36.0,
    "unit": "W",
    "grade": "C"
+  },
+  {
+   "field_key": "reach_mm",
+   "value_num": 891,
+   "value_max": 902,
+   "unit": "mm",
+   "grade": "B"
+  },
+  {
+   "field_key": "weight_kg",
+   "value_num": 7.2,
+   "value_max": 8.2,
+   "unit": "kg",
+   "grade": "B"
   }
  ],
  "asset": {
-  "variant_label": "Gen3 7-DoF",
-  "options_shown": [],
+  "variant_label": "Gen3 7-DoF with the vision module",
+  "options_shown": [
+   "edition:gen3-7dof",
+   "vision-module"
+  ],
   "source_repository": "https://github.com/google-deepmind/mujoco_menagerie",
   "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
   "file_in_repository": "kinova_gen3/gen3.xml",
@@ -75,7 +82,43 @@
     "joint_7"
    ]
   },
-  "import_notes": []
+  "import_notes": [],
+  "configurator_assembly": {
+   "note": "This model is the listing's main model. In the listing's official configurator it stands for the editions and options below; their maker wording comes from the configuration file, which is reviewed separately. The listing's specs may cover several editions.",
+   "shown_for": [
+    {
+     "token": "edition:gen3-7dof",
+     "kind": "edition",
+     "name": "Gen3 7 DoF",
+     "maker_description": "7 axes, 8.2 kg, 902 mm reach, 4 kg mid-range continuous payload.",
+     "quote": "Degrees of freedom 6 DoF 7 DoF … (mid-range continuous) 4.0 kg 4.0 kg … Total weight 7.2 kg 8.2 kg … Maximum reach 891 mm 902 mm … Contact us to request a demo",
+     "source": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf"
+    },
+    {
+     "token": "vision-module",
+     "kind": "option",
+     "name": "Integrated vision module",
+     "maker_description": "2D/3D vision in the wrist: a colour sensor and an Intel RealSense depth sensor.",
+     "quote": "OPTIONAL … INTEGRATED 2D/3D … VISION MODULE … VISION (OPTIONAL) … Color sensor … Depth sensor (Intel® RealSense",
+     "source": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf"
+    }
+   ],
+   "source_documents": [
+    {
+     "source": "sheet",
+     "url": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf",
+     "title": "Kinova Gen3 ultra lightweight robot: technical specifications",
+     "pdf": "sources/sheet.pdf",
+     "text": "sources/sheet.txt",
+     "pages": [
+      1,
+      2
+     ],
+     "total_pages": 2,
+     "sha256": "77b9df976715d5831966312ae3636d2ead791521571725fcb50bd0e3245ad610"
+    }
+   ]
+  }
  },
  "licence": {
   "detected": {
@@ -116,7 +159,8 @@
     "components": 1
    }
   ],
-  "explode_note": "Visual separation of the documented links; not a disassembly procedure."
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": []
  },
  "reference_images": [
   {
@@ -136,16 +180,22 @@
  ],
  "measured": {
   "height_m": 0.737,
-  "footprint_m": [
+  "overall_extent_m": [
    0.506,
    0.115
   ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
   "moving_joints": 7,
   "components": 8,
   "joint_types": [
    "continuous",
    "revolute"
   ],
+  "base_footprint_m": [
+   0.092,
+   0.092
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)",
   "reach_from_joint2_m": 0.51,
   "reach_note": "farthest geometry point from the 2nd joint axis in the shipped (zero) pose"
  },
@@ -335,6 +385,5 @@
    "minY": -0.043041169238623174,
    "gpuMB": 2.4
   }
- },
- "model_version": "ee3462535681"
+ }
 }

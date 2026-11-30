@@ -1,0 +1,149 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "549ef460cd33",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2b346e6ffeiMuG8lw2CqMR3B",
+ "started": "2026-11-30T16:32:12Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/blob/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/Kinovarobotics/ros2_kortex/blob/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/pdf"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/gen3-robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "Kinova's gen3.xacro names the robot gen3, and its description README distinguishes Gen3 from Gen3 lite. The quoted maker datasheet for the 6-DoF edition could not be opened by the fetch tool, so the edition's size and payload class could not be independently confirmed."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "facts.json records expansion with dof=6, vision=false and no gripper. The source xacro accepts those arguments, and the repository README describes the vision argument as controlling the visual representation."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository's kortex_description package identifies its contents as including 3D models and declares BSD licensing; the repository LICENSE gives BSD-style terms. No separate mesh restriction was identified in the sources checked."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository LICENSE permits redistribution and use in source and binary forms, with or without modification, subject to notice preservation and non-endorsement conditions. It does not prohibit commercial use."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 0.489 m reach is from joint 2 in the shipped pose, not maximum reach, so it is not directly comparable to the stated 891 mm maximum reach. No comparable height or base-footprint specification was verified; the maker PDF could not be opened."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "facts.json reports six moving joints and a six-axis listing, but the maker's quoted edition-specific datasheet could not be opened to independently verify the configurator edition."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The recorded six joints, seven link components, external part groups and visual-only explode note are consistent with the reported expanded source. No internal hardware or gripper is claimed in the model presentation."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The maker documentation for the configurator edition could not be independently verified: webfetch could not read the linked PDF.",
+    "where": "asset.configurator_assembly.shown_for; Kinova_Onepager_Gen3_2026_EN.pdf",
+    "fix_hint": "Provide an accessible manufacturer source or readable copy confirming the 6-DoF edition's specifications before publication."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf (fetch failed: unsupported PDF content)",
+   "https://www.kinovarobotics.com (fetch returned no content)"
+  ],
+  "summary": "The source and licence are consistent with a Kinova Gen3 model, but the configurator edition's maker specifications could not be independently verified, leaving identity and dimensional checks uncertain."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"identity\":{\"result\":\"uncertain\",\"note\":\"Kinova's gen3.xacro names the robot gen3, and its description README distinguishes Gen3 from Gen3 lite. The quoted maker datasheet for the 6-DoF edition could not be opened by the fetch tool, so the edition's size and payload class could not be independently confirmed.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"facts.json records expansion with dof=6, vision=false and no gripper. The source xacro accepts those arguments, and the repository README describes the vision argument as controlling the visual representation.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The repository's kortex_description package identifies its contents as including 3D models and declares BSD licensing; the repository LICENSE gives BSD-style terms. No separate mesh restriction was identified in the sources checked.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository LICENSE permits redistribution and use in source and binary forms, with or without modification, subject to notice preservation and non-endorsement conditions. It does not prohibit commercial use.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The measured 0.489 m reach is from joint 2 in the shipped pose, not maximum reach, so it is not directly comparable to the stated 891 mm maximum reach. No comparable height or base-footprint specification was verified; the maker PDF could not be opened.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"facts.json reports six moving joints and a six-axis listing, but the maker's quoted edition-specific datasheet could not be opened to independently verify the configurator edition.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The recorded six joints, seven link components, external part groups and visual-only explode note are consistent with the reported expanded source. No internal hardware or gripper is claimed in the model presentation.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The maker documentation for the configurator edition could not be independently verified: webfetch could not read the linked PDF.\",\"where\":\"asset.configurator_assembly.shown_for; Kinova_Onepager_Gen3_2026_EN.pdf\",\"fix_hint\":\"Provide an accessible manufacturer source or readable copy confirming the 6-DoF edition's specifications before publication.\"}],\"sources_checked\":[\"./facts.json\",\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro\",\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description\",\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE\",\"https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf (fetch failed: unsupported PDF content)\",\"https://www.kinovarobotics.com (fetch returned no content)\"],\"summary\":\"The source and licence are consistent with a Kinova Gen3 model, but the configurator edition's maker specifications could not be independently verified, leaving identity and dimensional checks uncertain.\"}",
+ "sandbox": true,
+ "listing_sha": "2105c1700a36",
+ "evidence_basis": "79cc98052c06"
+}

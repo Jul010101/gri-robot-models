@@ -205,7 +205,14 @@ def documents(sources: dict, out: Path) -> list[dict]:
         if not s.get('document'):
             continue
         d.mkdir(exist_ok=True)
-        data = _get(s['url'], 300)
+        # one download per document per week, shared by every packet that cites it
+        cached = ROOT / 'cache' / 'documents' / (hashlib.sha256(s['url'].encode()).hexdigest()[:20] + '.pdf')
+        if cached.exists() and time.time() - cached.stat().st_mtime < 7 * 86400:
+            data = cached.read_bytes()
+        else:
+            data = _get(s['url'], 600)
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            cached.write_bytes(data)
         pdf = PdfReader(io.BytesIO(data))
         pages = s.get('pages') or list(range(1, len(pdf.pages) + 1))
         w = PdfWriter()

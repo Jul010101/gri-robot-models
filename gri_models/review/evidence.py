@@ -288,9 +288,8 @@ def build(entry: dict) -> Path:
                   'file_in_repository': m['provenance']['file'], 'format': m['provenance']['format'],
                   'source_folder_url': m['source_url'], 'publisher_type': m['provenance']['origin'],
                   'names_inside_file': model_names(entry), 'import_notes': m['provenance'].get('import_notes', []),
-                  **other_repositories(m), **claims(entry), **assembly_facts(entry)},
-        'licence': {'detected': m['license_info'], 'licence_file_excerpt': (d / 'LICENSE').read_text(errors='replace')[:2500]
-                    if (d / 'LICENSE').exists() else None},
+                  **other_repositories(m), **claims(entry), **assembly_facts(entry, out)},
+        'licence': licence_block(m, d / 'LICENSE', out),
         'model_on_gri': {'fidelity': m['fidelity'], 'modes_enabled': m['modes'],
                          'component_groups': [{'part': p['part'], 'components': len(p['nodes'])} for p in m['parts']],
                          'explode_note': m.get('explode_note'),
@@ -338,6 +337,31 @@ def evidence_basis(facts: dict) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
+def licence_block(m, lic, out):
+    """facts.licence. A LICENSE that combines several notices is also copied in full into the packet
+    (package-LICENSE.txt): the reviewers' file reader cuts very long lines, so a JSON string can hide
+    the notices after the first licence."""
+    block = {'detected': m['license_info'], 'licence_file_excerpt': licence_excerpt(lic)}
+    if lic.exists() and lic.read_text(errors='replace').startswith('== '):
+        (out / 'package-LICENSE.txt').write_text(lic.read_text(errors='replace'))
+        block['package_licence_file'] = 'package-LICENSE.txt'
+    return block
+
+
+def licence_excerpt(path, size=2500):
+    """Start of the package LICENSE for the evidence reviewer. A file that combines several notices
+    ('== <file> ==' sections) gives the start of every section, so a long first licence does not hide
+    the notices after it."""
+    if not path.exists():
+        return None
+    text = path.read_text(errors='replace')
+    parts = re.split(r'(?m)^(?===[^\n]*==\s*$)', text)
+    parts = [x for x in parts if x.strip()]
+    if len(parts) < 2 or not text.startswith('== '):
+        return text[:size]
+    return '\n[...]\n'.join(x[:size] for x in parts)
+
+
 def other_repositories(m: dict) -> dict:
     """Repositories besides the main source whose files the model uses (e.g. Robotiq gripper meshes on a
     Kinova arm), each with an excerpt of its notices as shipped in the package LICENSE."""
@@ -365,18 +389,22 @@ def claims(entry: dict) -> dict:
 CONFIGS = ROOT.parent / 'pipeline' / 'configs'
 
 
-def assembly_facts(entry: dict) -> dict:
-    """For a configurator assembly (catalog `asset`): which editions and options of the listing's
-    official configuration this model is shown for, with the maker's wording from the reviewed
-    configuration file. The listing's specs describe its default edition, not necessarily these."""
-    if not entry.get('asset'):
+def assembly_facts(entry: dict, out: Path | None = None) -> dict:
+    """For a configurator assembly (catalog `asset`), or a listing's main model that stands for one
+    edition (an `edition:` option): which editions and options of the listing's official configuration
+    this model is shown for, with the maker's wording from the reviewed configuration file. The
+    listing's specs describe its default edition (or the whole product), not necessarily these.
+    When the wording comes from a maker PDF (`document: true` source), the pages are downloaded
+    into the packet's sources/ folder (given `out`), because the reviewer's fetch tool cannot read PDFs."""
+    main = not entry.get('asset')
+    if main and not any(t.startswith('edition:') for t in entry.get('options', [])):
         return {}
     src = CONFIGS / f"{entry['gri']}.json"
     cfg = json.loads(src.read_text()) if src.exists() else {}
     sources = cfg.get('sources', {})
     editions = {e['key']: e for e in cfg.get('editions', [])}
     options = {o['key']: o for o in cfg.get('options', [])}
-    shown = []
+    shown, used = [], set()
     for tok in entry.get('options', []):
         k = tok.split(':', 1)[1] if tok.startswith('edition:') else tok
         row = editions.get(k) if tok.startswith('edition:') else options.get(k)
@@ -385,12 +413,21 @@ def assembly_facts(entry: dict) -> dict:
             item.update({'name': row.get('name_en') or row.get('label_en'),
                          'maker_description': row.get('summary_en') or row.get('detail_en'),
                          'quote': row.get('quote'), 'source': (sources.get(row.get('source')) or {}).get('url')})
+            used.add(row.get('source'))
         shown.append(item)
-    return {'configurator_assembly': {
-        'note': ("This model is not the listing's main model. It is shown only in the listing's official configurator, "
-                 'when a visitor selects the editions or options below. Their maker wording comes from the configuration '
-                 "file, which is reviewed separately; the listing's specs describe its default edition."),
-        'shown_for': shown}}
+    note = ("This model is the listing's main model. In the listing's official configurator it stands for the editions "
+            'and options below; their maker wording comes from the configuration file, which is reviewed separately. '
+            "The listing's specs may cover several editions." if main else
+            "This model is not the listing's main model. It is shown only in the listing's official configurator, "
+            'when a visitor selects the editions or options below. Their maker wording comes from the configuration '
+            "file, which is reviewed separately; the listing's specs describe its default edition.")
+    res = {'note': note, 'shown_for': shown}
+    pdfs = {k: s for k, s in sources.items() if s.get('document') and k in used}
+    if pdfs and out is not None:
+        from .config import documents
+        # no download time: the evidence basis must only change when the document does
+        res['source_documents'] = [{k: v for k, v in d.items() if k != 'fetched_at'} for d in documents(pdfs, out)]
+    return {'configurator_assembly': res}
 
 
 def refresh_specs(entry: dict) -> bool:
@@ -415,10 +452,11 @@ def refresh_specs(entry: dict) -> bool:
         facts['asset'].pop('claims_to_verify', None)
         facts['asset'].update(claims(entry))
         names_changed = True
-    a = assembly_facts(entry).get('configurator_assembly')
+    a = assembly_facts(entry, out).get('configurator_assembly')
     if a != facts['asset'].get('configurator_assembly'):
         facts['asset'].pop('configurator_assembly', None)
-        facts['asset'].update(assembly_facts(entry))
+        if a:
+            facts['asset']['configurator_assembly'] = a
         names_changed = True
     o = other_repositories(m).get('geometry_from_other_repositories')
     if o != facts['asset'].get('geometry_from_other_repositories'):
@@ -426,7 +464,7 @@ def refresh_specs(entry: dict) -> bool:
         facts['asset'].update(other_repositories(m))
         names_changed = True
     lic = (ROOT / 'robots' / key / 'LICENSE')
-    licence = {'detected': m['license_info'], 'licence_file_excerpt': lic.read_text(errors='replace')[:2500] if lic.exists() else None}
+    licence = licence_block(m, lic, out)
     if licence != facts.get('licence'):
         facts['licence'] = licence
         names_changed = True

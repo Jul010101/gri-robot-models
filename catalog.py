@@ -161,6 +161,15 @@ CATALOG = [
          ref_images=[dict(pdf='https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3-Lite_2024_EN_2024-07-11-171759_yykn.pdf',
                           page='https://www.kinovarobotics.com/product/gen3-lite-robots',
                           note="product photo from Kinova's Gen3 lite technical sheet (2024), with its standard 2-finger gripper")]),
+    # Link 6: Kinova's ros2_link6 (README: 'This repository is licensed under the Apache License, Version 2.0';
+    # link6_description/package.xml Apache-2.0, while link6_description/LICENSE holds an untitled BSD 3-clause text):
+    # both notices ship. Pose: config/initial_positions.yaml of the description (joint_3 1.57).
+    dict(gri='kinova-link-6', cat='cobot', src='git:https://github.com/Kinovarobotics/ros2_link6@be13f6ddffd9898eb24675e993b406d628820aa0:link6_description/urdf/link6.urdf.xacro',
+         variant='Link 6 (Kinova model file link6.urdf.xacro, no gripper)', author='Kinova (ros2_link6)', origin='maker',
+         license_file=['LICENSE', 'link6_description/LICENSE'], opts=dict(cfg={'joint_3': 1.57}),
+         ref_images=[dict(url='https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/doc/resources/KINOVA_Link6.jpg',
+                          page='https://github.com/Kinovarobotics/ros2_link6', note="Kinova's Link 6 photo in its ros2_link6 README")],
+         ref_pages=['https://www.kinovarobotics.com/product/link-6']),
     dict(gri='psyonic-ability-hand', cat='dexterous-hand', src='rd:ability_hand_mj_description', variant='Ability Hand', author='PSYONIC (ability-hand-api)', origin='maker', opts=dict(upright=True)),
     dict(gri='universal-robots-ur3e', cat='cobot', src='rd:ur3e_description', variant='UR3e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
     dict(gri='universal-robots-ur16e', cat='cobot', src='rd:ur16e_description', variant='UR16e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
@@ -181,6 +190,7 @@ DEEP = 'git:https://github.com/DeepRoboticsLab/deep_robotics_model@d1a3900e7faf7
 BOOSTER = 'git:https://github.com/BoosterRobotics/booster_assets@12a97516f57469078707afb587a5f84c1cb110d1:robots/'
 AGIBOT = 'git:https://github.com/AgibotTech/agibot_x2_urdf@575cc6b988f976c23550e0db85aa1e5475d3652d:'
 AGIBOT_A3 = 'git:https://github.com/AgibotTech/A3-A3U-robot-model@4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77:'
+AGIBOT_G2 = 'git:https://github.com/AgibotTech/genie_sim_robot_model@fb6de335f6a293605204a17608cf0b22b1fef6de:'
 A3_REV = dict(en='AgiBot publishes model files for four A3 body versions (T2.0, T2.5, T3.0 and P1.0); this model uses the latest, P1.0, '
                  'which may differ in details from the robot you receive.',
               zh='智元发布了A3四个机身版本（T2.0、T2.5、T3.0与P1.0）的模型文件；此模型采用最新的P1.0版本，细节可能与实际交付的机器人有所不同。')
@@ -425,6 +435,28 @@ CATALOG += [
          claims=['README_EN.md of the repository at the pinned commit lists the A3 versions T2.0, T2.5, T3.0 and "P1.0 (latest)" '
                  '(a3_p1d0/) and says "The version order is T2.0 -> T2.5 -> T3.0 -> P1.0, with P1.0 being the latest version" and '
                  '"Without dexterous hands, each model has 31 movable joints"; a3_p1d0/urdf/model.urdf has 31 revolute joints.']),
+    # AgiBot G2 (genie_sim_robot_model, Apache-2.0; THIRD_PARTY_NOTICES section 7 names the G2 body, both arm
+    # versions and both grippers as AgiBot's own files). The package default is used: crs arms with OmniPicker
+    # grippers; the choice is disclosed. Zero pose holds the arms straight out, so they are lowered to the sides.
+    # The four wheel-steering joints count towards AgiBot's "26 full-body DOFs"; the drive wheels do not.
+    dict(gri='agibot-g2', cat='mobile-manipulator', src=AGIBOT_G2 + 'robots/genie/g2/g2_crs_omnipicker.urdf.xacro',
+         variant='AGIBOT G2 with OmniPicker grippers (AgiBot Genie Sim model "g2_crs_omnipicker", crs arms)',
+         author='AgiBot (genie_sim_robot_model)', origin='maker',
+         license_file=['robots/genie/LICENSE', 'THIRD_PARTY_NOTICES'],
+         limits=(dict(en='AgiBot publishes G2 model files with two arm versions (crs and crsB) and several end effectors; this model uses the default, crs arms with OmniPicker grippers, which may differ from the robot you receive.',
+                      zh='智元发布的G2模型文件包含两种手臂版本（crs与crsB）和多种末端执行器；此模型采用默认配置，即crs手臂配OmniPicker夹爪，可能与实际交付的机器人有所不同。'),),
+         ref_images=[dict(pdf='https://cms-tos.agibot.com/manuals/20261029/20261112/AGIBOT-Product-Brochure-EN-20261029-b3a1750497f9.pdf',
+                          pdf_page=9, pdf_image=1, page='https://www.agibot.com/',
+                          note="product photo of the AGIBOT G2 from AgiBot's product brochure (October 2026), page 10")],
+         opts=dict(cfg={'idx21_arm_l_joint1': 1.5708, 'idx22_arm_l_joint2': -1.3, 'idx61_arm_r_joint1': 1.5708, 'idx62_arm_r_joint2': 1.3},
+                   parts={r'^body_link\d$': 'torso'}),
+         claims=['THIRD_PARTY_NOTICES at the pinned commit, section 7 "AgiBot Genie G2 (Mobile Manipulation Platform)", says the xacro '
+                 'descriptions, meshes and collision geometry "for the G2 robot body (T2 variant), CRS/CRS-B dual arms, Omnipicker '
+                 'gripper, and SwiftPicker gripper are authored by AgiBot Inc. and released under the Apache License 2.0".',
+                 "AgiBot's product brochure (October 2026, page 10) says \"26 full-body DOFs, with engaging and agile head and waist "
+                 'motion control; Four-steered-wheel chassis design" and lists "Full-Body DOFs (Excluding End-Effectors)" 26; the model '
+                 'has 5 body (waist/lift) joints, 3 head joints, 2 x 7 arm joints and 4 wheel-steering joints = 26, plus 4 drive '
+                 'wheels and the gripper joints.']),
     # LinkerBot (linkerhand-urdf, Apache-2.0)
     *[dict(gri=f'linkerbot-linker-hand-{g}', cat='dexterous-hand', src=LINKER + p, variant=f'Linker Hand {v} (right)', author='LinkerBot (linkerhand-urdf)',
            origin='maker', opts=dict(upright=True), ref_pages=[f"https://www.linkerbot.cn/details/LinkerHand{v.replace(' ', '')}/"])
@@ -498,6 +530,29 @@ CATALOG += [
     # ROKAE (rokae_ros2, Apache-2.0)
     dict(gri='rokae-sr3-3-0-7c', cat='cobot', src=ROKAE + 'xMateSR3.urdf.xacro', variant='xMate SR3', author='ROKAE (rokae_ros2)', origin='maker'),
     dict(gri='rokae-sr5-5-0-9c', cat='cobot', src=ROKAE + 'xMateSR5.urdf.xacro', variant='xMate SR5', author='ROKAE (rokae_ros2)', origin='maker'),
+    # ROKAE CR series: the repository's xMateCR<n> files are the 6-axis CR models. Each file's link
+    # lengths give the reach in ROKAE's comparison table (e.g. CR12: sqrt((0.76 + 0.54 + 0.127)^2 +
+    # 0.15^2) = 1.435 m vs 1434 mm). Not used: xMateCR7 (its links add up to about 1.2 m, while the
+    # CR7-7/0.98C reaches 988 mm, so the file may be an earlier CR7) and the 5-axis CR20 versions.
+    # Held: xMateCR35. Its header names the CR35-4519C (CR35-45/1.9C, 1947 mm), while its link
+    # lengths give the 2246 mm of the CR35-35/2.2C, so the file cannot be matched to either listing
+    # (independent evidence review, 1 Dec 2026).
+    *[dict(gri=f'rokae-{g}', cat='cobot', src=ROKAE + f'xMate{f}.urdf.xacro',
+           variant=f'{name} (ROKAE model file xMate{f})', author='ROKAE (rokae_ros2)', origin='maker',
+           ref_pages=['https://www.rokae.com/cn/product/1/xMateCobots.html'],
+           # the comparison cards on ROKAE's page carry one image per model (img title = model name)
+           ref_images=[dict(url=f'https://www.rokae.com/public/uploads/{img}.png',
+                            page='https://www.rokae.com/cn/product/1/xMateCobots.html',
+                            note=f"ROKAE's product image of the {name} (comparison card titled '{name}' on the maker's page)")],
+           claims=[f"ROKAE's comparison table on https://www.rokae.com/cn/product/1/xMateCobots.html lists "
+                   f"'{name}' with {reach} mm reach (臂展范围) and 6 axes. In rokae_description/urdf/xMate{f}.urdf.xacro "
+                   f"at the pinned commit the joint offsets are upper arm {a} m, forearm {b} m, wrist {c} m "
+                   f"sideways and {d} m to the flange: sqrt(({a} + {b} + {d})^2 + {c}^2) = "
+                   f"{((a + b + d) ** 2 + c ** 2) ** 0.5:.3f} m."])
+      for g, f, name, reach, a, b, c, d, img in (
+          ('cr12-12-1-4c', 'CR12', 'CR12-12/1.4C', 1434, 0.76, 0.54, 0.15, 0.127, '20240307/6f0b7cbddb043cd1c95a3ef5a3f1b42e'),
+          ('cr18-18-1-0c', 'CR18', 'CR18-18/1.0C', 1062, 0.52, 0.405, 0.15, 0.127, '20240307/84ae9cc29587eb4725c7a47fad9f82f4'),
+          ('cr20-20-1-8c', 'CR20', 'CR20-20/1.8C', 1798, 0.9, 0.75, 0.17, 0.14, '20240307/f3efc579eb673772e16670de91da120a'))],
     # KUKA (kuka_robot_descriptions, Apache-2.0; formerly kroshu/, package.xml maintainers have @kuka.com
     # addresses). Only exact type matches: F (foundry), HO, CR, C01 and PA versions are separate products.
     # Pose: the initial joint positions in KUKA's ros2_control xacro (A2 -90 deg, A3 +90 deg, KUKA's home).
@@ -589,6 +644,14 @@ CATALOG += [
       # files) is a 0.63 m disk, not the tool flange (independent visual review, 30 Nov 2026; see upstream-proposals.md).
       for g, fam, f, v in (('abb-irb-4600', 'IRB 4600', 'irb4600_60_205', 'IRB 4600-60/2.05'),
                            ('abb-irb-6700', 'IRB 6700', 'irb6700_235_265', 'IRB 6700-235/2.65'))],
+    # GoFa: the listing's figures (5 kg, 950 mm) are those of the CRB 15000-5/0.95; the support package carries
+    # its own Apache-2.0 LICENSE.
+    dict(gri='abb-robotics-gofa-crb-15000', cat='cobot', src=ABB + 'abb_crb15000_support/urdf/crb15000_5_95.xacro',
+         variant='GoFa CRB 15000-5/0.95 (ROS-Industrial model file "crb15000_5_95")', author='ROS-Industrial (abb_crb15000_support)',
+         origin='community', license_file='abb_crb15000_support/LICENSE',
+         limits=(dict(en='ABB builds GoFa in several payload and reach versions; this model shows the CRB 15000-5/0.95, whose figures this listing gives.',
+                      zh='ABB的GoFa有多种负载和臂展版本；此模型展示的是CRB 15000-5/0.95，即本页参数对应的版本。'),),
+         ref_pages=['https://new.abb.com/products/robotics/robots/collaborative-robots/crb-15000']),
     # DENSO WAVE (denso_robot_ros2, maintainer fa-support@denso-wave.com): the description package.xml declares
     # Apache-2.0; the root LICENSE reproduces MIT, Apache-2.0 and BSD texts. GRI lists the HSR series (480, 550 and
     # 650 mm reach); DENSO publishes the 650 mm HSR065A1-N32.
@@ -600,6 +663,10 @@ CATALOG += [
          limits=(dict(en='DENSO builds the HSR in 480, 550 and 650 mm reach versions; this model shows the 650 mm HSR065A1-N32.',
                       zh='电装HSR有480、550和650毫米三种臂展版本；此模型展示的是650毫米的HSR065A1-N32。'),),
          ref_pages=['https://www.densorobotics.com/products/hsr-series/']),
+    dict(gri='denso-robotics-cobotta', cat='cobot', src=DENSO + 'denso_robot_descriptions/urdf/denso_robot.urdf.xacro',
+         variant='COBOTTA (DENSO model files "cobotta")', author='DENSO WAVE (denso_robot_ros2)',
+         origin='maker', license='Apache-2.0', opts=dict(xacro_args={'model': 'cobotta'}),
+         ref_pages=['https://www.densorobotics.com/products/cobotta/']),
     # PAL Robotics (pal_sea_arm, Apache-2.0): the series-elastic arm of TIAGo Pro, built as PAL's standalone arm
     # ("pal-sea-arm-standalone") with PAL's default spherical wrist and tool changer setting, without gripper or force sensor.
     # With the tool changer on, PAL's arm file only adds an empty tool frame 17 mm above link 7; the tool changer mesh in the

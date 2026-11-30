@@ -1,0 +1,133 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "e56d3881e302",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2b3d9d3ffeoHEoTnGrm8lX3I",
+ "started": "2026-11-30T16:31:34Z",
+ "seconds": 38,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/gen3-robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros_kortex/noetic-devel/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/assets",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "fail",
+    "note": "The repository identifies the model as a Kinova Gen3, but gen3.xml contains seven arm joints while facts.json specifies a six-axis listing. No configurator assembly is documented to associate the model exclusively with a seven-axis edition."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches gen3.xml: it contains joint_1 through joint_7 and uses bracelet_with_vision_link.stl. Kinova's source xacro defaults to seven DoF and vision enabled."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The source README says the model is released under BSD-3-Clause. The pinned assets folder contains the referenced meshes and no separate licence or mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository licence permits redistribution and use with or without modification. Preserve the copyright notice, conditions and disclaimer, and comply with the non-endorsement condition."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The listing specifies 891 mm reach, but the reported 510 mm measurement is from joint 2 to the farthest geometry point in the shipped pose, not maximum reach. No comparable height or footprint specification is provided."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "facts.json specifies six axes, whereas gen3.xml and the converted-model measurement both show seven moving arm joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven joints, vision-equipped bracelet and eight link meshes are present in gen3.xml. The listed component groups and visual-separation explode note do not claim internal hardware or a disassembly procedure."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The seven-axis source model is presented against a six-axis listing without a documented edition-specific configurator context.",
+    "where": "facts.json: gri_specs.dof and asset; kinova_gen3/gen3.xml",
+    "fix_hint": "Use a verified six-axis model, or establish an official seven-axis configurator edition with its own maker-supported specifications and show this model only for that edition."
+   },
+   {
+    "severity": "minor",
+    "issue": "The reported pose-dependent measurement cannot verify the listing's maximum reach.",
+    "where": "facts.json: measured.reach_from_joint2_m",
+    "fix_hint": "Measure maximum reach using a definition comparable to the relevant edition's published reach."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/assets",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/LICENSE",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros_kortex/noetic-devel/kortex_description/robots/gen3.xacro",
+   "https://www.kinovarobotics.com/product/gen3-robots"
+  ],
+  "summary": "The correctly labelled and permissively licensed seven-axis Gen3 model fails against the listing's six-axis specification; the maker product page returned no usable content."
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"fail\",\n      \"note\": \"The repository identifies the model as a Kinova Gen3, but gen3.xml contains seven arm joints while facts.json specifies a six-axis listing. No configurator assembly is documented to associate the model exclusively with a seven-axis edition.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches gen3.xml: it contains joint_1 through joint_7 and uses bracelet_with_vision_link.stl. Kinova's source xacro defaults to seven DoF and vision enabled.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The source README says the model is released under BSD-3-Clause. The pinned assets folder contains the referenced meshes and no separate licence or mesh exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository licence permits redistribution and use with or without modification. Preserve the copyright notice, conditions and disclaimer, and comply with the non-endorsement condition.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The listing specifies 891 mm reach, but the reported 510 mm measurement is from joint 2 to the farthest geometry point in the shipped pose, not maximum reach. No comparable height or footprint specification is provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"facts.json specifies six axes, whereas gen3.xml and the converted-model measurement both show seven moving arm joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The seven joints, vision-equipped bracelet and eight link meshes are present in gen3.xml. The listed component groups and visual-separation explode note do not claim internal hardware or a disassembly procedure.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"The seven-axis source model is presented against a six-axis listing without a documented edition-specific configurator context.\",\n      \"where\": \"facts.json: gri_specs.dof and asset; kinova_gen3/gen3.xml\",\n      \"fix_hint\": \"Use a verified six-axis model, or establish an official seven-axis configurator edition with its own maker-supported specifications and show this model only for that edition.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The reported pose-dependent measurement cannot verify the listing's maximum reach.\",\n      \"where\": \"facts.json: measured.reach_from_joint2_m\",\n      \"fix_hint\": \"Measure maximum reach using a definition comparable to the relevant edition's published reach.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/assets\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/LICENSE\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros_kortex/noetic-devel/kortex_description/robots/gen3.xacro\",\n    \"https://www.kinovarobotics.com/product/gen3-robots\"\n  ],\n  \"summary\": \"The correctly labelled and permissively licensed seven-axis Gen3 model fails against the listing's six-axis specification; the maker product page returned no usable content.\"\n}",
+ "sandbox": true,
+ "listing_sha": "2105c1700a36",
+ "evidence_basis": "0c27680963cd"
+}

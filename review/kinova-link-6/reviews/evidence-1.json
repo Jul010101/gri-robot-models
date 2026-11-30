@@ -1,0 +1,156 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "85cfd4a703d7",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a451bfffedvhNEHrg96RTsM",
+ "started": "2026-11-30T16:48:32Z",
+ "seconds": 46,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/urdf/link6.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_link6/blob/be13f6ddffd9898eb24675e993b406d628820aa0/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/resource/link-6-ros-2-a-professional-cobot-built-for-the-open-source-robotics-ecosystem",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9/link6_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_link6/blob/be13f6ddffd9898eb24675e993b406d628820aa0/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/urdf/link6_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/link-6-cobot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Kinova README identifies the repository as the official ROS 2 package for the Kinova Link6; the source xacro names the robot link6. This matches the listing's maker and model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source xacro defaults the gripper argument to an empty string and conditionally loads a gripper only when specified. The expanded model is labelled Link 6 with no gripper."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The meshes and xacro are in the Kinova repository under link6_description. Its own LICENSE grants redistribution and modification; the meshes directory shows no separate restrictive licence. The additional package notice must nevertheless be included in the GRI distribution."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository's Apache-2.0 licence and link6_description's BSD-style licence permit modification and redistribution, including commercial use, subject to their conditions. The package's apparent omission of the latter notice is a separate distribution defect."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 0.707 m is a distance from joint 2 in the shipped zero pose, not the maximum reach specified as 1.000 m. No directly comparable maximum-reach measurement or height/footprint specification is provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The listing specifies six axes; facts.json reports six moving joints, and link6_macro.xacro defines joint_1 through joint_6 as revolute."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source defines the arm links and six revolute joints, with no gripper by default. The GRI groups and the explode note describe visual separation of links rather than invented internal hardware."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The shipped LICENSE is identified and excerpted as the repository-root Apache licence, but the source description package also has a BSD-style LICENSE requiring its conditions and disclaimer to accompany binary redistribution. The supplied package excerpt does not include that notice.",
+    "where": "LICENSE in the GRI package; source link6_description/LICENSE",
+    "fix_hint": "Include the complete link6_description licence text and any applicable copyright notice in the distributed package, alongside the Apache licence, and verify all required notices before publication."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9/link6_description/urdf",
+   "https://github.com/Kinovarobotics/ros2_link6/blob/be13f6ddffd9898eb24675e993b406d628820aa0/README.md",
+   "https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description",
+   "https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/meshes",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/urdf/link6.urdf.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/urdf/link6_macro.xacro",
+   "https://github.com/Kinovarobotics/ros2_link6/blob/be13f6ddffd9898eb24675e993b406d628820aa0/LICENSE",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/LICENSE"
+  ],
+  "summary": "The model matches the Link 6, but publication should be blocked until the description package's BSD-style licence notice is included; maximum reach remains unverified."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned Kinova README identifies the repository as the official ROS 2 package for the Kinova Link6; the source xacro names the robot link6. This matches the listing's maker and model.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The source xacro defaults the gripper argument to an empty string and conditionally loads a gripper only when specified. The expanded model is labelled Link 6 with no gripper.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The meshes and xacro are in the Kinova repository under link6_description. Its own LICENSE grants redistribution and modification; the meshes directory shows no separate restrictive licence. The additional package notice must nevertheless be included in the GRI distribution.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository's Apache-2.0 licence and link6_description's BSD-style licence permit modification and redistribution, including commercial use, subject to their conditions. The package's apparent omission of the latter notice is a separate distribution defect.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The measured 0.707 m is a distance from joint 2 in the shipped zero pose, not the maximum reach specified as 1.000 m. No directly comparable maximum-reach measurement or height/footprint specification is provided.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The listing specifies six axes; facts.json reports six moving joints, and link6_macro.xacro defines joint_1 through joint_6 as revolute.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source defines the arm links and six revolute joints, with no gripper by default. The GRI groups and the explode note describe visual separation of links rather than invented internal hardware.\"}},\"defects\":[{\"severity\":\"critical\",\"issue\":\"The shipped LICENSE is identified and excerpted as the repository-root Apache licence, but the source description package also has a BSD-style LICENSE requiring its conditions and disclaimer to accompany binary redistribution. The supplied package excerpt does not include that notice.\",\"where\":\"LICENSE in the GRI package; source link6_description/LICENSE\",\"fix_hint\":\"Include the complete link6_description licence text and any applicable copyright notice in the distributed package, alongside the Apache licence, and verify all required notices before publication.\"}],\"sources_checked\":[\"facts.json\",\"https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9/link6_description/urdf\",\"https://github.com/Kinovarobotics/ros2_link6/blob/be13f6ddffd9898eb24675e993b406d628820aa0/README.md\",\"https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description\",\"https://github.com/Kinovarobotics/ros2_link6/tree/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/meshes\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/urdf/link6.urdf.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/urdf/link6_macro.xacro\",\"https://github.com/Kinovarobotics/ros2_link6/blob/be13f6ddffd9898eb24675e993b406d628820aa0/LICENSE\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_link6/be13f6ddffd9898eb24675e993b406d628820aa0/link6_description/LICENSE\"],\"summary\":\"The model matches the Link 6, but publication should be blocked until the description package's BSD-style licence notice is included; maximum reach remains unverified.\"}",
+ "sandbox": true,
+ "listing_sha": "6f66d103aff8",
+ "evidence_basis": "79a3696960bf"
+}

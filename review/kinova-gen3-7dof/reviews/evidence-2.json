@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "432cb4dc2708",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd29f59baffenLNyqR64omR0i9",
+ "started": "2026-11-30T16:53:58Z",
+ "seconds": 33,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/kortex_robot.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/arms",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Kinova's gen3.xacro names the robot gen3, and the repository distinguishes Gen3 from Gen3 Lite. The maker's datasheet identifies the Gen3 7-DoF edition with 902 mm reach and 4 kg mid-range continuous payload (sources/sheet.txt, pp. 1–2)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The recorded expansion uses dof=7, vision=false and an empty gripper; the source passes those arguments to the robot loader, which loads a gripper only if one is specified. The label and edition token match."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned kortex_description package describes its contents as including 3D models and declares BSD; the repository licence applies without an identified mesh exclusion. The recorded empty gripper means the imported Robotiq description is not shown as geometry."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned repository's BSD licence permits redistribution and use with or without modification, subject to notice, disclaimer and non-endorsement conditions. The provided package licence excerpt contains those terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker specifies 902 mm maximum reach, while facts.json reports 496 mm from joint 2 in the shipped zero pose. These are different measurements; maximum reach cannot be established from the supplied pose measurement. No comparable height or footprint specification is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The converted model has seven moving joints, matching the maker's seven-axis edition (facts.json; sources/sheet.txt, p. 2)."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The recorded eight components correspond to exterior base, arm, wrist and flange groups; seven moving joints match the expanded description. The explode note explicitly describes visual link separation, not internal disassembly."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "sources/sheet.txt",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/arms",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/kortex_robot.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml"
+  ],
+  "summary": "The model matches the Kinova Gen3 7-DoF configurator edition and its licence permits use, although maximum reach cannot be verified from the supplied zero-pose measurement."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Kinova's gen3.xacro names the robot gen3, and the repository distinguishes Gen3 from Gen3 Lite. The maker's datasheet identifies the Gen3 7-DoF edition with 902 mm reach and 4 kg mid-range continuous payload (sources/sheet.txt, pp. 1–2).\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The recorded expansion uses dof=7, vision=false and an empty gripper; the source passes those arguments to the robot loader, which loads a gripper only if one is specified. The label and edition token match.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned kortex_description package describes its contents as including 3D models and declares BSD; the repository licence applies without an identified mesh exclusion. The recorded empty gripper means the imported Robotiq description is not shown as geometry.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned repository's BSD licence permits redistribution and use with or without modification, subject to notice, disclaimer and non-endorsement conditions. The provided package licence excerpt contains those terms.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The maker specifies 902 mm maximum reach, while facts.json reports 496 mm from joint 2 in the shipped zero pose. These are different measurements; maximum reach cannot be established from the supplied pose measurement. No comparable height or footprint specification is supplied.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The converted model has seven moving joints, matching the maker's seven-axis edition (facts.json; sources/sheet.txt, p. 2).\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The recorded eight components correspond to exterior base, arm, wrist and flange groups; seven moving joints match the expanded description. The explode note explicitly describes visual link separation, not internal disassembly.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"sources/sheet.txt\",\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots\",\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description\",\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/arms\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/kortex_robot.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml\"],\"summary\":\"The model matches the Kinova Gen3 7-DoF configurator edition and its licence permits use, although maximum reach cannot be verified from the supplied zero-pose measurement.\"}",
+ "sandbox": true,
+ "listing_sha": "99c656e3f1e8",
+ "evidence_basis": "1cfebc9d882d"
+}

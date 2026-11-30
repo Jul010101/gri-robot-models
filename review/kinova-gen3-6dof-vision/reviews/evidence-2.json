@@ -1,0 +1,181 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "d908aa8998a5",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a16e95ffehsf1mgjn7hmNRb",
+ "started": "2026-11-30T16:51:41Z",
+ "seconds": 50,
+ "tools_used": [
+  "read",
+  "read",
+  "glob",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "glob",
+   "target": "**/*",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/blob/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/Kinovarobotics/ros2_kortex/blob/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "view.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-wrist.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/kortex_robot.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms/gen3",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Kinova's source names the robot gen3 and has a distinct Gen3 6-DoF description. The maker's datasheet identifies the selected edition as Gen3, 6 DoF, with 891 mm maximum reach and 4 kg mid-range continuous payload."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "facts.json records expansion with dof=6, vision=true and no gripper. The source supports these arguments, and the wrist render shows the vision-module housing. Kinova documents vision as an optional Gen3 module."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned kortex_description package describes its contents as including 3D models and declares BSD; the repository licence supplies BSD terms. No separate gripper geometry is identified as used: the expansion has an empty gripper argument."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository licence permits redistribution and use with or without modification, subject to retaining notices and the non-endorsement condition. The supplied package licence excerpt includes those terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker specifies 891 mm maximum reach, but the reported 501 mm is measured from joint 2 in the shipped pose, not at maximum extension. The 727 mm posed height and 92 mm base footprint have no comparable dimensions in the supplied datasheet."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The converted model has six moving joints, matching the selected 6-DoF edition in sources/sheet.txt."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The stated groups correspond to exterior links, the six moving joints match the expansion, and the explode note explicitly describes visual separation rather than disassembly. The vision housing is visible in the wrist render."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "sources/sheet.txt",
+   "sources/sheet.pdf",
+   "renders/perspective.png",
+   "renders/closeup-wrist.png",
+   "view.json",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms/gen3",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/kortex_robot.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE"
+  ],
+  "summary": "The model matches the selected Kinova Gen3 6-DoF vision configuration and its licence permits the proposed use, although the supplied pose measurements do not establish maximum reach."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Kinova's source names the robot gen3 and has a distinct Gen3 6-DoF description. The maker's datasheet identifies the selected edition as Gen3, 6 DoF, with 891 mm maximum reach and 4 kg mid-range continuous payload.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"facts.json records expansion with dof=6, vision=true and no gripper. The source supports these arguments, and the wrist render shows the vision-module housing. Kinova documents vision as an optional Gen3 module.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned kortex_description package describes its contents as including 3D models and declares BSD; the repository licence supplies BSD terms. No separate gripper geometry is identified as used: the expansion has an empty gripper argument.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository licence permits redistribution and use with or without modification, subject to retaining notices and the non-endorsement condition. The supplied package licence excerpt includes those terms.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The maker specifies 891 mm maximum reach, but the reported 501 mm is measured from joint 2 in the shipped pose, not at maximum extension. The 727 mm posed height and 92 mm base footprint have no comparable dimensions in the supplied datasheet.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The converted model has six moving joints, matching the selected 6-DoF edition in sources/sheet.txt.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The stated groups correspond to exterior links, the six moving joints match the expansion, and the explode note explicitly describes visual separation rather than disassembly. The vision housing is visible in the wrist render.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sources/sheet.txt\",\n    \"sources/sheet.pdf\",\n    \"renders/perspective.png\",\n    \"renders/closeup-wrist.png\",\n    \"view.json\",\n    \"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots\",\n    \"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description\",\n    \"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/arms/gen3\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/kortex_robot.xacro\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/package.xml\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE\"\n  ],\n  \"summary\": \"The model matches the selected Kinova Gen3 6-DoF vision configuration and its licence permits the proposed use, although the supplied pose measurements do not establish maximum reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "99c656e3f1e8",
+ "evidence_basis": "9be90cf1c729"
+}

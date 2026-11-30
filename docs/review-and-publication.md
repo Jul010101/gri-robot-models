@@ -53,7 +53,11 @@ Reference images may also come from a maker's PDF (a datasheet or brochure page)
 takes the embedded product photo and records `<pdf>#page=N&image=M` as its address. For
 configurator reviews, sources marked `document: true` in the configuration file are downloaded,
 cut to the listed pages and placed in the packet (`sources/<key>.pdf` + extracted text, with the
-download's SHA-256), because the reviewers' fetch tool cannot read PDFs.
+download's SHA-256), because the reviewers' fetch tool cannot read PDFs. The model evidence
+packet does the same when `configurator_assembly` quotes such a document, so the evidence
+reviewer reads the same pages. A listing's main model that stands for one edition (an
+`edition:` option, e.g. the 7-DoF Kinova Gen3) also gets `configurator_assembly`, noting that
+the listing's specs may cover several editions.
 
 ## Reviewers
 

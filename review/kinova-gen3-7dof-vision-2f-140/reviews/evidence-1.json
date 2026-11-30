@@ -1,0 +1,208 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "907bf571634e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2ab7811ffe1hvEi6uA1F105Z",
+ "started": "2026-11-30T16:40:44Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/blob/ca433b079d67/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/Kinovarobotics/ros2_kortex/blob/ca433b079d67/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://artifactory.kinovaapps.com/artifactory/generic-documentation-public/Documentation/Gen3/Technical%20documentation/User%20Guide/EN-UG-014-Gen3-user-guide-r12.0.pdf",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/octet-stream"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/pdf"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/blob/2aa9724d6f74/grippers/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/robots/kortex_robot.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/gen3-robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/meshes",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/meshes)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.kinovarobotics.com/product/gen3-ultra-lightweight-robot",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.kinovarobotics.com/product/gen3-ultra-lightweight-robot)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "facts.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Kinova’s gen3.xacro names the robot gen3; its README distinguishes Gen3 from Gen3 Lite and documents a Gen3 7-DoF configuration. The model is shown for that edition, not as the default 6-DoF model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "facts.json records expansion with dof=7, vision=true and gripper=robotiq_2f_140. Kinova’s README documents these Gen3 options, and the 7-DoF arm macro selects the vision bracelet when vision is enabled."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Kinova’s repository licence covers its description package, which the README says contains URDF and mesh files. The separately sourced robotiq_description package declares BSD-3-Clause; its repository and grippers directory have BSD-3-Clause notices. No mesh exclusion was found in the sources checked."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The Kinova, Robotiq and PickNik BSD notices permit redistribution and use with or without modification, subject to notice preservation and non-endorsement conditions. Preserve the applicable notices with the converted distribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The 0.689 m measurement is from joint 2 to the farthest geometry in the shipped pose, not maximum reach; it cannot directly verify the stated 902 mm maximum reach. No comparable height or base-footprint specification was verified. The maker’s quoted PDF could not be opened by webfetch."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Kinova’s README identifies a 7-DoF Gen3 edition. The 7-DoF arm macro defines joints 1–7; facts.json records 13 moving joints in total, with the additional six belonging to the gripper."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The recorded groups and joints correspond to the arm and gripper links in facts.json; Kinova’s source includes the vision bracelet and the stated gripper option. The explode note describes visual link separation rather than internal disassembly."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/robots/kortex_robot.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/README.md",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/LICENSE",
+   "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description",
+   "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/meshes",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/package.xml",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/LICENSE",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/LICENSE"
+  ],
+  "summary": "The configurator model matches Kinova’s documented Gen3 7-DoF configuration and permissive source licences, but its dimensions could not be directly verified against the maker’s maximum-reach specification."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Kinova’s gen3.xacro names the robot gen3; its README distinguishes Gen3 from Gen3 Lite and documents a Gen3 7-DoF configuration. The model is shown for that edition, not as the default 6-DoF model.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"facts.json records expansion with dof=7, vision=true and gripper=robotiq_2f_140. Kinova’s README documents these Gen3 options, and the 7-DoF arm macro selects the vision bracelet when vision is enabled.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"Kinova’s repository licence covers its description package, which the README says contains URDF and mesh files. The separately sourced robotiq_description package declares BSD-3-Clause; its repository and grippers directory have BSD-3-Clause notices. No mesh exclusion was found in the sources checked.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The Kinova, Robotiq and PickNik BSD notices permit redistribution and use with or without modification, subject to notice preservation and non-endorsement conditions. Preserve the applicable notices with the converted distribution.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The 0.689 m measurement is from joint 2 to the farthest geometry in the shipped pose, not maximum reach; it cannot directly verify the stated 902 mm maximum reach. No comparable height or base-footprint specification was verified. The maker’s quoted PDF could not be opened by webfetch.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"Kinova’s README identifies a 7-DoF Gen3 edition. The 7-DoF arm macro defines joints 1–7; facts.json records 13 moving joints in total, with the additional six belonging to the gripper.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The recorded groups and joints correspond to the arm and gripper links in facts.json; Kinova’s source includes the vision bracelet and the stated gripper option. The explode note describes visual link separation rather than internal disassembly.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/robots/kortex_robot.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/README.md\",\"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/LICENSE\",\"https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description\",\"https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74/grippers/robotiq_description/meshes\",\"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/robotiq_description/package.xml\",\"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/grippers/LICENSE\",\"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74/LICENSE\"],\"summary\":\"The configurator model matches Kinova’s documented Gen3 7-DoF configuration and permissive source licences, but its dimensions could not be directly verified against the maker’s maximum-reach specification.\"}",
+ "sandbox": true,
+ "listing_sha": "2105c1700a36",
+ "evidence_basis": "7315de7cf258"
+}

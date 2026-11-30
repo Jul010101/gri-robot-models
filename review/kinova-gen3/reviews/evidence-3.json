@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "e56d3881e302",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a3ff6dffeQTn5CZegRlUtV0",
+ "started": "2026-11-30T16:48:53Z",
+ "seconds": 41,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-upstream.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/assets",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned README identifies the model as Kinova Gen3; gen3.xml has seven arm joints. Kinova's sheet identifies the 7-DoF Gen3 with 902 mm maximum reach and 4 kg mid-range continuous payload."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "gen3.xml has seven joints and uses bracelet_with_vision_link.stl for the wrist geometry, consistent with the 7-DoF vision-module label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README says the model is released under BSD-3-Clause. The asset directory contains the referenced meshes and shows no separate restrictive licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and no endorsement. The matching licence text is reported as shipping in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "Kinova specifies 902 mm maximum reach for the 7-DoF edition, but the reported 510 mm is a joint-to-geometry distance in the shipped pose, not maximum reach. The reported height and footprint have no comparable specifications in the supplied sheet."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source XML and converted-model measurements both show seven moving joints, matching Kinova's 7-DoF edition."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains the seven joints and eight link meshes, including the vision bracelet. The listed component groups and visual-only explode note do not claim internal hardware or a gripper."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "sources/sheet.txt",
+   "sources/sheet.pdf",
+   "refs/02-upstream.jpg",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/LICENSE",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/assets"
+  ],
+  "summary": "The asset matches the licensed 7-DoF Kinova Gen3 with vision geometry, although its maximum reach cannot be verified from the supplied pose measurement."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README identifies the model as Kinova Gen3; gen3.xml has seven arm joints. Kinova's sheet identifies the 7-DoF Gen3 with 902 mm maximum reach and 4 kg mid-range continuous payload.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"gen3.xml has seven joints and uses bracelet_with_vision_link.stl for the wrist geometry, consistent with the 7-DoF vision-module label.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README says the model is released under BSD-3-Clause. The asset directory contains the referenced meshes and shows no separate restrictive licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and no endorsement. The matching licence text is reported as shipping in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"Kinova specifies 902 mm maximum reach for the 7-DoF edition, but the reported 510 mm is a joint-to-geometry distance in the shipped pose, not maximum reach. The reported height and footprint have no comparable specifications in the supplied sheet.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source XML and converted-model measurements both show seven moving joints, matching Kinova's 7-DoF edition.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains the seven joints and eight link meshes, including the vision bracelet. The listed component groups and visual-only explode note do not claim internal hardware or a gripper.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sources/sheet.txt\",\n    \"sources/sheet.pdf\",\n    \"refs/02-upstream.jpg\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/README.md\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/gen3.xml\",\n    \"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/LICENSE\",\n    \"https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/kinova_gen3/assets\"\n  ],\n  \"summary\": \"The asset matches the licensed 7-DoF Kinova Gen3 with vision geometry, although its maximum reach cannot be verified from the supplied pose measurement.\"\n}",
+ "sandbox": true,
+ "listing_sha": "99c656e3f1e8",
+ "evidence_basis": "fd90fe214c72"
+}

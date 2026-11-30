@@ -1,0 +1,159 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4c17b46bd663",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a2e405ffeMLEvTF4JBKKQwr",
+ "started": "2026-11-30T16:50:06Z",
+ "seconds": 40,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/sheet.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/guide.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/robots/kortex_robot.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/meshes",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/meshes)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Kinova's pinned source names the robot gen3 and accepts an arm DoF argument; the supplied expansion uses six DoF. The maker's sheet identifies the six-axis Gen3 as the 891 mm-reach edition (sources/sheet.txt, page 2)."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "facts.json reports expansion with dof=6, vision=false and gripper=robotiq_2f_85, matching the label and listed links. The maker's guide confirms that vision is optional and the 2F-85 is supported (sources/guide.txt, pages 18 and 97)."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned Kinova repository has a BSD-style root licence. The pinned Robotiq description package declares BSD-3-Clause, and its repository and grippers directory contain BSD-3-Clause licences. No mesh exclusion was identified in the opened sources."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The opened Kinova, Robotiq and PickNik licence texts permit redistribution and modification subject to notice preservation and non-endorsement. facts.json reports the corresponding notices in the package LICENSE."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker specifies 891 mm maximum reach without a gripper, while facts.json measures 622 mm from joint 2 in the shipped zero pose including geometry. These are different measurement definitions and poses, so they do not establish a maximum-reach comparison."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "facts.json identifies six moving arm joints and six additional gripper joints. The maker specifies six DoF for this edition (sources/sheet.txt, page 2)."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported component groups and 12 moving joints correspond to the expanded arm and gripper links in facts.json. The explode note describes visual link separation rather than internal hardware or a disassembly procedure."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "sources/sheet.txt",
+   "sources/guide.txt",
+   "https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/robots/kortex_robot.xacro",
+   "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE",
+   "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description",
+   "https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description/meshes",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description/package.xml",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/LICENSE",
+   "https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/LICENSE"
+  ],
+  "summary": "The configured Gen3 identity, option and licence evidence support publication, although the measured pose does not independently verify maximum reach."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Kinova's pinned source names the robot gen3 and accepts an arm DoF argument; the supplied expansion uses six DoF. The maker's sheet identifies the six-axis Gen3 as the 891 mm-reach edition (sources/sheet.txt, page 2).\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"facts.json reports expansion with dof=6, vision=false and gripper=robotiq_2f_85, matching the label and listed links. The maker's guide confirms that vision is optional and the 2F-85 is supported (sources/guide.txt, pages 18 and 97).\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned Kinova repository has a BSD-style root licence. The pinned Robotiq description package declares BSD-3-Clause, and its repository and grippers directory contain BSD-3-Clause licences. No mesh exclusion was identified in the opened sources.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The opened Kinova, Robotiq and PickNik licence texts permit redistribution and modification subject to notice preservation and non-endorsement. facts.json reports the corresponding notices in the package LICENSE.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The maker specifies 891 mm maximum reach without a gripper, while facts.json measures 622 mm from joint 2 in the shipped zero pose including geometry. These are different measurement definitions and poses, so they do not establish a maximum-reach comparison.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"facts.json identifies six moving arm joints and six additional gripper joints. The maker specifies six DoF for this edition (sources/sheet.txt, page 2).\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported component groups and 12 moving joints correspond to the expanded arm and gripper links in facts.json. The explode note describes visual link separation rather than internal hardware or a disassembly procedure.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sources/sheet.txt\",\n    \"sources/guide.txt\",\n    \"https://github.com/Kinovarobotics/ros2_kortex/tree/ca433b079d67/kortex_description/robots\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/kortex_description/robots/gen3.xacro\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d67/kortex_description/robots/kortex_robot.xacro\",\n    \"https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/ca433b079d672100cb1d42ee27049da548c08e2c/LICENSE\",\n    \"https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description\",\n    \"https://github.com/robotiq/robotiq-ros/tree/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description/meshes\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/robotiq_description/package.xml\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/LICENSE\",\n    \"https://raw.githubusercontent.com/robotiq/robotiq-ros/2aa9724d6f74a24595ae1eadd9eae0176d447966/grippers/LICENSE\"\n  ],\n  \"summary\": \"The configured Gen3 identity, option and licence evidence support publication, although the measured pose does not independently verify maximum reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "99c656e3f1e8",
+ "evidence_basis": "f5fef537102c"
+}

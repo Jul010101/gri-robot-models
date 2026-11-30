@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "52a464a154ac",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a5bd73ffezwNq2HHKN0REo7",
+ "started": "2026-11-30T16:46:59Z",
+ "seconds": 36,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.rokae.com/cn/product/1/xMateCobots.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateCR18.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/blob/d6a508c38513/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes/xMateCR18",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Rokae's source names the robot xMateCR18; its joint offsets imply approximately 1.063 m reach. Rokae's product comparison identifies CR18-18/1.0C as an 18 kg, 1062 mm, six-axis CR model. The name, class and dimensions support the match."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies CR18-18/1.0C and explicitly gives the source name xMateCR18; the source contains that robot and no optional equipment."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README identifies rokae_description as URDF/mesh and licenses the repository under Apache 2.0; package.xml also declares Apache 2.0. The xMateCR18 mesh folder contains the seven referenced STLs and no separate licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation; facts.json states the licence copy ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 1.068 m from joint 2 to the farthest geometry point is consistent with the maker's 1.062 m reach, allowing for the different measurement definitions. The source joint offsets independently imply approximately 1.063 m."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source has six revolute joints, matching the six measured moving joints and Rokae's six-axis specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven source visual links support the seven displayed components, and the six revolute joints support joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/urdf",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateCR18.urdf.xacro",
+   "https://www.rokae.com/cn/product/1/xMateCobots.html",
+   "https://github.com/RokaeRobot/rokae_ros2/blob/d6a508c38513/LICENSE",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes/xMateCR18",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/package.xml",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/README.md"
+  ],
+  "summary": "The maker's xMateCR18 source is consistent with the listed CR18-18/1.0C, and its Apache 2.0 licence permits the proposed use subject to its notice conditions."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Rokae's source names the robot xMateCR18; its joint offsets imply approximately 1.063 m reach. Rokae's product comparison identifies CR18-18/1.0C as an 18 kg, 1062 mm, six-axis CR model. The name, class and dimensions support the match.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies CR18-18/1.0C and explicitly gives the source name xMateCR18; the source contains that robot and no optional equipment.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned README identifies rokae_description as URDF/mesh and licenses the repository under Apache 2.0; package.xml also declares Apache 2.0. The xMateCR18 mesh folder contains the seven referenced STLs and no separate licence.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache 2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation; facts.json states the licence copy ships in the package.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 1.068 m from joint 2 to the farthest geometry point is consistent with the maker's 1.062 m reach, allowing for the different measurement definitions. The source joint offsets independently imply approximately 1.063 m.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source has six revolute joints, matching the six measured moving joints and Rokae's six-axis specification.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The seven source visual links support the seven displayed components, and the six revolute joints support joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/urdf\",\"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateCR18.urdf.xacro\",\"https://www.rokae.com/cn/product/1/xMateCobots.html\",\"https://github.com/RokaeRobot/rokae_ros2/blob/d6a508c38513/LICENSE\",\"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes/xMateCR18\",\"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/package.xml\",\"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/README.md\"],\"summary\":\"The maker's xMateCR18 source is consistent with the listed CR18-18/1.0C, and its Apache 2.0 licence permits the proposed use subject to its notice conditions.\"}",
+ "sandbox": true,
+ "listing_sha": "7c8cf9737d56",
+ "evidence_basis": "353605b1aa26"
+}

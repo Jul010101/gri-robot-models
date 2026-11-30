@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "97b5ffa9229b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dd2a6416dffeDITHedy10X51oE",
+ "started": "2026-11-30T16:46:25Z",
+ "seconds": 34,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.rokae.com/cn/product/1/xMateCobots.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateCR12.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes/xMateCR12",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Rokae's source names the robot xMateCR12; its six-axis geometry has approximately 1.435 m from joint 2 to joint 6. The maker lists CR12-12/1.4C as a 12 kg, 1434 mm, six-axis CR model. The name and dimensions support the match."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies CR12-12/1.4C and explicitly names the source model xMateCR12. The source contains the bare arm with no additional options."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository README identifies rokae_description as URDF/mesh and licenses the repository under Apache 2.0; package.xml also declares Apache 2.0. The referenced xMateCR12 mesh folder contains no separate licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 sections 2 and 4 permit public display, conversion and redistribution in source or object form, subject to licence and applicable notice preservation. The source licence is represented in the package according to facts.json."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 1.438 m farthest geometry distance from joint 2 is consistent with the maker's 1.434 m reach, allowing for different measurement definitions. Source joint offsets also yield approximately 1.435 m to joint 6."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source has six revolute joints, matching the six moving joints reported in facts.json and the maker's six-axis specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source provides seven visual links and six revolute joints, consistent with the reported component groups and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/urdf",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateCR12.urdf.xacro",
+   "https://www.rokae.com/cn/product/1/xMateCobots.html",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes",
+   "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes/xMateCR12",
+   "https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/package.xml"
+  ],
+  "summary": "The maker's CR12 source, dimensions and six-axis description support the listing, and the repository's Apache 2.0 licence permits the intended use."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Rokae's source names the robot xMateCR12; its six-axis geometry has approximately 1.435 m from joint 2 to joint 6. The maker lists CR12-12/1.4C as a 12 kg, 1434 mm, six-axis CR model. The name and dimensions support the match.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies CR12-12/1.4C and explicitly names the source model xMateCR12. The source contains the bare arm with no additional options.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository README identifies rokae_description as URDF/mesh and licenses the repository under Apache 2.0; package.xml also declares Apache 2.0. The referenced xMateCR12 mesh folder contains no separate licence or exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache 2.0 sections 2 and 4 permit public display, conversion and redistribution in source or object form, subject to licence and applicable notice preservation. The source licence is represented in the package according to facts.json.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The reported 1.438 m farthest geometry distance from joint 2 is consistent with the maker's 1.434 m reach, allowing for different measurement definitions. Source joint offsets also yield approximately 1.435 m to joint 6.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source has six revolute joints, matching the six moving joints reported in facts.json and the maker's six-axis specification.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source provides seven visual links and six revolute joints, consistent with the reported component groups and joint mode. The explode note describes visual link separation rather than internal disassembly; no optional equipment is claimed.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/urdf\",\"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/urdf/xMateCR12.urdf.xacro\",\"https://www.rokae.com/cn/product/1/xMateCobots.html\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513\",\"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/LICENSE\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes\",\"https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513/rokae_description/meshes/xMateCR12\",\"https://raw.githubusercontent.com/RokaeRobot/rokae_ros2/d6a508c38513d4c39b2f10f14275d0e26df7fb43/rokae_description/package.xml\"],\"summary\":\"The maker's CR12 source, dimensions and six-axis description support the listing, and the repository's Apache 2.0 licence permits the intended use.\"}",
+ "sandbox": true,
+ "listing_sha": "759dbfe5d9ec",
+ "evidence_basis": "ee75705713b0"
+}
