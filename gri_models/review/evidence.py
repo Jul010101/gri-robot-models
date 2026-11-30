@@ -288,7 +288,7 @@ def build(entry: dict) -> Path:
                   'file_in_repository': m['provenance']['file'], 'format': m['provenance']['format'],
                   'source_folder_url': m['source_url'], 'publisher_type': m['provenance']['origin'],
                   'names_inside_file': model_names(entry), 'import_notes': m['provenance'].get('import_notes', []),
-                  **claims(entry), **assembly_facts(entry)},
+                  **other_repositories(m), **claims(entry), **assembly_facts(entry)},
         'licence': {'detected': m['license_info'], 'licence_file_excerpt': (d / 'LICENSE').read_text(errors='replace')[:2500]
                     if (d / 'LICENSE').exists() else None},
         'model_on_gri': {'fidelity': m['fidelity'], 'modes_enabled': m['modes'],
@@ -336,6 +336,24 @@ def evidence_basis(facts: dict) -> str:
         keep['measured'] = _cm(keep['measured'])
     blob = json.dumps(keep, sort_keys=True, default=str)
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
+
+def other_repositories(m: dict) -> dict:
+    """Repositories besides the main source whose files the model uses (e.g. Robotiq gripper meshes on a
+    Kinova arm), each with an excerpt of its notices as shipped in the package LICENSE."""
+    pk = m['provenance'].get('packages')
+    if not pk:
+        return {}
+    text = (ROOT / 'robots' / m['slug'] / 'LICENSE').read_text(errors='replace')
+    out = []
+    for p in pk:
+        excerpts = []
+        for f in p.get('notices', []):
+            head = f"== {p['repository']} {f} "
+            i = text.find(head)
+            excerpts.append({'file': f, 'text': text[i:i + 2500] if i >= 0 else None})
+        out.append({**{k: p[k] for k in ('name', 'repository', 'commit', 'path', 'license')}, 'notices': excerpts})
+    return {'geometry_from_other_repositories': out}
 
 
 def claims(entry: dict) -> dict:
@@ -401,6 +419,16 @@ def refresh_specs(entry: dict) -> bool:
     if a != facts['asset'].get('configurator_assembly'):
         facts['asset'].pop('configurator_assembly', None)
         facts['asset'].update(assembly_facts(entry))
+        names_changed = True
+    o = other_repositories(m).get('geometry_from_other_repositories')
+    if o != facts['asset'].get('geometry_from_other_repositories'):
+        facts['asset'].pop('geometry_from_other_repositories', None)
+        facts['asset'].update(other_repositories(m))
+        names_changed = True
+    lic = (ROOT / 'robots' / key / 'LICENSE')
+    licence = {'detected': m['license_info'], 'licence_file_excerpt': lic.read_text(errors='replace')[:2500] if lic.exists() else None}
+    if licence != facts.get('licence'):
+        facts['licence'] = licence
         names_changed = True
     changed = listing_sha(facts) != before
     if changed or names_changed:

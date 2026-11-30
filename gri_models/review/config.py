@@ -15,6 +15,8 @@ review/config-<slug>/
   selections.json   every reachable selection -> assembly shown, caption (website configLogic, headless)
   assemblies.png    front / perspective / close-up of every assembly, labelled with its option set
   facts.json        identity, rows, assemblies (joint names from the source files), deterministic checks
+  sources/          maker PDFs the rows cite (the cited pages, unchanged) with their extracted text, because the
+                    reviewers' fetch tool cannot read PDFs
 
 Roles: config_truth (each edition/option/rule against the maker's own pages) and config_visual (do
 the assemblies show the selected hardware, is every caption honest). Gates A, D, E, F, as required by
@@ -23,10 +25,13 @@ the website publication service for kind 'config'.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import re
+import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -178,9 +183,43 @@ def packet(slug: str) -> dict:
              'assemblies': asm, 'technical_checks': checks(data, sel, asm)}
     src = PIPELINE_CONFIGS / f'{slug}.json'
     if src.exists():
-        facts['combination_basis'] = json.loads(src.read_text()).get('combination')
+        spec = json.loads(src.read_text())
+        facts['combination_basis'] = spec.get('combination')
+        docs = documents(spec.get('sources') or {}, out)
+        if docs:
+            facts['source_documents'] = docs
     (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))
     return facts
+
+
+def documents(sources: dict, out: Path) -> list[dict]:
+    """Maker PDFs (datasheets, user guides) cited by the configuration. The reviewer's fetch tool cannot read PDFs,
+    so the pipeline downloads each one from the maker's address, keeps the pages the configuration file lists
+    (all pages when it lists none) unchanged, and writes the text pypdf extracts from them next to it."""
+    from pypdf import PdfReader, PdfWriter
+    from .references import _get
+    d = out / 'sources'
+    shutil.rmtree(d, ignore_errors=True)
+    docs = []
+    for key, s in sorted(sources.items()):
+        if not s.get('document'):
+            continue
+        d.mkdir(exist_ok=True)
+        data = _get(s['url'], 300)
+        pdf = PdfReader(io.BytesIO(data))
+        pages = s.get('pages') or list(range(1, len(pdf.pages) + 1))
+        w = PdfWriter()
+        text = []
+        for n in pages:
+            w.add_page(pdf.pages[n - 1])
+            text.append(f'--- page {n} of {len(pdf.pages)} ---\n{pdf.pages[n - 1].extract_text() or ""}')
+        with open(d / f'{key}.pdf', 'wb') as f:
+            w.write(f)
+        (d / f'{key}.txt').write_text('\n\n'.join(text))
+        docs.append({'source': key, 'url': s['url'], 'title': s.get('title'), 'pdf': f'sources/{key}.pdf', 'text': f'sources/{key}.txt',
+                     'pages': pages, 'total_pages': len(pdf.pages), 'sha256': hashlib.sha256(data).hexdigest(),
+                     'fetched_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+    return docs
 
 
 TRUTH = {
@@ -214,7 +253,10 @@ def _prompt(role: str, facts: dict) -> str:
             "config.json (the rows the page shows, each with its source URL and verbatim quote), selections.json (every selection a "
             "visitor can reach and the 3D assembly the page then shows), facts.json (assemblies with their option sets and joint names, "
             "deterministic checks, and combination_basis: the maker evidence for combining options). Read them fully. They contain no "
-            "verdicts.\nEach assembly names its source_commit and source_file_at_commit: the exact revision of the maker's model file it "
+            "verdicts.\nYour fetch tool cannot read PDF files. When facts.json lists source_documents, the pipeline downloaded each of "
+            "those maker PDFs from the address given and kept the listed pages unchanged (sources/<key>.pdf, with the text pypdf "
+            "extracted from them in sources/<key>.txt). Read those files as the cited source; every other source you fetch yourself.\n"
+            "Each assembly names its source_commit and source_file_at_commit: the exact revision of the maker's model file it "
             "was built from (with xacro_arguments_used when the file is a xacro). Check model files at that commit; a repository's "
             "default branch may be older or newer.\n")
     if role == 'config_truth':

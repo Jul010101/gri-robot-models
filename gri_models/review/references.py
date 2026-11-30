@@ -30,7 +30,7 @@ from PIL import Image
 from ..sources.gri_db import rest
 
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) GRI-review/1'
-SKIP = re.compile(r'logo|icon|favicon|sprite|avatar|flag|qrcode|qr-code|wechat|weixin|badge|placeholder|pixel|/collect|fmt=gif|\.svg|\.gif', re.I)
+SKIP = re.compile(r'logo|icon|login-menu|favicon|sprite|avatar|flag|qrcode|qr-code|wechat|weixin|badge|placeholder|pixel|/collect|fmt=gif|\.svg|\.gif', re.I)
 MAX_SIDE = 1000
 # Some maker sites (ESTUN) set a cookie and redirect to the same address; without a cookie jar
 # urllib follows that redirect until it gives up.
@@ -66,6 +66,16 @@ def two_tone(im: Image.Image) -> bool:
 
 def _ok(im: Image.Image | None) -> bool:
     return bool(im) and min(im.size) >= 280 and 0.3 <= im.width / im.height <= 3.5 and not two_tone(im)
+
+
+def pdf_image(url: str, page: int = 0, index: int = 0) -> tuple[Image.Image | None, str]:
+    """An image embedded in a maker's PDF datasheet (for makers whose product pages draw their
+    pictures with scripts, e.g. Kinova). Returns the image and an address naming page and image."""
+    from pypdf import PdfReader
+    pic = PdfReader(io.BytesIO(_get(url, 120))).pages[page].images[index]
+    buf = io.BytesIO()
+    pic.image.save(buf, format='PNG')
+    return _image(buf.getvalue()), f'{url}#page={page + 1}&image={index + 1}'
 
 
 def tokens(name: str) -> list[str]:
@@ -262,9 +272,12 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
             pass
     for x in entry.get('ref_images') or []:  # official images named in the catalog entry (with their page)
         try:
-            im = _image(_get(x['url'], 60))
+            if x.get('pdf'):
+                im, src = pdf_image(x['pdf'], x.get('pdf_page', 0), x.get('pdf_image', 0))
+            else:
+                im, src = _image(_get(x['url'], 60)), x['url']
             if _ok(im):
-                keep(im, 'maker', x['url'], x.get('page', ''), x.get('note', 'official image named by the production agent'))
+                keep(im, 'maker', src, x.get('page', ''), x.get('note', 'official image named by the production agent'))
         except Exception:
             pass
     seen = {r['image_url'] for r in refs}

@@ -378,3 +378,22 @@ def test_reference_collector_skips_qr_codes_and_cms_page_numbers():
     assert not R.two_tone(shot) and R._ok(shot)
     assert R.other_model('https://www.estun.com/zxfzxl/347.html', ['ier20']) is None
     assert R.other_model('https://www.ufactory.cc/products/ufactory-850', ['xarm']) == '850'
+
+
+def test_package_licences_ship_with_geometry_from_other_repositories(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from gri_models import build
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    main_repo, other = tmp_path / 'arm', tmp_path / 'grippers'
+    (other / 'grippers' / 'desc' / 'meshes').mkdir(parents=True)
+    main_repo.mkdir()
+    (main_repo / 'LICENSE').write_text('BSD 3-Clause License\n\nCopyright (c) 2018, Arm maker')
+    (other / 'LICENSE').write_text('BSD 3-Clause License\n\nCopyright (c) 2026, Gripper maker')
+    (other / 'grippers' / 'LICENSE').write_text('BSD 3-Clause License\n\nCopyright (c) 2022, Integrator')
+    (other / 'grippers' / 'desc' / 'README.md').write_text('not a notice')
+    r = SimpleNamespace(repo_dir=other, path=other / 'grippers' / 'desc', repo_url='https://github.com/x/grippers', commit='a' * 40)
+    assert [p.relative_to(other).as_posix() for p in build.package_notices(r)] == ['LICENSE', 'grippers/LICENSE']
+    text = build.with_package_licences(main_repo / 'LICENSE', 'https://github.com/x/arm LICENSE', [('desc', r)]).read_text()
+    assert text.startswith('== https://github.com/x/arm LICENSE ==\n\nBSD 3-Clause License')
+    assert 'Copyright (c) 2026, Gripper maker' in text and 'Copyright (c) 2022, Integrator' in text
+    assert '== https://github.com/x/grippers grippers/LICENSE (at aaaaaaaaaaaa) ==' in text

@@ -29,6 +29,9 @@ def sections():
         name = m['source'].split(' / ')[0]
         if 'mujoco_menagerie' in (repo or ''):  # Menagerie licences differ per folder
             name, repo = m['source'], m.get('source_url')
+        for p in m['provenance'].get('packages', []):  # geometry from another repository, e.g. grippers
+            name += ' + ' + p['repository'].split('github.com/')[-1]
+            repo = f"{repo} + {p['repository']}"
         key = (name, repo, text)
         groups.setdefault(key, []).append(m['slug'])
     return groups

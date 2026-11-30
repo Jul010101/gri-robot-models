@@ -44,6 +44,17 @@ assemblies, `asset.configurator_assembly` (the editions or options the assembly 
 with the maker's wording from the configuration file). An assembly such as the DR02 Pro body is
 judged against that edition, not against the listing's default-edition specs.
 
+When part of the geometry comes from another repository (for example Robotiq gripper meshes on
+a Kinova Gen3 arm), `asset.geometry_from_other_repositories` names that repository, its pinned
+commit and its licence notices; the package LICENSE carries those notices after the main one,
+and the evidence reviewer checks that licence too.
+
+Reference images may also come from a maker's PDF (a datasheet or brochure page): the collector
+takes the embedded product photo and records `<pdf>#page=N&image=M` as its address. For
+configurator reviews, sources marked `document: true` in the configuration file are downloaded,
+cut to the listed pages and placed in the packet (`sources/<key>.pdf` + extracted text, with the
+download's SHA-256), because the reviewers' fetch tool cannot read PDFs.
+
 ## Reviewers
 
 | Role | Looks at | Model (existing subscriptions only) |

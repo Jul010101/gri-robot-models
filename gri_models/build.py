@@ -17,7 +17,7 @@ import numpy as np
 
 from . import __version__
 from .importers import mesh as mesh_imp, mjcf, urdf
-from .policy import FIDELITY, license_status, modes
+from .policy import FIDELITY, detect_spdx, license_status, modes
 from .processing import explode, export, normalize, segmentation, validate
 from .sources.resolve import resolve, spdx_of
 
@@ -56,6 +56,38 @@ def combined_license(repo_dir: Path, files) -> Path:
     """One licence file carrying every notice that applies, e.g. the repository's licence and the
     package's own licence, each reproduced in full under the path it comes from."""
     text = '\n\n'.join(f'== {f} ==\n\n' + (repo_dir / f).read_text(errors='ignore').strip() for f in files) + '\n'
+    out = ROOT / 'cache' / 'licenses' / f"combined-{hashlib.sha256(text.encode()).hexdigest()[:10]}.txt"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    return out
+
+
+NOTICE_FILES = re.compile(r'^(LICEN[CS]E|COPYING|NOTICE)(\.(md|txt|rst))?$', re.I)
+
+
+def package_notices(r) -> list[Path]:
+    """Licence and notice files that cover a package folder: the repository root first, then each
+    folder down to the package (e.g. robotiq-ros LICENSE, then grippers/LICENSE)."""
+    root, out = Path(r.repo_dir), []
+    rel = Path(r.path).resolve().relative_to(root.resolve())
+    for depth in range(len(rel.parts) + 1):
+        d = root.joinpath(*rel.parts[:depth])
+        out += sorted(p for p in d.iterdir() if p.is_file() and NOTICE_FILES.match(p.name)) if d.is_dir() else []
+    return out
+
+
+def with_package_licences(main: Path | None, main_label: str, used) -> Path:
+    """The package's licence file plus the notices of every other repository whose files it uses,
+    each under '== <repository> <path> =='. The main licence stays first (its first line is the attribution)."""
+    blocks = []
+    if main:
+        body = main.read_text(errors='ignore').strip()
+        blocks.append(body if body.startswith('== ') else f'== {main_label} ==\n\n{body}')
+    for _, r in used:
+        for f in package_notices(r):
+            blocks.append(f"== {r.repo_url} {f.relative_to(r.repo_dir)} (at {r.commit[:12]}) ==\n\n"
+                          + f.read_text(errors='ignore').strip())
+    text = '\n\n'.join(blocks) + '\n'
     out = ROOT / 'cache' / 'licenses' / f"combined-{hashlib.sha256(text.encode()).hexdigest()[:10]}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
@@ -101,6 +133,9 @@ def load_ir(res, opts):
             cfg = initial_pose(path)
             ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
             ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
+        text = Path(path).read_text(errors='ignore')
+        # packages whose files the expanded model really uses (meshes): their licences ship with the package
+        ir.packages_used = [(k, r) for k, r in extra.items() if f'package://{k}/' in text or str(r.path) in text]
         for k, r in extra.items():
             ir.notes.append(f'xacro package {k} taken from {r.repo_url} at {r.commit[:12]}')
         return ir
@@ -232,6 +267,21 @@ def build(entry: dict, render: bool = True) -> dict:
         res.license_text = res.license_file.read_text()
     spdx = spdx_of(res, entry.get('license') or (entry.get('declared_license') or {}).get('spdx'))
     lic_status = license_status(spdx)
+    used = getattr(ir, 'packages_used', None) or []
+    others = []
+    for k, r in used:  # geometry from another repository (e.g. Robotiq grippers on a Kinova arm) keeps its notices
+        notices = package_notices(r)
+        o_spdx = detect_spdx(notices[0].read_text(errors='ignore')) if notices else None
+        others.append({'name': k, 'repository': r.repo_url, 'commit': r.commit,
+                       'path': str(Path(r.path).resolve().relative_to(Path(r.repo_dir).resolve())),
+                       'license': o_spdx, 'notices': [str(f.relative_to(r.repo_dir)) for f in notices]})
+        if license_status(o_spdx) not in ('allowed', 'share-alike'):
+            lic_status = license_status(o_spdx)
+    if used:
+        main = res.license_file
+        label = f"{res.repo_url} {Path(main).resolve().relative_to(Path(res.repo_dir).resolve())}" if main and Path(res.repo_dir).resolve() in Path(main).resolve().parents else res.repo_url
+        res.license_file = with_package_licences(main, label, used)
+        res.license_text = res.license_file.read_text()
     fid = entry.get('fidelity', 3)
     w, h, d = n['size']
     src_name = 'MuJoCo Menagerie' if entry['src'].startswith('menagerie:') else res.repo_url.split('github.com/')[-1]
@@ -260,7 +310,9 @@ def build(entry: dict, render: bool = True) -> dict:
         'provenance': {'repository': res.repo_url, 'commit': res.commit, 'file': str(res.path.relative_to(res.repo_dir)) if res.repo_dir in res.path.parents else res.path.name,
                        'format': res.fmt, 'author': entry.get('author', ''), 'origin': entry.get('origin', 'lab'),
                        'converted': {'tool': f'gri-models {__version__}', 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())},
-                       'ai': {'used': False}, 'import_notes': ir.notes[:20]},
+                       'ai': {'used': False}, 'import_notes': ir.notes[:20],
+                       # other repositories whose files (meshes) this model uses, with their licences
+                       **({'packages': others} if others else {})},
         'license_info': {'spdx': spdx, 'status': lic_status, 'file': 'LICENSE' if res.license_file else None,
                          'attribution': attribution},
         'explode_note': explode_note(opts.get('split')),

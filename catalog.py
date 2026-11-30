@@ -17,6 +17,10 @@ Fields
 """
 
 MJ = 'Google DeepMind (MJCF, from maker CAD)'
+ROBOTIQ_PKG = {'robotiq_description': 'git:https://github.com/robotiq/robotiq-ros@2aa9724d6f74a24595ae1eadd9eae0176d447966:grippers/robotiq_description'}
+# Kinova's MoveIt "Home" states for the Gen3 (kortex_moveit_config .../gen3.srdf)
+GEN3_HOME = {7: {'joint_1': 0.0, 'joint_2': 0.26, 'joint_3': 3.14, 'joint_4': -2.27, 'joint_5': 0.0, 'joint_6': 0.96, 'joint_7': 1.57},
+             6: {'joint_1': 0.0, 'joint_2': 0.261, 'joint_3': -2.27, 'joint_4': 0.0, 'joint_5': 0.96, 'joint_6': 1.5708}}
 
 # known differences from the real product, shown next to the viewer (en, zh)
 G1_VISOR = (dict(en='The dark face visor is not part of the published model, so the face area appears open.',
@@ -68,11 +72,29 @@ CATALOG = [
     dict(gri='ufactory-xarm-7', cat='cobot', src='menagerie:ufactory_xarm7/xarm7.xml', variant='xArm 7 with gripper', author=MJ, origin='lab'),
     dict(gri='ufactory-lite-6', cat='cobot', src='menagerie:ufactory_lite6/lite6.xml', variant='Lite 6', author=MJ, origin='lab'),
     dict(gri='flexiv-rizon-4', cat='cobot', src='menagerie:flexiv_rizon4/flexiv_rizon4.xml', variant='Rizon 4', author='Flexiv / Google DeepMind', origin='lab'),
-    dict(gri='kinova-gen3', cat='cobot', src='menagerie:kinova_gen3/gen3.xml', variant='Gen3 7-DoF', author=MJ, origin='lab',
+    dict(gri='kinova-gen3', cat='cobot', src='menagerie:kinova_gen3/gen3.xml', variant='Gen3 7-DoF with the vision module', author=MJ, origin='lab',
+         options=['edition:gen3-7dof', 'vision-module'],  # Menagerie's file uses the bracelet with vision module
          ref_images=[dict(url='https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/b2aa46b29ae8fadd5b293c57e3500925c61eb8e8/doc/resources/kinova-gen3-7dof-robotiq-2f-85.jpg',
                           page='https://github.com/Kinovarobotics/ros2_kortex',
                           note="photo from Kinova's own ros2_kortex README: Gen3 7DoF with the vision module and a Robotiq 2F-85 gripper "
                                "(the gripper is an accessory, not part of the arm)")]),  # kinovarobotics.com renders its product pages with JavaScript
+    # Kinova Gen3 configurator bodies, from Kinova's ros2_kortex gen3.xacro (dof, vision and gripper arguments). Kinova's
+    # Gen3 FAQ: "You can have either six or seven degrees of freedom, ... and a wrist with or without an integrated vision
+    # module" and "Kinova officially supports the Robotiq 2F-85 and 2F-140 grippers". The gripper files come from Robotiq's
+    # own robotiq_description. Pose: Kinova's MoveIt "Home" state (the Menagerie base uses the same home keyframe).
+    *[dict(gri='kinova-gen3', asset='kinova-gen3-' + '-'.join([f'{d}dof'] + (['vision'] if v else []) + ([g.replace('robotiq_', '').replace('_', '-')] if g else [])),
+           cat='cobot', src='rd:gen3_description', author='Kinova (ros2_kortex)', origin='maker',
+           variant=f'Gen3 {d}-DoF' + (' with the vision module' if v else ' without vision module')
+                   + (f", Robotiq {g[8:].upper().replace('_', '-')} gripper" if g else '') + ' (Kinova model file gen3.xacro)',
+           options=[f'edition:gen3-{d}dof'] + (['vision-module'] if v else []) + ([g.replace('_', '-')] if g else []),
+           ref_images=[dict(url='https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/b2aa46b29ae8fadd5b293c57e3500925c61eb8e8/doc/resources/kinova-gen3-7dof-robotiq-2f-85.jpg',
+                            page='https://github.com/Kinovarobotics/ros2_kortex',
+                            note="photo from Kinova's own ros2_kortex README: Gen3 7DoF with the vision module and a Robotiq 2F-85 gripper")],
+           ref_pages=['https://www.kinovarobotics.com/product/gen3-robots'],
+           opts=dict(xacro_args={'dof': str(d), 'vision': 'true' if v else 'false', 'gripper': g},
+                     cfg=GEN3_HOME[d], packages=ROBOTIQ_PKG,
+                     parts={r'^robotiq': 'gripper', r'^spherical_wrist_\d_link$': 'wrist', r'^bracelet_link$': 'flange'}))
+      for d in (6, 7) for v in (False, True) for g in ('', 'robotiq_2f_85', 'robotiq_2f_140') if not (d == 7 and v and not g)],
     dict(gri='unitree-z1', cat='cobot', src='menagerie:unitree_z1/z1.xml', variant='Z1', author=MJ, origin='lab'),
     dict(gri='hello-robot-stretch-3', cat='mobile-manipulator', src='menagerie:hello_robot_stretch_3/stretch.xml', variant='Stretch 3', author='Hello Robot / Google DeepMind', origin='lab'),
     dict(gri='pal-robotics-tiago', cat='mobile-manipulator', src='menagerie:pal_tiago/tiago.xml', variant='TIAGo', author='PAL Robotics / Google DeepMind', origin='lab'),
@@ -133,7 +155,12 @@ CATALOG = [
                           page='https://www.flexiv.com', note='Rizon arm product shot on the Flexiv home page; the F/T Sensor version differs only at the flange')],
          claims=[FT_CLAIM.format(n=10, z='0.124', r='941 mm', rs='984 mm'), FT_PAGE],
          opts=dict(xacro_args={'robot_type': 'Rizon10s'}, cfg=dict(joint4=1.57))),
-    dict(gri='kinova-gen3-lite', cat='cobot', src='rd:gen3_lite_description', variant='Gen3 lite with 2-finger gripper', author='Kinova (ros2_kortex)', origin='maker'),
+    # Kinova's product page draws its pictures with scripts; its technical sheet (PDF) has the
+    # product photo the independent visual reviewer needs (no Gen3 lite reference before, 30 Nov 2026).
+    dict(gri='kinova-gen3-lite', cat='cobot', src='rd:gen3_lite_description', variant='Gen3 lite with 2-finger gripper', author='Kinova (ros2_kortex)', origin='maker',
+         ref_images=[dict(pdf='https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3-Lite_2024_EN_2024-07-11-171759_yykn.pdf',
+                          page='https://www.kinovarobotics.com/product/gen3-lite-robots',
+                          note="product photo from Kinova's Gen3 lite technical sheet (2024), with its standard 2-finger gripper")]),
     dict(gri='psyonic-ability-hand', cat='dexterous-hand', src='rd:ability_hand_mj_description', variant='Ability Hand', author='PSYONIC (ability-hand-api)', origin='maker', opts=dict(upright=True)),
     dict(gri='universal-robots-ur3e', cat='cobot', src='rd:ur3e_description', variant='UR3e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
     dict(gri='universal-robots-ur16e', cat='cobot', src='rd:ur16e_description', variant='UR16e', author='Universal Robots (ROS2 description)', origin='maker', opts=dict(cfg=UR_HOME)),
@@ -167,6 +194,11 @@ FANUC_ALL = 'git:https://github.com/FANUC-CORPORATION/fanuc_description@fb40c980
 FANUC = FANUC_ALL + 'fanuc_crx_description/robot/'
 ROKAE = 'git:https://github.com/RokaeRobot/rokae_ros2@d6a508c38513d4c39b2f10f14275d0e26df7fb43:rokae_description/urdf/'
 KUKA = 'git:https://github.com/kuka-ros/kuka_robot_descriptions@5ddbc41ce8726fd680bcc19562d78bcabfbdf96d:'
+KUKA_REFS = {'kr-16-r2010-2': dict(ref_images=[dict(
+    pdf='https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr-cybertech-en.pdf?hash=072FC6BBC84B328D41F59E1B62A14B82&rev=625b256814e2452abb821395f7679076',
+    pdf_page=1, page='https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-cybertech',
+    note="photo from KUKA's KR CYBERTECH brochure (2024), which lists the KR 22 R1610-2, KR 20 R1810-2, KR 16 R2010-2, "
+         "KR 16 R1610-2, KR 12 R1810-2 and KR 8 R2010-2; these types share one arm design and differ in reach")])}
 CYBERDOG = 'git:https://github.com/MiRoboticsLab/cyberdog_simulator@da6383903b9591e15432284e9356d840fd334c66:cyberdog_robot/cyberdog_description/'
 UBTECH = 'git:https://github.com/UBTECH-Robot/Walker_TienKung_URDF@6901312d8516fc0e7f0410ed6a55a6bd8bfbfa5e:'
 LEJU = 'git:https://github.com/LejuRobotics/kuavo-ros-opensource@44e6b4b5be5cc194fd62c596524b2b90e52008d6:'
@@ -471,8 +503,10 @@ CATALOG += [
     # Pose: the initial joint positions in KUKA's ros2_control xacro (A2 -90 deg, A3 +90 deg, KUKA's home).
     # Colours: the Blender-exported meshes store linear values (1 0.0999 0 is sRGB 255/89/0, KUKA orange;
     # 0.0331 is sRGB 51 grey), so they are converted to the display values GRI packages store.
+    # KR 16 R2010-2: KUKA's product page shows only the newer KR CYBERTECH (-3) family, so the visual reviewer could not
+    # confirm the type (30 Nov 2026); KUKA's KR CYBERTECH brochure has a photo of the -2 generation it belongs to.
     *[dict(gri=f'kuka-{g}', cat=c, src=KUKA + f, variant=v, author='KUKA (kuka_robot_descriptions)', origin='maker',
-           opts=dict(cfg='ros2_control', colours_linear=True))
+           opts=dict(cfg='ros2_control', colours_linear=True), **KUKA_REFS.get(g, {}))
       for g, c, f, v in (('kr-8-r2100-2-arc-hw', 'industrial-arm', 'kuka_cybertech_support/urdf/kr8_r2100_2_arc_hw.urdf.xacro', 'KR 8 R2100-2 arc HW'),
                          ('kr-16-r2010-2', 'industrial-arm', 'kuka_cybertech_support/urdf/kr16_r2010_2.urdf.xacro', 'KR 16 R2010-2'),
                          ('kr-340-r3400-2', 'industrial-arm', 'kuka_fortec_support/urdf/kr340_r3400_2.urdf.xacro', 'KR 340 R3400-2'),

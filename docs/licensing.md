@@ -31,6 +31,11 @@ Rules:
   from a maker's CAD under other terms; when a repo has REUSE-style `LICENSES/`, the catalog
   names the exact file (`license_file`).
 - A repository without a licence file is "all rights reserved", even when public.
+- Geometry pulled from a second repository (a xacro package such as `robotiq_description` used
+  for the grippers of a Kinova Gen3 assembly) must be licence-clean as well. The build records it
+  in `provenance.packages` (repository, commit, path, licence, notice files), appends every notice
+  file from that repository's root down to the package folder to the package LICENSE, and the
+  website licence file lists such models in a combined section (e.g. "ros2_kortex + robotiq-ros").
 - Exception, a **declared licence**: the owner states one exact SPDX licence in the repository's
   own manifests (every `package.xml` `<license>` tag of the packages we use, or the README) but
   ships no licence file. This counts as a licence grant (Yaskawa `motoman_ros2_support_packages`:
