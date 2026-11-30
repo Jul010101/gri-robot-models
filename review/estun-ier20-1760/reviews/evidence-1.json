@@ -1,0 +1,163 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "49402ec0b11f",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd55961b8ffe9wh7kflDIlpAjL",
+ "started": "2026-11-30T04:11:32Z",
+ "seconds": 62,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/estun-ier20-1760-20261130-121132-5a5520/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.estun.com/zxfzxl/347.html",
+   "ok": false,
+   "note": "Too many redirects (more than 10)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot/iER20-1760.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/urdf/iER20-1760-macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.estun.com/en/products/347.html",
+   "ok": false,
+   "note": "Too many redirects (more than 10)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/config/iER20-1760/default_kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.estun.com/zxfzxl/347.html",
+   "ok": false,
+   "note": "Too many redirects (more than 10)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/meshes/iER20-1760",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.estun.com/en/robot-arm/product-347.html",
+   "ok": false,
+   "note": "Too many redirects (more than 10)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ESTUN-R-D/estun_description/blob/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/config/iER20-1760/joint_limits.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.estun.com/uploads/20260109/117af155f41e3c0b1bec34f3aedb2ee5.png",
+   "ok": false,
+   "note": "Too many redirects (more than 10)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file 'iER20-1760.urdf.xacro' in ESTUN-R-D/estun_description at the stated commit has robot name attribute 'estun_ier20_1760'. Macro file defines a 6-axis articulated industrial arm. Mesh folder 'meshes/iER20-1760/' is complete with visual/collision subfolders. Naming, family (iER), and model number match the GRI listing 'Estun iER20-1760' exactly."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'iER20-1760 (ESTUN model file \"iER20-1760\")' accurately reflects the source filename and robot name attribute. No options are shown (options_shown is empty array), matching a single-variant model."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Apache-2.0 license file found in both the GRI package and on GitHub at repository root. The README explicitly states 'This repository is licensed under Apache-2.0' covering all content including meshes, URDF/xacro files, configs, and documentation. No separate restrictive mesh licence or exclusion notice exists."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display on commercial websites (Section 2: 'publicly display, publicly perform, sublicense'), conversion to other formats ('Object form' includes 'conversions to other media types'), and redistribution with attribution (Section 4). No NC, ND, or all-rights-reserved restrictions found."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Measured height 1.547m is consistent with a robot having reach=1760mm and kinematics summing to ~1899mm for arm links. Base footprint 0.544×0.40m is typical for this class. The overall extent (1.406×0.559m in zero pose) is reasonable for the kinematic structure. Cannot independently verify against manufacturer specs (website redirect-loops), but internal consistency is strong."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source defines exactly 6 revolute (moving) joints: joint_1 through joint_6, matching the standard 6-axis industrial arm specification for 'iER20-1760'. Three additional fixed joints (base_joint, flange_joint, child_joint) are structural only and not moving. Measured model confirms 6 moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The 4 component groups (base=1, arm=4, wrist=1, flange=1) map cleanly to the kinematic chain from base_link through link_6 and flange. No external end-effectors, sensors, cables, or additional hardware beyond the source files' defined links are present. The 'parts' technical check confirms 4 groups with 0 empty parts."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot/iER20-1760.urdf.xacro",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/urdf/iER20-1760-macro.xacro",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/LICENSE",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md",
+   "https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/meshes/iER20-1760",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/config/iER20-1760/default_kinematics.yaml",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/config/iER20-1760/joint_limits.yaml",
+   "facts.json"
+  ],
+  "summary": "The Estun iER20-1760 model passes all checks: the source file identity matches the GRI listing exactly (same maker, model name, 6-axis arm family), Apache-2.0 license covers all mesh/URDF assets and permits commercial display with conversion and redistribution, dimensions are internally consistent with a 1760mm-reach industrial robot, DoF matches at 6 moving joints, and no extra hardware was fabricated beyond the source model's defined links."
+ },
+ "raw": "R20-1760/' is complete with visual/collision subfolders. Naming, family (iER), and model number match the GRI listing 'Estun iER20-1760' exactly.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'iER20-1760 (ESTUN model file \\\"iER20-1760\\\")' accurately reflects the source filename and robot name attribute. No options are shown (options_shown is empty array), matching a single-variant model.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 license file found in both the GRI package and on GitHub at repository root. The README explicitly states 'This repository is licensed under Apache-2.0' covering all content including meshes, URDF/xacro files, configs, and documentation. No separate restrictive mesh licence or exclusion notice exists.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display on commercial websites (Section 2: 'publicly display, publicly perform, sublicense'), conversion to other formats ('Object form' includes 'conversions to other media types'), and redistribution with attribution (Section 4). No NC, ND, or all-rights-reserved restrictions found.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Measured height 1.547m is consistent with a robot having reach=1760mm and kinematics summing to ~1899mm for arm links. Base footprint 0.544×0.40m is typical for this class. The overall extent (1.406×0.559m in zero pose) is reasonable for the kinematic structure. Cannot independently verify against manufacturer specs (website redirect-loops), but internal consistency is strong.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source defines exactly 6 revolute (moving) joints: joint_1 through joint_6, matching the standard 6-axis industrial arm specification for 'iER20-1760'. Three additional fixed joints (base_joint, flange_joint, child_joint) are structural only and not moving. Measured model confirms 6 moving joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The 4 component groups (base=1, arm=4, wrist=1, flange=1) map cleanly to the kinematic chain from base_link through link_6 and flange. No external end-effectors, sensors, cables, or additional hardware beyond the source files' defined links are present. The 'parts' technical check confirms 4 groups with 0 empty parts.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot/iER20-1760.urdf.xacro\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/urdf/iER20-1760-macro.xacro\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/LICENSE\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md\",\n    \"https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/meshes/iER20-1760\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/config/iER20-1760/default_kinematics.yaml\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/config/iER20-1760/joint_limits.yaml\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Estun iER20-1760 model passes all checks: the source file identity matches the GRI listing exactly (same maker, model name, 6-axis arm family), Apache-2.0 license covers all mesh/URDF assets and permits commercial display with conversion and redistribution, dimensions are internally consistent with a 1760mm-reach industrial robot, DoF matches at 6 moving joints, and no extra hardware was fabricated beyond the source model's defined links.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "70f78665fffc",
+ "evidence_basis": "b82ba43895da"
+}

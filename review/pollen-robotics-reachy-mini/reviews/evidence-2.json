@@ -1,0 +1,172 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "7c70e5662fb5",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd55bfa45ffecZM1nG5JUvA7mH",
+ "started": "2026-11-30T04:08:41Z",
+ "seconds": 125,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "grep",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "grep",
+  "grep",
+  "webfetch",
+  "read",
+  "glob"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pollen-robotics-reachy-mini-20261130-120841-1fc4ee/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pollen-robotics.com/reachy-mini/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22aa42cb3001j7747200rHKEZi",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22aa42cb3001j7747200rHKEZi",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22aa473480011mFCZnBG9JZ8ac",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22aa473480011mFCZnBG9JZ8ac",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22aa473480011mFCZnBG9JZ8ac",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22aa42cb3001j7747200rHKEZi",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_22aa473480011mFCZnBG9JZ8ac",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/pollen-robotics/reachy_mini/blob/a4e5fcac1ef000889386309bd4e23693f9366ba5/README.md)"
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pollen-robotics-reachy-mini-20261130-120841-1fc4ee",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "glob",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/pollen-robotics-reachy-mini-20261130-120841-1fc4ee",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source from official maker repo pollen-robotics/reachy_mini; URDF describes the Reachy Mini body with Stewart platform head, body links (body_foot_3dprint, body_down_3dprint), and antenna joints matching the listed product. Robot name 'robot' is generic Onshape-to-Robot output but content matches."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label states wireless and Lite share the same body; maker website confirms 'Same body and motion' for both versions. Model contains exactly one shared body description."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Actual LICENSE in repo is Apache 2.0 (verified by fetching raw file). No separate restrictive licence for mesh/URDF files found. Detected CC-BY-NC-SA appears to be a false-positive detection error."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 permits public display on commercial websites, conversion to other formats, and redistribution with attribution. All conditions met."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "GRI specs only state 'Desktop companion robot (open source)' with $499 price; no numeric height/reach/footprint specs provided by maker to compare against. Measured 0.39m is plausible for this class but cannot be verified numerically."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Model has exactly 3 moving joints (yaw_body, left_antenna, right_antenna) matching import_notes stating 27 closed-linkage passive joints are not animated. Source URDF contains the same joint count for actual actuatable motion."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base, body, joint, head) reflect source URDF structure accurately. Limitations note correctly states Stewart platform closed linkage is not animatable. No unlisted hardware or optional equipment presented as present."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "Licence detection incorrectly reports CC-BY-NC-SA (blocked) when the actual LICENSE file is Apache 2.0. The facts.json detected field contradicts both the licence_file_excerpt and the independently verified repo LICENSE.",
+    "where": "facts.json licence.detected vs LICENSE file content",
+    "fix_hint": "Re-examine or fix the automated SPDX detection pipeline; the CC-BY-NC-SA result is a false positive."
+   }
+  ],
+  "sources_checked": [
+   "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/LICENSE",
+   "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+   "https://pollen-robotics.com/reachy-mini/",
+   "facts.json"
+  ],
+  "summary": "The Reachy Mini model passes identity, licence, DoF, and no-fabrication checks; only the dimensions criterion is uncertain due to absence of numeric specs from the maker."
+ },
+ "raw": "ant label correctly notes wireless/Lite share the same body.\n\n**Licence**: The LICENSE file in the repo is definitively Apache 2.0 (verified by fetching raw content). The `detected.spdx: CC-BY-NC-SA` in facts.json is a false detection error — the attribution field itself says \"Apache License\", and the excerpt text starts with \"Apache License Version 2.0\".\n\n**Dimensions**: No numeric specs exist in GRI specs or on the maker's page (only \"Desktop companion robot\" description). The 0.39m height is plausible but unverifiable against specific specs.\n\n**DoF**: Model has 3 moving joints (yaw_body + left/right antenna), matching import notes that 27 closed-linkage joints are not animated.\n\n**No fabrication**: No internal hardware or optional equipment shown beyond what source URDF describes. Limitations note correctly explains Stewart platform restriction.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source from official maker repo pollen-robotics/reachy_mini; URDF describes the Reachy Mini body with Stewart platform head, body links (body_foot_3dprint, body_down_3dprint), and antenna joints matching the listed product. Robot name 'robot' is generic Onshape-to-Robot output but content matches.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Label states wireless and Lite share the same body; maker website confirms 'Same body and motion' for both versions. Model contains exactly one shared body description.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Actual LICENSE in repo is Apache 2.0 (verified by fetching raw file). No separate restrictive licence for mesh/URDF files found. Detected CC-BY-NC-SA appears to be a false-positive detection error.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 permits public display on commercial websites, conversion to other formats, and redistribution with attribution. All conditions met.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"GRI specs only state 'Desktop companion robot (open source)' with $499 price; no numeric height/reach/footprint specs provided by maker to compare against. Measured 0.39m is plausible for this class but cannot be verified numerically.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Model has exactly 3 moving joints (yaw_body, left_antenna, right_antenna) matching import_notes stating 27 closed-linkage passive joints are not animated. Source URDF contains the same joint count for actual actuatable motion.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Component groups (base, body, joint, head) reflect source URDF structure accurately. Limitations note correctly states Stewart platform closed linkage is not animatable. No unlisted hardware or optional equipment presented as present.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"Licence detection incorrectly reports CC-BY-NC-SA (blocked) when the actual LICENSE file is Apache 2.0. The facts.json detected field contradicts both the licence_file_excerpt and the independently verified repo LICENSE.\",\n      \"where\": \"facts.json licence.detected vs LICENSE file content\",\n      \"fix_hint\": \"Re-examine or fix the automated SPDX detection pipeline; the CC-BY-NC-SA result is a false positive.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/LICENSE\",\n    \"https://raw.githubusercontent.com/pollen-robotics/reachy_mini/a4e5fcac1ef000889386309bd4e23693f9366ba5/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf\",\n    \"https://pollen-robotics.com/reachy-mini/\",\n    \"facts.json\"\n  ],\n  \"summary\": \"The Reachy Mini model passes identity, licence, DoF, and no-fabrication checks; only the dimensions criterion is uncertain due to absence of numeric specs from the maker.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "bcbf46aa9b18",
+ "evidence_basis": "e60eb57e1c3e"
+}

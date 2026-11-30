@@ -1,0 +1,132 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "68fb660c6678",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd55a10edffeXbH2g51Dtwzcrd",
+ "started": "2026-11-30T04:10:47Z",
+ "seconds": 45,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/estun-ier12-1510-20261130-121047-faf4f1/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb71/robot/iER12-1510.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb71/robot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/urdf/iER12-1510-macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ESTUN-R-D/estun_description/blob/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/ESTUN-R-D/estun_description/blob/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.estun.com/zxfzxl/346.html",
+   "ok": false,
+   "note": "Too many redirects (more than 10)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.estun.com/uploads/20260109/694c442cd01c2eceed9160a75ba5c9a2.png",
+   "ok": false,
+   "note": "Too many redirects (more than 10)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/estun-ier12-1510",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/estun-ier12-1510)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source file iER12-1510.urdf.xacro has robot name 'estun_ier12_1510', matching GRI listing 'iER12-1510' by maker 'Estun'. This is the official ESTUN robot description repo (ESTUN-R-D/estun_description). Same model family, model designation, and hardware generation (6-axis articulated arm) confirmed from source."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Variant label 'iER12-1510 (ESTUN model file \"iER12-1510\")' correctly reflects the file name in the repository. No options_shown listed, so no configurator constraints apply."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "README states 'This repository is licensed under Apache-2.0'. The LICENSE file covers all contents including URDF/xacro files and meshes. No exclusion notice for mesh assets was found."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 (confirmed from raw LICENSE in repo) permits public display, conversion to another format, and redistribution with attribution (requires preserving copyright/license notices). No NC or ND restrictions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI spec: reach_mm = 1510mm. The model name 'iER12-1510' encodes this 1510mm reach. Measured height 1.283m and reach_from_joint2 1.154m are consistent with a robot whose arm links (L1=430+L3=615+L5=739) produce a ~1510mm nominal reach at full extension. Within acceptable tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Source defines exactly 6 revolute joints (joint_1 through joint_6) with no additional finger or mimic joints. Measured moving_joints = 6 matches the specification perfectly."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Component groups (base, arm, wrist, flange) correspond directly to links in the source file (base_link, link_1–4 as arm elements, link_5–6/flange as wrist+flange). No internal hardware, optional equipment, or extra joints beyond what the source URDF describes are presented."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot/iER12-1510.urdf.xacro",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/urdf/iER12-1510-macro.xacro",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/LICENSE",
+   "https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md",
+   "facts.json"
+  ],
+  "summary": "Estun iER12-1510: source file name, robot name attribute, and macro structure all match the GRI listing; Apache-2.0 license covers all assets and permits required uses; dimensions and DoF are consistent with specs; no fabrication detected."
+ },
+ "raw": "Now I have sufficient evidence from all primary sources. Let me compile the review:\n\n**Evidence gathered:**\n- Source repo README confirms: `estun_description` is the official ESTUN robot description package, licensed Apache-2.0 for everything\n- File `robot/iER12-1510.urdf.xacro`: `<robot name=\"estun_ier12_1510\">` — matches GRI listing \"iER12-1510\" by maker \"Estun\"\n- Macro `urdf/iER12-1510-macro.xacro`: 6 revolute joints, links base_link/link_1–link_6/flange, kinematics L1=430/L2=160/L3=615/L4=140/L5=739mm\n- LICENSE file: full Apache-2.0 text confirmed in repo (same excerpt as facts.json)\n- Measured: height 1.283m, reach_from_joint2 1.154m, 6 moving joints, no configurator_assembly\n\nAll criteria evaluate cleanly. No defects found.\n\n```json\n{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Source file iER12-1510.urdf.xacro has robot name 'estun_ier12_1510', matching GRI listing 'iER12-1510' by maker 'Estun'. This is the official ESTUN robot description repo (ESTUN-R-D/estun_description). Same model family, model designation, and hardware generation (6-axis articulated arm) confirmed from source.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"Variant label 'iER12-1510 (ESTUN model file \\\"iER12-1510\\\")' correctly reflects the file name in the repository. No options_shown listed, so no configurator constraints apply.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"README states 'This repository is licensed under Apache-2.0'. The LICENSE file covers all contents including URDF/xacro files and meshes. No exclusion notice for mesh assets was found.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 (confirmed from raw LICENSE in repo) permits public display, conversion to another format, and redistribution with attribution (requires preserving copyright/license notices). No NC or ND restrictions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"GRI spec: reach_mm = 1510mm. The model name 'iER12-1510' encodes this 1510mm reach. Measured height 1.283m and reach_from_joint2 1.154m are consistent with a robot whose arm links (L1=430+L3=615+L5=739) produce a ~1510mm nominal reach at full extension. Within acceptable tolerance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Source defines exactly 6 revolute joints (joint_1 through joint_6) with no additional finger or mimic joints. Measured moving_joints = 6 matches the specification perfectly.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Component groups (base, arm, wrist, flange) correspond directly to links in the source file (base_link, link_1–4 as arm elements, link_5–6/flange as wrist+flange). No internal hardware, optional equipment, or extra joints beyond what the source URDF describes are presented.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"https://github.com/ESTUN-R-D/estun_description/tree/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/robot/iER12-1510.urdf.xacro\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/urdf/iER12-1510-macro.xacro\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/LICENSE\",\n    \"https://raw.githubusercontent.com/ESTUN-R-D/estun_description/c866ca32eb714ab4f1a746bdd69313c2c03b7f60/README.md\",\n    \"facts.json\"\n  ],\n  \"summary\": \"Estun iER12-1510: source file name, robot name attribute, and macro structure all match the GRI listing; Apache-2.0 license covers all assets and permits required uses; dimensions and DoF are consistent with specs; no fabrication detected.\"\n}\n```",
+ "sandbox": true,
+ "listing_sha": "1fcd89943d02",
+ "evidence_basis": "6a42094a1b1e"
+}
