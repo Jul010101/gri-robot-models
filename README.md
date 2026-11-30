@@ -33,7 +33,7 @@ Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js (for gltfpack) and git. S
 meshes in Git LFS (`brew install git-lfs`).
 
 ```bash
-git clone https://github.com/Jul010101/gri-robot-models.git && cd gri-robot-models
+git clone https://github.com/global-robot-index/robot-models.git && cd robot-models
 uv venv --python 3.12 .venv && uv pip install -p .venv -r requirements.txt
 npm install                                            # gltfpack (mesh compression)
 .venv/bin/python -m pytest                             # offline tests

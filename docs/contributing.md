@@ -3,7 +3,7 @@
 ## Open registry
 
 - This toolkit is the public repo
-  [`Jul010101/gri-robot-models`](https://github.com/Jul010101/gri-robot-models) (public since
+  [`global-robot-index/robot-models`](https://github.com/global-robot-index/robot-models) (public since
   30 Nov 2026; Apache-2.0 for our code, CC BY 4.0 for GRI's data, every package keeps its source
   licence). Built binaries are release assets, manifests and `catalog.py` are versioned.
 - Anyone can propose a package with a pull request that adds one `catalog.py` entry pointing to

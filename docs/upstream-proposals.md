@@ -22,8 +22,8 @@ follows the list's own format; submit one pull request per list, from the owner'
 
 | List | Section | Proposed line |
 |---|---|---|
-| [jslee02/awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) (3.1k stars) | Robot Description & Models | `* 🟢 [gri-robot-models](https://github.com/Jul010101/gri-robot-models) - Converts URDF, Xacro and MJCF robot descriptions into web-ready glTF with part groups, joints, sources and licences; 130+ converted robot models.` |
-| [gbionics/awesome-urdf](https://github.com/gbionics/awesome-urdf) (170 stars) | Tools | `- [gri-robot-models](https://github.com/Jul010101/gri-robot-models) - Converts URDF/Xacro (and MJCF) into glTF for the web, keeping links, joints and coupled joints, with licence and provenance per model. [Apache-2.0]` |
+| [jslee02/awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) (3.1k stars) | Robot Description & Models | `* 🟢 [GRI robot-models](https://github.com/global-robot-index/robot-models) - Converts URDF, Xacro and MJCF robot descriptions into web-ready glTF with part groups, joints, sources and licences; 130+ converted robot models.` |
+| [gbionics/awesome-urdf](https://github.com/gbionics/awesome-urdf) (170 stars) | Tools | `- [GRI robot-models](https://github.com/global-robot-index/robot-models) - Converts URDF/Xacro (and MJCF) into glTF for the web, keeping links, joints and coupled joints, with licence and provenance per model. [Apache-2.0]` |
 
 Not proposed: robot-descriptions/awesome-robot-descriptions lists robot description files, not
 converters, and our GLB packages are derived files whose originals are already listed there.
