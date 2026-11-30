@@ -321,6 +321,10 @@ def decide(flt: str = '', do_publish: bool = False, site: str = SITE) -> None:
             ctx['publish'] = False
     if batch:
         _flush(ctx)
+    if not flt and ctx['publish']:
+        # A model that went live may be shown by a configurator: check those again.
+        from .config import recheck
+        recheck(True)
 
 
 def _flush(ctx: dict) -> None:

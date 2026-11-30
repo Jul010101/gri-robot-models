@@ -138,6 +138,12 @@ the closest model, base model reviewed).
   `ready_to_publish` instead of failing its smoke test.
 - Already-published legacy models stay live until a reviewed version replaces them or a
   critical defect withdraws them.
+- A configurator's review covers the exact model versions it shows. When one of those models
+  gets a new published version, the configuration's own version changes too.
+  `python -m gri_models.review.config recheck [--publish]` rebuilds every configurator packet and
+  sends a changed one through both reviewers again. The daily pass runs it at the end of
+  `decide --publish`. The live configuration stays on the page meanwhile, and a failed
+  re-review shows up as an exception on the admin page.
 
 ## Local worker and monitoring
 

@@ -6,6 +6,9 @@ visitor sees for each selection.
                                        both roles, fresh sessions; --retry-uncertain asks again when the
                                        last review of this version could not decide (never after a fail)
     python -m gri_models.review.config decide <robot-slug> [--publish]
+    python -m gri_models.review.config recheck [--publish]
+                                       every configurator again; reviewed and decided only when
+                                       its rows or one of its 3D models changed since the review
 
 review/config-<slug>/
   config.json       the rows as stored (what the page would show), with source URLs and verbatim quotes
@@ -309,8 +312,31 @@ def decide(slug: str, publish: bool = False) -> None:
             print(f"{key}: SMOKE FAILED -> {service(LIVE, key, 'withdraw', reason='configurator missing on the live page').get('message')}")
 
 
+def recheck(publish: bool = False) -> None:
+    """Every configurator that has a state is derived again from the live rows and the live 3D
+    models. A new version of a model in one of its assemblies (or a changed row) gives the packet a
+    new version: both reviewers look at it again and the gates decide. The live configuration stays
+    on the page meanwhile; a failure shows up as an exception on /api/admin."""
+    for s in rest('GET', 'asset_states?select=key,stage,version&kind=eq.config&order=key'):
+        slug = s['key'].split(':', 1)[1]
+        try:
+            v = packet(slug)['version']
+            if s['stage'] == 'published' and s['version'] == v:
+                print(f"{s['key']}: unchanged ({v})", flush=True)
+                continue
+            print(f"{s['key']}: {s['version']} -> {v}, reviewing again", flush=True)
+            review(slug)
+            decide(slug, publish)
+        except Exception as ex:  # one configurator must not stop the others
+            print(f"{s['key']}: ERROR {type(ex).__name__}: {str(ex)[:200]}", flush=True)
+
+
 def main(argv: list[str]) -> None:
-    cmd, slug = argv[0], argv[1]
+    cmd = argv[0]
+    if cmd == 'recheck':
+        recheck('--publish' in argv)
+        return
+    slug = argv[1]
     if cmd == 'packet':
         f = packet(slug)
         print(json.dumps({'version': f['version'], 'checks': f['technical_checks']}, indent=1))
