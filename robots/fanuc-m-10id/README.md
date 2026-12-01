@@ -1,0 +1,33 @@
+# Fanuc M-10iD 3D model
+
+**Model shown:** M-10iD/12 (the variant whose specs the listing shows)  
+Interactive 3D, specs and sources: [Fanuc M-10iD on Global Robot Index](https://globalrobotindex.com/en/robots/fanuc-m-10id#model3d).
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | FANUC (fanuc_description) |
+| Published as | the manufacturer's own model files |
+| Repository | [FANUC-CORPORATION/fanuc_description](https://github.com/FANUC-CORPORATION/fanuc_description) at commit [`fb40c9803a82`](https://github.com/FANUC-CORPORATION/fanuc_description/tree/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2) |
+| File | [`fanuc_m10_description/robot/m10_12_14d.urdf.xacro`](https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_m10_description/robot/m10_12_14d.urdf.xacro) (Xacro) |
+| Licence | Apache-2.0: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/fanuc-m-10id--914a6a16c7b7.glb) (version `914a6a16c7b7`), or rebuild it with `python -m gri_models.build =fanuc-m-10id`.
+- Size: 1.391 m tall, 72478 triangles, 358 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/fanuc-m-10id/`](../../review/fanuc-m-10id/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

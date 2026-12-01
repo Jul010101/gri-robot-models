@@ -88,7 +88,7 @@ batches with live checks and rollback
 | `gri_models/sources/` | resolve and pin sources, inventory of candidate models |
 | `gri_models/review/` | evidence packets, reviewers, gates, configurator review, publication |
 | `catalog.py` | every package, with its source and options |
-| `robots/<slug>/` | manifests and licences (GLB files are built, not committed) |
+| `robots/<slug>/` | one page per model crediting its original source (README), manifest and licences (GLB files are built, not committed); index in [robots/README.md](robots/README.md) |
 | `docs/` | architecture, sources and coverage, licensing, review, contribution |
 
 ## Licences and credit

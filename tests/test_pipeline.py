@@ -397,3 +397,15 @@ def test_package_licences_ship_with_geometry_from_other_repositories(tmp_path, m
     assert text.startswith('== https://github.com/x/arm LICENSE ==\n\nBSD 3-Clause License')
     assert 'Copyright (c) 2026, Gripper maker' in text and 'Copyright (c) 2022, Integrator' in text
     assert '== https://github.com/x/grippers grippers/LICENSE (at aaaaaaaaaaaa) ==' in text
+
+
+def test_package_page_credits_the_original_source():
+    import json
+    from gri_models import readmes
+    m = json.loads((readmes.ROBOTS / 'universal-robots-ur5e' / 'manifest.json').read_text())
+    text = readmes.page('universal-robots-ur5e', m, 'Universal Robots UR5e', 'abc123def456')
+    p = m['provenance']
+    assert f"{p['repository']}/blob/{p['commit']}/{p['file']}" in text
+    assert '[LICENSE](LICENSE)' in text and p['author'] in text
+    assert 'https://globalrobotindex.com/en/robots/universal-robots-ur5e#model3d' in text
+    assert 'universal-robots-ur5e--abc123def456.glb' in text

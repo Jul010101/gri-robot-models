@@ -1,0 +1,33 @@
+# Rainbow Robotics RB6-1700 3D model
+
+**Model shown:** RB6-1700, U-Version (Rainbow model file "rb6_1700e_u")  
+Interactive 3D, specs and sources: [Rainbow Robotics RB6-1700 on Global Robot Index](https://globalrobotindex.com/en/robots/rainbow-robotics-rb6-1700#model3d).
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | Rainbow Robotics (rbpodo_ros2) |
+| Published as | the manufacturer's own model files |
+| Repository | [RainbowRobotics/rbpodo_ros2](https://github.com/RainbowRobotics/rbpodo_ros2) at commit [`5e8294a985e7`](https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7ce5e20e70564c2681130afc5f502) |
+| File | [`rbpodo_description/robots/rb6_1700e_u.urdf`](https://github.com/RainbowRobotics/rbpodo_ros2/blob/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb6_1700e_u.urdf) (URDF) |
+| Licence | Apache-2.0: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/rainbow-robotics-rb6-1700--8be30bd6fa66.glb) (version `8be30bd6fa66`), or rebuild it with `python -m gri_models.build =rainbow-robotics-rb6-1700`.
+- Size: 1.944 m tall, 129764 triangles, 654 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/rainbow-robotics-rb6-1700/`](../../review/rainbow-robotics-rb6-1700/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

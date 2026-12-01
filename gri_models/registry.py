@@ -1,6 +1,7 @@
 """One authoritative status table for the library: every catalog entry from robot to live file.
 
-  python -m gri_models.registry            writes registry/status.json and registry/STATUS.md
+  python -m gri_models.registry            writes registry/status.json and registry/STATUS.md,
+                                           then the per-package pages robots/<key>/README.md
 
 Each row follows one chain: GRI robot -> package (base model or add-on assembly) -> source file at a
 pinned commit -> licence -> current build version -> independent reviews of that version -> pipeline
@@ -139,6 +140,8 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / 'status.json').write_text(json.dumps({'generated': at, 'totals': t, 'packages': rs}, indent=1, ensure_ascii=False))
     (OUT / 'STATUS.md').write_text(markdown(rs, t, at))
+    from . import readmes  # the per-package GitHub pages show the live version, so refresh them too
+    readmes.main()
     print(json.dumps(t, indent=1))
 
 

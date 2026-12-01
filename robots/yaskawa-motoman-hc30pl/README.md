@@ -1,0 +1,33 @@
+# Yaskawa Motoman HC30PL 3D model
+
+**Model shown:** HC30PL (Yaskawa model file "hc30pl")  
+Interactive 3D, specs and sources: [Yaskawa Motoman HC30PL on Global Robot Index](https://globalrobotindex.com/en/robots/yaskawa-motoman-hc30pl#model3d).
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | Yaskawa (motoman_ros2_support_packages) |
+| Published as | the manufacturer's own model files |
+| Repository | [Yaskawa-Global/motoman_ros2_support_packages](https://github.com/Yaskawa-Global/motoman_ros2_support_packages) at commit [`a77f186048bd`](https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/a77f186048bd3c35fc3bb5142f9d9270dbebe69f) |
+| File | [`motoman_hc20_support/urdf/hc30pl.xacro`](https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/a77f186048bd3c35fc3bb5142f9d9270dbebe69f/motoman_hc20_support/urdf/hc30pl.xacro) (Xacro) |
+| Licence | BSD-3-Clause: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/yaskawa-motoman-hc30pl--03b8e7c56d42.glb) (version `03b8e7c56d42`), or rebuild it with `python -m gri_models.build =yaskawa-motoman-hc30pl`.
+- Size: 1.33 m tall, 34996 triangles, 198 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/yaskawa-motoman-hc30pl/`](../../review/yaskawa-motoman-hc30pl/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

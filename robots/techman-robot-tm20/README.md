@@ -1,0 +1,33 @@
+# Techman Robot TM20 3D model
+
+**Model shown:** TM20  
+Interactive 3D, specs and sources: [Techman Robot TM20 on Global Robot Index](https://globalrobotindex.com/en/robots/techman-robot-tm20#model3d).
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | Techman Robot (tmr_ros2) |
+| Published as | the manufacturer's own model files |
+| Repository | [TechmanRobotInc/tmr_ros2](https://github.com/TechmanRobotInc/tmr_ros2) at commit [`c40bfc0d2963`](https://github.com/TechmanRobotInc/tmr_ros2/tree/c40bfc0d296337311f311c837861fd6318b00407) |
+| File | [`tm_description/urdf/tm20-nominal.urdf`](https://github.com/TechmanRobotInc/tmr_ros2/blob/c40bfc0d296337311f311c837861fd6318b00407/tm_description/urdf/tm20-nominal.urdf) (URDF) |
+| Licence | BSD-3-Clause: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/techman-robot-tm20--9661a4e70f92.glb) (version `9661a4e70f92`), or rebuild it with `python -m gri_models.build =techman-robot-tm20`.
+- Size: 1.57 m tall, 209300 triangles, 1042 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/techman-robot-tm20/`](../../review/techman-robot-tm20/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

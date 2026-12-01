@@ -1,0 +1,35 @@
+# Unitree Robotics G1 3D model, configurator version
+
+**Model shown:** G1 29-DoF (rev 1.0)  
+An add-on version shown in the official configurator on [Unitree Robotics G1 on Global Robot Index](https://globalrobotindex.com/en/robots/unitree-g1#configure) for: waist-3dof, wrist-2dof.
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | Unitree Robotics (unitree_ros) |
+| Published as | the manufacturer's own model files |
+| Repository | [unitreerobotics/unitree_ros](https://github.com/unitreerobotics/unitree_ros) at commit [`ed3803887b26`](https://github.com/unitreerobotics/unitree_ros/tree/ed3803887b2690d445b534084df0c50d7507d76a) |
+| File | [`robots/g1_description/g1_29dof_rev_1_0.urdf`](https://github.com/unitreerobotics/unitree_ros/blob/ed3803887b2690d445b534084df0c50d7507d76a/robots/g1_description/g1_29dof_rev_1_0.urdf) (URDF) |
+| Licence | BSD-3-Clause: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 6 component groups (torso, leg, foot, head, arm, hand) for the 3D viewer; 29 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+**Known limitations:** The dark face visor is not part of the published model, so the face area appears open.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/unitree-g1-29dof--74c761487d1d.glb) (version `74c761487d1d`), or rebuild it with `python -m gri_models.build =unitree-g1-29dof`.
+- Size: 1.323 m tall, 219999 triangles, 1105 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/unitree-g1-29dof/`](../../review/unitree-g1-29dof/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

@@ -1,0 +1,33 @@
+# UFACTORY 850 3D model
+
+**Model shown:** UFACTORY 850  
+Interactive 3D, specs and sources: [UFACTORY 850 on Global Robot Index](https://globalrobotindex.com/en/robots/ufactory-850#model3d).
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | UFACTORY (xarm_ros2) |
+| Published as | the manufacturer's own model files |
+| Repository | [xArm-Developer/xarm_ros2](https://github.com/xArm-Developer/xarm_ros2) at commit [`ac736c92b02d`](https://github.com/xArm-Developer/xarm_ros2/tree/ac736c92b02de7ca7e0be6f737d77d46707464d8) |
+| File | [`xarm_description/urdf/xarm_device.urdf.xacro`](https://github.com/xArm-Developer/xarm_ros2/blob/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device.urdf.xacro) (Xacro) |
+| Licence | BSD-3-Clause: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/ufactory-850--15c1fcb1a851.glb) (version `15c1fcb1a851`), or rebuild it with `python -m gri_models.build =ufactory-850`.
+- Size: 0.804 m tall, 48262 triangles, 245 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/ufactory-850/`](../../review/ufactory-850/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

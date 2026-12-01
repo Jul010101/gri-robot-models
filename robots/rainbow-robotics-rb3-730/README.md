@@ -1,0 +1,33 @@
+# Rainbow Robotics RB3-730 3D model
+
+**Model shown:** RB3-730, U-Version (Rainbow model file "rb3_730es_u")  
+Interactive 3D, specs and sources: [Rainbow Robotics RB3-730 on Global Robot Index](https://globalrobotindex.com/en/robots/rainbow-robotics-rb3-730#model3d).
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | Rainbow Robotics (rbpodo_ros2) |
+| Published as | the manufacturer's own model files |
+| Repository | [RainbowRobotics/rbpodo_ros2](https://github.com/RainbowRobotics/rbpodo_ros2) at commit [`5e8294a985e7`](https://github.com/RainbowRobotics/rbpodo_ros2/tree/5e8294a985e7ce5e20e70564c2681130afc5f502) |
+| File | [`rbpodo_description/robots/rb3_730es_u.urdf`](https://github.com/RainbowRobotics/rbpodo_ros2/blob/5e8294a985e7ce5e20e70564c2681130afc5f502/rbpodo_description/robots/rb3_730es_u.urdf) (URDF) |
+| Licence | Apache-2.0: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/rainbow-robotics-rb3-730--4ba7cb6664c4.glb) (version `4ba7cb6664c4`), or rebuild it with `python -m gri_models.build =rainbow-robotics-rb3-730`.
+- Size: 0.875 m tall, 133550 triangles, 678 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/rainbow-robotics-rb3-730/`](../../review/rainbow-robotics-rb3-730/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).
