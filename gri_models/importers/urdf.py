@@ -68,8 +68,11 @@ def _resolve(fname: str, base: Path, mesh_dir: Path | None, packages: dict | Non
 
 
 def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None = None,
-         mesh_colours: bool = False, packages: dict | None = None) -> RobotIR:
+         mesh_colours: bool = False, packages: dict | None = None, renames: dict | None = None) -> RobotIR:
+    """renames: mesh file name exactly as written in the file -> path to use instead (corrects a wrong path
+    in the source, recorded as an import note)."""
     path = Path(path)
+    renames = renames or {}
     mesh_dir = Path(mesh_dir) if mesh_dir else None
     kw = dict(build_scene_graph=True, load_meshes=False, build_collision_scene_graph=False, load_collision_meshes=False)
     try:
@@ -102,8 +105,14 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
             g = vis.geometry
             parts = []
             if g.mesh is not None:
-                p = _resolve(g.mesh.filename, path.parent, mesh_dir, packages)
-                if p is None:
+                if g.mesh.filename in renames:
+                    p = Path(renames[g.mesh.filename])
+                    note = f'mesh path corrected: {g.mesh.filename} -> {p.name}'
+                    if note not in notes:
+                        notes.append(note)
+                else:
+                    p = _resolve(g.mesh.filename, path.parent, mesh_dir, packages)
+                if p is None or not p.exists():
                     notes.append(f'missing mesh {g.mesh.filename}')
                     continue
                 if p not in cache:

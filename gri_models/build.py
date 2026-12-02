@@ -37,12 +37,14 @@ def gri_height(slug: str) -> float | None:
         return None
 
 
-def declared_license(d: dict) -> Path:
-    """Licence file for a repository that declares its licence only in manifests (package.xml, README).
+def declared_license(d: dict, alone: bool = True) -> Path:
+    """Licence file for a licence the owner declares only in manifests (package.xml, README).
 
     `d` = {'spdx', 'where': [statements quoting where the owner declares it], 'holder'}. The text
-    says exactly what was declared and where, then reproduces the standard licence text."""
-    text = (f"{d['spdx']}, as declared by the repository owner; the repository has no separate licence file.\n"
+    says exactly what was declared and where, then reproduces the standard licence text. With
+    `alone` false the repository also has its own licence file, shipped next to this one."""
+    text = (f"{d['spdx']}, as declared by the repository owner"
+            + ("; the repository has no separate licence file.\n" if alone else " for this package, next to the repository's licence file.\n")
             + ''.join(f'- {w}\n' for w in d['where'])
             + f"Copyright notice: {d.get('holder') or 'none is given in the repository.'}\n\n"
             + (Path(__file__).parent / 'license_texts' / f"{d['spdx']}.txt").read_text())
@@ -52,10 +54,14 @@ def declared_license(d: dict) -> Path:
     return out
 
 
-def combined_license(repo_dir: Path, files) -> Path:
+def combined_license(repo_dir: Path, files, declared: Path | None = None) -> Path:
     """One licence file carrying every notice that applies, e.g. the repository's licence and the
-    package's own licence, each reproduced in full under the path it comes from."""
-    text = '\n\n'.join(f'== {f} ==\n\n' + (repo_dir / f).read_text(errors='ignore').strip() for f in files) + '\n'
+    package's own licence, each reproduced in full under the path it comes from. `declared` adds a
+    licence the owner states only in the package manifest."""
+    parts = [f'== {f} ==\n\n' + (repo_dir / f).read_text(errors='ignore').strip() for f in files]
+    if declared:
+        parts.append('== licence declared in the package manifest ==\n\n' + declared.read_text().strip())
+    text = '\n\n'.join(parts) + '\n'
     out = ROOT / 'cache' / 'licenses' / f"combined-{hashlib.sha256(text.encode()).hexdigest()[:10]}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
@@ -107,6 +113,11 @@ def initial_pose(path):
     return out
 
 
+def _renames(res, opts):
+    """opts.mesh_paths: mesh name as written in the source -> repository-relative path of the real file."""
+    return {k: str(res.repo_dir / v) for k, v in (opts.get('mesh_paths') or {}).items()}
+
+
 def load_ir(res, opts):
     cfg = opts.get('cfg')
     if res.fmt == 'mjcf':
@@ -114,7 +125,7 @@ def load_ir(res, opts):
     if res.fmt == 'urdf':
         if cfg == 'ros2_control':
             cfg = initial_pose(res.path)
-        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')))
+        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts))
     if res.fmt == 'xacro':
         from .importers import xacro
         args = {**(res.xacro_args or {}), **(opts.get('xacro_args') or {})}
@@ -128,10 +139,10 @@ def load_ir(res, opts):
         path = xacro.expand(res.path, res.repo_dir, args, out, found)
         pkgs = {**xacro.packages(res.repo_dir), **{k: Path(v) for k, v in found.items()}}
         if cfg != 'ros2_control':
-            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
+            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts), packages=pkgs)
         else:
             cfg = initial_pose(path)
-            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), packages=pkgs)
+            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts), packages=pkgs)
             ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
         text = Path(path).read_text(errors='ignore')
         # packages whose files the expanded model really uses (meshes): their licences ship with the package
@@ -241,9 +252,20 @@ def build(entry: dict, render: bool = True) -> dict:
         held = [j['name'] for j in n['joints'] if not re.fullmatch(motion, j['name'])]
         ir.notes.append(f'motion: {len(held)} joints of closed linkages are not animated ({", ".join(held[:6])}'
                         f'{", ..." if len(held) > 6 else ""})')
+    # joint ranges the maker publishes, for files that leave a joint unlimited (continuous): {name: (lo, hi)}
+    lims = opts.get('joint_limits') or {}
+    unknown = set(lims) - {j['name'] for j in n['joints']}
+    if unknown:
+        raise KeyError(f'joint_limits: no joint named {sorted(unknown)}')
+    if lims:
+        ir.notes.append('joint ranges from the maker\'s published specifications: '
+                        + ', '.join(f'{k} {lo:g} to {hi:g}' for k, (lo, hi) in lims.items()))
     for j in n['joints']:
         if motion and not re.fullmatch(motion, j['name']):
             continue
+        if j['name'] in lims:
+            j = {**j, 'limit': [float(x) for x in lims[j['name']]],
+                 'type': 'revolute' if j['type'] == 'continuous' else j['type']}
         moves = [node_of[k] for k in subtree(j['child']) if k in meshes]
         if not moves:
             continue
@@ -256,7 +278,12 @@ def build(entry: dict, render: bool = True) -> dict:
     names = {j['name'] for j in joints}
     joints = [j for j in joints if 'mimic' not in j or j['mimic']['joint'] in names]
 
-    if isinstance(entry.get('license_file'), (list, tuple)):  # several notices apply (repository + package)
+    if entry.get('license_file') and entry.get('declared_license'):  # repository licence file + a manifest licence
+        files = entry['license_file']
+        res.license_file = combined_license(res.repo_dir, [files] if isinstance(files, str) else files,
+                                            declared_license(entry['declared_license'], alone=False))
+        res.license_text = res.license_file.read_text()
+    elif isinstance(entry.get('license_file'), (list, tuple)):  # several notices apply (repository + package)
         res.license_file = combined_license(res.repo_dir, entry['license_file'])
         res.license_text = res.license_file.read_text()
     elif entry.get('license_file'):  # e.g. REUSE-style repos with a LICENSES/ folder instead of one LICENSE

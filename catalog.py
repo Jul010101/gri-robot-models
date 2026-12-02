@@ -253,6 +253,14 @@ TX2_90_PHOTO = 'https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/publi
 DENSO = 'git:https://github.com/DENSORobot/denso_robot_ros2@2805694999b0375861e632426b5abc484d9a9936:'
 PAL_SEA = 'git:https://github.com/pal-robotics/pal_sea_arm@47558dd9cb16b7783a83b8d57acbefb4811facbd:'
 ESTUN = 'git:https://github.com/ESTUN-R-D/estun_description@c866ca32eb714ab4f1a746bdd69313c2c03b7f60:'
+COMAU = 'git:https://github.com/Comau/COMAU-ROS2-DRIVER@13af064b7a2b9fc1db3b24fb1d514850903e84cb:comau_ros2_client/comau_description/'
+MYCO = 'git:https://github.com/Comau/MyCo-ROS2@069d868d02f2e96db58206113fe7069661a048b1:myco_description/'
+# nj-165-30.urdf.xacro (line 309) gives link_5 a visual path in a package that does not exist
+# (package://nj_165_30/meshes/link_5.STL); its collision line 322 names the real file, which GRI uses.
+COMAU_FIX = {'nj-165-30': {'opts': {'mesh_paths': {
+    'package://nj_165_30/meshes/link_5.STL':
+        'comau_ros2_client/comau_description/nj-165-30_description/meshes/nj-165-30/link_5.STL'}}}}
+ONROBOT = 'git:https://github.com/OnRobot/onrobot-ros2@1b24536e4ae58b127025a4336fd1f06109c54801:'
 PAL_UTILS = {'pal_urdf_utils': 'git:https://github.com/pal-robotics/pal_urdf_utils@f5871001173e140b48d7a41debf04cc76babf1d2:'}
 ABB = 'git:https://github.com/ros-industrial/abb@45f4769d826cf3ac62a65495f2db67b78b0c81df:'
 ABB_LICENCE = dict(spdx='Apache-2.0', where=[
@@ -538,6 +546,34 @@ CATALOG += [
       for g, f, v in (('cr3', 'cr3', 'CR3'), ('cr5', 'cr5', 'CR5'), ('cr7', 'cr7', 'CR7'), ('cr10', 'cr10', 'CR10'), ('cr12', 'cr12', 'CR12'),
                       ('cr16', 'cr16', 'CR16'), ('cr-30h', 'cr30h', 'CR30H'), ('cr5af', 'cr5af', 'CR5AF'), ('cr10af', 'cr10af', 'CR10AF'),
                       ('cr20af', 'cr20af', 'CR20AF'), ('nova-2', 'nova2', 'Nova 2'), ('nova-5', 'nova5', 'Nova 5'))],
+    # Held: CR6AL. Its meshes in DOBOT_6Axis_ROS2_V4 are byte-identical copies of the CR10 meshes, while its
+    # joint offsets belong to another layout, so the links float apart (independent visual review, 2 Dec 2026).
+    # Dobot desktop arms (MIT, Dobot's own MG400_ROS and M1Pro-ROS). The MG400 is a parallel-link arm: its file
+    # cuts the linkage open and couples the passive links to the motors with mimic joints, which keep the
+    # parallel bars and the level end plate as on the real arm, so all four axes move.
+    *[dict(gri=f'dobot-{g}', cat='cobot', src=f'git:https://github.com/Dobot-Arm/{repo}@{sha}:{p}_description/urdf/{p}_description.urdf',
+           variant=f'{name} (Dobot model file {p}_description)', author=f'Dobot ({repo})', origin='maker',
+           opts={'parts': parts, **opts}, limits=limits,
+           claims=[f'The licence file at the root of Dobot-Arm/{repo} (commit {sha[:7]}) is the MIT licence, "Copyright (c) 2022 Dobot". '
+                   f'{p}_description/package.xml still holds the SolidWorks-to-URDF exporter template: author "TODO", maintainer "TODO@email.com" '
+                   f'and licence "BSD", the exporter\'s default text: https://raw.githubusercontent.com/Dobot-Arm/{repo}/{sha}/{p}_description/package.xml',
+                   *claims])
+      for g, repo, sha, p, name, parts, opts, limits, claims in (
+          ('mg400', 'MG400_ROS', '2bcf6a988311096a6096a2dc4de60dc76f72e80e', 'mg400', 'MG400',
+           {r'^link(1|2_1|2_2|3_1|3_2|4_2)$': 'arm', r'^link4_1$': 'wrist', r'^link5$': 'flange'}, {},
+           # the file ends in a 40 mm shaft (link5.STL, 40 x 40 x 85 mm); the round tool flange is not modelled
+           # (independent visual review, 2 Dec 2026)
+           (dict(en="Dobot's MG400 model ends in a plain shaft: the round tool flange of the real arm is not part of it.",
+                 zh='越疆的MG400模型末端为一根光轴，实物上的圆形工具法兰不包含在模型中。'),), []),
+          # the file leaves J1, J2 and J4 unlimited (continuous); Dobot's product page gives their ranges
+          # (independent evidence review, 2 Dec 2026). joint1 is the lift (Dobot's J3, 0-0.25 m in the file).
+          ('m1-pro', 'M1Pro-ROS', '561c9ceb55d7d94de9df6d684a05172330155354', 'm1pro', 'M1 Pro',
+           {r'^Link[123]$': 'arm', r'^Link4$': 'flange'},
+           {'joint_limits': {'joint2': (-1.4835, 1.4835), 'joint3': (-2.2689, 2.2689), 'joint4': (-6.2832, 6.2832)}}, (),
+           ['Dobot\'s M1 Pro page (https://www.dobot-robots.com/products/dobot-series/m1-pro.html) gives "Range of Motion J1 ±85° J2 ±130° '
+            'J3 5 mm ~ 245 mm J4 ±360°". In the file, joint2 turns the first arm link on the column (Dobot J1), joint3 the second link '
+            '(J2), joint1 is the vertical lift (J3) and joint4 the end shaft (J4); GRI applies these ranges because the file marks the '
+            'three rotary joints as continuous.']))],
     # FANUC (fanuc_description, Apache-2.0; REUSE layout with LICENSES/)
     *[dict(gri=f'fanuc-{g}', cat='cobot', src=FANUC + f'{f}.urdf.xacro', variant=v, author='FANUC (fanuc_description)', origin='maker',
            license='Apache-2.0', license_file='LICENSES/Apache-2.0.txt')
@@ -752,6 +788,40 @@ CATALOG += [
            variant=f'{m} (ESTUN model file "{m}")', author='ESTUN (estun_description)', origin='maker',
            ref_pages=[f'https://www.estun.com/zxfzxl/{page}.html'])
       for m, page in (('iER12-1510', 346), ('iER20-1760', 347))],
+    # Comau's ROS 2 driver: root licence MIT ("Copyright (c) 2025 Comau"), every description package.xml declares
+    # BSD-2-Clause (maintainers at comau.com); both notices ship. Only the types GRI lists by exact name.
+    # nj4-170-29 uses the meshes of the AURA arm without its soft skin (folder nj4-170-aura).
+    *[dict(gri=f'comau-{g}', cat='cobot', src=COMAU + f'{d}_description/robots/{d}_robot.urdf.xacro',
+           variant=f'{name} (Comau model file "{d}")', author='Comau (COMAU-ROS2-DRIVER)', origin='maker',
+           license='MIT', license_file='LICENSE',
+           declared_license=dict(spdx='BSD-2-Clause', where=[
+               f'comau_ros2_client/comau_description/{d}_description/package.xml of Comau/COMAU-ROS2-DRIVER declares '
+               '<license>BSD-2-Clause</license> (maintainers andrea.perica@comau.com and giulia.nicastro@external.comau.com, '
+               'Comau Robotics S.p.A.)']), **COMAU_FIX.get(d, {}))
+      for g, d, name in (('nj4-110-2-2', 'nj4-110', 'NJ4 110-2.2'), ('nj4-170-2-9', 'nj4-170-29', 'NJ4 170-2.9'),
+                         ('nj-60-2-2', 'nj60', 'NJ 60-2.2'), ('nj-220-2-7', 'nj220', 'NJ 220-2.7'),
+                         ('nj-165-3-0', 'nj-165-30', 'NJ 165-3.0'), ('nj-130-2-6', 'nj130-26', 'NJ 130-2.6'),
+                         ('racer-3-0-63', 'racer3_0_63', 'Racer 3-0.63'), ('racer-5-0-80', 'racer5-0-80', 'Racer 5-0.80'),
+                         ('racer-7-1-4', 'racer7-14', 'Racer 7-1.4'))],
+    # Comau MyCo cobots (MyCo-ROS2, root licence MIT "Copyright (c) 2026 Comau"; the description package.xml is an
+    # unedited template, so the root licence is the one that applies).
+    *[dict(gri=f'comau-myco-{g}', cat='cobot', src=MYCO + f'urdf/MyCo-{f}.urdf.xacro',
+           variant=f'MyCo {f} (Comau model file "MyCo-{f}")', author='Comau (MyCo-ROS2)', origin='maker',
+           license_file='LICENSE',
+           claims=['The licence file at the root of Comau/MyCo-ROS2 (commit 069d868) is the MIT licence, "Copyright (c) 2026 Comau". '
+                   'myco_description/package.xml is an unedited ROS package template (license "TODO: License declaration", '
+                   'maintainer cjw@todo.todo); the other packages of the repository name andrea.perica@comau.com as maintainer: '
+                   'https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml'])
+      for g, f in (('3-0-59', '3-0.59'), ('3-5-0-95', '3.5-0.95'), ('5-0-80', '5-0.80'), ('8-1-30', '8-1.30'),
+                   ('10-1-00', '10-1.00'), ('15-1-30', '15-1.30'))],
+    # OnRobot's own ROS 2 packages (BSD-3-Clause, "Copyright (c) 2026, OnRobot A/S"; maintainer devsupport@onrobot.com),
+    # the detailed "realmesh" versions of the grippers.
+    *[dict(gri=f'onrobot-{g}', cat='dexterous-hand', src=ONROBOT + f'onrobot_{p}/urdf/realmesh_onrobot_{p}.urdf.xacro',
+           variant=f'{name} (OnRobot model file "realmesh_onrobot_{p}")', author='OnRobot (onrobot-ros2)', origin='maker',
+           opts={'upright': True})
+      for g, p, name in (('rg2-flexible-electric-gripper', 'rg2', 'RG2'), ('rg6-flexible-electric-gripper', 'rg6', 'RG6'),
+                         ('2fg7-compact-parallel-gripper', '2fg7', '2FG7'), ('2fg14-high-payload-parallel-gripper', '2fg14', '2FG14'),
+                         ('3fg15-three-finger-gripper', '3fg15', '3FG15'), ('3fg25-heavy-duty-gripper', '3fg25', '3FG25'))],
 ]
 
 # --- Extra assemblies of one robot: geometry for documented configurator options (model_assets) ---

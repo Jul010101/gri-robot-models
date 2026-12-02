@@ -323,6 +323,33 @@ def test_motion_keeps_closed_linkages_still(tmp_path, monkeypatch):
     assert any(n.startswith('motion: 1 joints') for n in m['provenance']['import_notes'])
 
 
+def test_published_joint_ranges_and_corrected_mesh_paths(tmp_path, monkeypatch):
+    from gri_models import build
+    from gri_models.importers import urdf
+    for n in ('base', 'arm_real'):
+        trimesh.creation.box(extents=[0.05, 0.05, 0.2]).export(tmp_path / f'{n}.stl')
+    u = tmp_path / 'robot.urdf'
+    u.write_text(textwrap.dedent('''\
+        <?xml version="1.0"?><robot name="r">
+          <link name="base"><visual><geometry><mesh filename="base.stl"/></geometry></visual></link>
+          <link name="arm"><visual><geometry><mesh filename="package://wrong_pkg/arm.stl"/></geometry></visual></link>
+          <joint name="spin" type="continuous"><parent link="base"/><child link="arm"/><origin xyz="0 0 0.2"/>
+            <axis xyz="0 0 1"/></joint>
+        </robot>'''))
+    # a wrong mesh path is missing unless corrected, and the correction is recorded
+    assert any('missing mesh' in n for n in urdf.load(u).notes)
+    ir = urdf.load(u, renames={'package://wrong_pkg/arm.stl': str(tmp_path / 'arm_real.stl')})
+    assert len(ir.bodies[1].pieces) == 1 and any('mesh path corrected' in n for n in ir.notes)
+    # a continuous joint gets the maker's range
+    u.write_text(u.read_text().replace('package://wrong_pkg/arm.stl', 'arm_real.stl'))
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    monkeypatch.setattr(build, 'ROBOTS', tmp_path / 'robots')
+    m = build.build(dict(gri='t-limits', cat='service', src=f'file:{u}', variant='t', author='t', origin='lab',
+                         license='MIT', opts=dict(joint_limits={'spin': (-1.5, 1.5)})), render=False)
+    assert [(j['type'], j['limit']) for j in m['joints']] == [('revolute', [-1.5, 1.5])]
+    assert any(n.startswith("joint ranges from the maker's") for n in m['provenance']['import_notes'])
+
+
 def test_coupled_joints_follow_their_leader(tmp_path, monkeypatch):
     from gri_models import build
     # URDF <mimic>: a gripper finger follows the other one
