@@ -178,6 +178,28 @@ the closest model, base model reviewed).
   GRI listing went public since. One package failing in that pass does not stop the others; it
   is tried again the next day.
 
+## Listing checks (photos, sizes, reach)
+
+The 3D review also checks the GRI listing a model belongs to, because a correct model next to
+a wrong photo or wrong figures still misleads visitors.
+
+- `python -m gri_models.audit` compares every live model with its listing: height (humanoids,
+  quadrupeds, mobile manipulators), joint count (arms), horizontal reach (arms, computed from
+  the joint chain within its limits) and what the visual reviewers said about the listing
+  photo. Results in `registry/AUDIT.md`. A flag is a question, not a verdict: family listings
+  shown with one disclosed version, for example, differ on purpose.
+- `python -m gri_models.review.photos` checks listing photos the index took from a page that
+  does not name the robot (a series page, a home page) or from another website. Each photo
+  gets a packet in `review/photos/<slug>/` (the photo, the maker's own product images and
+  videos found independently, the listing facts) and a sandboxed reviewer decides whether it
+  is a product photo of this robot (`product_photo`, `category`, `identity`; sister sizes of
+  one family count as the same robot).
+- A photo is removed only when reviewers of two different model families both say it is
+  wrong. One failing review asks for a second opinion; disagreement keeps the photo. The
+  removal records the reviewers' reasons in `image_meta.qa.why` and `image_meta.photo_review`,
+  and the listing falls back to the category silhouette until a correct photo is found.
+  Photos supplied by the maker (`image_meta.original`) are not checked again.
+
 ## Costs
 
 `app_settings.spend_limit_usd = 0`. Reviews use the existing ChatGPT subscription and local
