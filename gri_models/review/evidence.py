@@ -293,7 +293,8 @@ def build(entry: dict) -> Path:
         'model_on_gri': {'fidelity': m['fidelity'], 'modes_enabled': m['modes'],
                          'component_groups': [{'part': p['part'], 'components': len(p['nodes'])} for p in m['parts']],
                          'explode_note': m.get('explode_note'),
-                         'limitations_shown_to_visitors': [x['en'] for x in m.get('limitations', [])]},
+                         'limitations_shown_to_visitors': [x['en'] for x in m.get('limitations', [])],
+                         **coupled_joints(m)},
         'reference_images': refs,
         'measured': measured(V, m, pieces),
         'technical_checks': {'build': [c for c in m['verification']['checks']],
@@ -428,6 +429,19 @@ def assembly_facts(entry: dict, out: Path | None = None) -> dict:
         # no download time: the evidence basis must only change when the document does
         res['source_documents'] = [{k: v for k, v in d.items() if k != 'fetched_at'} for d in documents(pdfs, out)]
     return {'configurator_assembly': res}
+
+
+def coupled_joints(m: dict) -> dict:
+    """Joints that follow another joint (URDF mimic, MuJoCo joint equality), as the GRI viewer moves them."""
+    rows = [f"{j['name']} = {j['mimic']['multiplier']:g} x {j['mimic']['joint']} + {j['mimic']['offset']:g}"
+            for j in m.get('joints', []) if j.get('mimic')]
+    if not rows:
+        return {}
+    return {'coupled_joints': {
+        'note': "In joint mode the GRI viewer moves each of these joints with the joint it follows (value = multiplier "
+                "x leader + offset), as the source file defines; they are not driven on their own and are not "
+                "independent degrees of freedom.",
+        'joints': rows}}
 
 
 def refresh_specs(entry: dict) -> bool:

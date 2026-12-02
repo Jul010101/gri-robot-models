@@ -1,0 +1,496 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "comau-nj-220-2-7",
+ "robot": "comau-nj-220-2-7",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "NJ 220-2.7 (Comau model file \"nj220\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 53686,
+  "bytes": 286540
+ },
+ "height_m": 3.361,
+ "size_m": [
+  1.089,
+  1.285,
+  3.361
+ ],
+ "faces": 53686,
+ "bytes": 286540,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.1711,
+    0.1681,
+    -0.0119
+   ],
+   "faces": 6686
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.1313,
+    0.2128,
+    -0.0013
+   ],
+   "c": [
+    0.1074,
+    0.6196,
+    -0.0148
+   ],
+   "faces": 15600
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.1919,
+    0.4552,
+    -0.0088
+   ],
+   "c": [
+    0.2821,
+    1.3177,
+    -0.0363
+   ],
+   "faces": 5244
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.1097,
+    0.6907,
+    -0.0255
+   ],
+   "c": [
+    0.0864,
+    1.8786,
+    -0.076
+   ],
+   "faces": 12126
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.0959,
+    0.9397,
+    -0.0086
+   ],
+   "c": [
+    0.035,
+    2.8062,
+    -0.0133
+   ],
+   "faces": 8062
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0967,
+    1.1882,
+    -0.036
+   ],
+   "c": [
+    0.0363,
+    3.198,
+    -0.0565
+   ],
+   "faces": 3720
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "wrist",
+   "parent": "n5",
+   "ex": [
+    0.0903,
+    1.3397,
+    0.007
+   ],
+   "c": [
+    0.0299,
+    3.3495,
+    -0.0135
+   ],
+   "faces": 2152
+  },
+  {
+   "node": "n7",
+   "name": "ee_link",
+   "part": "flange",
+   "parent": "n6",
+   "ex": [
+    0.1039,
+    1.2924,
+    -0.0018
+   ],
+   "c": [
+    0.038,
+    3.321,
+    -0.0188
+   ],
+   "faces": 96
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.1711,
+    0.1681,
+    -0.0119
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    0.0864,
+    1.8786,
+    -0.076
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    0.0363,
+    3.198,
+    -0.0565
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    0.038,
+    3.321,
+    -0.0188
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    -0.113,
+    0.326,
+    -0.0188
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    0.287,
+    0.83,
+    -0.0188
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.309,
+    1.658
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    0.287,
+    2.005,
+    -0.0188
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -1.396,
+    1.238
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0371,
+    2.1102,
+    -0.0188
+   ],
+   "axis": [
+    -0.0008,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.0379,
+    3.1335,
+    -0.0188
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.182,
+    2.182
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.038,
+    3.321,
+    -0.0188
+   ],
+   "axis": [
+    -0.0008,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -3.14,
+    3.14
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7"
+   ]
+  }
+ ],
+ "source": "Comau/COMAU-ROS2-DRIVER / nj220_robot",
+ "source_url": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description/robots",
+ "license": "MIT: MIT License",
+ "provenance": {
+  "repository": "https://github.com/Comau/COMAU-ROS2-DRIVER",
+  "commit": "13af064b7a2b9fc1db3b24fb1d514850903e84cb",
+  "file": "comau_ros2_client/comau_description/nj220_description/robots/nj220_robot.urdf.xacro",
+  "format": "xacro",
+  "author": "Comau (COMAU-ROS2-DRIVER)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-02T08:16:26Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "MIT",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "MIT License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Comau's model files show the main arm links only: cables, hoses and parts mounted on the outside of the real arm (such as balancing or linkage parts) are not included.",
+   "zh": "柯马的模型文件仅包含机械臂主体连杆：真实机械臂外部的线缆、软管及外装部件（如平衡或连杆部件）未包含在内。"
+  },
+  {
+   "en": "Comau's files colour this arm grey; the real robot is painted Comau orange.",
+   "zh": "柯马的模型文件将此机械臂设为灰色；实际机器人为柯马橙色。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "279 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "MIT -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "3.361 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

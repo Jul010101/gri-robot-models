@@ -1,0 +1,300 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "onrobot-2fg7-compact-parallel-gripper",
+ "robot": "onrobot-2fg7-compact-parallel-gripper",
+ "asset": false,
+ "options": [],
+ "category": "dexterous-hand",
+ "variant": "2FG7 (OnRobot model file \"realmesh_onrobot_2fg7\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 5,
+  "faces": 220000,
+  "bytes": 1089560
+ },
+ "height_m": 0.167,
+ "size_m": [
+  0.115,
+  0.075,
+  0.167
+ ],
+ "faces": 220000,
+ "bytes": 1089560,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "palm",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0134,
+    0.0287,
+    0.0032
+   ],
+   "faces": 645827
+  },
+  {
+   "node": "n1",
+   "name": "right_finger_base_link",
+   "part": "fingers",
+   "parent": "n0",
+   "ex": [
+    0.0004,
+    0.0846,
+    0.0066
+   ],
+   "c": [
+    -0.013,
+    0.1133,
+    0.0098
+   ],
+   "faces": 2360
+  },
+  {
+   "node": "n2",
+   "name": "right_fingertip_link",
+   "part": "fingers",
+   "parent": "n1",
+   "ex": [
+    -0.0351,
+    0.1166,
+    -0.008
+   ],
+   "c": [
+    -0.0293,
+    0.128,
+    0.0031
+   ],
+   "faces": 13742
+  },
+  {
+   "node": "n3",
+   "name": "left_finger_base_link",
+   "part": "fingers",
+   "parent": "n0",
+   "ex": [
+    0.0018,
+    0.085,
+    -0.0068
+   ],
+   "c": [
+    -0.0115,
+    0.1136,
+    -0.0037
+   ],
+   "faces": 2360
+  },
+  {
+   "node": "n4",
+   "name": "left_fingertip_link",
+   "part": "fingers",
+   "parent": "n3",
+   "ex": [
+    0.0276,
+    0.1249,
+    0.0087
+   ],
+   "c": [
+    0.0003,
+    0.1321,
+    0.0035
+   ],
+   "faces": 13742
+  }
+ ],
+ "parts": [
+  {
+   "part": "palm",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0134,
+    0.0287,
+    0.0032
+   ],
+   "fields": [
+    "grip_force_n",
+    "payload_kg",
+    "tactile_sensing"
+   ]
+  },
+  {
+   "part": "fingers",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    -0.0115,
+    0.1136,
+    -0.0037
+   ],
+   "fields": [
+    "dof",
+    "fingertip_force_n",
+    "tactile_sensing"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "finger_stroke",
+   "type": "prismatic",
+   "origin": [
+    -0.0244,
+    0.1173,
+    0.003
+   ],
+   "axis": [
+    -0.9908,
+    -0.1345,
+    -0.0143
+   ],
+   "limit": [
+    0.0,
+    0.019
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2"
+   ]
+  },
+  {
+   "name": "left_finger_base_joint",
+   "type": "prismatic",
+   "origin": [
+    -0.0016,
+    0.1204,
+    0.0033
+   ],
+   "axis": [
+    0.9908,
+    0.1345,
+    0.0143
+   ],
+   "limit": [
+    0.0,
+    0.019
+   ],
+   "depth": 1,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4"
+   ],
+   "mimic": {
+    "joint": "finger_stroke",
+    "multiplier": 1.0,
+    "offset": 0.0
+   }
+  }
+ ],
+ "source": "OnRobot/onrobot-ros2 / realmesh_onrobot_2fg7",
+ "source_url": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_2fg7/urdf",
+ "license": "BSD-3-Clause: BSD 3-Clause License",
+ "provenance": {
+  "repository": "https://github.com/OnRobot/onrobot-ros2",
+  "commit": "1b24536e4ae58b127025a4336fd1f06109c54801",
+  "file": "onrobot_2fg7/urdf/realmesh_onrobot_2fg7.urdf.xacro",
+  "format": "xacro",
+  "author": "OnRobot (onrobot-ros2)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-02T06:52:59Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "BSD-3-Clause",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "BSD 3-Clause License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "5 nodes in GLB, 5 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "2 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1064 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.167 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

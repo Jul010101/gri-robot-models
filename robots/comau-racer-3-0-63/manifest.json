@@ -1,0 +1,487 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "comau-racer-3-0-63",
+ "robot": "comau-racer-3-0-63",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "Racer 3-0.63 (Comau model file \"racer3_0_63\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 69938,
+  "bytes": 376160
+ },
+ "height_m": 1.021,
+ "size_m": [
+  0.278,
+  0.23,
+  1.021
+ ],
+ "faces": 69938,
+ "bytes": 376160,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0053,
+    0.093,
+    0.0002
+   ],
+   "faces": 6344
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.043,
+    0.2252,
+    -0.0072
+   ],
+   "c": [
+    0.0483,
+    0.3182,
+    -0.007
+   ],
+   "faces": 9652
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0503,
+    0.4468,
+    -0.0048
+   ],
+   "c": [
+    0.0557,
+    0.5398,
+    -0.0046
+   ],
+   "faces": 14164
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0439,
+    0.5216,
+    -0.001
+   ],
+   "c": [
+    0.0492,
+    0.6146,
+    -0.0008
+   ],
+   "faces": 10572
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.0119,
+    0.743,
+    -0.0093
+   ],
+   "c": [
+    0.0173,
+    0.836,
+    -0.0091
+   ],
+   "faces": 25448
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0121,
+    0.8815,
+    0.0012
+   ],
+   "c": [
+    0.0174,
+    0.9745,
+    0.0014
+   ],
+   "faces": 2840
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "wrist",
+   "parent": "n5",
+   "ex": [
+    0.0103,
+    0.9314,
+    -0.0007
+   ],
+   "c": [
+    0.0159,
+    1.0185,
+    -0.0003
+   ],
+   "faces": 822
+  },
+  {
+   "node": "n7",
+   "name": "ee_link",
+   "part": "flange",
+   "parent": "n6",
+   "ex": [
+    0.0103,
+    0.9314,
+    -0.0007
+   ],
+   "c": [
+    0.0179,
+    1.021,
+    0.0
+   ],
+   "faces": 96
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    0.0053,
+    0.093,
+    0.0002
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    0.0492,
+    0.6146,
+    -0.0008
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    0.0174,
+    0.9745,
+    0.0014
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    0.0179,
+    1.021,
+    0.0
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    0.0179,
+    0.242,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -2.966,
+    2.966
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    0.0679,
+    0.365,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.657,
+    2.355
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    0.0679,
+    0.635,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limit": [
+    -2.704,
+    1.57
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0179,
+    0.635,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -3.489,
+    3.489
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.0179,
+    0.941,
+    0.0
+   ],
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.181,
+    2.181
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.0179,
+    1.021,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "limit": [
+    -47.1,
+    47.1
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7"
+   ]
+  }
+ ],
+ "source": "Comau/COMAU-ROS2-DRIVER / racer3_0_63_robot",
+ "source_url": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description/robots",
+ "license": "MIT: MIT License",
+ "provenance": {
+  "repository": "https://github.com/Comau/COMAU-ROS2-DRIVER",
+  "commit": "13af064b7a2b9fc1db3b24fb1d514850903e84cb",
+  "file": "comau_ros2_client/comau_description/racer3_0_63_description/robots/racer3_0_63_robot.urdf.xacro",
+  "format": "xacro",
+  "author": "Comau (COMAU-ROS2-DRIVER)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-02T08:16:35Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "MIT",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "MIT License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "367 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "MIT -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.021 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

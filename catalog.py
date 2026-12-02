@@ -260,6 +260,33 @@ MYCO = 'git:https://github.com/Comau/MyCo-ROS2@069d868d02f2e96db58206113fe706966
 COMAU_FIX = {'nj-165-30': {'opts': {'mesh_paths': {
     'package://nj_165_30/meshes/link_5.STL':
         'comau_ros2_client/comau_description/nj-165-30_description/meshes/nj-165-30/link_5.STL'}}}}
+# Comau's NJ files show the main links only (checked: no link for cables, balancing or linkage parts), and colour
+# two arms grey; the MyCo files match the MyCo on Comau's product pages, while a November 2026 family picture shows a
+# newer look (independent visual review, 2 Dec 2026).
+# The SolidWorks-to-URDF exporter writes the same package.xml into every package it creates.
+SW_EXPORTER = ('The SolidWorks-to-URDF exporter (ros/solidworks_urdf_exporter, commit 882169e) writes this package.xml itself: '
+               'SW2URDF/URDF/PackageXMLWriter.cs sets author "TODO" (line 48), licence "BSD" (line 50) and the description '
+               '"This package contains configuration data, 3D models and launch files" (line 90), so the "BSD" tag is the '
+               "tool's default, not a licence chosen by the repository owner: https://github.com/ros/solidworks_urdf_exporter/blob/"
+               '882169e28952f0d17c87d7eab98826454421aabf/SW2URDF/URDF/PackageXMLWriter.cs#L44-L95')
+# wrist-centre reach measured on the source joint origins vs Comau's maximum horizontal reach (mm)
+COMAU_REACH = {'nj4-110-2-2': (2230, 2210), 'nj4-170-2-9': (2814, 2918), 'nj-60-2-2': (2258, 2258),
+               'nj-220-2-7': (2731, 2701), 'nj-165-3-0': (3040, 3000), 'nj-130-2-6': (2644, 2616),
+               'racer-3-0-63': (630, 630), 'racer-5-0-80': (803, 809), 'racer-7-1-4': (1436, 1436)}
+COMAU_PAGE = 'https://www.comau.com/en/our-offer/products-and-solutions/robot-team/'
+NJ_PARTS = dict(en="Comau's model files show the main arm links only: cables, hoses and parts mounted on the outside of "
+                    "the real arm (such as balancing or linkage parts) are not included.",
+                zh='柯马的模型文件仅包含机械臂主体连杆：真实机械臂外部的线缆、软管及外装部件（如平衡或连杆部件）未包含在内。')
+NJ_GREY = dict(en="Comau's files colour this arm grey; the real robot is painted Comau orange.",
+               zh='柯马的模型文件将此机械臂设为灰色；实际机器人为柯马橙色。')
+NJ_AURA = dict(en="Comau's model file for this arm takes its shapes from a folder named after AURA (nj4-170-aura), Comau's "
+                    "collaborative arm, so details may differ from the NJ4 170-2.9 you receive.",
+               zh='柯马此机械臂的模型文件取用名为AURA（nj4-170-aura，柯马的协作机械臂）的文件夹中的外形，因此细节可能与实际交付的NJ4 170-2.9有所不同。')
+MYCO_FAMILY = 'https://www.comau.com/wp-content/uploads/2026/11/MyCo-Comau-Cobots-Family-3-30kg-payload.jpg'
+MYCO_LOOK = dict(en="Comau's MyCo model files match the MyCo shown on Comau's product pages; a newer MyCo family picture "
+                     "from November 2026 shows straighter arm links, so the robot you receive may look different.",
+                 zh='柯马的MyCo模型文件与其产品页面上的MyCo一致；2026年11月发布的新MyCo系列图片中手臂连杆更直，'
+                    '因此实际交付的机器人外观可能有所不同。')
 ONROBOT = 'git:https://github.com/OnRobot/onrobot-ros2@1b24536e4ae58b127025a4336fd1f06109c54801:'
 PAL_UTILS = {'pal_urdf_utils': 'git:https://github.com/pal-robotics/pal_urdf_utils@f5871001173e140b48d7a41debf04cc76babf1d2:'}
 ABB = 'git:https://github.com/ros-industrial/abb@45f4769d826cf3ac62a65495f2db67b78b0c81df:'
@@ -515,7 +542,8 @@ CATALOG += [
                  'urdf_0803-right/src/linkerhand_O30i_right.urdf/package.xml) is the unedited template of the SolidWorks '
                  'URDF exporter: author "TODO", maintainer "TODO@email.com", license "BSD". The repository owner\'s own licence '
                  'file is the root LICENSE, Apache License 2.0 '
-                 '(https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE).']),
+                 '(https://github.com/linker-bot/linkerhand-urdf/blob/49f26021b0a91ff5c33150df22970c07bb548672/LICENSE).',
+                 SW_EXPORTER]),
     # The L30 Pro comes from LinkerBot's newer linker-sim-assets (v1.0.0): its "l30" files have 21 joints, 4 of them
     # coupled (mimic), i.e. 17 driven + 4 passive, as LinkerBot's L30 Pro page lists (its address says LinkerHandL30).
     # Independent visual review (29 Nov 2026): no thumb-root bellows, and the palm housing is the link
@@ -557,10 +585,11 @@ CATALOG += [
            claims=[f'The licence file at the root of Dobot-Arm/{repo} (commit {sha[:7]}) is the MIT licence, "Copyright (c) 2022 Dobot". '
                    f'{p}_description/package.xml still holds the SolidWorks-to-URDF exporter template: author "TODO", maintainer "TODO@email.com" '
                    f'and licence "BSD", the exporter\'s default text: https://raw.githubusercontent.com/Dobot-Arm/{repo}/{sha}/{p}_description/package.xml',
+                   SW_EXPORTER,
                    *claims])
       for g, repo, sha, p, name, parts, opts, limits, claims in (
           ('mg400', 'MG400_ROS', '2bcf6a988311096a6096a2dc4de60dc76f72e80e', 'mg400', 'MG400',
-           {r'^link(1|2_1|2_2|3_1|3_2|4_2)$': 'arm', r'^link4_1$': 'wrist', r'^link5$': 'flange'}, {},
+           {r'^link(1|2_1|2_2|3_1|3_2|4_2)$': 'arm', r'^link(4_1|5)$': 'wrist'}, {},
            # the file ends in a 40 mm shaft (link5.STL, 40 x 40 x 85 mm); the round tool flange is not modelled
            # (independent visual review, 2 Dec 2026)
            (dict(en="Dobot's MG400 model ends in a plain shaft: the round tool flange of the real arm is not part of it.",
@@ -791,13 +820,20 @@ CATALOG += [
     # Comau's ROS 2 driver: root licence MIT ("Copyright (c) 2025 Comau"), every description package.xml declares
     # BSD-2-Clause (maintainers at comau.com); both notices ship. Only the types GRI lists by exact name.
     # nj4-170-29 uses the meshes of the AURA arm without its soft skin (folder nj4-170-aura).
-    *[dict(gri=f'comau-{g}', cat='cobot', src=COMAU + f'{d}_description/robots/{d}_robot.urdf.xacro',
+    *[dict(gri=f'comau-{g}', cat='industrial-arm', src=COMAU + f'{d}_description/robots/{d}_robot.urdf.xacro',
            variant=f'{name} (Comau model file "{d}")', author='Comau (COMAU-ROS2-DRIVER)', origin='maker',
            license='MIT', license_file='LICENSE',
            declared_license=dict(spdx='BSD-2-Clause', where=[
                f'comau_ros2_client/comau_description/{d}_description/package.xml of Comau/COMAU-ROS2-DRIVER declares '
                '<license>BSD-2-Clause</license> (maintainers andrea.perica@comau.com and giulia.nicastro@external.comau.com, '
-               'Comau Robotics S.p.A.)']), **COMAU_FIX.get(d, {}))
+               'Comau Robotics S.p.A.)']), ref_pages=[COMAU_PAGE + f'{g}/'],
+           claims=[f"Comau's robot-team page ({COMAU_PAGE}) has one product page per type; for this model it is "
+                   f"{COMAU_PAGE}{g}/ ({name}). The source file name '{d}' is the short form of that type. Measured on the "
+                   f"source joint origins, the wrist-centre horizontal reach is {COMAU_REACH[g][0]} mm, against "
+                   f"{COMAU_REACH[g][1]} mm maximum horizontal reach in Comau's specifications."],
+           limits=(((NJ_PARTS,) + ((NJ_GREY,) if d in ('nj4-170-29', 'nj220') else ())
+                    + ((NJ_AURA,) if d == 'nj4-170-29' else ())) if g.startswith('nj') else ()),
+           **COMAU_FIX.get(d, {}))
       for g, d, name in (('nj4-110-2-2', 'nj4-110', 'NJ4 110-2.2'), ('nj4-170-2-9', 'nj4-170-29', 'NJ4 170-2.9'),
                          ('nj-60-2-2', 'nj60', 'NJ 60-2.2'), ('nj-220-2-7', 'nj220', 'NJ 220-2.7'),
                          ('nj-165-3-0', 'nj-165-30', 'NJ 165-3.0'), ('nj-130-2-6', 'nj130-26', 'NJ 130-2.6'),
@@ -811,9 +847,16 @@ CATALOG += [
            claims=['The licence file at the root of Comau/MyCo-ROS2 (commit 069d868) is the MIT licence, "Copyright (c) 2026 Comau". '
                    'myco_description/package.xml is an unedited ROS package template (license "TODO: License declaration", '
                    'maintainer cjw@todo.todo); the other packages of the repository name andrea.perica@comau.com as maintainer: '
-                   'https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml'])
-      for g, f in (('3-0-59', '3-0.59'), ('3-5-0-95', '3.5-0.95'), ('5-0-80', '5-0.80'), ('8-1-30', '8-1.30'),
-                   ('10-1-00', '10-1.00'), ('15-1-30', '15-1.30'))],
+                   'https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml',
+                   f"Comau's MyCo family page ({COMAU_PAGE}myco-cobots/) uses the picture {MYCO_FAMILY} (uploaded November 2026), "
+                   "whose arms have straighter links than the MyCo in Comau's 2025 pictures and in these model files."],
+           ref_images=[dict(url='https://www.comau.com/wp-content/uploads/2025/06/Comau_MyCo_Robots-1024x1024.png',
+                            page=COMAU_PAGE + 'myco-cobots/',
+                            note="Comau's 2025 picture of the MyCo family (several payload sizes side by side)")],
+           ref_pages=[COMAU_PAGE + f'{page}/'], limits=(MYCO_LOOK,))
+      for g, f, page in (('3-0-59', '3-0.59', 'myco_3_590'), ('3-5-0-95', '3.5-0.95', 'myco-3-950'),
+                         ('5-0-80', '5-0.80', 'myco-5-800'), ('8-1-30', '8-1.30', 'myco-8-1300'),
+                         ('10-1-00', '10-1.00', 'myco-10-1000'), ('15-1-30', '15-1.30', 'myco-15-1300'))],
     # OnRobot's own ROS 2 packages (BSD-3-Clause, "Copyright (c) 2026, OnRobot A/S"; maintainer devsupport@onrobot.com),
     # the detailed "realmesh" versions of the grippers.
     *[dict(gri=f'onrobot-{g}', cat='dexterous-hand', src=ONROBOT + f'onrobot_{p}/urdf/realmesh_onrobot_{p}.urdf.xacro',

@@ -1,0 +1,360 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "dobot-m1-pro",
+ "robot": "dobot-m1-pro",
+ "asset": false,
+ "options": [],
+ "category": "cobot",
+ "variant": "M1 Pro (Dobot model file m1pro_description)",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 5,
+  "faces": 48598,
+  "bytes": 252364
+ },
+ "height_m": 0.688,
+ "size_m": [
+  0.631,
+  0.23,
+  0.688
+ ],
+ "faces": 48598,
+ "bytes": 252364,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2311,
+    0.2622,
+    -0.0007
+   ],
+   "faces": 25346
+  },
+  {
+   "node": "n1",
+   "name": "Link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.1011,
+    -0.0781,
+    0.0002
+   ],
+   "c": [
+    -0.13,
+    0.1841,
+    -0.0004
+   ],
+   "faces": 5524
+  },
+  {
+   "node": "n2",
+   "name": "Link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.2436,
+    -0.1097,
+    0.0002
+   ],
+   "c": [
+    0.0125,
+    0.1525,
+    -0.0004
+   ],
+   "faces": 10564
+  },
+  {
+   "node": "n3",
+   "name": "Link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.4473,
+    -0.1159,
+    -0.0033
+   ],
+   "c": [
+    0.2162,
+    0.1464,
+    -0.0039
+   ],
+   "faces": 6718
+  },
+  {
+   "node": "n4",
+   "name": "Link4",
+   "part": "flange",
+   "parent": "n3",
+   "ex": [
+    0.5155,
+    -0.2074,
+    -0.0054
+   ],
+   "c": [
+    0.2843,
+    0.0548,
+    -0.0061
+   ],
+   "faces": 446
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.2311,
+    0.2622,
+    -0.0007
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    0.0125,
+    0.1525,
+    -0.0004
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n4"
+   ],
+   "anchor": [
+    0.2843,
+    0.0548,
+    -0.0061
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "prismatic",
+   "origin": [
+    -0.2385,
+    0.0959,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    0.0,
+    0.25
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    -0.1155,
+    0.1059,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -1.4835,
+    1.4835
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    0.0845,
+    0.1059,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limit": [
+    -2.2689,
+    2.2689
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    0.2844,
+    0.0251,
+    -0.0056
+   ],
+   "axis": [
+    -0.0006,
+    0.9998,
+    -0.0174
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4"
+   ]
+  }
+ ],
+ "source": "Dobot-Arm/M1Pro-ROS / m1pro_description",
+ "source_url": "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/urdf",
+ "license": "MIT: MIT License",
+ "provenance": {
+  "repository": "https://github.com/Dobot-Arm/M1Pro-ROS",
+  "commit": "561c9ceb55d7d94de9df6d684a05172330155354",
+  "file": "m1pro_description/urdf/m1pro_description.urdf",
+  "format": "urdf",
+  "author": "Dobot (M1Pro-ROS)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-02T06:43:16Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "joint ranges from the maker's published specifications: joint2 -1.4835 to 1.4835, joint3 -2.2689 to 2.2689, joint4 -6.2832 to 6.2832"
+  ]
+ },
+ "license_info": {
+  "spdx": "MIT",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "MIT License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "5 nodes in GLB, 5 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "3 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "246 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "MIT -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "joint ranges from the maker's published specifications: joint2 -1.4835 to 1.4835, joint3 -2.2689 to 2.2689, joint4 -6.2832 to 6.2832"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.688 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

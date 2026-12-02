@@ -1,0 +1,468 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "comau-myco-3-5-0-95",
+ "robot": "comau-myco-3-5-0-95",
+ "asset": false,
+ "options": [],
+ "category": "cobot",
+ "variant": "MyCo 3.5-0.95 (Comau model file \"MyCo-3.5-0.95\")",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 117510,
+  "bytes": 605268
+ },
+ "height_m": 1.345,
+ "size_m": [
+  0.195,
+  0.257,
+  1.345
+ ],
+ "faces": 117510,
+ "bytes": 605268,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "myco_base",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0079,
+    0.0212,
+    -0.0477
+   ],
+   "faces": 14080
+  },
+  {
+   "node": "n1",
+   "name": "myco_link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    -0.0272,
+    0.1763,
+    -0.0236
+   ],
+   "c": [
+    -0.0193,
+    0.1975,
+    -0.0713
+   ],
+   "faces": 50880
+  },
+  {
+   "node": "n2",
+   "name": "myco_link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    -0.0262,
+    0.3854,
+    0.1135
+   ],
+   "c": [
+    -0.0181,
+    0.4421,
+    0.089
+   ],
+   "faces": 6106
+  },
+  {
+   "node": "n3",
+   "name": "myco_link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    -0.0274,
+    0.5974,
+    -0.0191
+   ],
+   "c": [
+    -0.0196,
+    0.6941,
+    -0.0686
+   ],
+   "faces": 13598
+  },
+  {
+   "node": "n4",
+   "name": "myco_link4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    -0.0271,
+    0.838,
+    0.0488
+   ],
+   "c": [
+    -0.0192,
+    1.0014,
+    0.0182
+   ],
+   "faces": 8436
+  },
+  {
+   "node": "n5",
+   "name": "myco_link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    -0.0277,
+    1.0233,
+    -0.0367
+   ],
+   "c": [
+    -0.0198,
+    1.1867,
+    -0.0674
+   ],
+   "faces": 9952
+  },
+  {
+   "node": "n6",
+   "name": "myco_link6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    -0.0274,
+    1.1574,
+    -0.0117
+   ],
+   "c": [
+    -0.0195,
+    1.3208,
+    -0.0423
+   ],
+   "faces": 14458
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    0.0079,
+    0.0212,
+    -0.0477
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    -0.0196,
+    0.6941,
+    -0.0686
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5"
+   ],
+   "anchor": [
+    -0.0198,
+    1.1867,
+    -0.0674
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    -0.0195,
+    1.3208,
+    -0.0423
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "myco_joint1",
+   "type": "revolute",
+   "origin": [
+    -0.0195,
+    0.22,
+    -0.0473
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.283,
+    6.283
+   ],
+   "depth": 3,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "myco_joint2",
+   "type": "revolute",
+   "origin": [
+    -0.0195,
+    0.22,
+    -0.0473
+   ],
+   "axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "limit": [
+    -2.356,
+    2.356
+   ],
+   "depth": 4,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "myco_joint3",
+   "type": "revolute",
+   "origin": [
+    -0.0195,
+    0.675,
+    -0.0473
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.618,
+    2.618
+   ],
+   "depth": 5,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "myco_joint4",
+   "type": "revolute",
+   "origin": [
+    -0.0195,
+    0.675,
+    -0.0473
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.283,
+    6.283
+   ],
+   "depth": 6,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "myco_joint5",
+   "type": "revolute",
+   "origin": [
+    -0.0195,
+    1.17,
+    -0.0473
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.565,
+    2.565
+   ],
+   "depth": 7,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "myco_joint6",
+   "type": "revolute",
+   "origin": [
+    -0.0195,
+    1.17,
+    -0.0473
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.283,
+    6.283
+   ],
+   "depth": 8,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "Comau/MyCo-ROS2 / MyCo-3",
+ "source_url": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+ "license": "MIT: MIT License",
+ "provenance": {
+  "repository": "https://github.com/Comau/MyCo-ROS2",
+  "commit": "069d868d02f2e96db58206113fe7069661a048b1",
+  "file": "myco_description/urdf/MyCo-3.5-0.95.urdf.xacro",
+  "format": "xacro",
+  "author": "Comau (MyCo-ROS2)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-02T08:13:17Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "MIT",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "MIT License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Comau's MyCo model files match the MyCo shown on Comau's product pages; a newer MyCo family picture from November 2026 shows straighter arm links, so the robot you receive may look different.",
+   "zh": "柯马的MyCo模型文件与其产品页面上的MyCo一致；2026年11月发布的新MyCo系列图片中手臂连杆更直，因此实际交付的机器人外观可能有所不同。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "591 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "MIT -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.345 m"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}
