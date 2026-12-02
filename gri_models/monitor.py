@@ -9,6 +9,7 @@ repository (key 'upstream:<owner>/<repo>') for the production agent: updating a 
 change, and the new build goes through the full review before it can replace the published version.
 Writes registry/upstream.json. Then refreshes registry/inventory.json against the current GRI robots
 and files 'robot:<slug>' discover jobs for robots with an unused licence-clean description.
+Finally checks the licence and permission requests in registry/permissions.json for answers.
 """
 from __future__ import annotations
 
@@ -93,6 +94,45 @@ def coverage(file_jobs: bool) -> None:
     print(f'filed {n} coverage job(s)')
 
 
+def _gh(path: str):
+    req = urllib.request.Request(f'https://api.github.com/{path}',
+                                 headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'gri-robot-models'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def permissions(file_jobs: bool) -> None:
+    """Licence and permission requests posted on makers' GitHub repositories (registry/permissions.json):
+    a new answer from someone other than us, or a closed issue, files one 'discover' job
+    ('permission:<repo>#<n>') so the production agent reads it and updates the catalog. E-mail requests
+    are listed for completeness; their answers arrive in the GRI mailbox."""
+    path = ROOT / 'registry' / 'permissions.json'
+    if not path.exists():
+        return
+    reqs = json.loads(path.read_text())
+    for q in reqs:
+        if q.get('channel') != 'github':
+            continue
+        try:
+            issue = _gh(f"repos/{q['repo']}/issues/{q['number']}")
+            comments = _gh(f"repos/{q['repo']}/issues/{q['number']}/comments?per_page=100")
+        except Exception as e:  # noqa: BLE001 - rate limit or network: try again tomorrow
+            print(f"permission {q['repo']}#{q['number']}: not checked ({type(e).__name__})")
+            continue
+        replies = [{'user': c['user']['login'], 'at': c['created_at'], 'body': c['body'][:1500], 'url': c['html_url']}
+                   for c in comments if c['created_at'] > q['posted'] and c['user']['login'] != q['by']]
+        state = issue['state']
+        new = len(replies) > q.get('replies_seen', 0) or state != q.get('state', 'open')
+        print(f"permission {q['repo']}#{q['number']}: {state}, {len(replies)} answer(s){' NEW' if new else ''}")
+        if new and file_jobs:
+            from .worker import enqueue
+            enqueue(f"permission:{q['repo']}#{q['number']}", 'discover', 2,
+                    {'url': q['url'], 'robots': q['robots'], 'state': state, 'answers': replies,
+                     'note': 'read the answer; if the licence is settled, update the catalog and rebuild (full review)'})
+        q.update(state=state, replies_seen=len(replies), checked_at=datetime.now(timezone.utc).isoformat())
+    path.write_text(json.dumps(reqs, indent=1, ensure_ascii=False) + '\n')
+
+
 def main(argv: list[str]) -> None:
     groups: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
     for p in sorted((ROOT / 'robots').glob('*/manifest.json')):
@@ -129,6 +169,7 @@ def main(argv: list[str]) -> None:
         print(f'filed {n} discover job(s)')
     if '--no-coverage' not in argv:
         coverage('--no-jobs' not in argv)
+    permissions('--no-jobs' not in argv)
 
 
 if __name__ == '__main__':

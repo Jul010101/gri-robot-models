@@ -1,9 +1,28 @@
-# Permission requests (prepared, NOT sent)
+# Permission requests
 
 These robots have public engineering models, but their licence does not clearly
-allow Global Robot Index (GRI) to show them. Nothing below has been published or
-sent. Each request needs the owner's go-ahead because it is a licensing
-conversation with the manufacturer.
+allow Global Robot Index (GRI) to show them. None of these models is published.
+The owner approved the requests on 2 Dec 2026 and they were sent the same day:
+
+| Maker | Where | Sent as |
+| --- | --- | --- |
+| JAKA | https://github.com/JakaCobot/jaka_ros2/issues/6 | issue (EN + ZH) |
+| AUBO | https://github.com/AuboRobot/aubo_description/issues/6 | issue (EN + ZH) |
+| EngineAI | https://github.com/engineai-robotics/engineai_robotics_description/issues/1 | issue (EN + ZH) |
+| Galaxea | https://github.com/userguide-galaxea/robot_descriptions/issues/7 | issue (EN + ZH) |
+| FAIR INNOVATION | https://github.com/FAIR-INNOVATION/frcobot_ros2/issues/40 | comment on an open request by another user (EN + ZH) |
+| Fourier | https://github.com/FFTAI/Wiki-GRx-Models/issues/6 | issue (EN + ZH) |
+| Kawasaki | https://github.com/Kawasaki-Robotics/khi_robot/issues/100 | issue |
+| LinkerBot (O30) | https://github.com/linker-bot/linkerhand-urdf/issues/37 | issue (EN + ZH) |
+| ROKAE (CR35 identity) | https://github.com/RokaeRobot/rokae_ros2/issues/1 | issue (EN + ZH) |
+| Pollen Robotics | https://github.com/pollen-robotics/reachy_mini/issues/1435 | comment on an open request by another user |
+| Universal Robots | legal@universal-robots.com | e-mail from julien@globalrobotindex.com |
+
+`registry/permissions.json` lists them; the daily monitor (`gri_models.monitor`)
+checks the GitHub threads and files a `permission:<repo>#<n>` job when someone
+answers or closes one. E-mail answers arrive in the GRI mailbox. A model is
+published only after the answer settles the licence and the package passes the
+normal review.
 
 | Maker | GRI listings waiting | Source | Licence situation | What we ask |
 | --- | --- | --- | --- | --- |
