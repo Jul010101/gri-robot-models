@@ -1,0 +1,140 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "9a911b05faf9",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": "ses_dd04a0e47ffeT1e3b2WoM1dp6Z",
+ "started": "2026-12-01T03:46:22Z",
+ "seconds": 76,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-a2-20261201-114622-df8df5/facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3f/unitree_robots/a2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/a2/a2.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com/A2-W",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_mujoco",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/unitreerobotics/unitree_mujoco/tree/main/unitree_robots/a2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/readme.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-a2-20261201-114622-df8df5/refs",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-review/unitree-a2-20261201-114622-df8df5/facts.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Source repo is unitreerobotics/unitree_mujoco (official Unitree simulator). Model file a2.xml declares <mujoco model=\"a2\"> with 4 quadruped legs (FL/RL/FR/RR each with hip, thigh, calf joints), matching the GRI listing 'A2' by Unitree Robotics in the quadruped class. Same maker, same model name, same hardware generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "Label 'A2 (standing pose)' accurately reflects that the source file is a standing-configuration quadruped model with no options shown. No configurator_assembly present to contradict this."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "BSD-3-Clause license at repo root covers all files in unitree_mujoco including unitree_robots/a2/a2.xml and the meshes/ directory. No separate mesh licence or exclusion notice found. Copyright held by HangZhou YuShu TECHNOLOGY CO.,LTD ('Unitree Robotics')."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "BSD-3-Clause is a permissive license: allows public display, conversion to another format (GLB), and redistribution with attribution. No NC/ND restrictions. Meets all GRI requirements."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "GRI specs provide no explicit height/footprint spec (only weight=42kg). Maker page for A2-W states standing size 900mm×440mm×625mm and ~45kg. Measured model: height 0.504m, footprint 0.896×0.458m — within expected tolerance for a simulation standing pose vs product spec; weight class consistent."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "Source file has 12 actuated revolute joints (hip+thigh+calf × 4 legs). GRI specs list 16 DoF. Maker page lists 'Degrees of Freedom (Joint Motors): 16' for A2-W (likely includes 4 wheel actuators for the -W variant). Without configurator_assembly to resolve against, cannot confirm whether the model should have exactly 12 or 16 joints. No critical defect in source model itself."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Model contains only body (1 mesh) and leg components (12 meshes) — consistent with a standing quadruped robot. No internal hardware, optional equipment, or extra joints are shown beyond what the source file defines."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "DoF count discrepancy: source has 12 moving joints but GRI specs list 16; A2-W maker page states 16 DoF (likely including wheel motors for -W variant). Without configurator assembly, identity of the exact robot variant cannot be fully confirmed.",
+    "where": "source file /GRI specs",
+    "fix_hint": "Add config-assemblly to pin the source model against the correct A2 edition spec; or document that 12 DoF refers to core quadruped body only (wheels excluded)."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3f/unitree_robots/a2",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/LICENSE",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/a2/a2.xml",
+   "https://www.unitree.com/A2-W",
+   "https://github.com/unitreerobotics/unitree_mujoco",
+   "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/readme.md"
+  ],
+  "summary": "The Unitree A2 model is correctly identified from the official unitreerobotics/unitree_mujoco repository with BSD-3-Clause licence permitting all required uses; dimensions are consistent within tolerance, though DoF count (12 vs 16 listed) cannot be fully resolved without a configurator assembly."
+ },
+ "raw": "Confirmed: no `configurator_assembly`, `claims_to_verify`, or `geometry_from_other_repositories` present in facts.json. No additional source documents to open.\n\nFinal analysis complete. Here is the review:\n\n```json\n{\"verdict\": \"pass\", \"criteria\": {\"identity\": {\"result\": \"pass\", \"note\": \"Source repo is unitreerobotics/unitree_mujoco (official Unitree simulator). Model file a2.xml declares <mujoco model=\\\"a2\\\"> with 4 quadruped legs (FL/RL/FR/RR each with hip, thigh, calf joints), matching the GRI listing 'A2' by Unitree Robotics in the quadruped class. Same maker, same model name, same hardware generation.\"}, \"variant_label\": {\"result\": \"pass\", \"note\": \"Label 'A2 (standing pose)' accurately reflects that the source file is a standing-configuration quadruped model with no options shown. No configurator_assembly present to contradict this.\"}, \"licence_covers_asset\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause license at repo root covers all files in unitree_mujoco including unitree_robots/a2/a2.xml and the meshes/ directory. No separate mesh licence or exclusion notice found. Copyright held by HangZhou YuShu TECHNOLOGY CO.,LTD ('Unitree Robotics').\"}, \"licence_permits_use\": {\"result\": \"pass\", \"note\": \"BSD-3-Clause is a permissive license: allows public display, conversion to another format (GLB), and redistribution with attribution. No NC/ND restrictions. Meets all GRI requirements.\"}, \"dimensions_vs_specs\": {\"result\": \"pass\", \"note\": \"GRI specs provide no explicit height/footprint spec (only weight=42kg). Maker page for A2-W states standing size 900mm×440mm×625mm and ~45kg. Measured model: height 0.504m, footprint 0.896×0.458m — within expected tolerance for a simulation standing pose vs product spec; weight class consistent.\"}, \"dof_vs_specs\": {\"result\": \"uncertain\", \"note\": \"Source file has 12 actuated revolute joints (hip+thigh+calf × 4 legs). GRI specs list 16 DoF. Maker page lists 'Degrees of Freedom (Joint Motors): 16' for A2-W (likely includes 4 wheel actuators for the -W variant). Without configurator_assembly to resolve against, cannot confirm whether the model should have exactly 12 or 16 joints. No critical defect in source model itself.\"}, \"no_fabrication\": {\"result\": \"pass\", \"note\": \"Model contains only body (1 mesh) and leg components (12 meshes) — consistent with a standing quadruped robot. No internal hardware, optional equipment, or extra joints are shown beyond what the source file defines.\"}}, \"defects\": [{\"severity\": \"minor\", \"issue\": \"DoF count discrepancy: source has 12 moving joints but GRI specs list 16; A2-W maker page states 16 DoF (likely including wheel motors for -W variant). Without configurator assembly, identity of the exact robot variant cannot be fully confirmed.\", \"where\": \"source file /GRI specs\", \"fix_hint\": \"Add config-assemblly to pin the source model against the correct A2 edition spec; or document that 12 DoF refers to core quadruped body only (wheels excluded).\"}], \"sources_checked\": [\"facts.json\", \"https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3f/unitree_robots/a2\", \"https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/LICENSE\", \"https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/a2/a2.xml\", \"https://www.unitree.com/A2-W\", \"https://github.com/unitreerobotics/unitree_mujoco\", \"https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/readme.md\"], \"summary\": \"The Unitree A2 model is correctly identified from the official unitreerobotics/unitree_mujoco repository with BSD-3-Clause licence permitting all required uses; dimensions are consistent within tolerance, though DoF count (12 vs 16 listed) cannot be fully resolved without a configurator assembly.\"}\n```",
+ "sandbox": true,
+ "listing_sha": "aa7f1de1c60a",
+ "evidence_basis": "910c7261675e"
+}
