@@ -1,0 +1,135 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b1c410c775ff",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca09585bffezqCEcQceE06SsU",
+ "started": "2026-12-02T08:54:46Z",
+ "seconds": 94,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/urdf/realmesh_onrobot_3fg15.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_3fg15/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/3fg15-finger-gripper",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned OnRobot Xacro names the robot onrobot_3fg15 and describes three fingers. OnRobot's product page identifies the 3FG15 as a three-finger gripper with a 15 kg maximum form-fit payload, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the 3FG15 and the actual realmesh_onrobot_3fg15 source file. With no Xacro arguments supplied, the source defaults to 13 mm silicone fingertips in position 2; no conflicting options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository README supplies the repository under BSD 3-Clause, and the 3FG15 package declares BSD-3-Clause. The referenced meshes are in the package's meshes directory, where no separate licence is listed. The README's evaluation-only qualification concerns ROS control, not the description or meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD 3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and non-endorsement. The facts state that the source licence is shipped in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The reported model measures 176 mm high and 105 × 97 mm overall, but the listing supplies no comparable height or footprint specification. The maker's gripping diameter and stroke are not directly comparable to those static extents."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The listing specifies one active DoF. The source has one finger_angle revolute joint and two revolute joints that mimic it; the separate prismatic grip_diameter joint is a geometry-free control link, not another moving finger mechanism."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains one base and three finger bases with three fixed fingertips, consistent with the stated seven components. Its two follower joints mimic finger_angle as described by the viewer, and the explode note limits the view to visual link separation."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_3fg15/urdf",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/urdf/realmesh_onrobot_3fg15.urdf.xacro",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/meshes",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/package.xml",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "https://onrobot.com/en/products/3fg15-finger-gripper"
+  ],
+  "summary": "The asset matches OnRobot's 3FG15 and is covered by a permissive licence; its dimensions remain unverified against a comparable listing specification."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned OnRobot Xacro names the robot onrobot_3fg15 and describes three fingers. OnRobot's product page identifies the 3FG15 as a three-finger gripper with a 15 kg maximum form-fit payload, matching the listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies the 3FG15 and the actual realmesh_onrobot_3fg15 source file. With no Xacro arguments supplied, the source defaults to 13 mm silicone fingertips in position 2; no conflicting options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The repository README supplies the repository under BSD 3-Clause, and the 3FG15 package declares BSD-3-Clause. The referenced meshes are in the package's meshes directory, where no separate licence is listed. The README's evaluation-only qualification concerns ROS control, not the description or meshes.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned BSD 3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and non-endorsement. The facts state that the source licence is shipped in the package.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The reported model measures 176 mm high and 105 × 97 mm overall, but the listing supplies no comparable height or footprint specification. The maker's gripping diameter and stroke are not directly comparable to those static extents.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The listing specifies one active DoF. The source has one finger_angle revolute joint and two revolute joints that mimic it; the separate prismatic grip_diameter joint is a geometry-free control link, not another moving finger mechanism.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source contains one base and three finger bases with three fixed fingertips, consistent with the stated seven components. Its two follower joints mimic finger_angle as described by the viewer, and the explode note limits the view to visual link separation.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_3fg15/urdf\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/urdf/realmesh_onrobot_3fg15.urdf.xacro\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/meshes\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg15/package.xml\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE\",\"https://onrobot.com/en/products/3fg15-finger-gripper\"],\"summary\":\"The asset matches OnRobot's 3FG15 and is covered by a permissive licence; its dimensions remain unverified against a comparable listing specification.\"}",
+ "sandbox": true,
+ "listing_sha": "68115d15995f",
+ "evidence_basis": "ffa88725fd8c"
+}

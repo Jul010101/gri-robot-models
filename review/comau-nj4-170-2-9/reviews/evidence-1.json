@@ -1,0 +1,149 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "203626c297bd",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca54d920ffeHHvT4NONQCq6XJ",
+ "started": "2026-12-02T07:32:18Z",
+ "seconds": 109,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/robots/nj4-170-29_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-170-29_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj4-170-2-9/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/urdf/nj4-170-29/nj4-170-29.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "Comau’s wrapper names the robot nj4-170-29, matching the listing, and its product page specifies 170 kg payload and 2918 mm reach. However, the included description loads every visual mesh from meshes/nj4-170-aura, not a folder named for the listed model. The evidence does not establish whether those meshes accurately represent the NJ4-170-2.9."
+   },
+   "variant_label": {
+    "result": "uncertain",
+    "note": "The label accurately quotes the wrapper name, but the geometry is sourced from nj4-170-aura meshes. Their equivalence to the labelled variant is not established."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The referenced meshes and description are in Comau’s repository. Its root LICENSE is MIT; the description package manifest declares BSD-2-Clause. No mesh exclusion was identified in the opened repository directories, and both notices are included in package-LICENSE.txt."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository MIT licence permits use, modification, publication, distribution and sale with notice preservation. The package’s BSD-2-Clause declaration also permits redistribution with modification and notice preservation; package-LICENSE.txt includes both notices."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 2.854 m distance from joint 2 to the farthest geometry is approximately 2.2% below Comau’s 2.918 m maximum horizontal reach. These are different measurement definitions, so this is a scale-consistency check, not a verification of maximum reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Comau specifies six axes. The source has six numbered revolute joints plus joint_2m, which explicitly mimics joint_2; seven moving joints therefore do not establish seven independent axes."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The described component groups and explode note do not claim internal hardware. The source includes the extra joint_2m as a mimic, but the supplied evidence does not establish whether the enabled joints mode couples it correctly or presents it as an independent seventh axis."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The NJ4-170-2.9 wrapper uses meshes in a folder named nj4-170-aura; their equivalence to the listed product has not been established.",
+    "where": "Included nj4-170-29.urdf.xacro and GRI variant label",
+    "fix_hint": "Obtain maker confirmation or an authoritative matching model; replace the geometry or correct the label if it represents a different robot."
+   },
+   {
+    "severity": "major",
+    "issue": "The enabled joints mode has seven moving joints in the converted model, while the source makes joint_2m a mimic of joint_2; viewer coupling is not demonstrated.",
+    "where": "GRI joints mode",
+    "fix_hint": "Verify that joint_2m follows joint_2 and is not presented as an independent axis; otherwise correct the viewer or disclose the limitation."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-170-29_description/robots",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/meshes",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/robots/nj4-170-29_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/urdf/nj4-170-29/nj4-170-29.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj4-170-2-9/"
+  ],
+  "summary": "Publication remains uncertain because the correctly named source wrapper uses differently named geometry whose identity has not been established."
+ },
+ "raw": "ed for the listed model. The evidence does not establish whether those meshes accurately represent the NJ4-170-2.9.\"},\"variant_label\":{\"result\":\"uncertain\",\"note\":\"The label accurately quotes the wrapper name, but the geometry is sourced from nj4-170-aura meshes. Their equivalence to the labelled variant is not established.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The referenced meshes and description are in Comau’s repository. Its root LICENSE is MIT; the description package manifest declares BSD-2-Clause. No mesh exclusion was identified in the opened repository directories, and both notices are included in package-LICENSE.txt.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The repository MIT licence permits use, modification, publication, distribution and sale with notice preservation. The package’s BSD-2-Clause declaration also permits redistribution with modification and notice preservation; package-LICENSE.txt includes both notices.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 2.854 m distance from joint 2 to the farthest geometry is approximately 2.2% below Comau’s 2.918 m maximum horizontal reach. These are different measurement definitions, so this is a scale-consistency check, not a verification of maximum reach.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"Comau specifies six axes. The source has six numbered revolute joints plus joint_2m, which explicitly mimics joint_2; seven moving joints therefore do not establish seven independent axes.\"},\"no_fabrication\":{\"result\":\"uncertain\",\"note\":\"The described component groups and explode note do not claim internal hardware. The source includes the extra joint_2m as a mimic, but the supplied evidence does not establish whether the enabled joints mode couples it correctly or presents it as an independent seventh axis.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The NJ4-170-2.9 wrapper uses meshes in a folder named nj4-170-aura; their equivalence to the listed product has not been established.\",\"where\":\"Included nj4-170-29.urdf.xacro and GRI variant label\",\"fix_hint\":\"Obtain maker confirmation or an authoritative matching model; replace the geometry or correct the label if it represents a different robot.\"},{\"severity\":\"major\",\"issue\":\"The enabled joints mode has seven moving joints in the converted model, while the source makes joint_2m a mimic of joint_2; viewer coupling is not demonstrated.\",\"where\":\"GRI joints mode\",\"fix_hint\":\"Verify that joint_2m follows joint_2 and is not presented as an independent axis; otherwise correct the viewer or disclose the limitation.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-170-29_description/robots\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/meshes\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/robots/nj4-170-29_robot.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/urdf/nj4-170-29/nj4-170-29.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-170-29_description/package.xml\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj4-170-2-9/\"],\"summary\":\"Publication remains uncertain because the correctly named source wrapper uses differently named geometry whose identity has not been established.\"}",
+ "sandbox": true,
+ "listing_sha": "6488d0ae84d1",
+ "evidence_basis": "694066175ec2"
+}

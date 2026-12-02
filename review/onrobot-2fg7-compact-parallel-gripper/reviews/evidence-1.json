@@ -1,0 +1,149 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "8227cb3b0e2d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca3adbd8ffeeEqzMc55LS9UcP",
+ "started": "2026-12-02T08:00:41Z",
+ "seconds": 70,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/urdf/realmesh_onrobot_2fg7.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/2fg7-parallel-gripper",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://onrobot.com/en/products/2fg7-parallel-gripper)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_2fg7/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/urdf/onrobot_2fg7_realmesh_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/2fg7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository identifies the description and meshes as OnRobot 2FG7; the source robot is named onrobot_2fg7. OnRobot's product page identifies the 2FG7 as a compact parallel gripper with 1.1 kg weight and up to 11 kg form-fit payload, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label names the 2FG7 realmesh source correctly. The macro defaults to standard silicone fingertips oriented outwards; no conflicting options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository README supplies the repository under BSD-3-Clause, and its 2FG7 package identifies the URDF and meshes as its contents. The mesh directory shows no separate licence or mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and no endorsement. facts.json states that this licence ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker gives a 144 × 90 × 71 mm body, while facts.json measures the complete model at 167 × 115 × 75 mm. The measurement includes fingertips and pose-dependent protrusions, so the body dimensions are not directly comparable."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The listing has no published DoF value. The source has a finger-stroke joint, a mimicking opposite finger, and a separate invisible task-aperture coordinate; the measured model reports two moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes a base, two finger bases and two standard fingertips, consistent with the five reported components. The explode note limits the view to visual link separation; no internal hardware or unsupported optional equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_2fg7/urdf",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/urdf/realmesh_onrobot_2fg7.urdf.xacro",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/urdf/onrobot_2fg7_realmesh_macro.xacro",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/meshes",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "https://onrobot.com/en/products/2fg7"
+  ],
+  "summary": "The maker's 2FG7 source and BSD-3-Clause licence support publication, although dimensions and published DoF cannot be compared conclusively."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository identifies the description and meshes as OnRobot 2FG7; the source robot is named onrobot_2fg7. OnRobot's product page identifies the 2FG7 as a compact parallel gripper with 1.1 kg weight and up to 11 kg form-fit payload, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label names the 2FG7 realmesh source correctly. The macro defaults to standard silicone fingertips oriented outwards; no conflicting options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository README supplies the repository under BSD-3-Clause, and its 2FG7 package identifies the URDF and meshes as its contents. The mesh directory shows no separate licence or mesh exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and no endorsement. facts.json states that this licence ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The maker gives a 144 × 90 × 71 mm body, while facts.json measures the complete model at 167 × 115 × 75 mm. The measurement includes fingertips and pose-dependent protrusions, so the body dimensions are not directly comparable.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The listing has no published DoF value. The source has a finger-stroke joint, a mimicking opposite finger, and a separate invisible task-aperture coordinate; the measured model reports two moving joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes a base, two finger bases and two standard fingertips, consistent with the five reported components. The explode note limits the view to visual link separation; no internal hardware or unsupported optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_2fg7/urdf\",\n    \"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/urdf/realmesh_onrobot_2fg7.urdf.xacro\",\n    \"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/urdf/onrobot_2fg7_realmesh_macro.xacro\",\n    \"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7\",\n    \"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg7/meshes\",\n    \"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md\",\n    \"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE\",\n    \"https://onrobot.com/en/products/2fg7\"\n  ],\n  \"summary\": \"The maker's 2FG7 source and BSD-3-Clause licence support publication, although dimensions and published DoF cannot be compared conclusively.\"\n}",
+ "sandbox": true,
+ "listing_sha": "7b5640dbdc13",
+ "evidence_basis": "b873987a81a6"
+}

@@ -1,0 +1,164 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "5ae6e11f51d0",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca599855ffevruVPfGlsLJGpM",
+ "started": "2026-12-02T07:27:07Z",
+ "seconds": 62,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/urdf/mg400_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/desktop-robots/mg400.html",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.dobot-robots.com/products/desktop-robots/mg400.html)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Dobot repository identifies the robot as MG400, and its URDF is named mg400_description. Dobot's product page identifies MG400 as a four-axis desktop robot with a 440 mm working radius and 500 g nominal payload, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the MG400 model file mg400_description; the source URDF uses that robot name and no optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "uncertain",
+    "note": "The repository root has a Dobot MIT licence, and the mesh folder contains the STL files referenced by the URDF without a visible separate licence. However, mg400_description/package.xml describes the package as containing 3D models and declares BSD. The claim that BSD is merely an exporter default was not established by the opened sources, so the applicable terms for the package are ambiguous."
+   },
+   "licence_permits_use": {
+    "result": "uncertain",
+    "note": "The root MIT text permits use, modification, publication, distribution and sale with notice preservation, and facts.json says that notice ships with the package. But the package's conflicting, unspecified BSD declaration has not been resolved or supplied with its terms, so permission and notice obligations for the asset cannot be established conclusively."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 190 × 190 mm base matches Dobot's published base size. The measured 342 mm reach is from joint 2 in the shipped pose, not a maximum working radius, so it cannot be directly compared with the published 440 mm maximum."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "Dobot specifies four axes. The URDF contains nine revolute joints, but five have mimic declarations; the four remaining independent joints are consistent with four axes."
+   },
+   "no_fabrication": {
+    "result": "fail",
+    "note": "The GRI component groups name a flange, while the visitor limitation explicitly says the source model ends in a plain shaft and does not contain the real arm's round tool flange. That component label presents an absent part, despite the caveat. The URDF also contains mimic joints, so joint controls should not imply all nine are independently driven."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The package declares BSD for a description package containing 3D models, while the repository root and shipped notice state MIT; the assertion that BSD is only an exporter default is unverified.",
+    "where": "mg400_description/package.xml and package LICENSE",
+    "fix_hint": "Obtain Dobot's clarification of the licence covering the URDF and meshes, then ship all applicable complete notices."
+   },
+   {
+    "severity": "major",
+    "issue": "The component group is labelled flange although the stated model limitation says the real flange is absent.",
+    "where": "model_on_gri.component_groups",
+    "fix_hint": "Rename the group to describe the represented shaft or tool-end link, and retain the limitation."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "./refs/02-maker.jpg",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/urdf/mg400_description.urdf",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/package.xml",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/LICENSE",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/README.md",
+   "https://www.dobot-robots.com",
+   "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html"
+  ],
+  "summary": "The model matches the Dobot MG400, but its package licence declaration needs clarification and the absent flange should not be presented as a component."
+ },
+ "raw": "el\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies the MG400 model file mg400_description; the source URDF uses that robot name and no optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The repository root has a Dobot MIT licence, and the mesh folder contains the STL files referenced by the URDF without a visible separate licence. However, mg400_description/package.xml describes the package as containing 3D models and declares BSD. The claim that BSD is merely an exporter default was not established by the opened sources, so the applicable terms for the package are ambiguous.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The root MIT text permits use, modification, publication, distribution and sale with notice preservation, and facts.json says that notice ships with the package. But the package's conflicting, unspecified BSD declaration has not been resolved or supplied with its terms, so permission and notice obligations for the asset cannot be established conclusively.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 190 × 190 mm base matches Dobot's published base size. The measured 342 mm reach is from joint 2 in the shipped pose, not a maximum working radius, so it cannot be directly compared with the published 440 mm maximum.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"Dobot specifies four axes. The URDF contains nine revolute joints, but five have mimic declarations; the four remaining independent joints are consistent with four axes.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"fail\",\n      \"note\": \"The GRI component groups name a flange, while the visitor limitation explicitly says the source model ends in a plain shaft and does not contain the real arm's round tool flange. That component label presents an absent part, despite the caveat. The URDF also contains mimic joints, so joint controls should not imply all nine are independently driven.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The package declares BSD for a description package containing 3D models, while the repository root and shipped notice state MIT; the assertion that BSD is only an exporter default is unverified.\",\n      \"where\": \"mg400_description/package.xml and package LICENSE\",\n      \"fix_hint\": \"Obtain Dobot's clarification of the licence covering the URDF and meshes, then ship all applicable complete notices.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The component group is labelled flange although the stated model limitation says the real flange is absent.\",\n      \"where\": \"model_on_gri.component_groups\",\n      \"fix_hint\": \"Rename the group to describe the represented shaft or tool-end link, and retain the limitation.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"./refs/02-maker.jpg\",\n    \"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf\",\n    \"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description\",\n    \"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/urdf/mg400_description.urdf\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/package.xml\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/LICENSE\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/README.md\",\n    \"https://www.dobot-robots.com\",\n    \"https://www.dobot-robots.com/products/desktop-four-axis/mg400.html\"\n  ],\n  \"summary\": \"The model matches the Dobot MG400, but its package licence declaration needs clarification and the absent flange should not be presented as a component.\"\n}",
+ "sandbox": true,
+ "listing_sha": "371d1c5c846b",
+ "evidence_basis": "4594357de4af"
+}

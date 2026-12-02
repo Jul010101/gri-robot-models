@@ -1,0 +1,149 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b1c9b81a2e93",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca3c6348ffeAx3PbYj5cBK556",
+ "started": "2026-12-02T07:59:01Z",
+ "seconds": 100,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/urdf/realmesh_onrobot_rg6.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/rg6-finger-gripper",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_rg6/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/urdf/onrobot_rg6_realmesh_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned OnRobot source names the robot onrobot_rg6, and the RG6 package describes its URDF and meshes. OnRobot identifies RG6 as a two-finger gripper with a 6 kg force-fit payload, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies RG6 and the actual realmesh_onrobot_rg6 source file. With no arguments supplied, the included macro defaults to standard, inward-oriented fingertips; no conflicting options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The RG6 package describes its URDF and meshes and declares BSD-3-Clause in package.xml. The pinned mesh directory contains the referenced assets and no separate licence file; the repository README says it is supplied under BSD-3-Clause, subject to third-party licences."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD 3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and non-endorsement. The matching licence text is reported as shipped in the package in facts.json."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured model is 0.284 m high and 0.105 × 0.076 m in overall width and depth, but the listing gives no comparable height or footprint. The maker's 160 mm stroke is travel, not a comparable static extent."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "The listing states 2 DoF, but the source has one visual driver, finger_joint, with seven other visual joints mimicking it. The separate grip_stroke prismatic joint is explicitly a semantic aperture control and has an empty link, not another independent visual mechanism. Two fingers should not be equated with two independent DoF."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The listed palm and finger groups and the explode note are consistent with the source's visual links. However, facts.json reports eight moving joints and enables joints mode without specifying whether mimic constraints are enforced in the viewer; the source couples seven of those joints to finger_joint, so independently controllable motion cannot be ruled out."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listed 2 DoF is not supported by the source's one independently driven visual finger mechanism; the other visual joints are mimics.",
+    "where": "GRI listing dof; onrobot_rg6_realmesh_macro.xacro",
+    "fix_hint": "Verify the physical gripper's independent DoF against maker documentation and correct the listing or clarify the definition."
+   },
+   {
+    "severity": "major",
+    "issue": "Joint-mode behavior is not documented sufficiently to establish whether the seven mimic joints remain coupled to the driver.",
+    "where": "GRI viewer joints mode",
+    "fix_hint": "Verify and enforce the source mimic relationships, or disable independent joint controls and disclose the limitation."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_rg6/urdf",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/urdf/realmesh_onrobot_rg6.urdf.xacro",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/urdf/onrobot_rg6_realmesh_macro.xacro",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/package.xml",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/meshes",
+   "https://onrobot.com/en/products/rg6-finger-gripper"
+  ],
+  "summary": "The asset matches OnRobot RG6 and has a permissible BSD licence, but its listed DoF and viewer handling of coupled joints need correction or verification."
+ },
+ "raw": "entity\":{\"result\":\"pass\",\"note\":\"The pinned OnRobot source names the robot onrobot_rg6, and the RG6 package describes its URDF and meshes. OnRobot identifies RG6 as a two-finger gripper with a 6 kg force-fit payload, matching the listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies RG6 and the actual realmesh_onrobot_rg6 source file. With no arguments supplied, the included macro defaults to standard, inward-oriented fingertips; no conflicting options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The RG6 package describes its URDF and meshes and declares BSD-3-Clause in package.xml. The pinned mesh directory contains the referenced assets and no separate licence file; the repository README says it is supplied under BSD-3-Clause, subject to third-party licences.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned BSD 3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and non-endorsement. The matching licence text is reported as shipped in the package in facts.json.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The measured model is 0.284 m high and 0.105 × 0.076 m in overall width and depth, but the listing gives no comparable height or footprint. The maker's 160 mm stroke is travel, not a comparable static extent.\"},\"dof_vs_specs\":{\"result\":\"fail\",\"note\":\"The listing states 2 DoF, but the source has one visual driver, finger_joint, with seven other visual joints mimicking it. The separate grip_stroke prismatic joint is explicitly a semantic aperture control and has an empty link, not another independent visual mechanism. Two fingers should not be equated with two independent DoF.\"},\"no_fabrication\":{\"result\":\"uncertain\",\"note\":\"The listed palm and finger groups and the explode note are consistent with the source's visual links. However, facts.json reports eight moving joints and enables joints mode without specifying whether mimic constraints are enforced in the viewer; the source couples seven of those joints to finger_joint, so independently controllable motion cannot be ruled out.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listed 2 DoF is not supported by the source's one independently driven visual finger mechanism; the other visual joints are mimics.\",\"where\":\"GRI listing dof; onrobot_rg6_realmesh_macro.xacro\",\"fix_hint\":\"Verify the physical gripper's independent DoF against maker documentation and correct the listing or clarify the definition.\"},{\"severity\":\"major\",\"issue\":\"Joint-mode behavior is not documented sufficiently to establish whether the seven mimic joints remain coupled to the driver.\",\"where\":\"GRI viewer joints mode\",\"fix_hint\":\"Verify and enforce the source mimic relationships, or disable independent joint controls and disclose the limitation.\"}],\"sources_checked\":[\"./facts.json\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_rg6/urdf\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/urdf/realmesh_onrobot_rg6.urdf.xacro\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/urdf/onrobot_rg6_realmesh_macro.xacro\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/package.xml\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg6/meshes\",\"https://onrobot.com/en/products/rg6-finger-gripper\"],\"summary\":\"The asset matches OnRobot RG6 and has a permissible BSD licence, but its listed DoF and viewer handling of coupled joints need correction or verification.\"}",
+ "sandbox": true,
+ "listing_sha": "43e7f043f49b",
+ "evidence_basis": "ea551dcb5ca0"
+}

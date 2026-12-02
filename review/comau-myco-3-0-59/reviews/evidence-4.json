@@ -1,0 +1,167 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "546806b10d2f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9d28fe8ffe3MDMQ703ytC6PN",
+ "started": "2026-12-02T09:54:37Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3-0.59.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco_3_590/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-cobots/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes/MyCo-3-0.59",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau’s pinned source names the robot MyCo-3-0.59, matching the listing and Comau’s product page for the 3 kg, 590 mm model. No different generation is established by the available evidence."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the robot name in the xacro; no optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository has a root MIT licence. The description and mesh directories show no separate mesh licence or exclusion; package.xml’s 'TODO: License declaration' is a placeholder, not a restrictive licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned MIT licence permits use, modification, publication, distribution and sale, provided its copyright and permission notices are retained. facts.json says that licence is shipped in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "fail",
+    "note": "Comau specifies 590 mm maximum horizontal reach. The xacro has 266 mm and 324 mm arm offsets plus a 175 mm fixed wrist-to-end offset; 590 mm reaches the wrist centre, not the end link. The reported 766 mm geometry distance is consistent with the longer chain, approximately 30% above the published reach. A like-for-like maximum-reach measurement should be verified."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The xacro defines six revolute joints, matching the six moving joints reported in facts.json and Comau’s six degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The xacro contains seven visual arm meshes and six moving joints, consistent with the reported groups and modes. The explode note describes visual link separation rather than internal disassembly, and the listing warns that appearance may differ."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The production claim equates the 590 mm wrist-centre offset sum with Comau’s maximum horizontal reach but omits the xacro’s additional 175 mm wrist-to-end offset. The model’s reach therefore needs a like-for-like check against the maker specification.",
+    "where": "facts.json: asset.claims_to_verify and measured.reach_from_joint2_m; MyCo-3-0.59.urdf.xacro",
+    "fix_hint": "Measure the base-axis-to-end-link maximum horizontal reach using the source joint limits and compare it with Comau’s 590 mm definition; correct the geometry or document and resolve the discrepancy before relying on it."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes/MyCo-3-0.59",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3-0.59.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/README.md",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco_3_590/",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-cobots/"
+  ],
+  "summary": "The identity and licence gates pass, but the source kinematics expose a major reach discrepancy that needs verification."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Comau’s pinned source names the robot MyCo-3-0.59, matching the listing and Comau’s product page for the 3 kg, 590 mm model. No different generation is established by the available evidence.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the robot name in the xacro; no optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository has a root MIT licence. The description and mesh directories show no separate mesh licence or exclusion; package.xml’s 'TODO: License declaration' is a placeholder, not a restrictive licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned MIT licence permits use, modification, publication, distribution and sale, provided its copyright and permission notices are retained. facts.json says that licence is shipped in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"Comau specifies 590 mm maximum horizontal reach. The xacro has 266 mm and 324 mm arm offsets plus a 175 mm fixed wrist-to-end offset; 590 mm reaches the wrist centre, not the end link. The reported 766 mm geometry distance is consistent with the longer chain, approximately 30% above the published reach. A like-for-like maximum-reach measurement should be verified.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The xacro defines six revolute joints, matching the six moving joints reported in facts.json and Comau’s six degrees of freedom.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The xacro contains seven visual arm meshes and six moving joints, consistent with the reported groups and modes. The explode note describes visual link separation rather than internal disassembly, and the listing warns that appearance may differ.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The production claim equates the 590 mm wrist-centre offset sum with Comau’s maximum horizontal reach but omits the xacro’s additional 175 mm wrist-to-end offset. The model’s reach therefore needs a like-for-like check against the maker specification.\",\n      \"where\": \"facts.json: asset.claims_to_verify and measured.reach_from_joint2_m; MyCo-3-0.59.urdf.xacro\",\n      \"fix_hint\": \"Measure the base-axis-to-end-link maximum horizontal reach using the source joint limits and compare it with Comau’s 590 mm definition; correct the geometry or document and resolve the discrepancy before relying on it.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"refs/01-maker.jpg\",\n    \"refs/02-maker.jpg\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes/MyCo-3-0.59\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3-0.59.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/README.md\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco_3_590/\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-cobots/\"\n  ],\n  \"summary\": \"The identity and licence gates pass, but the source kinematics expose a major reach discrepancy that needs verification.\"\n}",
+ "sandbox": true,
+ "listing_sha": "87191f604a89",
+ "evidence_basis": "b22d8c65919d"
+}

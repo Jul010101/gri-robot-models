@@ -1,0 +1,135 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "6f2a0d1d1d6b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca157091ffeSAX89427adc3fN",
+ "started": "2026-12-02T08:41:34Z",
+ "seconds": 62,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/robots/nj130-26_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-130-2-6/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/urdf/nj130-26/nj130-26.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Comau/COMAU-ROS2-DRIVER/git/trees/13af064b7a2b9fc1db3b24fb1d514850903e84cb?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau's pinned source names the robot nj130-26; Comau's NJ-130-2.6 product page uses NJ13026 in its download names and specifies 130 kg payload and 2616 mm reach, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies NJ 130-2.6 and explicitly gives the source name nj130-26. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root MIT licence and the model package declares BSD-2-Clause. The source references its own package meshes; the repository tree shows no separate mesh licence or exclusion. Both notices are included in package-LICENSE.txt."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package licence contains the Comau MIT copyright and permission notice and the BSD conditions and disclaimer."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 2.497 m geometry distance from joint 2 is within approximately 5% of Comau's 2.616 m maximum horizontal reach, although these are different measurement definitions and poses. The separately claimed 2644 mm wrist-centre calculation was not independently verified."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source contains six active moving joints, matching the six axes on Comau's product page and the converted model's reported six joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source defines seven main visual link meshes and six moving joints, consistent with the reported component groups and joint mode. The visitor limitation discloses omitted external parts, and the explode note does not claim physical disassembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The source describes all six joints as continuous, while Comau publishes finite strokes for each axis. Unrestricted viewer motion could be mistaken for the physical operating range.",
+    "where": "Joints mode",
+    "fix_hint": "Apply documented axis limits where appropriate, or clearly state that the animation does not represent physical joint limits."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description/robots",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/robots/nj130-26_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/urdf/nj130-26/nj130-26.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://api.github.com/repos/Comau/COMAU-ROS2-DRIVER/git/trees/13af064b7a2b9fc1db3b24fb1d514850903e84cb?recursive=1",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-130-2-6/"
+  ],
+  "summary": "The model and licence evidence support publication, with a minor caution that source joint motion does not encode the real robot's finite axis strokes."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Comau's pinned source names the robot nj130-26; Comau's NJ-130-2.6 product page uses NJ13026 in its download names and specifies 130 kg payload and 2616 mm reach, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies NJ 130-2.6 and explicitly gives the source name nj130-26. No options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root MIT licence and the model package declares BSD-2-Clause. The source references its own package meshes; the repository tree shows no separate mesh licence or exclusion. Both notices are included in package-LICENSE.txt.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package licence contains the Comau MIT copyright and permission notice and the BSD conditions and disclaimer.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 2.497 m geometry distance from joint 2 is within approximately 5% of Comau's 2.616 m maximum horizontal reach, although these are different measurement definitions and poses. The separately claimed 2644 mm wrist-centre calculation was not independently verified.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains six active moving joints, matching the six axes on Comau's product page and the converted model's reported six joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source defines seven main visual link meshes and six moving joints, consistent with the reported component groups and joint mode. The visitor limitation discloses omitted external parts, and the explode note does not claim physical disassembly.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The source describes all six joints as continuous, while Comau publishes finite strokes for each axis. Unrestricted viewer motion could be mistaken for the physical operating range.\",\n      \"where\": \"Joints mode\",\n      \"fix_hint\": \"Apply documented axis limits where appropriate, or clearly state that the animation does not represent physical joint limits.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description/robots\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/robots/nj130-26_robot.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/urdf/nj130-26/nj130-26.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\n    \"https://api.github.com/repos/Comau/COMAU-ROS2-DRIVER/git/trees/13af064b7a2b9fc1db3b24fb1d514850903e84cb?recursive=1\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-130-2-6/\"\n  ],\n  \"summary\": \"The model and licence evidence support publication, with a minor caution that source joint motion does not encode the real robot's finite axis strokes.\"\n}",
+ "sandbox": true,
+ "listing_sha": "1aad348d0906",
+ "evidence_basis": "f59bb3ebcb4e"
+}

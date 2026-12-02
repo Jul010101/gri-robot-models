@@ -1,0 +1,142 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "ee45e7504600",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca10e676ffecDOTC7bodOzoR1",
+ "started": "2026-12-02T08:46:31Z",
+ "seconds": 43,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3.5-0.95.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-3-950/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_3_5_950mm/package.xml",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_3_5_950mm/package.xml)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes/MyCo-3.5-0.95",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Comau xacro names the robot MyCo-3.5-0.95, matching the listing and Comau product-page heading. The maker specifies 3.5 kg payload and 950 mm reach. The product-page table abbreviates the model as MyCo-3-0.95, but its heading and downloadable 3D file use 3.5."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the xacro's robot name and mesh directory; no options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root MIT licence, and the referenced meshes are in the repository. The mesh directory shows no separate licence. The description package's 'TODO: License declaration' is an incomplete template field, not an explicit exclusion from the root licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The MIT licence permits use, modification, publication, distribution and sale, subject to preserving the copyright and permission notices. facts.json identifies the matching licence text as shipped in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 1.125 m is the farthest geometry point from joint 2 in the zero pose, whereas Comau specifies 0.950 m maximum horizontal reach; these are not equivalent measurements. No directly comparable height or footprint specification was provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The xacro defines six revolute joints, matching the measured six moving joints and Comau's six degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The xacro contains the base and six visual link meshes and six revolute joints; the listed groups and joint mode are consistent with that structure. The explode note describes visual link separation rather than internal disassembly, and no optional equipment is claimed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The available 1.125 m geometry measurement cannot directly validate the manufacturer's 950 mm maximum horizontal reach because their reference points and measurement definitions differ.",
+    "where": "facts.json: measured.reach_from_joint2_m",
+    "fix_hint": "Measure maximum horizontal reach from the manufacturer's specified reference axis to the tool flange using the applicable joint limits, and compare it with the maker's dimensional drawing."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "refs/01-maker.jpg",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes/MyCo-3.5-0.95",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3.5-0.95.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-3-950/"
+  ],
+  "summary": "The maker's named model, six-axis structure and MIT-licensed source support publication, although the available geometry measurement does not independently validate the specified reach."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned Comau xacro names the robot MyCo-3.5-0.95, matching the listing and Comau product-page heading. The maker specifies 3.5 kg payload and 950 mm reach. The product-page table abbreviates the model as MyCo-3-0.95, but its heading and downloadable 3D file use 3.5.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the xacro's robot name and mesh directory; no options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root MIT licence, and the referenced meshes are in the repository. The mesh directory shows no separate licence. The description package's 'TODO: License declaration' is an incomplete template field, not an explicit exclusion from the root licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The MIT licence permits use, modification, publication, distribution and sale, subject to preserving the copyright and permission notices. facts.json identifies the matching licence text as shipped in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured 1.125 m is the farthest geometry point from joint 2 in the zero pose, whereas Comau specifies 0.950 m maximum horizontal reach; these are not equivalent measurements. No directly comparable height or footprint specification was provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The xacro defines six revolute joints, matching the measured six moving joints and Comau's six degrees of freedom.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The xacro contains the base and six visual link meshes and six revolute joints; the listed groups and joint mode are consistent with that structure. The explode note describes visual link separation rather than internal disassembly, and no optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The available 1.125 m geometry measurement cannot directly validate the manufacturer's 950 mm maximum horizontal reach because their reference points and measurement definitions differ.\",\n      \"where\": \"facts.json: measured.reach_from_joint2_m\",\n      \"fix_hint\": \"Measure maximum horizontal reach from the manufacturer's specified reference axis to the tool flange using the applicable joint limits, and compare it with the maker's dimensional drawing.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"refs/01-maker.jpg\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/meshes/MyCo-3.5-0.95\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3.5-0.95.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-3-950/\"\n  ],\n  \"summary\": \"The maker's named model, six-axis structure and MIT-licensed source support publication, although the available geometry measurement does not independently validate the specified reach.\"\n}",
+ "sandbox": true,
+ "listing_sha": "bdee05046807",
+ "evidence_basis": "a3fd3ad3860c"
+}

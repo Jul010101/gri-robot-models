@@ -1,0 +1,147 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "4567dc3c136c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca656305ffe3hb5fwBbBkDI4h",
+ "started": "2026-12-02T07:14:14Z",
+ "seconds": 57,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective-rear.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/left.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-flange.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/right.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The main arm, cylindrical forearm and wrist resemble the Comau reference, allowing for the different pose."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The relative lengths of the main arm and cylindrical forearm are plausible compared with refs/01-maker.jpg."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One industrial arm is visible, with no duplicated arm."
+   },
+   "completeness": {
+    "result": "fail",
+    "note": "The long external linkage running alongside the main arm in refs/01-maker.jpg is absent in renders/left.png and renders/perspective.png. No visitor limitation discloses its omission."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The visible assembled links and base appear connected in renders/perspective.png and renders/perspective-rear.png."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe repeated holes, spikes or shredded surfaces are apparent in the assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The flat grey engineering model is acceptable despite the reference robot's red finish."
+   },
+   "parts_labels": {
+    "result": "uncertain",
+    "note": "The arm, base and wrist colours are sensible in renders/parts.png, but the green flange group is not visibly distinguishable, so its label cannot be verified."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "renders/exploded-perspective.png separates recognisable links along the assembly without pieces travelling to unrelated locations."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The visible pieces resemble exterior links and joint housings; no added internal hardware is apparent."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The prominent external parallel linkage alongside the main arm is missing, and the omission is not disclosed to visitors.",
+    "where": "renders/left.png and renders/perspective.png compared with refs/01-maker.jpg",
+    "fix_hint": "Restore the linkage if supported by the source model; otherwise explicitly disclose its absence beside the viewer."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/perspective-rear.png",
+   "renders/exploded-perspective.png",
+   "renders/left.png",
+   "renders/right.png",
+   "renders/closeup-flange.png",
+   "refs/01-maker.jpg"
+  ],
+  "summary": "The model broadly resembles the Comau arm, but its undisclosed missing external linkage is a major completeness defect."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The main arm, cylindrical forearm and wrist resemble the Comau reference, allowing for the different pose.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The relative lengths of the main arm and cylindrical forearm are plausible compared with refs/01-maker.jpg.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One industrial arm is visible, with no duplicated arm.\"},\"completeness\":{\"result\":\"fail\",\"note\":\"The long external linkage running alongside the main arm in refs/01-maker.jpg is absent in renders/left.png and renders/perspective.png. No visitor limitation discloses its omission.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The visible assembled links and base appear connected in renders/perspective.png and renders/perspective-rear.png.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe repeated holes, spikes or shredded surfaces are apparent in the assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The flat grey engineering model is acceptable despite the reference robot's red finish.\"},\"parts_labels\":{\"result\":\"uncertain\",\"note\":\"The arm, base and wrist colours are sensible in renders/parts.png, but the green flange group is not visibly distinguishable, so its label cannot be verified.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"renders/exploded-perspective.png separates recognisable links along the assembly without pieces travelling to unrelated locations.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The visible pieces resemble exterior links and joint housings; no added internal hardware is apparent.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The prominent external parallel linkage alongside the main arm is missing, and the omission is not disclosed to visitors.\",\"where\":\"renders/left.png and renders/perspective.png compared with refs/01-maker.jpg\",\"fix_hint\":\"Restore the linkage if supported by the source model; otherwise explicitly disclose its absence beside the viewer.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/perspective-rear.png\",\"renders/exploded-perspective.png\",\"renders/left.png\",\"renders/right.png\",\"renders/closeup-flange.png\",\"refs/01-maker.jpg\"],\"summary\":\"The model broadly resembles the Comau arm, but its undisclosed missing external linkage is a major completeness defect.\"}",
+ "sandbox": true,
+ "listing_sha": "e07a91574eb7",
+ "evidence_basis": "fc1cef2983eb"
+}

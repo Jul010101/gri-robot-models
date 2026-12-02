@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "ffce3ef04ef0",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca07ea0effeBA9LzMYDwiZI6g",
+ "started": "2026-12-02T08:56:20Z",
+ "seconds": 35,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/urdf/realmesh_onrobot_3fg25.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_3fg25/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/3fg25",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Xacro names the robot onrobot_3fg25; OnRobot identifies the 3FG25 as a heavy-duty three-finger gripper with up to 25 kg form-fit payload, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the actual realmesh 3FG25 file. With no Xacro arguments supplied, its defaults are silicone fingertips in mounting position 2; no conflicting options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The 3FG25 package declares BSD-3-Clause, the repository README says it is supplied under that licence, and the mesh folder shows no separate licence. The evaluation-only note concerns ROS control, not the description or meshes."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD 3-Clause licence permits redistribution with or without modification, subject to notice preservation and non-endorsement. The matching licence text is reported as shipped in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured model is 175 mm high and approximately 125 × 118 mm overall, but the supplied listing has no comparable dimensional specification."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No published DoF count is supplied in the listing. The source defines three revolute finger joints, two mimicking the leader, consistent with the maker's description of three synchronized fingers."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source provides a base, three finger bases and three fixed fingertips. The stated coupled-joint relationships match its mimic definitions; the explode note describes visual link separation rather than internal disassembly."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_3fg25/urdf",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/urdf/realmesh_onrobot_3fg25.urdf.xacro",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/meshes",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/package.xml",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "https://onrobot.com/en/products/3fg25"
+  ],
+  "summary": "The model and permissive licence match the 3FG25 listing; dimensions and published DoF cannot be independently compared with the supplied listing specs."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned Xacro names the robot onrobot_3fg25; OnRobot identifies the 3FG25 as a heavy-duty three-finger gripper with up to 25 kg form-fit payload, matching the listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies the actual realmesh 3FG25 file. With no Xacro arguments supplied, its defaults are silicone fingertips in mounting position 2; no conflicting options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The 3FG25 package declares BSD-3-Clause, the repository README says it is supplied under that licence, and the mesh folder shows no separate licence. The evaluation-only note concerns ROS control, not the description or meshes.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned BSD 3-Clause licence permits redistribution with or without modification, subject to notice preservation and non-endorsement. The matching licence text is reported as shipped in the package.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The measured model is 175 mm high and approximately 125 × 118 mm overall, but the supplied listing has no comparable dimensional specification.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"No published DoF count is supplied in the listing. The source defines three revolute finger joints, two mimicking the leader, consistent with the maker's description of three synchronized fingers.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source provides a base, three finger bases and three fixed fingertips. The stated coupled-joint relationships match its mimic definitions; the explode note describes visual link separation rather than internal disassembly.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_3fg25/urdf\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/urdf/realmesh_onrobot_3fg25.urdf.xacro\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/meshes\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_3fg25/package.xml\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/README.md\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE\",\"https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE\",\"https://onrobot.com/en/products/3fg25\"],\"summary\":\"The model and permissive licence match the 3FG25 listing; dimensions and published DoF cannot be independently compared with the supplied listing specs.\"}",
+ "sandbox": true,
+ "listing_sha": "6509b24dded6",
+ "evidence_basis": "e78fda16f3db"
+}

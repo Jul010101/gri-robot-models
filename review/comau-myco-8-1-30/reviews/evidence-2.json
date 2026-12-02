@@ -1,0 +1,156 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "5f31a33f0ba0",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca0eee07ffei70JWczoJU6jqG",
+ "started": "2026-12-02T08:48:40Z",
+ "seconds": 117,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+   "ok": false,
+   "note": "Transport error (GET https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-8-1.30.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-8-1300/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Comau/MyCo-ROS2/git/trees/069d868d02f2e96db58206113fe7069661a048b1?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau's pinned xacro names the robot MyCo-8-1.30 and references meshes in the matching MyCo-8-1.30 directory. Comau's product page uses the same model name and specifies 8 kg payload and 1,300 mm reach."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the robot name in the source xacro; no additional options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root MIT licence, and the source xacro references meshes within that repository. The repository tree and description folder show no separate mesh licence. The description package's 'TODO: License declaration' is incomplete metadata, not an explicit mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned MIT licence permits use, modification, publication, distribution and sale, subject to preservation of the copyright and permission notices. facts.json states that this licence text ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 1.492 m is the farthest geometry point from joint 2 in the zero pose, whereas Comau specifies 1.300 m maximum horizontal reach. Their origins and endpoints differ, so the roughly 15% numerical difference is not a direct reach verification; no comparable height or footprint specification was supplied."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The xacro contains six revolute joints, matching both the six measured moving joints and Comau's six degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The source contains seven visual link meshes and six revolute joints, consistent with the stated component count and joint mode; the explode note does not claim internal hardware. The visitor limitation's claim about a newer November 2026 family picture was not independently verified."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The visitor-facing statement about a newer November 2026 MyCo family picture is not supported by the primary sources opened for this review.",
+    "where": "model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "Cite and verify the specific dated Comau image and its relevance to this model, or remove the unsupported comparison."
+   },
+   {
+    "severity": "minor",
+    "issue": "The available reach measurement is not directly comparable to the maker's maximum horizontal reach.",
+    "where": "facts.json measured.reach_from_joint2_m",
+    "fix_hint": "Measure maximum horizontal reach using the maker's reference axis and tool endpoint, or retain the dimensional qualification."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "./refs/01-maker.jpg",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-8-1.30.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/README.md",
+   "https://api.github.com/repos/Comau/MyCo-ROS2/git/trees/069d868d02f2e96db58206113fe7069661a048b1?recursive=1",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-8-1300/"
+  ],
+  "summary": "The maker's source identifies the listed model and carries a permissive repository licence, but the reach comparison and one visitor-facing appearance claim remain unverified."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Comau's pinned xacro names the robot MyCo-8-1.30 and references meshes in the matching MyCo-8-1.30 directory. Comau's product page uses the same model name and specifies 8 kg payload and 1,300 mm reach.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the robot name in the source xacro; no additional options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root MIT licence, and the source xacro references meshes within that repository. The repository tree and description folder show no separate mesh licence. The description package's 'TODO: License declaration' is incomplete metadata, not an explicit mesh exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned MIT licence permits use, modification, publication, distribution and sale, subject to preservation of the copyright and permission notices. facts.json states that this licence text ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured 1.492 m is the farthest geometry point from joint 2 in the zero pose, whereas Comau specifies 1.300 m maximum horizontal reach. Their origins and endpoints differ, so the roughly 15% numerical difference is not a direct reach verification; no comparable height or footprint specification was supplied.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The xacro contains six revolute joints, matching both the six measured moving joints and Comau's six degrees of freedom.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The source contains seven visual link meshes and six revolute joints, consistent with the stated component count and joint mode; the explode note does not claim internal hardware. The visitor limitation's claim about a newer November 2026 family picture was not independently verified.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The visitor-facing statement about a newer November 2026 MyCo family picture is not supported by the primary sources opened for this review.\",\n      \"where\": \"model_on_gri.limitations_shown_to_visitors\",\n      \"fix_hint\": \"Cite and verify the specific dated Comau image and its relevance to this model, or remove the unsupported comparison.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The available reach measurement is not directly comparable to the maker's maximum horizontal reach.\",\n      \"where\": \"facts.json measured.reach_from_joint2_m\",\n      \"fix_hint\": \"Measure maximum horizontal reach using the maker's reference axis and tool endpoint, or retain the dimensional qualification.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"./refs/01-maker.jpg\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-8-1.30.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/README.md\",\n    \"https://api.github.com/repos/Comau/MyCo-ROS2/git/trees/069d868d02f2e96db58206113fe7069661a048b1?recursive=1\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-8-1300/\"\n  ],\n  \"summary\": \"The maker's source identifies the listed model and carries a permissive repository licence, but the reach comparison and one visitor-facing appearance claim remain unverified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "2ae69f188076",
+ "evidence_basis": "3da07233fa1a"
+}

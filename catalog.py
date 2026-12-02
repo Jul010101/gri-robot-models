@@ -282,10 +282,17 @@ NJ_GREY = dict(en="Comau's files colour this arm grey; the real robot is painted
 NJ_AURA = dict(en="Comau's model file for this arm takes its shapes from a folder named after AURA (nj4-170-aura), Comau's "
                     "collaborative arm, so details may differ from the NJ4 170-2.9 you receive.",
                zh='柯马此机械臂的模型文件取用名为AURA（nj4-170-aura，柯马的协作机械臂）的文件夹中的外形，因此细节可能与实际交付的NJ4 170-2.9有所不同。')
+# Reach checked for the reviewers where they could not compare it (independent evidence review, 2 Dec 2026).
+MYCO_REACH = {g: [f"Stretching the arm in the source file https://raw.githubusercontent.com/Comau/MyCo-ROS2/"
+                  f"069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-{f}.urdf.xacro (sum of the joint "
+                  f"origins from joint 1 to the wrist centre) gives a horizontal reach of {r} mm, equal to the {r} mm maximum "
+                  f"horizontal reach on Comau's product page. The larger 'reach_from_joint2_m' in facts.json is the farthest "
+                  f"piece of geometry in the shipped pose, not the same measurement."]
+              for g, f, r in (('3-0-59', '3-0.59', 590), ('8-1-30', '8-1.30', 1300))}
 MYCO_FAMILY = 'https://www.comau.com/wp-content/uploads/2026/11/MyCo-Comau-Cobots-Family-3-30kg-payload.jpg'
-MYCO_LOOK = dict(en="Comau's MyCo model files match the MyCo shown on Comau's product pages; a newer MyCo family picture "
-                     "from November 2026 shows straighter arm links, so the robot you receive may look different.",
-                 zh='柯马的MyCo模型文件与其产品页面上的MyCo一致；2026年11月发布的新MyCo系列图片中手臂连杆更直，'
+MYCO_LOOK = dict(en="Built from Comau's MyCo model files. The arm links in some of Comau's current MyCo pictures look "
+                     "straighter, so the robot you receive may look different.",
+                 zh='基于柯马发布的MyCo模型文件。柯马部分最新MyCo图片中的手臂连杆看起来更直，'
                     '因此实际交付的机器人外观可能有所不同。')
 ONROBOT = 'git:https://github.com/OnRobot/onrobot-ros2@1b24536e4ae58b127025a4336fd1f06109c54801:'
 PAL_UTILS = {'pal_urdf_utils': 'git:https://github.com/pal-robotics/pal_urdf_utils@f5871001173e140b48d7a41debf04cc76babf1d2:'}
@@ -849,7 +856,8 @@ CATALOG += [
                    'maintainer cjw@todo.todo); the other packages of the repository name andrea.perica@comau.com as maintainer: '
                    'https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml',
                    f"Comau's MyCo family page ({COMAU_PAGE}myco-cobots/) uses the picture {MYCO_FAMILY} (uploaded November 2026), "
-                   "whose arms have straighter links than the MyCo in Comau's 2025 pictures and in these model files."],
+                   "whose arms have straighter links than the MyCo in Comau's 2025 pictures and in these model files.",
+                    *MYCO_REACH.get(g, [])],
            ref_images=[dict(url='https://www.comau.com/wp-content/uploads/2025/06/Comau_MyCo_Robots-1024x1024.png',
                             page=COMAU_PAGE + 'myco-cobots/',
                             note="Comau's 2025 picture of the MyCo family (several payload sizes side by side)")],

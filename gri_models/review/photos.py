@@ -194,10 +194,19 @@ def local_review(slug: str, model: str = SECOND, timeout: int = 600) -> dict:
         buf = __import__('io').BytesIO()
         im.save(buf, format='JPEG', quality=85)
         imgs.append(base64.b64encode(buf.getvalue()).decode())
-    L = f['listing']
-    text = (f"You check one photo on an independent robot directory. Robot: {L['maker']} {L['name']} (category {L['category']}).\n"
+    L, P = f['listing'], f['listing_photo']
+    specs = ', '.join(f'{k} {v}' for k, v in list(L['specs'].items())[:12]) or 'none'
+    text = (f"You check one photo on an independent robot directory. Robot: {L['maker']} {L['name']} (category {L['category']}). "
+            f"Listing specs: {specs}.\n"
+            f"The photo was taken from {P['taken_from_page']}"
+            f"{'' if P['page_names_model'] else ', a page whose address does not name this model, so it may show another product'}.\n"
             'The images, in order: ' + '; '.join(f'image {i + 1}: {d}' for i, (d, _) in enumerate(files)) + '.\n'
             'References can show other variants or other robots; read their descriptions. Colour, background, accessories or pose do not matter.\n'
+            'Look at image 1 first and describe it plainly: what kind of product it is (arm, gripper, humanoid, mobile robot, '
+            'a whole work cell or machine with a robot inside...), how many robots, and any readable model name. A robot inside '
+            'a cell, machine or workstation counts as this product only if the robot itself is this model; a different kind of '
+            'robot (for example a collaborative arm instead of a heavy industrial arm) fails identity.\n'
+            'Start the "summary" with that description of image 1, then give your judgement.\n'
             f'Criteria:\n{reviewers._criteria(CRITERIA)}\n'
             'The verdict is "fail" if any criterion fails, "pass" if all pass, otherwise "uncertain".\n'
             f'Reply with exactly one JSON object: {reviewers._schema(CRITERIA)}')

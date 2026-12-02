@@ -1,0 +1,173 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "6230075e3e5b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca49121bffeNEjncB9zD9bs7L",
+ "started": "2026-12-02T07:45:10Z",
+ "seconds": 111,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/robots/racer5-0-80_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-5-0-80-cobot/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-5-0-80/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/urdf/racer5-0-80/racer5-0-80.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description/meshes/racer5-0-80",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "The maker's source names the robot racer5-0-80, matching the listing's model name and size class. However, the listing categorizes it as a cobot, while Comau separately documents Racer-5-0.80 and Racer-5-0.80 COBOT. The source does not identify itself as the COBOT edition, so an exact hardware-variant match is not established."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the source as Comau model file racer5-0-80, which matches the robot name in the xacro; no options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The referenced STL meshes are inside the description package. Its manifest declares BSD-2-Clause and the repository has an MIT licence; the inspected package and mesh directories show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package-LICENSE.txt contains the MIT copyright and permission notice and the BSD-2-Clause terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 839 mm from joint 2 to the farthest geometry point is approximately 3.7% above the listed 809 mm reach, consistent within the stated tolerance despite the different measurement definitions. No comparable height or footprint specification is provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source describes six revolute joints and the converted model reports six moving joints; Comau publishes six axes for both versions."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes the base, six articulated links and a fixed end-effector marker. The stated groups and joints mode are consistent with those elements, and the explode note explicitly says it is visual separation, not disassembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing's cobot category does not establish that the unqualified Racer-5-0.80 source model represents Comau's distinct COBOT edition. Comau gives the COBOT different axis limits and collaborative features; the source does not name that edition.",
+    "where": "gri_listing.category and source robot xacro",
+    "fix_hint": "Confirm the intended listing edition and obtain maker evidence that this geometry represents it; otherwise use a verified COBOT asset or correct the listing category."
+   },
+   {
+    "severity": "minor",
+    "issue": "The repository root declares MIT while the description package manifest declares BSD-2-Clause; the package preserves both notices but its detected licence metadata reports only MIT.",
+    "where": "licence.detected and package-LICENSE.txt",
+    "fix_hint": "Document the package-level BSD-2-Clause declaration alongside MIT in the published licence metadata, and retain both notices."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description/robots",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description/meshes/racer5-0-80",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/robots/racer5-0-80_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/urdf/racer5-0-80/racer5-0-80.urdf.xacro",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-5-0-80-cobot/",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-5-0-80/"
+  ],
+  "summary": "The model and permissive licence are documented, but its exact match to the listing's cobot category remains unverified."
+ },
+ "raw": "{\n      \"result\": \"pass\",\n      \"note\": \"The referenced STL meshes are inside the description package. Its manifest declares BSD-2-Clause and the repository has an MIT licence; the inspected package and mesh directories show no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package-LICENSE.txt contains the MIT copyright and permission notice and the BSD-2-Clause terms.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 839 mm from joint 2 to the farthest geometry point is approximately 3.7% above the listed 809 mm reach, consistent within the stated tolerance despite the different measurement definitions. No comparable height or footprint specification is provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes six revolute joints and the converted model reports six moving joints; Comau publishes six axes for both versions.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes the base, six articulated links and a fixed end-effector marker. The stated groups and joints mode are consistent with those elements, and the explode note explicitly says it is visual separation, not disassembly.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The listing's cobot category does not establish that the unqualified Racer-5-0.80 source model represents Comau's distinct COBOT edition. Comau gives the COBOT different axis limits and collaborative features; the source does not name that edition.\",\n      \"where\": \"gri_listing.category and source robot xacro\",\n      \"fix_hint\": \"Confirm the intended listing edition and obtain maker evidence that this geometry represents it; otherwise use a verified COBOT asset or correct the listing category.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The repository root declares MIT while the description package manifest declares BSD-2-Clause; the package preserves both notices but its detected licence metadata reports only MIT.\",\n      \"where\": \"licence.detected and package-LICENSE.txt\",\n      \"fix_hint\": \"Document the package-level BSD-2-Clause declaration alongside MIT in the published licence metadata, and retain both notices.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"refs/01-maker.jpg\",\n    \"refs/02-maker.jpg\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description/robots\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer5-0-80_description/meshes/racer5-0-80\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/robots/racer5-0-80_robot.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer5-0-80_description/urdf/racer5-0-80/racer5-0-80.urdf.xacro\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-5-0-80-cobot/\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-5-0-80/\"\n  ],\n  \"summary\": \"The model and permissive licence are documented, but its exact match to the listing's cobot category remains unverified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "e5e440d2d72e",
+ "evidence_basis": "20dec7d3d89b"
+}

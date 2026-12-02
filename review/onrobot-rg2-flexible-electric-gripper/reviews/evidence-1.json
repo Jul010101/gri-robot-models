@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "fb2690e5ed6e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca3d091fffeHPFxFwRY70ok1g",
+ "started": "2026-12-02T07:58:19Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/urdf/realmesh_onrobot_rg2.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_rg2/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/rg2-finger-gripper",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/urdf/onrobot_rg2_realmesh_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned OnRobot source names the robot onrobot_rg2; the maker's RG2 page identifies a two-finger electric gripper with up to 2 kg force-fit payload, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the RG2 and the actual realmesh_onrobot_rg2 source file without claiming additional options. The macro defaults to standard, inward-facing fingertips."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository README says the repository is supplied under BSD 3-Clause. The RG2 package describes its URDF/Xacro and meshes together, and the inspected mesh directory has no separate licence notice."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD 3-Clause licence permits redistribution and use with or without modification, subject to preserving notices and the non-endorsement condition. The same text is reported as shipping in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The model measures 234 mm high and 105 × 75 mm overall in its shipped pose. The listing supplies no comparable height or footprint; the maker's 110 mm stroke is not a static outside dimension."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No published DoF count is provided in the listing. The source has one finger drive and multiple mimic joints, while the reported 10 moving joints include linkage joints; these are not 10 independent actuators."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains the body, finger links and moving linkage joints described in facts.json. The explode note identifies the separation as visual rather than a disassembly procedure; no unrepresented internal hardware or optional equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_rg2/urdf",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/meshes",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/urdf/realmesh_onrobot_rg2.urdf.xacro",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/urdf/onrobot_rg2_realmesh_macro.xacro",
+   "https://onrobot.com/en/products/rg2-finger-gripper"
+  ],
+  "summary": "The maker's RG2 source and BSD licence support publication, although dimensions and DoF cannot be compared with equivalent listing specifications."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned OnRobot source names the robot onrobot_rg2; the maker's RG2 page identifies a two-finger electric gripper with up to 2 kg force-fit payload, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies the RG2 and the actual realmesh_onrobot_rg2 source file without claiming additional options. The macro defaults to standard, inward-facing fingertips.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository README says the repository is supplied under BSD 3-Clause. The RG2 package describes its URDF/Xacro and meshes together, and the inspected mesh directory has no separate licence notice.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned BSD 3-Clause licence permits redistribution and use with or without modification, subject to preserving notices and the non-endorsement condition. The same text is reported as shipping in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The model measures 234 mm high and 105 × 75 mm overall in its shipped pose. The listing supplies no comparable height or footprint; the maker's 110 mm stroke is not a static outside dimension.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"No published DoF count is provided in the listing. The source has one finger drive and multiple mimic joints, while the reported 10 moving joints include linkage joints; these are not 10 independent actuators.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains the body, finger links and moving linkage joints described in facts.json. The explode note identifies the separation as visual rather than a disassembly procedure; no unrepresented internal hardware or optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_rg2/urdf\",\n    \"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801\",\n    \"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2\",\n    \"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/meshes\",\n    \"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE\",\n    \"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/urdf/realmesh_onrobot_rg2.urdf.xacro\",\n    \"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_rg2/urdf/onrobot_rg2_realmesh_macro.xacro\",\n    \"https://onrobot.com/en/products/rg2-finger-gripper\"\n  ],\n  \"summary\": \"The maker's RG2 source and BSD licence support publication, although dimensions and DoF cannot be compared with equivalent listing specifications.\"\n}",
+ "sandbox": true,
+ "listing_sha": "916f7b7e53d9",
+ "evidence_basis": "030ad5c970e6"
+}

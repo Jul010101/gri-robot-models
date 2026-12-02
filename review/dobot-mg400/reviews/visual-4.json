@@ -1,0 +1,131 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "8647d98108e9",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca235d3cffezUB93C4Ppa5Jvv",
+ "started": "2026-12-02T08:26:21Z",
+ "seconds": 25,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-flange.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The parallelogram linkage, rectangular wrist housing, rounded shoulder covers and box base match the MG400 in refs/01-photo.jpg and refs/04-video.jpg, allowing for pose."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Link lengths and the wrist, shoulder and base proportions are plausible against the references in a different pose."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One arm and its parallel linkage are present; no duplicated limb is visible."
+   },
+   "completeness": {
+    "result": "fail",
+    "note": "The round tool flange visible in refs/04-video.jpg is absent: renders/closeup-flange.png ends in a plain shaft. This is disclosed to visitors. The longer tool in refs/01-photo.jpg appears to be an accessory."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The assembled links, wrist and base appear connected in front.png and perspective.png."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the inspected assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "Neutral grey engineering materials are acceptable; dark faces follow the flat shading."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "parts.png sensibly groups the box as base, linkage and shoulder as arm, and end housing as wrist."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "exploded-perspective.png separates recognizable links and housings while preserving their relationship."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The inspected renders show link shells and joint features, with no apparent invented internal hardware."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The wrist ends in a plain shaft rather than the real robot's round tool flange; this limitation is disclosed to visitors.",
+    "where": "renders/closeup-flange.png; compare refs/04-video.jpg",
+    "fix_hint": "Retain the disclosure or add a verified flange if a suitable source becomes available."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "renders/closeup-flange.png",
+   "refs/01-photo.jpg",
+   "refs/04-video.jpg"
+  ],
+  "summary": "The model is recognizable as an MG400 and is suitable for publication with its disclosed missing-flange limitation."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The parallelogram linkage, rectangular wrist housing, rounded shoulder covers and box base match the MG400 in refs/01-photo.jpg and refs/04-video.jpg, allowing for pose.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"Link lengths and the wrist, shoulder and base proportions are plausible against the references in a different pose.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One arm and its parallel linkage are present; no duplicated limb is visible.\"},\"completeness\":{\"result\":\"fail\",\"note\":\"The round tool flange visible in refs/04-video.jpg is absent: renders/closeup-flange.png ends in a plain shaft. This is disclosed to visitors. The longer tool in refs/01-photo.jpg appears to be an accessory.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The assembled links, wrist and base appear connected in front.png and perspective.png.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the inspected assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"Neutral grey engineering materials are acceptable; dark faces follow the flat shading.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"parts.png sensibly groups the box as base, linkage and shoulder as arm, and end housing as wrist.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"exploded-perspective.png separates recognizable links and housings while preserving their relationship.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The inspected renders show link shells and joint features, with no apparent invented internal hardware.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The wrist ends in a plain shaft rather than the real robot's round tool flange; this limitation is disclosed to visitors.\",\"where\":\"renders/closeup-flange.png; compare refs/04-video.jpg\",\"fix_hint\":\"Retain the disclosure or add a verified flange if a suitable source becomes available.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"renders/closeup-flange.png\",\"refs/01-photo.jpg\",\"refs/04-video.jpg\"],\"summary\":\"The model is recognizable as an MG400 and is suitable for publication with its disclosed missing-flange limitation.\"}",
+ "sandbox": true,
+ "listing_sha": "371d1c5c846b",
+ "evidence_basis": "b3a9a9dfa349"
+}

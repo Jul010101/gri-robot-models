@@ -1,0 +1,127 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "4f46a38cbbcc",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca39cb12ffeLiQBNVoHOnr5YT",
+ "started": "2026-12-02T08:01:51Z",
+ "seconds": 68,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/urdf/realmesh_onrobot_2fg14.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/2fg14-finger-gripper",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_2fg14/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/blob/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/urdf/onrobot_2fg14_realmesh_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s pinned source names the robot onrobot_2fg14; its package README identifies it as the OnRobot 2FG14. The maker’s product page identifies the 2FG14 as the high-payload gripper with up to 20 kg form-fit payload, matching the listing’s model and payload class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label names the 2FG14 and the actual realmesh source file. The source defaults to standard fingertips oriented outwards; no additional options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository contains the referenced meshes alongside the 2FG14 description. Its root BSD-3-Clause licence applies, and the inspected package and mesh directories show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and non-endorsement conditions. facts.json records the matching notice as the licence shipped with the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The listing has no comparable dimensional specification. The measured overall 173 × 116 × 75 mm is broadly consistent with the maker’s 155.2 × 115 × 70 mm body, but the overall model includes fingers and is not directly equivalent to the body measurement."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No published DoF count is provided in the listing. The source has a finger_stroke joint, a mimicking opposite finger, and a separate task-aperture coordinate; the reported two moving joints alone do not establish the number of independently actuated DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source provides the base, two finger bases and two standard fingertips, consistent with the five reported components and palm/fingers groups. The explode note explicitly describes visual separation rather than disassembly, and no internal hardware or extra equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_2fg14/urdf",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14",
+   "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/meshes",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/urdf/realmesh_onrobot_2fg14.urdf.xacro",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/urdf/onrobot_2fg14_realmesh_macro.xacro",
+   "https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE",
+   "https://onrobot.com/en/products/2fg14-finger-gripper"
+  ],
+  "summary": "The source and licence support publication as the OnRobot 2FG14; direct dimension and published DoF comparisons remain uncertain."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker’s pinned source names the robot onrobot_2fg14; its package README identifies it as the OnRobot 2FG14. The maker’s product page identifies the 2FG14 as the high-payload gripper with up to 20 kg form-fit payload, matching the listing’s model and payload class.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label names the 2FG14 and the actual realmesh source file. The source defaults to standard fingertips oriented outwards; no additional options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository contains the referenced meshes alongside the 2FG14 description. Its root BSD-3-Clause licence applies, and the inspected package and mesh directories show no separate mesh licence or exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice preservation and non-endorsement conditions. facts.json records the matching notice as the licence shipped with the package.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The listing has no comparable dimensional specification. The measured overall 173 × 116 × 75 mm is broadly consistent with the maker’s 155.2 × 115 × 70 mm body, but the overall model includes fingers and is not directly equivalent to the body measurement.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"No published DoF count is provided in the listing. The source has a finger_stroke joint, a mimicking opposite finger, and a separate task-aperture coordinate; the reported two moving joints alone do not establish the number of independently actuated DoF.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source provides the base, two finger bases and two standard fingertips, consistent with the five reported components and palm/fingers groups. The explode note explicitly describes visual separation rather than disassembly, and no internal hardware or extra equipment is claimed.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_2fg14/urdf\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14\",\"https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/meshes\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/urdf/realmesh_onrobot_2fg14.urdf.xacro\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/onrobot_2fg14/urdf/onrobot_2fg14_realmesh_macro.xacro\",\"https://raw.githubusercontent.com/OnRobot/onrobot-ros2/1b24536e4ae58b127025a4336fd1f06109c54801/LICENSE\",\"https://onrobot.com/en/products/2fg14-finger-gripper\"],\"summary\":\"The source and licence support publication as the OnRobot 2FG14; direct dimension and published DoF comparisons remain uncertain.\"}",
+ "sandbox": true,
+ "listing_sha": "f3748b3e709f",
+ "evidence_basis": "df9a627cde1b"
+}

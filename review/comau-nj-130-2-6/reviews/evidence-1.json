@@ -1,0 +1,134 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "64c93e79eee0",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca4c5531ffe8SmK8sd2PubOVR",
+ "started": "2026-12-02T07:41:36Z",
+ "seconds": 86,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/blob/13af064b7a2b/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/blob/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-130-2-6/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/robots/nj130-26_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau's pinned source names the robot nj130-26. Comau's NJ-130-2.6 product page specifies 130 kg payload and 2616 mm reach, matching the listing; the measured model reach is consistent with that class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies NJ 130-2.6 and quotes the source robot name nj130-26. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository has a root MIT licence, and the description package containing the meshes declares BSD-2-Clause. Both are permissive; no separate restrictive mesh notice is identified in the provided evidence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The supplied package LICENSE contains the Comau MIT copyright and permission notice and the BSD-2-Clause terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 2.497 m distance from joint 2 to the farthest geometry point is approximately 4.5% below the maker's 2.616 m maximum horizontal reach, within the stated tolerance despite different measurement definitions."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The converted model has six moving joints; Comau specifies six axes."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven displayed components correspond to the documented links, with six moving joints and no options claimed. The explode note describes visual link separation rather than internal disassembly. The source uses continuous joints, so the viewer should not be interpreted as establishing physical joint limits."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description/robots",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/robots/nj130-26_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-130-2-6/"
+  ],
+  "summary": "The maker's source, product specifications and permissive licence evidence support publication of this six-axis NJ-130-2.6 model."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Comau's pinned source names the robot nj130-26. Comau's NJ-130-2.6 product page specifies 130 kg payload and 2616 mm reach, matching the listing; the measured model reach is consistent with that class.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies NJ 130-2.6 and quotes the source robot name nj130-26. No options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository has a root MIT licence, and the description package containing the meshes declares BSD-2-Clause. Both are permissive; no separate restrictive mesh notice is identified in the provided evidence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The supplied package LICENSE contains the Comau MIT copyright and permission notice and the BSD-2-Clause terms.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 2.497 m distance from joint 2 to the farthest geometry point is approximately 4.5% below the maker's 2.616 m maximum horizontal reach, within the stated tolerance despite different measurement definitions.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The converted model has six moving joints; Comau specifies six axes.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The seven displayed components correspond to the documented links, with six moving joints and no options claimed. The explode note describes visual link separation rather than internal disassembly. The source uses continuous joints, so the viewer should not be interpreted as establishing physical joint limits.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description/robots\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj130-26_description\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/robots/nj130-26_robot.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj130-26_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-130-2-6/\"\n  ],\n  \"summary\": \"The maker's source, product specifications and permissive licence evidence support publication of this six-axis NJ-130-2.6 model.\"\n}",
+ "sandbox": true,
+ "listing_sha": "1aad348d0906",
+ "evidence_basis": "cf2d76e43949"
+}

@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "f5a55d6d087d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca19fd0bffeeRco1Hz4Q008t0",
+ "started": "2026-12-02T08:36:36Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/robots/nj4-110_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj4-110-2-2/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/urdf/nj4-110/nj4-110.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/README.md",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/octet-stream"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description/meshes/nj4-110",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau's source names the robot nj4-110; its joint geometry gives an approximately 2.23 m wrist-centre reach, consistent with Comau's NJ4-110-2.2 specification of 2.210 m and 110 kg. The abbreviated source name is not itself the full product designation, but the maker, family and size match."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the full product and explicitly gives the source file's shorter nj4-110 name. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The referenced STL meshes are in the same description package as the xacro. The repository has an MIT licence, while the package manifest declares BSD-2-Clause; no separate mesh exclusion or restrictive mesh licence was found in the inspected package and mesh directories."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package-LICENSE.txt includes the MIT copyright and permission notice and the BSD conditions and disclaimer; the manifest itself supplies no copyright notice."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The source joint origins give an approximately 2.23 m wrist-centre reach, versus the maker's 2.210 m maximum horizontal reach. The 1.745 m measurement in facts.json is a different, zero-pose measurement and is not directly comparable to maximum reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source defines six revolute joints, matching the six axes on Comau's product page."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source defines a base and six visual link meshes and six revolute joints, consistent with the seven reported components and enabled joints mode. The explode note describes link separation rather than internal disassembly, and the displayed limitation discloses omitted external parts."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description/robots",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description/meshes/nj4-110",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/robots/nj4-110_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/urdf/nj4-110/nj4-110.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj4-110-2-2/"
+  ],
+  "summary": "The maker's source and product specifications support the model identification, and the inspected licence notices permit the proposed use."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Comau's source names the robot nj4-110; its joint geometry gives an approximately 2.23 m wrist-centre reach, consistent with Comau's NJ4-110-2.2 specification of 2.210 m and 110 kg. The abbreviated source name is not itself the full product designation, but the maker, family and size match.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies the full product and explicitly gives the source file's shorter nj4-110 name. No options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The referenced STL meshes are in the same description package as the xacro. The repository has an MIT licence, while the package manifest declares BSD-2-Clause; no separate mesh exclusion or restrictive mesh licence was found in the inspected package and mesh directories.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package-LICENSE.txt includes the MIT copyright and permission notice and the BSD conditions and disclaimer; the manifest itself supplies no copyright notice.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The source joint origins give an approximately 2.23 m wrist-centre reach, versus the maker's 2.210 m maximum horizontal reach. The 1.745 m measurement in facts.json is a different, zero-pose measurement and is not directly comparable to maximum reach.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source defines six revolute joints, matching the six axes on Comau's product page.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source defines a base and six visual link meshes and six revolute joints, consistent with the seven reported components and enabled joints mode. The explode note describes link separation rather than internal disassembly, and the displayed limitation discloses omitted external parts.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description/robots\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj4-110_description/meshes/nj4-110\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/robots/nj4-110_robot.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/urdf/nj4-110/nj4-110.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj4-110_description/package.xml\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj4-110-2-2/\"],\"summary\":\"The maker's source and product specifications support the model identification, and the inspected licence notices permit the proposed use.\"}",
+ "sandbox": true,
+ "listing_sha": "748902a45517",
+ "evidence_basis": "7acbe35b365b"
+}

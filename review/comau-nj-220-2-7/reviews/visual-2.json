@@ -1,0 +1,129 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "25c7d33fd6c6",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca21c4f5ffeeD0E2qkD07QjIg",
+ "started": "2026-12-02T08:28:06Z",
+ "seconds": 43,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-flange.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The main arm profile, long tubular forearm and compact wrist are consistent with the maker image, allowing for pose and simplified exterior detail."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The main arm, tubular forearm and wrist proportions are plausible compared with refs/01-maker.jpg."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One industrial arm is visible, with no duplicated arm."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The base, main links, wrist and apparent end flange are present. The external linkage and cabling visible in the maker image are omitted, as disclosed to visitors."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The main components appear joined in front.png and perspective.png; no clear floating or badly intersecting component is visible."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The flat grey appearance is acceptable for this engineering model and is disclosed; it differs from the orange maker image."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "The visible base, arm and wrist colours correspond sensibly to their labels. The flange colour is not distinguishable in parts.png, so its assignment cannot be visually verified."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "The links, wrist pieces and end disc separate along the assembly in exploded-perspective.png and remain recognisable."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The renders show exterior links and joint housings; no clearly invented internal hardware is apparent."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "External linkage and cabling visible in the maker image are omitted; the visitor-facing limitation discloses these omissions.",
+    "where": "renders/perspective.png compared with refs/01-maker.jpg",
+    "fix_hint": "Retain the disclosure; add the external parts only if supported by a suitable source model."
+   },
+   {
+    "severity": "minor",
+    "issue": "The model is grey rather than the orange shown in the maker image; this difference is disclosed.",
+    "where": "renders/front.png and refs/01-maker.jpg",
+    "fix_hint": "Retain the colour limitation or use a source-supported orange finish."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "renders/closeup-flange.png",
+   "refs/01-maker.jpg"
+  ],
+  "summary": "The model is visually consistent with the referenced robot, with disclosed omissions and colour differences; the flange label could not be independently verified from the part-map image."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The main arm profile, long tubular forearm and compact wrist are consistent with the maker image, allowing for pose and simplified exterior detail.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The main arm, tubular forearm and wrist proportions are plausible compared with refs/01-maker.jpg.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One industrial arm is visible, with no duplicated arm.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The base, main links, wrist and apparent end flange are present. The external linkage and cabling visible in the maker image are omitted, as disclosed to visitors.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The main components appear joined in front.png and perspective.png; no clear floating or badly intersecting component is visible.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The flat grey appearance is acceptable for this engineering model and is disclosed; it differs from the orange maker image.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"The visible base, arm and wrist colours correspond sensibly to their labels. The flange colour is not distinguishable in parts.png, so its assignment cannot be visually verified.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"The links, wrist pieces and end disc separate along the assembly in exploded-perspective.png and remain recognisable.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The renders show exterior links and joint housings; no clearly invented internal hardware is apparent.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"External linkage and cabling visible in the maker image are omitted; the visitor-facing limitation discloses these omissions.\",\"where\":\"renders/perspective.png compared with refs/01-maker.jpg\",\"fix_hint\":\"Retain the disclosure; add the external parts only if supported by a suitable source model.\"},{\"severity\":\"minor\",\"issue\":\"The model is grey rather than the orange shown in the maker image; this difference is disclosed.\",\"where\":\"renders/front.png and refs/01-maker.jpg\",\"fix_hint\":\"Retain the colour limitation or use a source-supported orange finish.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"renders/closeup-flange.png\",\"refs/01-maker.jpg\"],\"summary\":\"The model is visually consistent with the referenced robot, with disclosed omissions and colour differences; the flange label could not be independently verified from the part-map image.\"}",
+ "sandbox": true,
+ "listing_sha": "e07a91574eb7",
+ "evidence_basis": "358a712cb451"
+}

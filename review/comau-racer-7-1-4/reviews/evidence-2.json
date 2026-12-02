@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "fd3b14dd0135",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca124ae1ffe8YjvAIis1B99Ds",
+ "started": "2026-12-02T08:45:00Z",
+ "seconds": 43,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/robots/racer7-14_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer7-14_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-7-1-4/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/urdf/racer7-14/racer7-14.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Comau/COMAU-ROS2-DRIVER/git/trees/13af064b7a2b9fc1db3b24fb1d514850903e84cb?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau’s source names the robot racer7-14; its product page identifies Racer-7-1.4 as a 7 kg, 1436 mm-reach arm. The source geometry and six-axis description are consistent with that model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies Racer 7-1.4 and accurately quotes the source robot name racer7-14; no options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository contains the referenced STL meshes and a root MIT licence. The description package declares BSD-2-Clause; no separate restrictive mesh licence or mesh exclusion was identified."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The package-LICENSE.txt includes the Comau MIT copyright and permission notice and the BSD conditions and disclaimer."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 1.387 m zero-pose distance from joint 2 to the farthest geometry point is consistent within approximately 3.4% of the maker’s 1.436 m maximum horizontal reach, notwithstanding the different measurement definitions. The exact claimed wrist-centre reach was not independently measured."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source defines six revolute joints, matching the six axes on Comau’s product page and the six moving joints reported for the converted model."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes base and arm links, six revolute joints and a fixed end-effector marker. The reported component groups and link-separation explode note do not claim internal hardware or optional equipment."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer7-14_description/robots",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/robots/racer7-14_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/urdf/racer7-14/racer7-14.urdf.xacro",
+   "https://api.github.com/repos/Comau/COMAU-ROS2-DRIVER/git/trees/13af064b7a2b9fc1db3b24fb1d514850903e84cb?recursive=1",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-7-1-4/"
+  ],
+  "summary": "The maker’s source and product specifications support the model identity, six-axis configuration and approximate scale, and the packaged permissive licence notices support publication."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Comau’s source names the robot racer7-14; its product page identifies Racer-7-1.4 as a 7 kg, 1436 mm-reach arm. The source geometry and six-axis description are consistent with that model.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies Racer 7-1.4 and accurately quotes the source robot name racer7-14; no options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository contains the referenced STL meshes and a root MIT licence. The description package declares BSD-2-Clause; no separate restrictive mesh licence or mesh exclusion was identified.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The package-LICENSE.txt includes the Comau MIT copyright and permission notice and the BSD conditions and disclaimer.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The reported 1.387 m zero-pose distance from joint 2 to the farthest geometry point is consistent within approximately 3.4% of the maker’s 1.436 m maximum horizontal reach, notwithstanding the different measurement definitions. The exact claimed wrist-centre reach was not independently measured.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source defines six revolute joints, matching the six axes on Comau’s product page and the six moving joints reported for the converted model.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source describes base and arm links, six revolute joints and a fixed end-effector marker. The reported component groups and link-separation explode note do not claim internal hardware or optional equipment.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer7-14_description/robots\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/package.xml\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/robots/racer7-14_robot.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer7-14_description/urdf/racer7-14/racer7-14.urdf.xacro\",\"https://api.github.com/repos/Comau/COMAU-ROS2-DRIVER/git/trees/13af064b7a2b9fc1db3b24fb1d514850903e84cb?recursive=1\",\"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-7-1-4/\"],\"summary\":\"The maker’s source and product specifications support the model identity, six-axis configuration and approximate scale, and the packaged permissive licence notices support publication.\"}",
+ "sandbox": true,
+ "listing_sha": "4b60562b2838",
+ "evidence_basis": "6895af925918"
+}

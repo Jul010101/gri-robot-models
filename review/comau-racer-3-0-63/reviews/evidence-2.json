@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "7d199ab0550d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca147d37ffeyQY0A4QWWx46KT",
+ "started": "2026-12-02T08:42:36Z",
+ "seconds": 92,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/robots/racer3_0_63_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-3-0-63/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/urdf/racer3_0_63/racer3_0_63.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/README.md",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/octet-stream"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description/meshes/racer3_0_63",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau's source names the robot racer3_0_63; its product page names Racer-3-0.63 and specifies 3 kg payload and 630 mm reach, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the source robot name; no options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned package contains the referenced STL meshes. The repository has an MIT licence and the package manifest declares BSD-2-Clause; no separate restrictive mesh licence or mesh exclusion was found in the inspected asset folder."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both the repository's MIT terms and the package's declared BSD-2-Clause terms permit commercial use, modification and redistribution subject to notice preservation. package-LICENSE.txt includes the Comau MIT copyright and permission notice and the BSD terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Comau specifies 630 mm maximum horizontal reach. The source joint origins support an approximately 630 mm extended wrist-centre reach; the reported 659 mm geometry distance from joint 2 is a different measurement but is consistent in scale. Height and footprint lack directly comparable listing specifications."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source defines six revolute joints and one fixed end-effector joint; Comau specifies six axes and the converted model reports six moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains the base, six linked arm meshes and a fixed end-effector marker. The stated groups and six-joint mode are consistent with that description; the explode note describes visual link separation rather than internal disassembly."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description/robots",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description/meshes/racer3_0_63",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/robots/racer3_0_63_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/urdf/racer3_0_63/racer3_0_63.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-3-0-63/"
+  ],
+  "summary": "The maker's source and product specifications support the listed identity and six-axis model, and the inspected permissive licence notices ship with the package."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Comau's source names the robot racer3_0_63; its product page names Racer-3-0.63 and specifies 3 kg payload and 630 mm reach, matching the listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label matches the source robot name; no options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned package contains the referenced STL meshes. The repository has an MIT licence and the package manifest declares BSD-2-Clause; no separate restrictive mesh licence or mesh exclusion was found in the inspected asset folder.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Both the repository's MIT terms and the package's declared BSD-2-Clause terms permit commercial use, modification and redistribution subject to notice preservation. package-LICENSE.txt includes the Comau MIT copyright and permission notice and the BSD terms.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Comau specifies 630 mm maximum horizontal reach. The source joint origins support an approximately 630 mm extended wrist-centre reach; the reported 659 mm geometry distance from joint 2 is a different measurement but is consistent in scale. Height and footprint lack directly comparable listing specifications.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source defines six revolute joints and one fixed end-effector joint; Comau specifies six axes and the converted model reports six moving joints.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source contains the base, six linked arm meshes and a fixed end-effector marker. The stated groups and six-joint mode are consistent with that description; the explode note describes visual link separation rather than internal disassembly.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description/robots\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/racer3_0_63_description/meshes/racer3_0_63\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/robots/racer3_0_63_robot.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/urdf/racer3_0_63/racer3_0_63.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/racer3_0_63_description/package.xml\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/racer-3-0-63/\"],\"summary\":\"The maker's source and product specifications support the listed identity and six-axis model, and the inspected permissive licence notices ship with the package.\"}",
+ "sandbox": true,
+ "listing_sha": "f1a5f98273d5",
+ "evidence_basis": "7241098cfc75"
+}

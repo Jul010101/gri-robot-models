@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "a67c26cf39df",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcac6120dffebo6NT4vWGrSGpI",
+ "started": "2026-12-02T05:28:38Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/urdf/mg400_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Dobot’s pinned repository calls the robot MG400 and its URDF names it mg400_description. The maker lists the MG400 as a four-axis desktop robot with a 190 × 190 mm base and 500 g nominal payload; the model’s measured base matches."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the MG400 and the source file’s mg400_description name. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The root MIT licence covers the repository software and associated documentation; the URDF references the nine STLs in its meshes folder, where no separate licence is listed. The package.xml declares BSD but has placeholder author and maintainer fields; no restrictive mesh exclusion was found. The claim that BSD is the exporter’s default was not independently confirmed."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The root MIT licence permits use, modification, publication, distribution and sale, subject to preserving the copyright and permission notices. facts.json states that this licence ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 190 × 190 mm base matches Dobot’s published base size. The 342 mm measurement is from joint 2 in the shipped pose, not maximum working radius, so it is not directly comparable to the published 440 mm reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The URDF has nine revolute joints, five of which have mimic relationships, leaving four independent joints, consistent with Dobot’s four-axis specification."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The listed component groups and visual-link explode note do not claim internal hardware or an accessory. However, facts.json enables joints mode and reports nine moving joints without showing whether the viewer preserves the URDF’s five mimic relationships or presents them as independent controls."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The evidence does not establish that joints mode preserves the source’s coupled linkage movements; the source has five mimic joints and only four independent joints.",
+    "where": "GRI joints mode",
+    "fix_hint": "Verify that mimic relationships are enforced and expose only four independent controls, or explain the limitation to visitors."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/urdf/mg400_description.urdf",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/package.xml",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/LICENSE",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/README.md",
+   "https://www.dobot-robots.com",
+   "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html"
+  ],
+  "summary": "The source matches the Dobot MG400 and has a permissive repository licence, but the viewer’s handling of coupled joints remains unverified."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Dobot’s pinned repository calls the robot MG400 and its URDF names it mg400_description. The maker lists the MG400 as a four-axis desktop robot with a 190 × 190 mm base and 500 g nominal payload; the model’s measured base matches.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies the MG400 and the source file’s mg400_description name. No options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The root MIT licence covers the repository software and associated documentation; the URDF references the nine STLs in its meshes folder, where no separate licence is listed. The package.xml declares BSD but has placeholder author and maintainer fields; no restrictive mesh exclusion was found. The claim that BSD is the exporter’s default was not independently confirmed.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The root MIT licence permits use, modification, publication, distribution and sale, subject to preserving the copyright and permission notices. facts.json states that this licence ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 190 × 190 mm base matches Dobot’s published base size. The 342 mm measurement is from joint 2 in the shipped pose, not maximum working radius, so it is not directly comparable to the published 440 mm reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF has nine revolute joints, five of which have mimic relationships, leaving four independent joints, consistent with Dobot’s four-axis specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The listed component groups and visual-link explode note do not claim internal hardware or an accessory. However, facts.json enables joints mode and reports nine moving joints without showing whether the viewer preserves the URDF’s five mimic relationships or presents them as independent controls.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The evidence does not establish that joints mode preserves the source’s coupled linkage movements; the source has five mimic joints and only four independent joints.\",\n      \"where\": \"GRI joints mode\",\n      \"fix_hint\": \"Verify that mimic relationships are enforced and expose only four independent controls, or explain the limitation to visitors.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf\",\n    \"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description\",\n    \"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/urdf/mg400_description.urdf\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/mg400_description/package.xml\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/LICENSE\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311096a6096a2dc4de60dc76f72e80e/README.md\",\n    \"https://www.dobot-robots.com\",\n    \"https://www.dobot-robots.com/products/desktop-four-axis/mg400.html\"\n  ],\n  \"summary\": \"The source matches the Dobot MG400 and has a permissive repository licence, but the viewer’s handling of coupled joints remains unverified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "371d1c5c846b",
+ "evidence_basis": "6b56ab7841c2"
+}

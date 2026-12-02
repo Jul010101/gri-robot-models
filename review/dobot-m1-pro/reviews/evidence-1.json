@@ -1,0 +1,141 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "af88f02b5de1",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcacbe648ffey7s6fm2bJQl4r2",
+ "started": "2026-12-02T05:22:16Z",
+ "seconds": 41,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/m1pro_description/urdf/m1pro_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/dobot-series/m1-pro.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/M1Pro-ROS/blob/561c9ceb55d7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/m1pro_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Dobot-Arm repository is M1Pro-ROS and its URDF names the robot m1pro_description. Dobot identifies M1 Pro as a distinct successor to M1 and specifies a 400 mm working radius and 1.5 kg payload, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the M1 Pro and the actual m1pro_description file; no optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "uncertain",
+    "note": "The repository-root LICENSE is MIT, and the mesh directory contains no separate licence file. However, m1pro_description/package.xml describes the package as containing the 3D models and declares its licence simply as BSD. The relationship between that declaration and the root MIT licence is not explained."
+   },
+   "licence_permits_use": {
+    "result": "uncertain",
+    "note": "The root MIT licence permits use, modification and distribution with notice preservation, and facts.json reports that its text ships in the package. The package's conflicting, unspecified BSD declaration prevents establishing the applicable terms and required notices with confidence."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The URDF places the elbow and end-axis joint origins approximately 0.2 m apart each, consistent with Dobot's 400 mm working radius. The reported 605 mm is the farthest geometry point from joint2, not the end-axis working radius; height and footprint have no comparable listing specifications."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source URDF has one prismatic and three continuous moving joints, matching the listing's four axes and Dobot's four joint entries."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains five visual link meshes and four moving joints, consistent with the reported components and enabled modes. The explode note describes link separation rather than internal disassembly. The source's continuous rotational joints do not encode the maker's finite J1 and J2 travel limits, so motion should not be represented as a validated physical range."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The model package declares BSD while the repository-root licence and shipped notice are MIT; the BSD variant and its relationship to MIT are not specified.",
+    "where": "m1pro_description/package.xml and package LICENSE",
+    "fix_hint": "Obtain clarification from Dobot on the licence covering the URDF and meshes, and ship all applicable complete notices before publication."
+   },
+   {
+    "severity": "minor",
+    "issue": "The URDF defines its rotational joints as continuous, whereas Dobot specifies finite J1 and J2 ranges; the listing provides no motion limitation.",
+    "where": "Joint mode and visitor limitations",
+    "fix_hint": "Constrain the viewer to verified manufacturer limits or explain that joint motion is illustrative and not a validated operating range."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/urdf",
+   "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description",
+   "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/meshes",
+   "https://github.com/Dobot-Arm/M1Pro-ROS/blob/561c9ceb55d7/LICENSE",
+   "https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/LICENSE",
+   "https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/m1pro_description/package.xml",
+   "https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/m1pro_description/urdf/m1pro_description.urdf",
+   "https://www.dobot-robots.com/products/dobot-series/m1-pro.html"
+  ],
+  "summary": "The model matches the M1 Pro, but publication remains uncertain because its package declares BSD while the repository and shipped licence identify MIT."
+ },
+ "raw": "\"pass\",\n      \"note\": \"The pinned Dobot-Arm repository is M1Pro-ROS and its URDF names the robot m1pro_description. Dobot identifies M1 Pro as a distinct successor to M1 and specifies a 400 mm working radius and 1.5 kg payload, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies the M1 Pro and the actual m1pro_description file; no optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The repository-root LICENSE is MIT, and the mesh directory contains no separate licence file. However, m1pro_description/package.xml describes the package as containing the 3D models and declares its licence simply as BSD. The relationship between that declaration and the root MIT licence is not explained.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The root MIT licence permits use, modification and distribution with notice preservation, and facts.json reports that its text ships in the package. The package's conflicting, unspecified BSD declaration prevents establishing the applicable terms and required notices with confidence.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF places the elbow and end-axis joint origins approximately 0.2 m apart each, consistent with Dobot's 400 mm working radius. The reported 605 mm is the farthest geometry point from joint2, not the end-axis working radius; height and footprint have no comparable listing specifications.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source URDF has one prismatic and three continuous moving joints, matching the listing's four axes and Dobot's four joint entries.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains five visual link meshes and four moving joints, consistent with the reported components and enabled modes. The explode note describes link separation rather than internal disassembly. The source's continuous rotational joints do not encode the maker's finite J1 and J2 travel limits, so motion should not be represented as a validated physical range.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The model package declares BSD while the repository-root licence and shipped notice are MIT; the BSD variant and its relationship to MIT are not specified.\",\n      \"where\": \"m1pro_description/package.xml and package LICENSE\",\n      \"fix_hint\": \"Obtain clarification from Dobot on the licence covering the URDF and meshes, and ship all applicable complete notices before publication.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The URDF defines its rotational joints as continuous, whereas Dobot specifies finite J1 and J2 ranges; the listing provides no motion limitation.\",\n      \"where\": \"Joint mode and visitor limitations\",\n      \"fix_hint\": \"Constrain the viewer to verified manufacturer limits or explain that joint motion is illustrative and not a validated operating range.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/urdf\",\n    \"https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description\",\n    \"https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/meshes\",\n    \"https://github.com/Dobot-Arm/M1Pro-ROS/blob/561c9ceb55d7/LICENSE\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/LICENSE\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/m1pro_description/package.xml\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7/m1pro_description/urdf/m1pro_description.urdf\",\n    \"https://www.dobot-robots.com/products/dobot-series/m1-pro.html\"\n  ],\n  \"summary\": \"The model matches the M1 Pro, but publication remains uncertain because its package declares BSD while the repository and shipped licence identify MIT.\"\n}",
+ "sandbox": true,
+ "listing_sha": "e46ea972587e",
+ "evidence_basis": "cff8b3fb6006"
+}

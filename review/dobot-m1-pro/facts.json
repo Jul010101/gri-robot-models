@@ -1,0 +1,396 @@
+{
+ "key": "dobot-m1-pro",
+ "model_version": "b1462fa6fd17",
+ "gri_listing": {
+  "slug": "dobot-m1-pro",
+  "name": "M1 Pro",
+  "maker": "Dobot",
+  "maker_website": "https://www.dobot-robots.com",
+  "family": null,
+  "category": "cobot",
+  "page": "https://globalrobotindex.com/en/robots/dobot-m1-pro",
+  "photo_source_page": "https://www.dobot-robots.com/products/cr-series/russian.html"
+ },
+ "gri_specs": [
+  {
+   "field_key": "repeatability_mm",
+   "value_num": 0.02,
+   "unit": "mm",
+   "grade": "C"
+  },
+  {
+   "field_key": "ip_rating",
+   "value_text": "IP54",
+   "grade": "C"
+  },
+  {
+   "field_key": "safety_functions",
+   "value_text": "collision detection feature for human machine collaboration",
+   "grade": "B"
+  },
+  {
+   "field_key": "controller",
+   "value_text": "all-in-one compact design that integrates the control box",
+   "grade": "B"
+  },
+  {
+   "field_key": "payload_kg",
+   "value_num": 1.5,
+   "unit": "kg",
+   "grade": "C"
+  },
+  {
+   "field_key": "reach_mm",
+   "value_num": 400.0,
+   "unit": "mm",
+   "grade": "C"
+  },
+  {
+   "field_key": "dof",
+   "value_num": 4.0,
+   "unit": "axes",
+   "grade": "C"
+  },
+  {
+   "field_key": "joint_speed_dps",
+   "value_num": 180.0,
+   "unit": "°/s",
+   "grade": "C"
+  },
+  {
+   "field_key": "force_sensing",
+   "value_text": "sensor-free collision detection",
+   "grade": "C"
+  },
+  {
+   "field_key": "mounting",
+   "value_text": "Desktop",
+   "grade": "C"
+  },
+  {
+   "field_key": "power_w",
+   "value_num": 192.0,
+   "unit": "W",
+   "grade": "C"
+  }
+ ],
+ "asset": {
+  "variant_label": "M1 Pro (Dobot model file m1pro_description)",
+  "options_shown": [],
+  "source_repository": "https://github.com/Dobot-Arm/M1Pro-ROS",
+  "commit": "561c9ceb55d7d94de9df6d684a05172330155354",
+  "file_in_repository": "m1pro_description/urdf/m1pro_description.urdf",
+  "format": "urdf",
+  "source_folder_url": "https://github.com/Dobot-Arm/M1Pro-ROS/tree/561c9ceb55d7/m1pro_description/urdf",
+  "publisher_type": "maker",
+  "names_inside_file": {
+   "file": "m1pro_description.urdf",
+   "name_attr": "m1pro_description",
+   "links": [
+    "dummy_link",
+    "base_link",
+    "Link1",
+    "Link2",
+    "Link3",
+    "Link4"
+   ],
+   "joints": [
+    "dummy_joint (fixed)",
+    "joint1 (prismatic)",
+    "joint2 (continuous)",
+    "joint3 (continuous)",
+    "joint4 (continuous)"
+   ]
+  },
+  "import_notes": [
+   "joint ranges from the maker's published specifications: joint2 -1.4835 to 1.4835, joint3 -2.2689 to 2.2689, joint4 -6.2832 to 6.2832"
+  ],
+  "claims_to_verify": [
+   "The licence file at the root of Dobot-Arm/M1Pro-ROS (commit 561c9ce) is the MIT licence, \"Copyright (c) 2022 Dobot\". m1pro_description/package.xml still holds the SolidWorks-to-URDF exporter template: author \"TODO\", maintainer \"TODO@email.com\" and licence \"BSD\", the exporter's default text: https://raw.githubusercontent.com/Dobot-Arm/M1Pro-ROS/561c9ceb55d7d94de9df6d684a05172330155354/m1pro_description/package.xml",
+   "Dobot's M1 Pro page (https://www.dobot-robots.com/products/dobot-series/m1-pro.html) gives \"Range of Motion J1 ±85° J2 ±130° J3 5 mm ~ 245 mm J4 ±360°\". In the file, joint2 turns the first arm link on the column (Dobot J1), joint3 the second link (J2), joint1 is the vertical lift (J3) and joint4 the end shaft (J4); GRI applies these ranges because the file marks the three rotary joints as continuous."
+  ]
+ },
+ "licence": {
+  "detected": {
+   "spdx": "MIT",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "MIT License"
+  },
+  "licence_file_excerpt": "MIT License\n\nCopyright (c) 2022 Dobot\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "base",
+    "components": 1
+   },
+   {
+    "part": "arm",
+    "components": 3
+   },
+   {
+    "part": "flange",
+    "components": 1
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": []
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-photo.jpg",
+   "kind": "photo",
+   "image_url": "https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/dobot-m1-pro.png?v=1795879325",
+   "page": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "note": "GRI listing photo, cut out from the maker's website; may show another variant or a costume"
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.dobot-robots.com/media/upload/cr-list/lists/m1pro-ys(1).png",
+   "page": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/03-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.dobot-robots.com/media/upload/industrial/pd_poster.jpg",
+   "page": "https://www.dobot-robots.com/products/dobot-series/m1-pro.html",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/04-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/Kd4DjFHZzbk/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=Kd4DjFHZzbk",
+   "note": "thumbnail of the video 'M1 Pro - The 2nd Generation Collaborative SCARA Robot' (Dobot Robotics, official channel); may show other robots, people or a mock-up"
+  },
+  {
+   "file": "refs/05-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/gf0QcAjF488/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=gf0QcAjF488",
+   "note": "thumbnail of the video 'DOBOT M1 Pro robot takes customer service to the next level by automated cleaning glasses' (Dobot Robotics, official channel); may show other robots, people or a mock-up"
+  }
+ ],
+ "measured": {
+  "height_m": 0.688,
+  "overall_extent_m": [
+   0.631,
+   0.23
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 4,
+  "components": 5,
+  "joint_types": [
+   "prismatic",
+   "revolute"
+  ],
+  "base_footprint_m": [
+   0.175,
+   0.23
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)",
+  "reach_from_joint2_m": 0.605,
+  "reach_note": "farthest geometry point from the 2nd joint axis in the shipped (zero) pose"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "5 nodes in GLB, 5 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "3 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "246 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "MIT -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "joint ranges from the maker's published specifications: joint2 -1.4835 to 1.4835, joint3 -2.2689 to 2.2689, joint4 -6.2832 to 6.2832"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.688 m"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "252364 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "5 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.631 x 0.688 x 0.230 m vs manifest h 0.688"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "48598 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "5 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "5/5 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 0.61 m from centre (size 0.69 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "4 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 0.41 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "1.3 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 48598,
+   "verts": 23925,
+   "meshes": 5,
+   "bytes": 252364,
+   "size": [
+    0.6313575506210327,
+    0.6875508427619934,
+    0.2303491085767746
+   ],
+   "minY": -0.11974727310777342,
+   "gpuMB": 1.3
+  }
+ }
+}

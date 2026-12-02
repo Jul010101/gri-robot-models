@@ -1,0 +1,158 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "25c7d33fd6c6",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca16ebb3ffemQSiSdKWIQ14lo",
+ "started": "2026-12-02T08:39:57Z",
+ "seconds": 45,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/robots/nj220_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/blob/13af064b7a2b/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (503 GET https://github.com/Comau/COMAU-ROS2-DRIVER/blob/13af064b7a2b/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-220-2-7/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/urdf/nj220/nj220.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/README.md",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/octet-stream"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description/meshes/nj220",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau's source names the robot nj220; its product catalogue lists NJ-220-2.7, a 220 kg, 2701 mm-reach robot. The source joint geometry is consistent with that reach class, and the name distinguishes it from Comau's N and NJ4 families."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies NJ 220-2.7 and explicitly gives the source file's shorter name, nj220. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository's MIT licence covers the repository, and the nj220_description manifest declares BSD-2-Clause. The source references meshes in that package; its mesh directory contains no separate licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package-LICENSE.txt contains the Comau MIT notice and the BSD-2-Clause terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "Comau specifies 2701 mm maximum horizontal reach. The source joint origins yield approximately 2731 mm to the wrist centre when extended, consistent within the tolerance. The reported 2554 mm is a different, zero-pose measurement from joint 2; height and footprint have no directly comparable listing specs."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source contains six revolute joints, matching the six axes specified on Comau's product page."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes base and arm links, six moving joints and a fixed end-effector marker. The stated component groups and modes do not claim internal hardware or added options; the visitor limitations disclose omitted external parts and colour."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description/robots",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description/meshes/nj220",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/robots/nj220_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/urdf/nj220/nj220.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-220-2-7/"
+  ],
+  "summary": "The maker's nj220 model is consistent with the NJ-220-2.7 listing, and the source licences permit the proposed use with the included notices."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Comau's source names the robot nj220; its product catalogue lists NJ-220-2.7, a 220 kg, 2701 mm-reach robot. The source joint geometry is consistent with that reach class, and the name distinguishes it from Comau's N and NJ4 families.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The label identifies NJ 220-2.7 and explicitly gives the source file's shorter name, nj220. No options are claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository's MIT licence covers the repository, and the nj220_description manifest declares BSD-2-Clause. The source references meshes in that package; its mesh directory contains no separate licence or exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Both MIT and BSD-2-Clause permit commercial use, modification and redistribution subject to notice preservation. The shipped package-LICENSE.txt contains the Comau MIT notice and the BSD-2-Clause terms.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"Comau specifies 2701 mm maximum horizontal reach. The source joint origins yield approximately 2731 mm to the wrist centre when extended, consistent within the tolerance. The reported 2554 mm is a different, zero-pose measurement from joint 2; height and footprint have no directly comparable listing specs.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source contains six revolute joints, matching the six axes specified on Comau's product page.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source describes base and arm links, six moving joints and a fixed end-effector marker. The stated component groups and modes do not claim internal hardware or added options; the visitor limitations disclose omitted external parts and colour.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description/robots\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description\",\"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj220_description/meshes/nj220\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/robots/nj220_robot.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/urdf/nj220/nj220.urdf.xacro\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/comau_ros2_client/comau_description/nj220_description/package.xml\",\"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b9fc1db3b24fb1d514850903e84cb/LICENSE\",\"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/\",\"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-220-2-7/\"],\"summary\":\"The maker's nj220 model is consistent with the NJ-220-2.7 listing, and the source licences permit the proposed use with the included notices.\"}",
+ "sandbox": true,
+ "listing_sha": "e07a91574eb7",
+ "evidence_basis": "358a712cb451"
+}

@@ -1,0 +1,149 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "8e9bd390ae1c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca44d221ffeWv8fLpK2gma22l",
+ "started": "2026-12-02T07:49:49Z",
+ "seconds": 88,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-cobots/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3.5-0.95.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_robot_bringup/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1/myco_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Comau/MyCo-ROS2/git/trees/069d868d02f2e96db58206113fe7069661a048b1?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source xacro names the robot MyCo-3.5-0.95 and references meshes in the matching directory. Comau's product table identifies that model as the 3.5 kg, 950 mm MyCo."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label matches the source robot name; no optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The repository root has a Comau MIT licence, and the description and referenced meshes are in that repository. The description package's TODO licence field is incomplete metadata, not a separate restrictive licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The MIT licence permits use, modification, publication, distribution and sale, subject to preserving its copyright and permission notices. Facts state that the licence copy ships with the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured 1.125 m distance is to the farthest geometry point from joint 2 in the shipped pose, not necessarily the maker's 950 mm maximum reach reference; it is 18% larger, so the figures are not directly comparable. No comparable height or footprint specification was provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source has six revolute joints, matching the six measured moving joints and Comau's six-DoF specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The documented seven visual links and six revolute joints support the listed component groups and joint mode. The explode note expressly describes visual link separation rather than internal disassembly; no optional equipment is claimed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The production claim that the other repository packages name andrea.perica@comau.com as maintainer is false: myco_robot_bringup/package.xml names cjw@todo.todo.",
+    "where": "facts.json asset.claims_to_verify",
+    "fix_hint": "Correct or qualify the maintainer claim; do not use it as evidence of the description package's licensing."
+   },
+   {
+    "severity": "minor",
+    "issue": "The reach measurement uses a different reference from the published maximum reach and is 18% larger, leaving dimensional consistency unverified.",
+    "where": "facts.json measured.reach_from_joint2_m",
+    "fix_hint": "Measure the model's maximum reach using the same reference points as Comau's specification."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1",
+   "https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1/myco_description",
+   "https://api.github.com/repos/Comau/MyCo-ROS2/git/trees/069d868d02f2e96db58206113fe7069661a048b1?recursive=1",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3.5-0.95.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_robot_bringup/package.xml",
+   "https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-cobots/"
+  ],
+  "summary": "The model and MIT licence match the listing, but the reach comparison remains inconclusive and one production claim about repository maintainers is false."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The source xacro names the robot MyCo-3.5-0.95 and references meshes in the matching directory. Comau's product table identifies that model as the 3.5 kg, 950 mm MyCo.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label matches the source robot name; no optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository root has a Comau MIT licence, and the description and referenced meshes are in that repository. The description package's TODO licence field is incomplete metadata, not a separate restrictive licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The MIT licence permits use, modification, publication, distribution and sale, subject to preserving its copyright and permission notices. Facts state that the licence copy ships with the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The measured 1.125 m distance is to the farthest geometry point from joint 2 in the shipped pose, not necessarily the maker's 950 mm maximum reach reference; it is 18% larger, so the figures are not directly comparable. No comparable height or footprint specification was provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source has six revolute joints, matching the six measured moving joints and Comau's six-DoF specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The documented seven visual links and six revolute joints support the listed component groups and joint mode. The explode note expressly describes visual link separation rather than internal disassembly; no optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The production claim that the other repository packages name andrea.perica@comau.com as maintainer is false: myco_robot_bringup/package.xml names cjw@todo.todo.\",\n      \"where\": \"facts.json asset.claims_to_verify\",\n      \"fix_hint\": \"Correct or qualify the maintainer claim; do not use it as evidence of the description package's licensing.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The reach measurement uses a different reference from the published maximum reach and is 18% larger, leaving dimensional consistency unverified.\",\n      \"where\": \"facts.json measured.reach_from_joint2_m\",\n      \"fix_hint\": \"Measure the model's maximum reach using the same reference points as Comau's specification.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2/myco_description/urdf\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1\",\n    \"https://github.com/Comau/MyCo-ROS2/tree/069d868d02f2e96db58206113fe7069661a048b1/myco_description\",\n    \"https://api.github.com/repos/Comau/MyCo-ROS2/git/trees/069d868d02f2e96db58206113fe7069661a048b1?recursive=1\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/urdf/MyCo-3.5-0.95.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/myco_robot_bringup/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/MyCo-ROS2/069d868d02f2e96db58206113fe7069661a048b1/LICENSE\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco-cobots/\"\n  ],\n  \"summary\": \"The model and MIT licence match the listing, but the reach comparison remains inconclusive and one production claim about repository maintainers is false.\"\n}",
+ "sandbox": true,
+ "listing_sha": "bdee05046807",
+ "evidence_basis": "1ea8b37c8c35"
+}

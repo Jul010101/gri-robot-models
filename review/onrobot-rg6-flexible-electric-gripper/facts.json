@@ -1,0 +1,382 @@
+{
+ "key": "onrobot-rg6-flexible-electric-gripper",
+ "model_version": "b1c9b81a2e93",
+ "gri_listing": {
+  "slug": "onrobot-rg6-flexible-electric-gripper",
+  "name": "RG6 Flexible Electric Gripper",
+  "maker": "OnRobot",
+  "maker_website": "https://onrobot.com",
+  "family": null,
+  "category": "dexterous-hand",
+  "page": "https://globalrobotindex.com/en/robots/onrobot-rg6-flexible-electric-gripper",
+  "photo_source_page": null
+ },
+ "gri_specs": [
+  {
+   "field_key": "component_type",
+   "value_text": "2-finger",
+   "grade": "C"
+  },
+  {
+   "field_key": "grip_force_n",
+   "value_num": 120.0,
+   "unit": "N",
+   "grade": "B"
+  },
+  {
+   "field_key": "ip_rating",
+   "value_text": "IP54",
+   "grade": "B"
+  },
+  {
+   "field_key": "weight_kg",
+   "value_num": 1.25,
+   "unit": "kg",
+   "grade": "B"
+  },
+  {
+   "field_key": "payload_kg",
+   "value_num": 6.0,
+   "unit": "kg",
+   "grade": "B"
+  },
+  {
+   "field_key": "operating_temp_c",
+   "value_num": 50.0,
+   "unit": "°C",
+   "grade": "D"
+  }
+ ],
+ "asset": {
+  "variant_label": "RG6 (OnRobot model file \"realmesh_onrobot_rg6\")",
+  "options_shown": [],
+  "source_repository": "https://github.com/OnRobot/onrobot-ros2",
+  "commit": "1b24536e4ae58b127025a4336fd1f06109c54801",
+  "file_in_repository": "onrobot_rg6/urdf/realmesh_onrobot_rg6.urdf.xacro",
+  "format": "xacro",
+  "source_folder_url": "https://github.com/OnRobot/onrobot-ros2/tree/1b24536e4ae5/onrobot_rg6/urdf",
+  "publisher_type": "maker",
+  "names_inside_file": {
+   "file": "realmesh_onrobot_rg6.urdf.xacro",
+   "name_attr": "onrobot_rg6",
+   "links": [
+    "base_link",
+    "body_link",
+    "right_outer_proximal_finger_link",
+    "right_finger_base_link",
+    "right_finger_cover_link",
+    "right_finger_tip_link",
+    "right_finger_mount",
+    "right_inner_proximal_finger_link",
+    "left_outer_proximal_finger_link",
+    "left_finger_base_link",
+    "left_finger_cover_link",
+    "left_finger_tip_link",
+    "left_finger_mount",
+    "left_inner_proximal_finger_link",
+    "grip_stroke_control_link"
+   ],
+   "joints": [
+    "body_joint (fixed)",
+    "finger_joint (revolute)",
+    "right_finger_base_link (continuous)",
+    "right_finger_cover_joint (continuous)",
+    "right_finger_mount_joint (fixed)",
+    "right_finger_tip_joint (fixed)",
+    "right_inner_proximal_finger_joint (continuous)",
+    "left_outer_proximal_finger_joint (revolute)",
+    "left_finger_base_joint (continuous)",
+    "left_finger_cover_joint (continuous)",
+    "left_finger_mount_joint (fixed)",
+    "left_finger_tip_joint (fixed)",
+    "left_inner_proximal_finger_joint (continuous)",
+    "grip_stroke (prismatic)"
+   ],
+   "xacro_arguments_used": {},
+   "expanded_from": "names read from the URDF produced by expanding the xacro with these arguments"
+  },
+  "import_notes": []
+ },
+ "licence": {
+  "detected": {
+   "spdx": "BSD-3-Clause",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "BSD 3-Clause License"
+  },
+  "licence_file_excerpt": "BSD 3-Clause License\n\nCopyright (c) 2026, OnRobot A/S\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice,\n   this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the documentation\n   and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its\n   contributors may be used to endorse or promote products derived from\n   this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\nARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\nLIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\nCONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\nSUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\nINTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\nCONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\nARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\nPOSSIBILITY OF SUCH DAMAGE.\n"
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "palm",
+    "components": 2
+   },
+   {
+    "part": "fingers",
+    "components": 10
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [],
+  "coupled_joints": {
+   "note": "In joint mode the GRI viewer moves each of these joints with the joint it follows (value = multiplier x leader + offset), as the source file defines; they are not driven on their own and are not independent degrees of freedom.",
+   "joints": [
+    "right_finger_base_link = -1 x finger_joint + 0",
+    "right_finger_cover_joint = 1 x finger_joint + 0",
+    "right_inner_proximal_finger_joint = 1 x finger_joint + 0",
+    "left_outer_proximal_finger_joint = 1 x finger_joint + 0",
+    "left_finger_base_joint = -1 x finger_joint + 0",
+    "left_finger_cover_joint = 1 x finger_joint + 0",
+    "left_inner_proximal_finger_joint = 1 x finger_joint + 0"
+   ]
+  }
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://onrobot.com/img/paths/storage/products/rg6_2-%281%29.png/873599172e4756e6ee213f8825670b3f/rg6_2-%281%29.png",
+   "page": "https://onrobot.com/en/products/rg6-finger-gripper",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://onrobot.com/img/paths/storage/products/rg6-2.png/018b95df159ee84ad7e15b9b52e9352e/rg6-2.png",
+   "page": "https://onrobot.com/en/products/rg6-finger-gripper",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/03-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/v2vY7YfXHYE/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=v2vY7YfXHYE",
+   "note": "thumbnail of the video 'OnRobot RG2 and RG6 Grippers' (OnRobot, official channel); may show other robots, people or a mock-up"
+  },
+  {
+   "file": "refs/04-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/PF59pW41chg/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=PF59pW41chg",
+   "note": "thumbnail of the video 'Collaborative Applications with RG2, RG6 and Dual Gripper' (OnRobot, official channel); may show other robots, people or a mock-up"
+  }
+ ],
+ "measured": {
+  "height_m": 0.284,
+  "overall_extent_m": [
+   0.105,
+   0.076
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 8,
+  "components": 12,
+  "joint_types": [
+   "continuous",
+   "revolute"
+  ],
+  "base_footprint_m": [
+   0.105,
+   0.076
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "12 nodes in GLB, 12 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "2 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1020 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "BSD-3-Clause -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.284 m"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "1044824 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "12 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "6 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.105 x 0.284 x 0.076 m vs manifest h 0.284"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "201658 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "12 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "12/12 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 0.29 m from centre (size 0.28 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "8 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 0.12 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "5.7 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 201658,
+   "verts": 101717,
+   "meshes": 12,
+   "bytes": 1044824,
+   "size": [
+    0.10476332902908325,
+    0.2844141125679016,
+    0.075513556599617
+   ],
+   "minY": -0.04904300572005188,
+   "gpuMB": 5.7
+  }
+ }
+}

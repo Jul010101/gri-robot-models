@@ -1,0 +1,150 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "dc175cabf4c3",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcacc7c62ffeRd4hl1TjPnGEAT",
+ "started": "2026-12-02T05:21:37Z",
+ "seconds": 38,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311/mg400_description/urdf/mg400_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/education/mg400.html",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.dobot-robots.com/products/education/mg400.html)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/blob/2bcf6a988311/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Dobot's pinned MG400_ROS repository describes the Dobot MG400 and contains the mg400_description URDF. The maker specifies a 440 mm working radius and 500 g payload, matching the listing; the measured 190 mm base also matches. No different generation is identified."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The URDF identifies itself as mg400_description, and the label identifies it as the MG400 Dobot model file without claiming optional equipment."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The URDF references STLs in the repository's meshes directory. The pinned repository has a root MIT licence; the inspected description and meshes directories show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned MIT licence permits use, modification, publication, distribution and sale, subject to preserving the copyright and permission notices. facts.json says the matching licence text ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 190 × 190 mm base matches Dobot's published base size exactly. The 581 mm farthest-geometry distance from joint 2 is not directly comparable to the published 440 mm working radius; height has no comparable listing spec."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "Dobot specifies four axes, but facts.json reports only two moving joints in the converted model. The source URDF contains the other arm joints and mimic linkages; their animation is omitted in the conversion."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains the documented links and joints, and the explode note calls the view a visual separation rather than a disassembly. The visitor limitation explicitly states that only base and end rotation move; no added equipment or internal hardware is claimed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "Only two of the four robot axes are animated; the arm linkage joints are frozen. The limitation is disclosed, but the model does not reproduce the published four-axis motion.",
+    "where": "GRI joints mode / converted model",
+    "fix_hint": "Implement the coupled parallel-linkage motion for the remaining axes, or retain the prominent limitation if publishing the reduced-motion model."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description",
+   "https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311/mg400_description/urdf/mg400_description.urdf",
+   "https://github.com/Dobot-Arm/MG400_ROS/blob/2bcf6a988311/LICENSE",
+   "https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311/LICENSE",
+   "https://www.dobot-robots.com",
+   "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html"
+  ],
+  "summary": "The maker's MG400 model and MIT licence match the listing, but the converted viewer animates only two of the robot's four axes, a disclosed major limitation."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"Dobot's pinned MG400_ROS repository describes the Dobot MG400 and contains the mg400_description URDF. The maker specifies a 440 mm working radius and 500 g payload, matching the listing; the measured 190 mm base also matches. No different generation is identified.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The URDF identifies itself as mg400_description, and the label identifies it as the MG400 Dobot model file without claiming optional equipment.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The URDF references STLs in the repository's meshes directory. The pinned repository has a root MIT licence; the inspected description and meshes directories show no separate mesh licence or exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned MIT licence permits use, modification, publication, distribution and sale, subject to preserving the copyright and permission notices. facts.json says the matching licence text ships in the package.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 190 × 190 mm base matches Dobot's published base size exactly. The 581 mm farthest-geometry distance from joint 2 is not directly comparable to the published 440 mm working radius; height has no comparable listing spec.\"},\"dof_vs_specs\":{\"result\":\"fail\",\"note\":\"Dobot specifies four axes, but facts.json reports only two moving joints in the converted model. The source URDF contains the other arm joints and mimic linkages; their animation is omitted in the conversion.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source contains the documented links and joints, and the explode note calls the view a visual separation rather than a disassembly. The visitor limitation explicitly states that only base and end rotation move; no added equipment or internal hardware is claimed.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"Only two of the four robot axes are animated; the arm linkage joints are frozen. The limitation is disclosed, but the model does not reproduce the published four-axis motion.\",\"where\":\"GRI joints mode / converted model\",\"fix_hint\":\"Implement the coupled parallel-linkage motion for the remaining axes, or retain the prominent limitation if publishing the reduced-motion model.\"}],\"sources_checked\":[\"./facts.json\",\"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/urdf\",\"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311\",\"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description\",\"https://github.com/Dobot-Arm/MG400_ROS/tree/2bcf6a988311/mg400_description/meshes\",\"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311/mg400_description/urdf/mg400_description.urdf\",\"https://github.com/Dobot-Arm/MG400_ROS/blob/2bcf6a988311/LICENSE\",\"https://raw.githubusercontent.com/Dobot-Arm/MG400_ROS/2bcf6a988311/LICENSE\",\"https://www.dobot-robots.com\",\"https://www.dobot-robots.com/products/desktop-four-axis/mg400.html\"],\"summary\":\"The maker's MG400 model and MIT licence match the listing, but the converted viewer animates only two of the robot's four axes, a disclosed major limitation.\"}",
+ "sandbox": true,
+ "listing_sha": "371d1c5c846b",
+ "evidence_basis": "b827f78bb3e3"
+}

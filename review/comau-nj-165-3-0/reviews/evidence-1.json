@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b4fec4e0fafd",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca4eb98bffeeyxferpayP4LXR",
+ "started": "2026-12-02T07:38:59Z",
+ "seconds": 157,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/robots/nj-165-30_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/blob/13af064b7a2b/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-165-3-0/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/urdf/nj-165-30/nj-165-30.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "Comau's source robot is named nj-165-30; its product page identifies NJ-165-3.0 as a 165 kg, 3000 mm-reach robot, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies NJ 165-3.0 and accurately quotes the source robot name nj-165-30. No optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root MIT licence; the description package containing the URDF and meshes declares BSD-2-Clause. The inspected package directory shows no separate mesh restriction."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both MIT and BSD-2-Clause permit commercial use, modification and redistribution with notice preservation. The shipped package-LICENSE.txt includes the Comau MIT notice and BSD conditions."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 2.87 m from joint 2 to the farthest geometry point is within 5% of Comau's 3.00 m maximum horizontal reach, although the measurement definitions and pose differ. No comparable height or footprint specification was established."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source describes six revolute joints and the converted model reports six moving joints; Comau specifies six axes."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes a base and six visual links with six revolute joints, consistent with the seven reported components and enabled joint view. The explode note describes visual link separation rather than internal disassembly; no options are claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/robots",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/robots/nj-165-30_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/urdf/nj-165-30/nj-165-30.urdf.xacro",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/package.xml",
+   "https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/LICENSE",
+   "https://github.com/Comau/COMAU-ROS2-DRIVER/blob/13af064b7a2b/LICENSE",
+   "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-165-3-0/"
+  ],
+  "summary": "The maker's source identifies the listed robot, its permissive notices are included, and the reported geometry and joints are consistent with the available product specifications."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"Comau's source robot is named nj-165-30; its product page identifies NJ-165-3.0 as a 165 kg, 3000 mm-reach robot, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies NJ 165-3.0 and accurately quotes the source robot name nj-165-30. No optional equipment is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root MIT licence; the description package containing the URDF and meshes declares BSD-2-Clause. The inspected package directory shows no separate mesh restriction.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Both MIT and BSD-2-Clause permit commercial use, modification and redistribution with notice preservation. The shipped package-LICENSE.txt includes the Comau MIT notice and BSD conditions.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 2.87 m from joint 2 to the farthest geometry point is within 5% of Comau's 3.00 m maximum horizontal reach, although the measurement definitions and pose differ. No comparable height or footprint specification was established.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes six revolute joints and the converted model reports six moving joints; Comau specifies six axes.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes a base and six visual links with six revolute joints, consistent with the seven reported components and enabled joint view. The explode note describes visual link separation rather than internal disassembly; no options are claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/robots\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/tree/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/robots/nj-165-30_robot.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/urdf/nj-165-30/nj-165-30.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/comau_ros2_client/comau_description/nj-165-30_description/package.xml\",\n    \"https://raw.githubusercontent.com/Comau/COMAU-ROS2-DRIVER/13af064b7a2b/LICENSE\",\n    \"https://github.com/Comau/COMAU-ROS2-DRIVER/blob/13af064b7a2b/LICENSE\",\n    \"https://www.comau.com/en/our-offer/products-and-solutions/robot-team/nj-165-3-0/\"\n  ],\n  \"summary\": \"The maker's source identifies the listed robot, its permissive notices are included, and the reported geometry and joints are consistent with the available product specifications.\"\n}",
+ "sandbox": true,
+ "listing_sha": "0dfb13657bbb",
+ "evidence_basis": "8707149b0094"
+}

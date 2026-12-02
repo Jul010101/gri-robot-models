@@ -1,0 +1,115 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "f5a55d6d087d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca22f8b8ffeYX4J7BtkNfieQU",
+ "started": "2026-12-02T08:26:47Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The base, upright link, forearm and wrist flange match the overall design in the maker image; pose and exterior detail differ."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The relative lengths of the upright and forearm are plausible compared with the maker image."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One industrial arm is visible, with no duplicated limb."
+   },
+   "completeness": {
+    "result": "fail",
+    "note": "The external cable or hose along the upright in the maker image is absent from the model. This omission is disclosed to visitors."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The main links, base, wrist and flange appear connected in the assembled views."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the inspected views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The model uses neutral engineering colours rather than the maker image's red finish; this is acceptable for the stated fidelity."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "The coloured base, arm, wrist and flange correspond sensibly to their labels in parts.png."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "The separated links remain recognisable and close to their assembled positions in exploded-perspective.png."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "No added internal hardware or decorative internals are apparent in the renders."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The external cable or hose visible along the upright in the maker image is absent. The visitor-facing limitation discloses missing cables and hoses.",
+    "where": "renders/perspective.png compared with refs/01-maker.jpg",
+    "fix_hint": "Retain the disclosure; include external cabling if a suitable source model becomes available."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/01-maker.jpg"
+  ],
+  "summary": "The model matches the pictured robot family, with an external cable omission disclosed as a minor limitation."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The base, upright link, forearm and wrist flange match the overall design in the maker image; pose and exterior detail differ.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The relative lengths of the upright and forearm are plausible compared with the maker image.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One industrial arm is visible, with no duplicated limb.\"},\"completeness\":{\"result\":\"fail\",\"note\":\"The external cable or hose along the upright in the maker image is absent from the model. This omission is disclosed to visitors.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The main links, base, wrist and flange appear connected in the assembled views.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the inspected views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The model uses neutral engineering colours rather than the maker image's red finish; this is acceptable for the stated fidelity.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"The coloured base, arm, wrist and flange correspond sensibly to their labels in parts.png.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"The separated links remain recognisable and close to their assembled positions in exploded-perspective.png.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"No added internal hardware or decorative internals are apparent in the renders.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The external cable or hose visible along the upright in the maker image is absent. The visitor-facing limitation discloses missing cables and hoses.\",\"where\":\"renders/perspective.png compared with refs/01-maker.jpg\",\"fix_hint\":\"Retain the disclosure; include external cabling if a suitable source model becomes available.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/01-maker.jpg\"],\"summary\":\"The model matches the pictured robot family, with an external cable omission disclosed as a minor limitation.\"}",
+ "sandbox": true,
+ "listing_sha": "748902a45517",
+ "evidence_basis": "7acbe35b365b"
+}

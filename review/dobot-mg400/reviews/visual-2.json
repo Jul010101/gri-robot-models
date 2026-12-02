@@ -1,0 +1,123 @@
+{
+ "role": "visual",
+ "protocol": 3,
+ "version": "a67c26cf39df",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcac6a0f4ffemB8XigJm79y4yZ",
+ "started": "2026-12-02T05:28:01Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The parallel-link arm, box base, wrist housing and distinctive side covers match the MG400 references, allowing for the different pose."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "The link lengths and base-to-arm proportions are plausible relative to refs/01-photo.jpg and refs/04-video.jpg."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One arm is present; the parallel linkage is not a duplicated limb."
+   },
+   "completeness": {
+    "result": "fail",
+    "note": "The circular tool-mounting flange visible beneath the wrist in refs/04-video.jpg is absent; renders/perspective.png shows only a small projecting pin. No limitation is disclosed."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The visible links, covers and wrist are attached plausibly in renders/front.png and renders/perspective.png."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the opened assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The neutral grey engineering presentation is acceptable."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In renders/parts.png, base, arm, wrist and the small terminal flange component are grouped sensibly."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "renders/exploded-perspective.png separates recognizable links near their assembled positions."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The opened renders show link geometry and housings, not conspicuously invented internal hardware."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The prominent circular tool-mounting flange visible in the MG400 reference is reduced to a small pin in the delivered model, without a visitor-facing limitation.",
+    "where": "renders/perspective.png; refs/04-video.jpg",
+    "fix_hint": "Restore the mounting flange if available in the source geometry; otherwise disclose that the tool flange is simplified or missing."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/01-photo.jpg",
+   "refs/04-video.jpg"
+  ],
+  "summary": "The model is recognizably an MG400, but its undisclosed missing or severely simplified tool flange prevents a pass."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The parallel-link arm, box base, wrist housing and distinctive side covers match the MG400 references, allowing for the different pose.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"The link lengths and base-to-arm proportions are plausible relative to refs/01-photo.jpg and refs/04-video.jpg.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One arm is present; the parallel linkage is not a duplicated limb.\"},\"completeness\":{\"result\":\"fail\",\"note\":\"The circular tool-mounting flange visible beneath the wrist in refs/04-video.jpg is absent; renders/perspective.png shows only a small projecting pin. No limitation is disclosed.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The visible links, covers and wrist are attached plausibly in renders/front.png and renders/perspective.png.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the opened assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The neutral grey engineering presentation is acceptable.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In renders/parts.png, base, arm, wrist and the small terminal flange component are grouped sensibly.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"renders/exploded-perspective.png separates recognizable links near their assembled positions.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The opened renders show link geometry and housings, not conspicuously invented internal hardware.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The prominent circular tool-mounting flange visible in the MG400 reference is reduced to a small pin in the delivered model, without a visitor-facing limitation.\",\"where\":\"renders/perspective.png; refs/04-video.jpg\",\"fix_hint\":\"Restore the mounting flange if available in the source geometry; otherwise disclose that the tool flange is simplified or missing.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/01-photo.jpg\",\"refs/04-video.jpg\"],\"summary\":\"The model is recognizably an MG400, but its undisclosed missing or severely simplified tool flange prevents a pass.\"}",
+ "sandbox": true,
+ "listing_sha": "371d1c5c846b",
+ "evidence_basis": "6b56ab7841c2"
+}
