@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "1a31d7c59d38",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca5d8028ffesFQ234nwZBKoan",
+ "started": "2026-12-02T07:22:51Z",
+ "seconds": 24,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a single cylindrical mechanical product, not a banner or unrelated scene."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured cylindrical unit with a central output flange is consistent with a rotary actuator."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The maker's product page lists an HA harmonic-motor series but does not identify HA80-100 in the fetched text. The source image URL contains the model name, but the independent reference is a decorative gear image and does not verify the pictured unit's identity."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The exact model or family shown cannot be independently verified from the available reference.",
+    "where": "listing.jpg",
+    "fix_hint": "Obtain a maker-published image or product document that explicitly associates this unit with HA80-100 or the HA family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://service.motorevo.cn/product.html"
+  ],
+  "summary": "The image appears to show a rotary actuator, but the available evidence does not independently establish that it is the Motorevo HA80-100 or its family."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a single cylindrical mechanical product, not a banner or unrelated scene.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured cylindrical unit with a central output flange is consistent with a rotary actuator.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The maker's product page lists an HA harmonic-motor series but does not identify HA80-100 in the fetched text. The source image URL contains the model name, but the independent reference is a decorative gear image and does not verify the pictured unit's identity.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The exact model or family shown cannot be independently verified from the available reference.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Obtain a maker-published image or product document that explicitly associates this unit with HA80-100 or the HA family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://service.motorevo.cn/product.html\"],\"summary\":\"The image appears to show a rotary actuator, but the available evidence does not independently establish that it is the Motorevo HA80-100 or its family.\"}",
+ "sandbox": true
+}

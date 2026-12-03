@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "c84ffc5a6836",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca10ab1dffe2ZcdEamiPjNAAl",
+ "started": "2026-12-02T08:46:46Z",
+ "seconds": 13,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.yuhesen.com/cn/Product/Ackermann-Series",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a single wheeled robot chassis as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a wheeled mobile robot platform, consistent with the AMR category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is a cut-out of source.jpg. Its original image URL in photo.json matches the manufacturer's image labelled FW-mini-pro, not the separate MK-mid image. The MK-mid video references also show a visibly different chassis with exposed suspension and widely spaced wheels."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing shows the Yuhesen FW-mini-pro rather than the MK-mid.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified image of the Yuhesen MK-mid."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-video.jpg",
+   "refs/02-video.jpg",
+   "https://www.yuhesen.com/cn/Product/Ackermann-Series"
+  ],
+  "summary": "The listing photo shows the Yuhesen FW-mini-pro, not the MK-mid."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a single wheeled robot chassis as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a wheeled mobile robot platform, consistent with the AMR category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is a cut-out of source.jpg. Its original image URL in photo.json matches the manufacturer's image labelled FW-mini-pro, not the separate MK-mid image. The MK-mid video references also show a visibly different chassis with exposed suspension and widely spaced wheels.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing shows the Yuhesen FW-mini-pro rather than the MK-mid.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified image of the Yuhesen MK-mid.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-video.jpg\",\"refs/02-video.jpg\",\"https://www.yuhesen.com/cn/Product/Ackermann-Series\"],\"summary\":\"The listing photo shows the Yuhesen FW-mini-pro, not the MK-mid.\"}",
+ "sandbox": true
+}

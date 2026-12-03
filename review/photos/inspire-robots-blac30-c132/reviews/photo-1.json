@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "85dea162cb7e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca7b5a16ffeHNlEaIkRLdbKht",
+ "started": "2026-12-02T06:50:15Z",
+ "seconds": 22,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-media.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.inspire-robots.com/actuator/bla-series/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single actuator as its subject; source.jpg labels it a micro linear servo actuator."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a linear actuator, matching the listing category."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The maker's BLA page lists BLAC30-C132, but source.jpg does not name a model. The reference images show multiple actuator variants without identifying which is BLAC30-C132, so they do not establish that the cut-out is this model or its family."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The pictured actuator's model or family cannot be verified from the available evidence.",
+    "where": "listing.jpg",
+    "fix_hint": "Use a maker image explicitly associated with BLAC30-C132 or obtain a model-specific visual reference."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-media.jpg",
+   "https://www.inspire-robots.com/actuator/bla-series/"
+  ],
+  "summary": "The listing shows an Inspire linear actuator, but the available references do not establish that it is the BLAC30-C132."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single actuator as its subject; source.jpg labels it a micro linear servo actuator.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a linear actuator, matching the listing category.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The maker's BLA page lists BLAC30-C132, but source.jpg does not name a model. The reference images show multiple actuator variants without identifying which is BLAC30-C132, so they do not establish that the cut-out is this model or its family.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The pictured actuator's model or family cannot be verified from the available evidence.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Use a maker image explicitly associated with BLAC30-C132 or obtain a model-specific visual reference.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-media.jpg\",\"https://www.inspire-robots.com/actuator/bla-series/\"],\"summary\":\"The listing shows an Inspire linear actuator, but the available references do not establish that it is the BLAC30-C132.\"}",
+ "sandbox": true
+}

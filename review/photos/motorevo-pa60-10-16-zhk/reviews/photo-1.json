@@ -1,0 +1,99 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "67cfca50f8ef",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca5960c7ffeqqro3SWGbotIw7",
+ "started": "2026-12-02T07:27:21Z",
+ "seconds": 35,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_235a6de5f001vPuWFov2RfFuF2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_235a6de5f001vPuWFov2RfFuF2",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows one actuator product, matching the object in source.jpg."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The image shows a cylindrical joint actuator; the maker describes its PA series as planetary motors."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The maker's product-page data explicitly associates model PA60-10-16-ZHK with img/PA60-10-16-ZHK.webp, the original image URL recorded in photo.json. The listing is a crop of source.jpg. The reference image is a decorative gear background, not a model reference."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://service.motorevo.cn/product.html"
+  ],
+  "summary": "The listing shows the actuator image the maker associates with the PA60-10-16-ZHK."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows one actuator product, matching the object in source.jpg.\"},\"category\":{\"result\":\"pass\",\"note\":\"The image shows a cylindrical joint actuator; the maker describes its PA series as planetary motors.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The maker's product-page data explicitly associates model PA60-10-16-ZHK with img/PA60-10-16-ZHK.webp, the original image URL recorded in photo.json. The listing is a crop of source.jpg. The reference image is a decorative gear background, not a model reference.\"}},\"defects\":[],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://service.motorevo.cn/product.html\"],\"summary\":\"The listing shows the actuator image the maker associates with the PA60-10-16-ZHK.\"}",
+ "sandbox": true
+}

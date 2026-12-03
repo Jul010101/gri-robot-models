@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "fcd2f5b0d13a",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca633668ffey7R3DbnzgObpoK",
+ "started": "2026-12-02T07:16:37Z",
+ "seconds": 48,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.livoxtech.com/avia",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single Livox sensor as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured device is marked Livox Avia; Livox describes the Avia as a laser-scanning sensor on its product page."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing photo is visibly marked “AVIA.” The maker reference for Mid-360 shows a differently shaped device with a blue dome and “MID-360” marking."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The Mid-360 listing displays a Livox Avia instead of a Mid-360.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace the image with a verified Livox Mid-360 product photo, such as the maker reference in refs/01-maker.jpg."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-video.jpg",
+   "refs/03-video.jpg",
+   "https://www.livoxtech.com/avia"
+  ],
+  "summary": "The listing photo shows a Livox Avia, not the Livox Mid-360."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single Livox sensor as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured device is marked Livox Avia; Livox describes the Avia as a laser-scanning sensor on its product page.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing photo is visibly marked “AVIA.” The maker reference for Mid-360 shows a differently shaped device with a blue dome and “MID-360” marking.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The Mid-360 listing displays a Livox Avia instead of a Mid-360.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace the image with a verified Livox Mid-360 product photo, such as the maker reference in refs/01-maker.jpg.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-video.jpg\",\"refs/03-video.jpg\",\"https://www.livoxtech.com/avia\"],\"summary\":\"The listing photo shows a Livox Avia, not the Livox Mid-360.\"}",
+ "sandbox": true
+}

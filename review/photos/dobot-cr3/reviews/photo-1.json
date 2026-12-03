@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "48fa0a567640",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaa38605ffeR9jfdh5Gf71fTL",
+ "started": "2026-12-02T06:06:22Z",
+ "seconds": 17,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-media.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single Dobot robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a collaborative robot arm, matching the cobot category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is a crop of source.jpg. Dobot's homepage identifies the exact source image URL given in photo.json as CR 30H, not CR3. The CR3 references also show different joint housings and a CR3 marking."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing photo depicts a Dobot CR 30H rather than the listed CR3.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified CR3 or visually equivalent CR-series product image."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-media.jpg",
+   "photo.json",
+   "https://www.dobot-robots.com",
+   "https://www.dobot-robots.com/products/cr-series/russian.html"
+  ],
+  "summary": "The listing photo shows the Dobot CR 30H, not the CR3."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single Dobot robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a collaborative robot arm, matching the cobot category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is a crop of source.jpg. Dobot's homepage identifies the exact source image URL given in photo.json as CR 30H, not CR3. The CR3 references also show different joint housings and a CR3 marking.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing photo depicts a Dobot CR 30H rather than the listed CR3.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified CR3 or visually equivalent CR-series product image.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-media.jpg\",\"photo.json\",\"https://www.dobot-robots.com\",\"https://www.dobot-robots.com/products/cr-series/russian.html\"],\"summary\":\"The listing photo shows the Dobot CR 30H, not the CR3.\"}",
+ "sandbox": true
+}

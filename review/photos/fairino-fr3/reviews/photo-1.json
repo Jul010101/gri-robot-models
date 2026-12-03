@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "8b7fbf4d7add",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca967a0cffeWCb2gjA7rVTqWq",
+ "started": "2026-12-02T06:20:37Z",
+ "seconds": 20,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fairino.com/FR/7.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fairino.com/FR/5.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a collaborative robot arm, matching the listing category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is a crop of source.jpg, whose original image URL appears on Fairino's FR3-C product page. Fairino lists FR3 separately and specifies different repeatability and weight for the two models."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The FR3 listing shows the Fairino FR3-C rather than the FR3.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace the image with a verified photo from Fairino's FR3 product page."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-video.jpg",
+   "refs/02-video.jpg",
+   "https://www.fairino.com/FR/7.html",
+   "https://www.fairino.com/FR/5.html"
+  ],
+  "summary": "The photo shows a Fairino FR3-C, a different model from the listed FR3."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a collaborative robot arm, matching the listing category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is a crop of source.jpg, whose original image URL appears on Fairino's FR3-C product page. Fairino lists FR3 separately and specifies different repeatability and weight for the two models.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The FR3 listing shows the Fairino FR3-C rather than the FR3.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace the image with a verified photo from Fairino's FR3 product page.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-video.jpg\",\"refs/02-video.jpg\",\"https://www.fairino.com/FR/7.html\",\"https://www.fairino.com/FR/5.html\"],\"summary\":\"The photo shows a Fairino FR3-C, a different model from the listed FR3.\"}",
+ "sandbox": true
+}

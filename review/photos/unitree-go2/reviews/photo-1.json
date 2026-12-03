@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "ce9774dddf51",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9fed109ffear4AfwGrrpwIiT",
+ "started": "2026-12-02T09:06:16Z",
+ "seconds": 36,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.unitree.com",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured robot is a quadruped."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is a crop of source.jpg. Unitree's homepage associates the exact original image URL recorded in photo.json with As2, while presenting Go2 separately."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The Go2 listing shows the Unitree As2 instead of the Go2.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified Unitree Go2 product image."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-video.jpg",
+   "refs/03-video.jpg",
+   "https://www.unitree.com"
+  ],
+  "summary": "The listing photo shows a Unitree As2 quadruped, not the Go2."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured robot is a quadruped.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is a crop of source.jpg. Unitree's homepage associates the exact original image URL recorded in photo.json with As2, while presenting Go2 separately.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The Go2 listing shows the Unitree As2 instead of the Go2.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified Unitree Go2 product image.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-video.jpg\",\"refs/03-video.jpg\",\"https://www.unitree.com\"],\"summary\":\"The listing photo shows a Unitree As2 quadruped, not the Go2.\"}",
+ "sandbox": true
+}

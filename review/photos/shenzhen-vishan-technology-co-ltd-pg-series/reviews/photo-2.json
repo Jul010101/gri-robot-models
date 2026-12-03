@@ -1,0 +1,48 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "994b590e243e",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": null,
+ "direct": true,
+ "started": "2026-12-02T19:13:28Z",
+ "seconds": 29,
+ "tools_used": [],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows an electric motor cutaway, which is a valid product photo subject."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The listing describes a 'reducer' (planetary), but the image clearly shows an electric motor (stator, rotor, windings visible). A motor is not a reducer."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing specifies 'PG Series', but the reference images show 'EC' series motors (e.g., EC2020S, EC3232S). The cutaway image matches the internal structure of the EC series motors shown in the references, indicating a mismatch between the listed model and the photo."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The listing describes a planetary reducer, but the image shows an electric motor.",
+    "where": "listing vs image",
+    "fix_hint": "Ensure the photo matches the product description (reducer) or update the listing to match the photo (motor)."
+   },
+   {
+    "severity": "critical",
+    "issue": "The listed model is 'PG Series', but reference images show 'EC Series' motors.",
+    "where": "identity check",
+    "fix_hint": "Verify if the photo belongs to the PG Series or update the listing to the correct EC Series model."
+   }
+  ],
+  "sources_checked": [
+   "https://www.vishanmotor.com"
+  ]
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"product_photo\": {\n      \"result\": \"pass\",\n      \"note\": \"The image shows an electric motor cutaway, which is a valid product photo subject.\"\n    },\n    \"category\": {\n      \"result\": \"fail\",\n      \"note\": \"The listing describes a 'reducer' (planetary), but the image clearly shows an electric motor (stator, rotor, windings visible). A motor is not a reducer.\"\n    },\n    \"identity\": {\n      \"result\": \"fail\",\n      \"note\": \"The listing specifies 'PG Series', but the reference images show 'EC' series motors (e.g., EC2020S, EC3232S). The cutaway image matches the internal structure of the EC series motors shown in the references, indicating a mismatch between the listed model and the photo.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"The listing describes a planetary reducer, but the image shows an electric motor.\",\n      \"where\": \"listing vs image\",\n      \"fix_hint\": \"Ensure the photo matches the product description (reducer) or update the listing to match the photo (motor).\"\n    },\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"The listed model is 'PG Series', but reference images show 'EC Series' motors.\",\n      \"where\": \"identity check\",\n      \"fix_hint\": \"Verify if the photo belongs to the PG Series or update the listing to the correct EC Series model.\"\n    }\n  ],\n  \"sources_checked\": [\"https://www.vishanmotor.com\"]\n}"
+}

@@ -1,0 +1,77 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "2e32e96567ba",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca11d7d8ffevBl90tQ83j7gPN",
+ "started": "2026-12-02T08:45:29Z",
+ "seconds": 12,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.yuhesen.com/cn/Product/Ackermann-Series",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a single wheeled robot chassis."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured wheeled mobile robot chassis is consistent with the AMR category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing matches source.jpg. Its original image URL in photo.json is identified on the maker’s page as FW-max, a 150 kg four-wheel-steering platform; the same page identifies FR-mini separately as a 20 kg Ackermann chassis."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The FR-mini listing uses an image identified by the manufacturer as FW-max.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified FR-mini product image from the manufacturer."
+   }
+  ],
+  "sources_checked": [
+   "./photo.json",
+   "./listing.jpg",
+   "./source.jpg",
+   "https://www.yuhesen.com/cn/Product/Ackermann-Series"
+  ],
+  "summary": "The photo shows the Yuhesen FW-max, not the FR-mini."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a single wheeled robot chassis.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured wheeled mobile robot chassis is consistent with the AMR category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing matches source.jpg. Its original image URL in photo.json is identified on the maker’s page as FW-max, a 150 kg four-wheel-steering platform; the same page identifies FR-mini separately as a 20 kg Ackermann chassis.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The FR-mini listing uses an image identified by the manufacturer as FW-max.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified FR-mini product image from the manufacturer.\"}],\"sources_checked\":[\"./photo.json\",\"./listing.jpg\",\"./source.jpg\",\"https://www.yuhesen.com/cn/Product/Ackermann-Series\"],\"summary\":\"The photo shows the Yuhesen FW-max, not the FR-mini.\"}",
+ "sandbox": true
+}

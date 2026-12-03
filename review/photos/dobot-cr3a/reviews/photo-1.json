@@ -1,0 +1,86 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "fbd1a74e5f3e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaa31096ffeDkUiP9WvwxbobO",
+ "started": "2026-12-02T06:06:52Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single articulated robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured arm is consistent with the listed collaborative robot category."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The listing is a crop of source.jpg, which matches refs/02-maker.jpg. Dobot's CRA specifications table places that image in the CR3A column. The different-looking refs/01-maker.jpg is identified on the page as a CRH Series navigation image, not a CR3A reference."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./photo.json",
+   "./listing.jpg",
+   "./source.jpg",
+   "./refs/01-maker.jpg",
+   "./refs/02-maker.jpg",
+   "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html"
+  ],
+  "summary": "The listing photo shows the Dobot CR3A product image used in the maker's specifications table."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single articulated robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured arm is consistent with the listed collaborative robot category.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The listing is a crop of source.jpg, which matches refs/02-maker.jpg. Dobot's CRA specifications table places that image in the CR3A column. The different-looking refs/01-maker.jpg is identified on the page as a CRH Series navigation image, not a CR3A reference.\"}},\"defects\":[],\"sources_checked\":[\"./photo.json\",\"./listing.jpg\",\"./source.jpg\",\"./refs/01-maker.jpg\",\"./refs/02-maker.jpg\",\"https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html\"],\"summary\":\"The listing photo shows the Dobot CR3A product image used in the maker's specifications table.\"}",
+ "sandbox": true
+}

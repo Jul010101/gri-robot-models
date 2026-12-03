@@ -1,0 +1,77 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "1e358a041c08",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca14920effeVZch7qMe0ILs8C",
+ "started": "2026-12-02T08:42:31Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.sengle-electric.com/sengle-electric_Product_2065354427.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image is a product photograph showing a physical component, not a diagram or banner."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The listing categorizes the product as an actuator, but the maker identifies SMED049 as a magnetic encoder, a sensing component rather than an actuator."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The maker's SMED049 page uses the same original image shown in source.jpg and names the model SMED049."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing categorizes a magnetic encoder as an actuator.",
+    "where": "photo.json, listing.category",
+    "fix_hint": "Correct the product category to an appropriate encoder or sensor category."
+   }
+  ],
+  "sources_checked": [
+   "./photo.json",
+   "./listing.jpg",
+   "./source.jpg",
+   "https://www.sengle-electric.com/sengle-electric_Product_2065354427.html"
+  ],
+  "summary": "The photo shows the maker's SMED049 magnetic encoder, but the listing incorrectly categorizes it as an actuator."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image is a product photograph showing a physical component, not a diagram or banner.\"},\"category\":{\"result\":\"fail\",\"note\":\"The listing categorizes the product as an actuator, but the maker identifies SMED049 as a magnetic encoder, a sensing component rather than an actuator.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The maker's SMED049 page uses the same original image shown in source.jpg and names the model SMED049.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing categorizes a magnetic encoder as an actuator.\",\"where\":\"photo.json, listing.category\",\"fix_hint\":\"Correct the product category to an appropriate encoder or sensor category.\"}],\"sources_checked\":[\"./photo.json\",\"./listing.jpg\",\"./source.jpg\",\"https://www.sengle-electric.com/sengle-electric_Product_2065354427.html\"],\"summary\":\"The photo shows the maker's SMED049 magnetic encoder, but the listing incorrectly categorizes it as an actuator.\"}",
+ "sandbox": true
+}

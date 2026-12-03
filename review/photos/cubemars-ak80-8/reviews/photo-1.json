@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "a479380bc46f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcab06550ffep6i0mCHxGMHEer",
+ "started": "2026-12-02T05:52:18Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.cubemars.com/cn/categorys/ak-series-robotic-actuator",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "fail",
+    "note": "The subject is a standalone circuit board, not an actuator; the maker identifies the same source image as a driver-board accessory."
+   },
+   "category": {
+    "result": "fail",
+    "note": "A driver board is a control component, not the complete robotic actuator described by the listing."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The image shows a CubeMars driver board, not the AK80-8 actuator. The maker's AK80-9 page labels the exact source image as 'Driver board' under related accessories."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses a driver-board accessory photo in place of the complete AK80-8 actuator.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified product photo of the complete CubeMars AK80-8 actuator."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.cubemars.com/cn/categorys/ak-series-robotic-actuator",
+   "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+  ],
+  "summary": "The photo shows a CubeMars driver board, not the AK80-8 robotic actuator."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"fail\",\"note\":\"The subject is a standalone circuit board, not an actuator; the maker identifies the same source image as a driver-board accessory.\"},\"category\":{\"result\":\"fail\",\"note\":\"A driver board is a control component, not the complete robotic actuator described by the listing.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The image shows a CubeMars driver board, not the AK80-8 actuator. The maker's AK80-9 page labels the exact source image as 'Driver board' under related accessories.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses a driver-board accessory photo in place of the complete AK80-8 actuator.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified product photo of the complete CubeMars AK80-8 actuator.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.cubemars.com/cn/categorys/ak-series-robotic-actuator\",\"https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html\"],\"summary\":\"The photo shows a CubeMars driver board, not the AK80-8 robotic actuator.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "a6a7ed1431e2",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaa928c9ffeWy64BrWAWMY5FZ",
+ "started": "2026-12-02T06:00:13Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dh-robotics.com/product/pgea",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a single DH-Robotics gripper as its subject."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The listing is categorized as a dexterous hand, but the maker describes the PGEA series as an industrial slim parallel gripper, not a dexterous hand."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The cut-out matches the PGEA cover image in refs/01-maker.jpg and refs/03-maker.jpg. The maker uses that image in the PGEA-2-10 specification column, as well as for the PGEA-15-10."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing's dexterous-hand category does not match the pictured parallel gripper.",
+    "where": "photo.json: listing.category",
+    "fix_hint": "Reclassify PGEA-2-10 as a gripper; retain the photo."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.dh-robotics.com/product/pgea"
+  ],
+  "summary": "The photo matches the DH-Robotics PGEA-2-10 product image, but the listing incorrectly categorizes this parallel gripper as a dexterous hand."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a single DH-Robotics gripper as its subject.\"},\"category\":{\"result\":\"fail\",\"note\":\"The listing is categorized as a dexterous hand, but the maker describes the PGEA series as an industrial slim parallel gripper, not a dexterous hand.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The cut-out matches the PGEA cover image in refs/01-maker.jpg and refs/03-maker.jpg. The maker uses that image in the PGEA-2-10 specification column, as well as for the PGEA-15-10.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing's dexterous-hand category does not match the pictured parallel gripper.\",\"where\":\"photo.json: listing.category\",\"fix_hint\":\"Reclassify PGEA-2-10 as a gripper; retain the photo.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.dh-robotics.com/product/pgea\"],\"summary\":\"The photo matches the DH-Robotics PGEA-2-10 product image, but the listing incorrectly categorizes this parallel gripper as a dexterous hand.\"}",
+ "sandbox": true
+}

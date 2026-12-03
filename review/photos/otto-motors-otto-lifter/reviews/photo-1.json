@@ -1,0 +1,78 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "432a68c85b46",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca3c2f6affe01KhDQT16sY1uX",
+ "started": "2026-12-02T07:59:14Z",
+ "seconds": 38,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a single forklift-style robot as its subject; source.jpg shows the same product before the cut-out."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured wheeled forklift matches the autonomous forklift shown in refs/01-video.jpg and the listing's AMR category."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The robot in refs/01-video.jpg is captioned “Meet OTTO Lifter” and matches the listing photo's mast, forks, rear body, tiller and wheel layout. refs/02-video.jpg contains text only and does not independently identify the pictured robot."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-video.jpg",
+   "refs/02-video.jpg"
+  ],
+  "summary": "The listing photo matches the OTTO Lifter shown in the independently collected reference image."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a single forklift-style robot as its subject; source.jpg shows the same product before the cut-out.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured wheeled forklift matches the autonomous forklift shown in refs/01-video.jpg and the listing's AMR category.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The robot in refs/01-video.jpg is captioned “Meet OTTO Lifter” and matches the listing photo's mast, forks, rear body, tiller and wheel layout. refs/02-video.jpg contains text only and does not independently identify the pictured robot.\"}},\"defects\":[],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-video.jpg\",\"refs/02-video.jpg\"],\"summary\":\"The listing photo matches the OTTO Lifter shown in the independently collected reference image.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "008374f0785d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9e541d6ffeJGC37rkueg5H0E",
+ "started": "2026-12-02T09:34:11Z",
+ "seconds": 30,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.wooshrobot.com/chassis",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.wooshrobot.com/products/osh60-diff-s.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a single wheeled robot chassis as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The image shows a mobile robot chassis; the maker describes its OSH platforms as autonomous mobile robot platforms."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The maker's chassis page identifies the pictured source image as the shell-less OSH60-DIFF-S, listed separately from the enclosed OSH60-DIFF-S. The listing shows exposed electronics and wheels, unlike the enclosed model in refs/01-maker.jpg."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses the shell-less OSH60-DIFF-S variant instead of the enclosed OSH60-DIFF-S product image.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with the enclosed OSH60-DIFF-S image shown on the maker's product page, as in refs/01-maker.jpg."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.wooshrobot.com/chassis",
+   "https://www.wooshrobot.com/products/osh60-diff-s.html"
+  ],
+  "summary": "The photo shows Woosh's shell-less OSH60-DIFF-S chassis, rather than the separately listed enclosed OSH60-DIFF-S."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a single wheeled robot chassis as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The image shows a mobile robot chassis; the maker describes its OSH platforms as autonomous mobile robot platforms.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The maker's chassis page identifies the pictured source image as the shell-less OSH60-DIFF-S, listed separately from the enclosed OSH60-DIFF-S. The listing shows exposed electronics and wheels, unlike the enclosed model in refs/01-maker.jpg.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses the shell-less OSH60-DIFF-S variant instead of the enclosed OSH60-DIFF-S product image.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with the enclosed OSH60-DIFF-S image shown on the maker's product page, as in refs/01-maker.jpg.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.wooshrobot.com/chassis\",\"https://www.wooshrobot.com/products/osh60-diff-s.html\"],\"summary\":\"The photo shows Woosh's shell-less OSH60-DIFF-S chassis, rather than the separately listed enclosed OSH60-DIFF-S.\"}",
+ "sandbox": true
+}

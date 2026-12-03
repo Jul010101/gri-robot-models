@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "95eed8415fb3",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca9fda7affeRAXDdDlQJj2gZy",
+ "started": "2026-12-02T06:10:23Z",
+ "seconds": 14,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows part of a robot arm fitted with a sanding tool."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The subject is a robot arm, consistent with the cobot category; source.jpg calls the application a “Cobot Solution”."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The cut-out omits much of the arm, and source.jpg does not name the model. The visible wrist and forearm are not sufficient to confirm an M0617 match against refs/01-maker.jpg through refs/03-maker.jpg or establish that it is another model."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The image does not provide enough visible, model-specific evidence to verify the robot's identity.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a complete product image clearly sourced to the M0617 or its visually indistinguishable family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg"
+  ],
+  "summary": "The photo shows a cobot arm with a sanding tool, but its M0617 identity cannot be verified from the visible portion."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows part of a robot arm fitted with a sanding tool.\"},\"category\":{\"result\":\"pass\",\"note\":\"The subject is a robot arm, consistent with the cobot category; source.jpg calls the application a “Cobot Solution”.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The cut-out omits much of the arm, and source.jpg does not name the model. The visible wrist and forearm are not sufficient to confirm an M0617 match against refs/01-maker.jpg through refs/03-maker.jpg or establish that it is another model.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The image does not provide enough visible, model-specific evidence to verify the robot's identity.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a complete product image clearly sourced to the M0617 or its visually indistinguishable family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\"],\"summary\":\"The photo shows a cobot arm with a sanding tool, but its M0617 identity cannot be verified from the visible portion.\"}",
+ "sandbox": true
+}

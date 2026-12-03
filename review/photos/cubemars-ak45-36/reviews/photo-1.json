@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "b4239ef48ac3",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcab19debffeG244dAbO8n6hve",
+ "started": "2026-12-02T05:50:58Z",
+ "seconds": 16,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The subject is part of an actuator, although the cut-out removes much of it."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The visible machined housing corresponds to the actuator shown in source.jpg."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The cut-out matches the housing and QR code in source.jpg, where the product is marked “AK45-36 V3.0 KV80”."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The cut-out removes most of the actuator, including its model marking, leaving an incomplete and hard-to-recognize fragment.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a complete, clearly lit product shot of the AK45-36."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg"
+  ],
+  "summary": "The photo is derived from an AK45-36 actuator image, but the listing cut-out removes most of the product."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The subject is part of an actuator, although the cut-out removes much of it.\"},\"category\":{\"result\":\"pass\",\"note\":\"The visible machined housing corresponds to the actuator shown in source.jpg.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The cut-out matches the housing and QR code in source.jpg, where the product is marked “AK45-36 V3.0 KV80”.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The cut-out removes most of the actuator, including its model marking, leaving an incomplete and hard-to-recognize fragment.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a complete, clearly lit product shot of the AK45-36.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\"],\"summary\":\"The photo is derived from an AK45-36 actuator image, but the listing cut-out removes most of the product.\"}",
+ "sandbox": true
+}

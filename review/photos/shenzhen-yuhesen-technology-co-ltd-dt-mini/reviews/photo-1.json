@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "fcda5533195a",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca124942ffeFg4oyU5CaeeqU9",
+ "started": "2026-12-02T08:45:00Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.yuhesen.com/cn/Product/Differential-Series",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a single wheeled robot chassis as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The image shows a mobile robot chassis, consistent with the listing's mobile robot category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The manufacturer identifies the exact source image URL in photo.json as FW-max-pro, a 250 kg payload model, not DT-mini. The DT-mini reference thumbnail also shows a visibly different chassis."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The DT-mini listing uses an image of the Yuhesen FW-max-pro instead.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified image of the DT-mini chassis."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-video.jpg",
+   "refs/02-video.jpg",
+   "https://www.yuhesen.com/cn/Product/Differential-Series"
+  ],
+  "summary": "The listing photo shows Yuhesen's FW-max-pro mobile chassis, not the DT-mini."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a single wheeled robot chassis as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The image shows a mobile robot chassis, consistent with the listing's mobile robot category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The manufacturer identifies the exact source image URL in photo.json as FW-max-pro, a 250 kg payload model, not DT-mini. The DT-mini reference thumbnail also shows a visibly different chassis.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The DT-mini listing uses an image of the Yuhesen FW-max-pro instead.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified image of the DT-mini chassis.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-video.jpg\",\"refs/02-video.jpg\",\"https://www.yuhesen.com/cn/Product/Differential-Series\"],\"summary\":\"The listing photo shows Yuhesen's FW-max-pro mobile chassis, not the DT-mini.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "3807d86696f6",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca555511ffe8bCrHOndy1QWnC",
+ "started": "2026-12-02T07:31:46Z",
+ "seconds": 34,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single physical product, not a diagram or banner."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured compact rotary unit is consistent with an actuator."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The listing is a crop of source.jpg, but the image has no visible model marking. The maker page names PA, HA and CA motor series without identifying this pictured unit in its text; refs/01-maker.jpg is a decorative gear image and does not independently match it. The source image URL names PA81-12-18.33, but the filename alone does not verify identity."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The exact model or family shown cannot be independently verified from the available reference and maker page text.",
+    "where": "listing.jpg",
+    "fix_hint": "Obtain a maker-labelled image or product document that explicitly associates the pictured unit with PA81-12-18.33 or its family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://service.motorevo.cn/product.html"
+  ],
+  "summary": "The photo appears to show an actuator, but its identity as the Motorevo PA81-12-18.33 cannot be verified from the available evidence."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single physical product, not a diagram or banner.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured compact rotary unit is consistent with an actuator.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The listing is a crop of source.jpg, but the image has no visible model marking. The maker page names PA, HA and CA motor series without identifying this pictured unit in its text; refs/01-maker.jpg is a decorative gear image and does not independently match it. The source image URL names PA81-12-18.33, but the filename alone does not verify identity.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The exact model or family shown cannot be independently verified from the available reference and maker page text.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Obtain a maker-labelled image or product document that explicitly associates the pictured unit with PA81-12-18.33 or its family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://service.motorevo.cn/product.html\"],\"summary\":\"The photo appears to show an actuator, but its identity as the Motorevo PA81-12-18.33 cannot be verified from the available evidence.\"}",
+ "sandbox": true
+}

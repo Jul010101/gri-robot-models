@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "9b41ebae27cb",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca84bd4affeLtTfshAPY86GEq",
+ "started": "2026-12-02T06:40:00Z",
+ "seconds": 34,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.harmonicdrive.net/products/gear-units/gear-units/csf-2uh",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.harmonicdrive.net",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.harmonicdrive.net/products/gear-units/miniature-gear-units/csf-1u",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single gearhead as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is consistent with a reducer; the maker identifies the CSF-1U as a miniature gearhead."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing has a square mounting face and projecting solid shaft, unlike the circular, centrally bored CSF-2UH shown in refs/02-maker.jpg. The source image is used by the maker for miniature products; it appears to show a CSF-1U rather than the listed CSF-2UH."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The photo appears to show a different Harmonic Drive gearhead, not the CSF-2UH.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified CSF-2UH product image, such as the maker's CSF-20-2UH reference."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "https://www.harmonicdrive.net",
+   "https://www.harmonicdrive.net/products/gear-units/gear-units/csf-2uh",
+   "https://www.harmonicdrive.net/products/gear-units/miniature-gear-units/csf-1u"
+  ],
+  "summary": "The listing photo appears to show a Harmonic Drive CSF-1U miniature gearhead rather than the CSF-2UH."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single gearhead as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is consistent with a reducer; the maker identifies the CSF-1U as a miniature gearhead.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing has a square mounting face and projecting solid shaft, unlike the circular, centrally bored CSF-2UH shown in refs/02-maker.jpg. The source image is used by the maker for miniature products; it appears to show a CSF-1U rather than the listed CSF-2UH.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The photo appears to show a different Harmonic Drive gearhead, not the CSF-2UH.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified CSF-2UH product image, such as the maker's CSF-20-2UH reference.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"https://www.harmonicdrive.net\",\"https://www.harmonicdrive.net/products/gear-units/gear-units/csf-2uh\",\"https://www.harmonicdrive.net/products/gear-units/miniature-gear-units/csf-1u\"],\"summary\":\"The listing photo appears to show a Harmonic Drive CSF-1U miniature gearhead rather than the CSF-2UH.\"}",
+ "sandbox": true
+}

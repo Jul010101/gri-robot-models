@@ -1,0 +1,125 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "7fb2e4602c60",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca46756bffeGXgAML7xOefwUB",
+ "started": "2026-12-02T07:48:01Z",
+ "seconds": 55,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://onrobot.com/en/products/2fgp20-palletizer-gripper",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows an OnRobot end-of-arm gripper as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a gripper, the same broad product type as the listed 2FGP20."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "OnRobot's homepage identifies the exact source image as the VG10 Vacuum Gripper. The 2FGP20 reference images instead show a rectangular body with mechanical gripping fingers and separate vacuum arms."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing shows the OnRobot VG10 Vacuum Gripper rather than the 2FGP20 Palletizer.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified 2FGP20 product image, such as the maker image represented by refs/02-maker.jpg."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "refs/04-video.jpg",
+   "refs/05-video.jpg",
+   "https://onrobot.com/en",
+   "https://onrobot.com/en/products/2fgp20-palletizer-gripper"
+  ],
+  "summary": "The listing photo shows an OnRobot VG10 Vacuum Gripper, not the 2FGP20 Palletizer."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows an OnRobot end-of-arm gripper as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a gripper, the same broad product type as the listed 2FGP20.\"},\"identity\":{\"result\":\"fail\",\"note\":\"OnRobot's homepage identifies the exact source image as the VG10 Vacuum Gripper. The 2FGP20 reference images instead show a rectangular body with mechanical gripping fingers and separate vacuum arms.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing shows the OnRobot VG10 Vacuum Gripper rather than the 2FGP20 Palletizer.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified 2FGP20 product image, such as the maker image represented by refs/02-maker.jpg.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"refs/04-video.jpg\",\"refs/05-video.jpg\",\"https://onrobot.com/en\",\"https://onrobot.com/en/products/2fgp20-palletizer-gripper\"],\"summary\":\"The listing photo shows an OnRobot VG10 Vacuum Gripper, not the 2FGP20 Palletizer.\"}",
+ "sandbox": true
+}

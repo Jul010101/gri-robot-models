@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "3639482e7721",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca6ba14cffe4c9zwcv8vKq9ZD",
+ "started": "2026-12-02T07:07:25Z",
+ "seconds": 21,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.jnky.com/product/714.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single motor as the product subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured motor is an actuator, consistent with the listing category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The original image URL in photo.json appears on the maker’s page under related products as the explosion-proof 200EX series 48V 5 kW motor, not as the main image. The page lists KY130ACS0425-30 in the 130-series table; its main product image matches the references, not the listing photo."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses a related 200EX-series motor image instead of the KY130ACS0425-30 family image.",
+    "where": "listing.jpg; source.jpg",
+    "fix_hint": "Replace it with a maker-provided image associated with the KY130ACS0425-30 or its 130-series family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.jnky.com/product/714.html"
+  ],
+  "summary": "The photo shows Keya’s explosion-proof 200EX series 48V 5 kW motor, not the listed KY130ACS0425-30."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single motor as the product subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured motor is an actuator, consistent with the listing category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The original image URL in photo.json appears on the maker’s page under related products as the explosion-proof 200EX series 48V 5 kW motor, not as the main image. The page lists KY130ACS0425-30 in the 130-series table; its main product image matches the references, not the listing photo.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses a related 200EX-series motor image instead of the KY130ACS0425-30 family image.\",\"where\":\"listing.jpg; source.jpg\",\"fix_hint\":\"Replace it with a maker-provided image associated with the KY130ACS0425-30 or its 130-series family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.jnky.com/product/714.html\"],\"summary\":\"The photo shows Keya’s explosion-proof 200EX series 48V 5 kW motor, not the listed KY130ACS0425-30.\"}",
+ "sandbox": true
+}

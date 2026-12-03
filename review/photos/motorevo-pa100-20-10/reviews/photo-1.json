@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "eb4fe94ddf21",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca5d2338ffebY252iO5K0puj4",
+ "started": "2026-12-02T07:23:15Z",
+ "seconds": 56,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": false,
+   "note": "Request timed out"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a single mechanical product as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured compact rotary unit is consistent with an actuator."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The listing matches source.jpg, but neither image visibly identifies the model. The independent reference shows a different gear assembly and cannot verify the pictured unit. The maker's product page timed out; the source image filename alone is not sufficient identification."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The pictured product's identity as the PA100-20-10 cannot be independently verified.",
+    "where": "listing.jpg",
+    "fix_hint": "Verify against a maker document or image explicitly associating the pictured unit with the PA100-20-10 or its family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://service.motorevo.cn/product.html (timed out)"
+  ],
+  "summary": "The image appears to show a rotary actuator, but the available evidence does not establish that it is the Motorevo PA100-20-10."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a single mechanical product as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured compact rotary unit is consistent with an actuator.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The listing matches source.jpg, but neither image visibly identifies the model. The independent reference shows a different gear assembly and cannot verify the pictured unit. The maker's product page timed out; the source image filename alone is not sufficient identification.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The pictured product's identity as the PA100-20-10 cannot be independently verified.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Verify against a maker document or image explicitly associating the pictured unit with the PA100-20-10 or its family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://service.motorevo.cn/product.html (timed out)\"],\"summary\":\"The image appears to show a rotary actuator, but the available evidence does not establish that it is the Motorevo PA100-20-10.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "56a74fdc6c92",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9e9526bffeq22RZ9qiNz1e0f",
+ "started": "2026-12-02T09:29:45Z",
+ "seconds": 28,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.vaxor-motor.com/product/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single VAXOR-branded actuator product."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The maker identifies the source image as a micro joint actuator."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The maker's product page associates the exact source image with the Φ20 mm X20S/L-UM15/30/50-MH-4, not the Φ16 mm X16S/L-UM30/50-MH-4."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses the X20 actuator image for the X16 model.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified image of the X16S/L-UM30/50-MH-4 actuator."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://www.vaxor-motor.com/product/"
+  ],
+  "summary": "The photo shows VAXOR's X20 micro joint actuator, not the listed X16 model."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single VAXOR-branded actuator product.\"},\"category\":{\"result\":\"pass\",\"note\":\"The maker identifies the source image as a micro joint actuator.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The maker's product page associates the exact source image with the Φ20 mm X20S/L-UM15/30/50-MH-4, not the Φ16 mm X16S/L-UM30/50-MH-4.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses the X20 actuator image for the X16 model.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified image of the X16S/L-UM30/50-MH-4 actuator.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://www.vaxor-motor.com/product/\"],\"summary\":\"The photo shows VAXOR's X20 micro joint actuator, not the listed X16 model.\"}",
+ "sandbox": true
+}

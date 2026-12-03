@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "7c0ae8957f1f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca956896ffexFiKk9wyyoRbxo",
+ "started": "2026-12-02T06:21:47Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/03-commons.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "fail",
+    "note": "listing.jpg is a stylized robot-arm icon, not a photograph of a robot product."
+   },
+   "category": {
+    "result": "uncertain",
+    "note": "The icon depicts a generic arm, but does not establish that it represents a collaborative robot."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The generic icon has no identifiable FANUC CRX-10iA features or model marking. The reference images show actual CRX-family arms, not this illustration."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses a generic illustrated robot icon instead of a product photo.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified photo of the FANUC CRX-10iA or an identifiable CRX family product."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "photo.json",
+   "refs/01-video.jpg",
+   "refs/02-video.jpg",
+   "refs/03-commons.jpg"
+  ],
+  "summary": "The listing shows a generic robot-arm icon, not a verifiable FANUC CRX-10iA product photo."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"fail\",\"note\":\"listing.jpg is a stylized robot-arm icon, not a photograph of a robot product.\"},\"category\":{\"result\":\"uncertain\",\"note\":\"The icon depicts a generic arm, but does not establish that it represents a collaborative robot.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The generic icon has no identifiable FANUC CRX-10iA features or model marking. The reference images show actual CRX-family arms, not this illustration.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses a generic illustrated robot icon instead of a product photo.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified photo of the FANUC CRX-10iA or an identifiable CRX family product.\"}],\"sources_checked\":[\"listing.jpg\",\"photo.json\",\"refs/01-video.jpg\",\"refs/02-video.jpg\",\"refs/03-commons.jpg\"],\"summary\":\"The listing shows a generic robot-arm icon, not a verifiable FANUC CRX-10iA product photo.\"}",
+ "sandbox": true
+}

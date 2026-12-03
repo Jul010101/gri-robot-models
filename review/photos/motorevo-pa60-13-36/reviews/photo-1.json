@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "29e7a94793a5",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca57ff5affeKLWvcAasrgm1Pl",
+ "started": "2026-12-02T07:28:52Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single mechanical product as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The compact cylindrical unit with a mounting flange is consistent with a rotary actuator."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The listing matches the supplied source image, but the maker page does not visibly associate that image with PA60-13-36. The reference image is a decorative gear assembly, not a comparable model-specific product image. The source image filename alone is insufficient to establish identity."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The photo's identification as PA60-13-36 cannot be independently verified from the available visual evidence.",
+    "where": "listing.jpg",
+    "fix_hint": "Obtain a maker-published, model-labelled image or documentation linking this product image to the PA60-13-36."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://service.motorevo.cn/product.html"
+  ],
+  "summary": "The photo depicts an actuator-like product, but its identity as the Motorevo PA60-13-36 remains unverified."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single mechanical product as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The compact cylindrical unit with a mounting flange is consistent with a rotary actuator.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The listing matches the supplied source image, but the maker page does not visibly associate that image with PA60-13-36. The reference image is a decorative gear assembly, not a comparable model-specific product image. The source image filename alone is insufficient to establish identity.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The photo's identification as PA60-13-36 cannot be independently verified from the available visual evidence.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Obtain a maker-published, model-labelled image or documentation linking this product image to the PA60-13-36.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://service.motorevo.cn/product.html\"],\"summary\":\"The photo depicts an actuator-like product, but its identity as the Motorevo PA60-13-36 remains unverified.\"}",
+ "sandbox": true
+}

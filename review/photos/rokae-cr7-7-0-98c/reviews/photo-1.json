@@ -1,0 +1,117 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "461298ba79e3",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca212361ffe7coltn2Ti0tz2T",
+ "started": "2026-12-02T08:28:47Z",
+ "seconds": 35,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.rokae.com/cn/product/1/xMateCobots.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a collaborative robot arm, consistent with the cobot category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is a crop of source.jpg. The maker's comparison page identifies that source image as ZR6-6/0.98C and uses a different image, shown in refs/02-maker.jpg, for CR7-7/0.98C."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing shows the Rokae ZR6-6/0.98C rather than the CR7-7/0.98C.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with the maker's CR7-7/0.98C product image, as shown in refs/02-maker.jpg."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "refs/04-video.jpg",
+   "refs/05-video.jpg",
+   "https://www.rokae.com/cn/product/1/xMateCobots.html"
+  ],
+  "summary": "The listing photo shows the Rokae ZR6-6/0.98C, not the CR7-7/0.98C."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a collaborative robot arm, consistent with the cobot category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is a crop of source.jpg. The maker's comparison page identifies that source image as ZR6-6/0.98C and uses a different image, shown in refs/02-maker.jpg, for CR7-7/0.98C.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing shows the Rokae ZR6-6/0.98C rather than the CR7-7/0.98C.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with the maker's CR7-7/0.98C product image, as shown in refs/02-maker.jpg.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"refs/04-video.jpg\",\"refs/05-video.jpg\",\"https://www.rokae.com/cn/product/1/xMateCobots.html\"],\"summary\":\"The listing photo shows the Rokae ZR6-6/0.98C, not the CR7-7/0.98C.\"}",
+ "sandbox": true
+}

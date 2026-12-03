@@ -1,0 +1,91 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "222e1b7ed000",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca7a5d46ffeFGXmwSPIowveeW",
+ "started": "2026-12-02T06:51:19Z",
+ "seconds": 20,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.realsenseai.com/product-family/430-series/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a multi-lens camera product, not a diagram or unrelated scene."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured camera is consistent with the listing's depth-sensor component category."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The image is a close-up with no visible model marking. The maker's D430 page lists several configurations, including D435i and D436, but does not identify this source image as D435i. The supplied reference is presented for the family rather than as a verified D435i reference."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The pictured camera cannot be verified as the D435i from the available evidence.",
+    "where": "listing.jpg",
+    "fix_hint": "Use a maker image explicitly identified as D435i or provide a model-specific primary reference."
+   },
+   {
+    "severity": "minor",
+    "issue": "The cut-out is washed out and crops off much of the camera.",
+    "where": "listing.jpg",
+    "fix_hint": "Use a clear, complete product image."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://www.realsenseai.com/product-family/430-series/"
+  ],
+  "summary": "The photo shows a camera component, but the available evidence does not establish that it is the RealSense D435i."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a multi-lens camera product, not a diagram or unrelated scene.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured camera is consistent with the listing's depth-sensor component category.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The image is a close-up with no visible model marking. The maker's D430 page lists several configurations, including D435i and D436, but does not identify this source image as D435i. The supplied reference is presented for the family rather than as a verified D435i reference.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The pictured camera cannot be verified as the D435i from the available evidence.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Use a maker image explicitly identified as D435i or provide a model-specific primary reference.\"},{\"severity\":\"minor\",\"issue\":\"The cut-out is washed out and crops off much of the camera.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Use a clear, complete product image.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://www.realsenseai.com/product-family/430-series/\"],\"summary\":\"The photo shows a camera component, but the available evidence does not establish that it is the RealSense D435i.\"}",
+ "sandbox": true
+}

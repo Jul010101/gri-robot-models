@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "b3a079e17558",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9e194a5ffeYS4OamBZp3inxc",
+ "started": "2026-12-02T09:38:12Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly/gp-series/gp280l",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single Yaskawa robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is an industrial robot arm."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The maker’s GP280L product photo and specification diagram show an exposed linkage and a substantial wrist assembly, unlike the listing’s smooth enclosed arm and small downward-facing end. The pictured model cannot be identified confidently from the available evidence."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The photo shows a different Yaskawa arm, not the GP280L.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified GP280L product photo, such as the image on the maker’s GP280L page."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly/gp-series/gp280l"
+  ],
+  "summary": "The listing shows an unidentified Yaskawa robot arm rather than the GP280L."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single Yaskawa robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is an industrial robot arm.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The maker’s GP280L product photo and specification diagram show an exposed linkage and a substantial wrist assembly, unlike the listing’s smooth enclosed arm and small downward-facing end. The pictured model cannot be identified confidently from the available evidence.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The photo shows a different Yaskawa arm, not the GP280L.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified GP280L product photo, such as the image on the maker’s GP280L page.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.motoman.com/en-us/products/robots/industrial/assembly/gp-series/gp280l\"],\"summary\":\"The listing shows an unidentified Yaskawa robot arm rather than the GP280L.\"}",
+ "sandbox": true
+}

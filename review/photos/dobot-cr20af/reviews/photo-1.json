@@ -1,0 +1,86 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "8befd807b2aa",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaa40f09ffelZwBti3smk6RVx",
+ "started": "2026-12-02T06:05:47Z",
+ "seconds": 16,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cra-series/dobot-craf-series.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The articulated arm matches the listed cobot category; Dobot describes the CRAF series as collaborative robots."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The listing is a cut-out of source.jpg, which matches refs/02-maker.jpg. Dobot's CRAF page associates that image with CR20AF and lists its 20 kg payload and 1,700 mm reach."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "https://www.dobot-robots.com/products/cra-series/dobot-craf-series.html"
+  ],
+  "summary": "The listing shows the Dobot CR20AF image identified on the maker's product page."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The articulated arm matches the listed cobot category; Dobot describes the CRAF series as collaborative robots.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The listing is a cut-out of source.jpg, which matches refs/02-maker.jpg. Dobot's CRAF page associates that image with CR20AF and lists its 20 kg payload and 1,700 mm reach.\"}},\"defects\":[],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"https://www.dobot-robots.com/products/cra-series/dobot-craf-series.html\"],\"summary\":\"The listing shows the Dobot CR20AF image identified on the maker's product page.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,77 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "9adba446c6fd",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca120e5cffe7nnlKrhKZHua6T",
+ "started": "2026-12-02T08:45:15Z",
+ "seconds": 14,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.yuhesen.com/cn/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a single wheeled robot chassis as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a wheeled mobile robot platform, consistent with the AMR category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The maker’s homepage identifies the exact source image as the FD-150B explosion-proof omnidirectional chassis, not the FR-mid. The homepage lists FR-mid separately as an Ackermann platform."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses an image of the FD-150B instead of the FR-mid.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with an image verified against the maker’s FR-mid product page."
+   }
+  ],
+  "sources_checked": [
+   "./photo.json",
+   "./listing.jpg",
+   "./source.jpg",
+   "https://www.yuhesen.com/cn/"
+  ],
+  "summary": "The photo shows Yuhesen’s FD-150B explosion-proof robot chassis, not the FR-mid."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a single wheeled robot chassis as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a wheeled mobile robot platform, consistent with the AMR category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The maker’s homepage identifies the exact source image as the FD-150B explosion-proof omnidirectional chassis, not the FR-mid. The homepage lists FR-mid separately as an Ackermann platform.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses an image of the FD-150B instead of the FR-mid.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with an image verified against the maker’s FR-mid product page.\"}],\"sources_checked\":[\"./photo.json\",\"./listing.jpg\",\"./source.jpg\",\"https://www.yuhesen.com/cn/\"],\"summary\":\"The photo shows Yuhesen’s FD-150B explosion-proof robot chassis, not the FR-mid.\"}",
+ "sandbox": true
+}

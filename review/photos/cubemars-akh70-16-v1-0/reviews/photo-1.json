@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "50daaa3df879",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaae6a2fffe2YUZeZLxOdMjdf",
+ "started": "2026-12-02T05:54:28Z",
+ "seconds": 16,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-video.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a physical CubeMars actuator as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is an actuator, matching the listing category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The actuator is visibly marked “AK80-8 KV60,” not AKH70-16 V1.0. The same marking is visible in the original source image."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing photo shows a CubeMars AK80-8 KV60 actuator instead of the listed AKH70-16 V1.0.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified photo of the CubeMars AKH70-16 V1.0."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "refs/04-video.jpg",
+   "refs/05-video.jpg"
+  ],
+  "summary": "The photo shows a CubeMars AK80-8 KV60 actuator, not the listed AKH70-16 V1.0."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a physical CubeMars actuator as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is an actuator, matching the listing category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The actuator is visibly marked “AK80-8 KV60,” not AKH70-16 V1.0. The same marking is visible in the original source image.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing photo shows a CubeMars AK80-8 KV60 actuator instead of the listed AKH70-16 V1.0.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified photo of the CubeMars AKH70-16 V1.0.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"refs/04-video.jpg\",\"refs/05-video.jpg\"],\"summary\":\"The photo shows a CubeMars AK80-8 KV60 actuator, not the listed AKH70-16 V1.0.\"}",
+ "sandbox": true
+}

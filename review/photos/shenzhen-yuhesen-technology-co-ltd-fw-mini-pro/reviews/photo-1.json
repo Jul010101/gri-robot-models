@@ -1,0 +1,77 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "e38ad74ff45a",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca10de9effe6MJG0FTJLF8NrG",
+ "started": "2026-12-02T08:46:33Z",
+ "seconds": 13,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.yuhesen.com/cn/Product/OMNI-Series",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a single wheeled mobile robot chassis."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a mobile robot chassis, consistent with the AMR category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The maker’s product navigation identifies the exact source image URL in photo.json as FR-mini, a 20 kg Ackermann chassis. It identifies FW-mini-pro separately as a 40 kg four-wheel-steering chassis with a different image URL."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing photo shows the Yuhesen FR-mini rather than the FW-mini-pro.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified FW-mini-pro product image from the maker."
+   }
+  ],
+  "sources_checked": [
+   "./photo.json",
+   "./listing.jpg",
+   "./source.jpg",
+   "https://www.yuhesen.com/cn/Product/OMNI-Series"
+  ],
+  "summary": "The photo shows the Yuhesen FR-mini, not the listed FW-mini-pro."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a single wheeled mobile robot chassis.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a mobile robot chassis, consistent with the AMR category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The maker’s product navigation identifies the exact source image URL in photo.json as FR-mini, a 20 kg Ackermann chassis. It identifies FW-mini-pro separately as a 40 kg four-wheel-steering chassis with a different image URL.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing photo shows the Yuhesen FR-mini rather than the FW-mini-pro.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified FW-mini-pro product image from the maker.\"}],\"sources_checked\":[\"./photo.json\",\"./listing.jpg\",\"./source.jpg\",\"https://www.yuhesen.com/cn/Product/OMNI-Series\"],\"summary\":\"The photo shows the Yuhesen FR-mini, not the listed FW-mini-pro.\"}",
+ "sandbox": true
+}

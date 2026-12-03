@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "b80a64e82139",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9ded2beffeIEsfmh3Mqz162K",
+ "started": "2026-12-02T09:41:13Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial-robots/welding-cutting/sp-series/sp100b",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "fail",
+    "note": "The cut-out shows a Yaskawa control pendant, not a robot; the robot visible behind it in source.jpg was removed."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The pictured device is a handheld control pendant, not an industrial robot arm."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The SP100B is a seven-axis spot-welding robot; the maker's product image in refs/02-maker.jpg shows an articulated arm, not the pendant pictured in listing.jpg."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing photo shows a control pendant displaying PalletBuilder instead of the SP100B robot arm.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified SP100B product photo, such as the arm shown on the maker's SP100B page, subject to image-use rights."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.motoman.com/en-us/products/robots/industrial-robots/welding-cutting/sp-series/sp100b"
+  ],
+  "summary": "The listing shows a Yaskawa control pendant displaying PalletBuilder, not the Motoman SP100B industrial robot arm."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"fail\",\"note\":\"The cut-out shows a Yaskawa control pendant, not a robot; the robot visible behind it in source.jpg was removed.\"},\"category\":{\"result\":\"fail\",\"note\":\"The pictured device is a handheld control pendant, not an industrial robot arm.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The SP100B is a seven-axis spot-welding robot; the maker's product image in refs/02-maker.jpg shows an articulated arm, not the pendant pictured in listing.jpg.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing photo shows a control pendant displaying PalletBuilder instead of the SP100B robot arm.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified SP100B product photo, such as the arm shown on the maker's SP100B page, subject to image-use rights.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.motoman.com/en-us/products/robots/industrial-robots/welding-cutting/sp-series/sp100b\"],\"summary\":\"The listing shows a Yaskawa control pendant displaying PalletBuilder, not the Motoman SP100B industrial robot arm.\"}",
+ "sandbox": true
+}

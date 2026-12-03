@@ -1,0 +1,43 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "86e2eb03d349",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": null,
+ "direct": true,
+ "started": "2026-12-02T10:46:15Z",
+ "seconds": 82,
+ "tools_used": [],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a robotic product (a specialized handling unit or gripper system) as the subject."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The listing describes a 'cobot' (specifically the CRB 1100, which is an articulated arm). The image shows a boxy device that appears to be a specialized gripper or pick-and-place cell, not an articulated arm."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The reference image (video thumbnail) clearly shows the ABB CRB 1100 as an articulated robot arm. The listing photo shows a different device (a boxy unit with suction cups/grippers holding boxes), which does not match the visual identity of the CRB 1100 arm."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The listing photo shows a different product (a specialized gripper/cell) than the one described (CRB 1100 articulated arm). The reference image confirms the CRB 1100 is an articulated arm, which is visually distinct from the boxy device in the listing photo.",
+    "where": "image 1",
+    "fix_hint": "Use a photo of the ABB CRB 1100 articulated robot arm."
+   }
+  ],
+  "sources_checked": [
+   "https://new.abb.com/products/robotics"
+  ],
+  "summary": "The listing photo shows a specialized robotic handling unit or gripper system, which does not match the ABB CRB 1100 articulated arm described in the listing and shown in the reference image."
+ },
+ "raw": "{\n\"verdict\": \"fail\",\n\"criteria\": {\n\"product_photo\": {\n\"result\": \"pass\",\n\"note\": \"The image shows a robotic product (a specialized handling unit or gripper system) as the subject.\"\n},\n\"category\": {\n\"result\": \"fail\",\n\"note\": \"The listing describes a 'cobot' (specifically the CRB 1100, which is an articulated arm). The image shows a boxy device that appears to be a specialized gripper or pick-and-place cell, not an articulated arm.\"\n},\n\"identity\": {\n\"result\": \"fail\",\n\"note\": \"The reference image (video thumbnail) clearly shows the ABB CRB 1100 as an articulated robot arm. The listing photo shows a different device (a boxy unit with suction cups/grippers holding boxes), which does not match the visual identity of the CRB 1100 arm.\"\n}\n},\n\"defects\": [\n{\n\"severity\": \"critical\",\n\"issue\": \"The listing photo shows a different product (a specialized gripper/cell) than the one described (CRB 1100 articulated arm). The reference image confirms the CRB 1100 is an articulated arm, which is visually distinct from the boxy device in the listing photo.\",\n\"where\": \"image 1\",\n\"fix_hint\": \"Use a photo of the ABB CRB 1100 articulated robot arm.\"\n}\n],\n\"sources_checked\": [\"https://new.abb.com/products/robotics\"],\n\"summary\": \"The listing photo shows a specialized robotic handling unit or gripper system, which does not match the ABB CRB 1100 articulated arm described in the listing and shown in the reference image.\"\n}"
+}

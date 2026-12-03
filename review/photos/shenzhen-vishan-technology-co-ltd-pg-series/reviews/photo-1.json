@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "994b590e243e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca129558ffejmKRCLicSi3J4s",
+ "started": "2026-12-02T08:44:41Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.vishanmotor.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.vishanmotor.com/pg-series.html?language=en",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "fail",
+    "note": "The listing image is a cutaway diagram showing the motor's internal construction, not a product photo."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The cutaway shows a motor, not a planetary reducer. The maker's homepage associates the original image with its slotless-winding brushless DC motors."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The maker identifies the source image with brushless DC motors, whereas its PG Series page describes a planetary reduction gearbox. The three supplied reference images are navigation images for EC, ECD and ECH motors, not PG product references."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses a cutaway illustration of a slotless brushless DC motor instead of the PG Series planetary gearbox.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified PG Series gearbox product photo from the maker."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.vishanmotor.com",
+   "https://www.vishanmotor.com/pg-series.html?language=en"
+  ],
+  "summary": "The image shows a slotless-winding brushless DC motor cutaway, not a PG Series planetary gearbox."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"fail\",\"note\":\"The listing image is a cutaway diagram showing the motor's internal construction, not a product photo.\"},\"category\":{\"result\":\"fail\",\"note\":\"The cutaway shows a motor, not a planetary reducer. The maker's homepage associates the original image with its slotless-winding brushless DC motors.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The maker identifies the source image with brushless DC motors, whereas its PG Series page describes a planetary reduction gearbox. The three supplied reference images are navigation images for EC, ECD and ECH motors, not PG product references.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses a cutaway illustration of a slotless brushless DC motor instead of the PG Series planetary gearbox.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified PG Series gearbox product photo from the maker.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.vishanmotor.com\",\"https://www.vishanmotor.com/pg-series.html?language=en\"],\"summary\":\"The image shows a slotless-winding brushless DC motor cutaway, not a PG Series planetary gearbox.\"}",
+ "sandbox": true
+}

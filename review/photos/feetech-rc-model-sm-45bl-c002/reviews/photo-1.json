@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "ebba053a76c3",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca91cb2cffehNJCgi0R4BQEdo",
+ "started": "2026-12-02T06:25:44Z",
+ "seconds": 16,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.feetech.cn/en/24v-45kg-rs485-serial-bus-steering-gear.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a servo actuator as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured servo is a rotary actuator, consistent with the listing category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing photo is labeled FEETECH SM260BL, whereas the maker's SM-45BL-C002 page shows the different SM45BL unit with side connectors and a different housing and output plate (refs/01-maker.jpg through refs/03-maker.jpg)."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses a photo of the FEETECH SM260BL rather than the SM-45BL-C002.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified SM-45BL-C002 product photo from the maker's model page."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.feetech.cn/en/24v-45kg-rs485-serial-bus-steering-gear.html"
+  ],
+  "summary": "The photo shows a FEETECH SM260BL servo, not the listed SM-45BL-C002."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a servo actuator as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured servo is a rotary actuator, consistent with the listing category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing photo is labeled FEETECH SM260BL, whereas the maker's SM-45BL-C002 page shows the different SM45BL unit with side connectors and a different housing and output plate (refs/01-maker.jpg through refs/03-maker.jpg).\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses a photo of the FEETECH SM260BL rather than the SM-45BL-C002.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified SM-45BL-C002 product photo from the maker's model page.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.feetech.cn/en/24v-45kg-rs485-serial-bus-steering-gear.html\"],\"summary\":\"The photo shows a FEETECH SM260BL servo, not the listed SM-45BL-C002.\"}",
+ "sandbox": true
+}

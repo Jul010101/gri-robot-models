@@ -1,0 +1,108 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "3875c3ef29dc",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcafc6fd4ffe3EX4UJXCIc54k2",
+ "started": "2026-12-02T04:29:15Z",
+ "seconds": 18,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.tm-robot.com/en/tm25s/",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.tm-robot.com/en/tm25s/)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.tm-robot.com",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The image shows a collaborative robot arm, consistent with the cobot category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The maker's homepage labels the exact source image URL recorded in photo.json as TM5-700, not TM25S. The listing is a crop of that source image."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses a Techman TM5-700 image for the TM25S.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified image of the TM25S or its visually indistinguishable model family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-video.jpg",
+   "refs/03-video.jpg",
+   "https://www.tm-robot.com"
+  ],
+  "summary": "The photo shows a Techman TM5-700, not the listed TM25S."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The image shows a collaborative robot arm, consistent with the cobot category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The maker's homepage labels the exact source image URL recorded in photo.json as TM5-700, not TM25S. The listing is a crop of that source image.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses a Techman TM5-700 image for the TM25S.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified image of the TM25S or its visually indistinguishable model family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-video.jpg\",\"refs/03-video.jpg\",\"https://www.tm-robot.com\"],\"summary\":\"The photo shows a Techman TM5-700, not the listed TM25S.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "7c94f5acb4ef",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca190c3affe8a20XdaM6S9oGQ",
+ "started": "2026-12-02T08:37:37Z",
+ "seconds": 22,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.artisantg.com/Ecotech/83258-24/Asyst-Technologies-LPT-2200-SMIF-Load-Port-Transfer",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "fail",
+    "note": "The subject is a semiconductor load-port transfer unit, not a robot product photo for this listing. Artisan identifies the matching source image as an Asyst Technologies LPT 2200 SMIF Load Port Transfer."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The listing shows a tall load-port unit, not a collaborative robot arm like the one shown in refs/02-video.jpg."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The cut-out matches source.jpg, which Artisan labels as the Asyst Technologies LPT 2200; it does not match the xMate CR35 arm in refs/02-video.jpg. refs/01-maker.jpg is a trajectory diagram, not a product shot."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The listing photo shows an Asyst Technologies LPT 2200 load-port transfer unit instead of the Rokae xMate CR35 cobot.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified product photo of the Rokae xMate CR35 or its visually equivalent family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-video.jpg",
+   "refs/03-video.jpg",
+   "https://www.artisantg.com/Ecotech/83258-24/Asyst-Technologies-LPT-2200-SMIF-Load-Port-Transfer"
+  ],
+  "summary": "The listing photo shows an Asyst Technologies LPT 2200 SMIF Load Port Transfer, not a Rokae xMate CR35 collaborative arm."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"fail\",\"note\":\"The subject is a semiconductor load-port transfer unit, not a robot product photo for this listing. Artisan identifies the matching source image as an Asyst Technologies LPT 2200 SMIF Load Port Transfer.\"},\"category\":{\"result\":\"fail\",\"note\":\"The listing shows a tall load-port unit, not a collaborative robot arm like the one shown in refs/02-video.jpg.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The cut-out matches source.jpg, which Artisan labels as the Asyst Technologies LPT 2200; it does not match the xMate CR35 arm in refs/02-video.jpg. refs/01-maker.jpg is a trajectory diagram, not a product shot.\"}},\"defects\":[{\"severity\":\"critical\",\"issue\":\"The listing photo shows an Asyst Technologies LPT 2200 load-port transfer unit instead of the Rokae xMate CR35 cobot.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified product photo of the Rokae xMate CR35 or its visually equivalent family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-video.jpg\",\"refs/03-video.jpg\",\"https://www.artisantg.com/Ecotech/83258-24/Asyst-Technologies-LPT-2200-SMIF-Load-Port-Transfer\"],\"summary\":\"The listing photo shows an Asyst Technologies LPT 2200 SMIF Load Port Transfer, not a Rokae xMate CR35 collaborative arm.\"}",
+ "sandbox": true
+}

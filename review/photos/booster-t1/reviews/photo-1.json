@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "feee219808b1",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcab8f797ffeXUqgqFsa2jZWbD",
+ "started": "2026-12-02T05:42:56Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/03-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.booster.tech/zh/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a single robot as its subject, wearing a lion-dance costume."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The visible torso, two arms and two legs are consistent with a humanoid robot."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The Booster-branded torso and visible limbs resemble the T1 references, but the costume conceals the head, hips and much of the legs. The maker's homepage also lists other humanoids, and does not identify the robot in this Agent Store image as T1."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The costume obscures distinguishing features, so the T1 model identity cannot be verified from the photo.",
+    "where": "listing.jpg",
+    "fix_hint": "Use an unobstructed product photo confirmed by the maker as Booster T1."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-video.jpg",
+   "refs/03-video.jpg",
+   "https://www.booster.tech/zh/"
+  ],
+  "summary": "The listing shows a Booster humanoid in a lion-dance costume, but its T1 identity cannot be verified from the visible features."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a single robot as its subject, wearing a lion-dance costume.\"},\"category\":{\"result\":\"pass\",\"note\":\"The visible torso, two arms and two legs are consistent with a humanoid robot.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The Booster-branded torso and visible limbs resemble the T1 references, but the costume conceals the head, hips and much of the legs. The maker's homepage also lists other humanoids, and does not identify the robot in this Agent Store image as T1.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The costume obscures distinguishing features, so the T1 model identity cannot be verified from the photo.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Use an unobstructed product photo confirmed by the maker as Booster T1.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-video.jpg\",\"refs/03-video.jpg\",\"https://www.booster.tech/zh/\"],\"summary\":\"The listing shows a Booster humanoid in a lion-dance costume, but its T1 identity cannot be verified from the visible features.\"}",
+ "sandbox": true
+}

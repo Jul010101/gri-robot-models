@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "d8a826211e18",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaa68eddffeQ0iPA7K6VxiEG5",
+ "started": "2026-12-02T06:03:03Z",
+ "seconds": 24,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-media.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-media.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a Dobot robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The articulated arm is consistent with the cobot category."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The visible arm matches the maker-page reference in refs/02-maker.jpg, including its joint covers, shape, branding and green wrist ring. The image does not independently establish the exact size variant."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The image cuts off the lower arm and base, so the complete robot is not visible.",
+    "where": "listing.jpg",
+    "fix_hint": "Use a complete product image if one is available."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "refs/04-media.jpg",
+   "refs/05-media.jpg"
+  ],
+  "summary": "The listing shows a Dobot CR H-family cobot consistent with the maker reference, although the image is cropped."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a Dobot robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The articulated arm is consistent with the cobot category.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The visible arm matches the maker-page reference in refs/02-maker.jpg, including its joint covers, shape, branding and green wrist ring. The image does not independently establish the exact size variant.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The image cuts off the lower arm and base, so the complete robot is not visible.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Use a complete product image if one is available.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"refs/04-media.jpg\",\"refs/05-media.jpg\"],\"summary\":\"The listing shows a Dobot CR H-family cobot consistent with the maker reference, although the image is cropped.\"}",
+ "sandbox": true
+}

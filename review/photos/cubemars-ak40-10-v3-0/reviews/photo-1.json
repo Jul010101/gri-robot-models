@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "021b528273cf",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcab1e021ffeHRmyQlGBkZ0ZDM",
+ "started": "2026-12-02T05:50:41Z",
+ "seconds": 17,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "fail",
+    "note": "The photo shows a loose multi-wire cable with connectors, not an actuator or other robot product."
+   },
+   "category": {
+    "result": "fail",
+    "note": "A cable is not an actuator; the maker reference images show a cylindrical actuator."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The pictured cable is not the AK40-10 V3.0 actuator shown in the maker reference images."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing photo shows a cable rather than the AK40-10 V3.0 actuator.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified product photo showing the AK40-10 V3.0 actuator itself."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg"
+  ],
+  "summary": "The listing shows a connector cable, not the CubeMars AK40-10 V3.0 actuator."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"fail\",\"note\":\"The photo shows a loose multi-wire cable with connectors, not an actuator or other robot product.\"},\"category\":{\"result\":\"fail\",\"note\":\"A cable is not an actuator; the maker reference images show a cylindrical actuator.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The pictured cable is not the AK40-10 V3.0 actuator shown in the maker reference images.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing photo shows a cable rather than the AK40-10 V3.0 actuator.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified product photo showing the AK40-10 V3.0 actuator itself.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\"],\"summary\":\"The listing shows a connector cable, not the CubeMars AK40-10 V3.0 actuator.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,94 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "86e009058064",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca860a5affeOktWmf6ocfRxvB",
+ "started": "2026-12-02T06:38:34Z",
+ "seconds": 16,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.hanwharobotics.com/en/product/cobot?menuSeq=2",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured articulated arm matches the collaborative robot category."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The listing is a crop of source.jpg, matching refs/01-maker.jpg. The maker's lineup labels that same image HCR-32 and lists the same payload, reach and weight as photo.json."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.hanwharobotics.com/en/product/cobot?menuSeq=2"
+  ],
+  "summary": "The listing photo shows the Hanwha Robotics HCR-32 cobot as identified by the maker's product lineup."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured articulated arm matches the collaborative robot category.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The listing is a crop of source.jpg, matching refs/01-maker.jpg. The maker's lineup labels that same image HCR-32 and lists the same payload, reach and weight as photo.json.\"}},\"defects\":[],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.hanwharobotics.com/en/product/cobot?menuSeq=2\"],\"summary\":\"The listing photo shows the Hanwha Robotics HCR-32 cobot as identified by the maker's product lineup.\"}",
+ "sandbox": true
+}

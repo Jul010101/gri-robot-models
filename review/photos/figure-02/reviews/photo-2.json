@@ -1,0 +1,43 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "0b0a6a0a7543",
+ "model": "ollama/qwen3.6:35b-mlx",
+ "family": "qwen3.6",
+ "session": null,
+ "direct": true,
+ "started": "2026-12-02T15:03:05Z",
+ "seconds": 14,
+ "tools_used": [],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image clearly shows a humanoid robot as the subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The product shown is a humanoid robot, matching the listing category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing photo (Image 1) clearly displays the text 'F.03' on the robot's chest. The references (Images 4, 5, 6) show robots labeled 'F.02'. The listing title is 'Figure AI Figure 02'. The photo shows a different model/variant (F.03) than the one listed (F.02)."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The listing photo shows a robot labeled 'F.03', while the listing title and references indicate the product is 'Figure 02'. This is a mismatch in model identity.",
+    "where": "view or file",
+    "fix_hint": "Use a photo of the Figure 02 robot, which is shown in the reference images (e.g., Image 4, 5, 6)."
+   }
+  ],
+  "sources_checked": [
+   "https://www.figure.ai"
+  ],
+  "summary": "The listing photo shows a humanoid robot labeled 'F.03', which does not match the listed model 'Figure 02' as confirmed by reference images showing 'F.02'."
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"product_photo\": {\n      \"result\": \"pass\",\n      \"note\": \"The image clearly shows a humanoid robot as the subject.\"\n    },\n    \"category\": {\n      \"result\": \"pass\",\n      \"note\": \"The product shown is a humanoid robot, matching the listing category.\"\n    },\n    \"identity\": {\n      \"result\": \"fail\",\n      \"note\": \"The listing photo (Image 1) clearly displays the text 'F.03' on the robot's chest. The references (Images 4, 5, 6) show robots labeled 'F.02'. The listing title is 'Figure AI Figure 02'. The photo shows a different model/variant (F.03) than the one listed (F.02).\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"The listing photo shows a robot labeled 'F.03', while the listing title and references indicate the product is 'Figure 02'. This is a mismatch in model identity.\",\n      \"where\": \"view or file\",\n      \"fix_hint\": \"Use a photo of the Figure 02 robot, which is shown in the reference images (e.g., Image 4, 5, 6).\"\n    }\n  ],\n  \"sources_checked\": [\"https://www.figure.ai\"],\n  \"summary\": \"The listing photo shows a humanoid robot labeled 'F.03', which does not match the listed model 'Figure 02' as confirmed by reference images showing 'F.02'.\"\n}"
+}

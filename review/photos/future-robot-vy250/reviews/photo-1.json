@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "9f4d88fc373e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca8b1c44ffeWFFYV0rAU11DVf",
+ "started": "2026-12-02T06:33:02Z",
+ "seconds": 23,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://vvlai.com/products/large-work-class-rov/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://vvlai.com/products/work-class-rov-explorers-vy250-2/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a work-class ROV as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is an underwater ROV, consistent with the underwater-drone category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The pictured vehicle is marked VY150. The maker's large work-class ROV page associates the source image with VY150 and lists VY250 separately; the VY250 reference images show a different frame with VY250 markings."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The VY250 listing uses a picture of the VY150.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified VY250 product image, such as one from the maker's VY250 page."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://vvlai.com/products/large-work-class-rov/",
+   "https://vvlai.com/products/work-class-rov-explorers-vy250-2/"
+  ],
+  "summary": "The listing photo shows the maker's VY150 work-class ROV, not the VY250."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a work-class ROV as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is an underwater ROV, consistent with the underwater-drone category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The pictured vehicle is marked VY150. The maker's large work-class ROV page associates the source image with VY150 and lists VY250 separately; the VY250 reference images show a different frame with VY250 markings.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The VY250 listing uses a picture of the VY150.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified VY250 product image, such as one from the maker's VY250 page.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://vvlai.com/products/large-work-class-rov/\",\"https://vvlai.com/products/work-class-rov-explorers-vy250-2/\"],\"summary\":\"The listing photo shows the maker's VY150 work-class ROV, not the VY250.\"}",
+ "sandbox": true
+}

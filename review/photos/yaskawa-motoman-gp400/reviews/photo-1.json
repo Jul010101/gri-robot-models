@@ -1,0 +1,117 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "a75453a0e944",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9e158c9ffeYxUmi072mKTJ6C",
+ "started": "2026-12-02T09:38:28Z",
+ "seconds": 20,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp400",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The cut-out shows a robot arm handling boxes as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is an articulated robot arm."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing arm has smooth curved links and no visible parallel linkage. The maker's GP400 product image and specification drawing show a substantially different arm with parallel-link construction, which the maker also describes on its GP400 page. The pictured arm's exact model is not established."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing photo shows a different Yaskawa robot, not the GP400.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified GP400 product photo, such as the robot shown on the maker's GP400 page."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "refs/04-video.jpg",
+   "refs/05-video.jpg",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp400"
+  ],
+  "summary": "The listing shows an unidentified Yaskawa robot arm rather than the GP400."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The cut-out shows a robot arm handling boxes as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is an articulated robot arm.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing arm has smooth curved links and no visible parallel linkage. The maker's GP400 product image and specification drawing show a substantially different arm with parallel-link construction, which the maker also describes on its GP400 page. The pictured arm's exact model is not established.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing photo shows a different Yaskawa robot, not the GP400.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified GP400 product photo, such as the robot shown on the maker's GP400 page.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"refs/04-video.jpg\",\"refs/05-video.jpg\",\"https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp400\"],\"summary\":\"The listing shows an unidentified Yaskawa robot arm rather than the GP400.\"}",
+ "sandbox": true
+}

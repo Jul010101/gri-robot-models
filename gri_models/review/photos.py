@@ -36,7 +36,7 @@ from . import references, reviewers
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / 'review' / 'photos'
 LIST = HOME / 'candidates.json'
-SECOND = 'ollama/qwen3-vl:8b-instruct'
+SECOND = 'ollama/qwen3.6:35b-mlx'  # larger local vision model; the 8B one hung on the shared GPU (2 Dec 2026)
 
 CRITERIA = {
     'product_photo': ('The listing photo shows a robot product as its subject: not a logo, text banner, diagram, '
@@ -173,7 +173,7 @@ def review_one(slug: str, model: str | None = None) -> dict:
                          timeout=900, version=f['version'], folder=out)
 
 
-def local_review(slug: str, model: str = SECOND, timeout: int = 600) -> dict:
+def local_review(slug: str, model: str = SECOND, timeout: int = 900) -> dict:
     """Second opinion from a local vision model, called directly (no tools, no web): it sees the
     listing photo, the original picture and the references with their notes, and answers the same
     three questions. Used only to confirm or overrule a failed photo, so it never removes one alone."""

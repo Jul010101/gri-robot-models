@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "d4f1dd00f86f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcab0d670ffeasnlSxVTYmcIHC",
+ "started": "2026-12-02T05:51:49Z",
+ "seconds": 13,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a single CubeMars actuator as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is an actuator, matching the listing category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing photo is visibly marked “AK60-39 V3.0 KV80,” whereas the maker reference images show “AK70-9 V3.0 KV60” and a different face design."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses an image of the CubeMars AK60-39 V3.0 KV80 instead of the AK70-9 V3.0.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified AK70-9 V3.0 product photo, such as an appropriate image from the maker's product page."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg"
+  ],
+  "summary": "The listing photo shows the CubeMars AK60-39 V3.0 KV80, not the AK70-9 V3.0."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a single CubeMars actuator as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is an actuator, matching the listing category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing photo is visibly marked “AK60-39 V3.0 KV80,” whereas the maker reference images show “AK70-9 V3.0 KV60” and a different face design.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses an image of the CubeMars AK60-39 V3.0 KV80 instead of the AK70-9 V3.0.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified AK70-9 V3.0 product photo, such as an appropriate image from the maker's product page.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\"],\"summary\":\"The listing photo shows the CubeMars AK60-39 V3.0 KV80, not the AK70-9 V3.0.\"}",
+ "sandbox": true
+}

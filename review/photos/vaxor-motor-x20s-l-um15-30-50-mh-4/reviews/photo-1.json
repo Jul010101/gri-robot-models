@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "6f5d9f808972",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9e8e5feffePEOubF2R2VXb16",
+ "started": "2026-12-02T09:30:13Z",
+ "seconds": 19,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.vaxor-motor.com/product/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing is a cut-out product shot of a VAXOR joint actuator."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The maker identifies the pictured product as a micro joint actuator."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is cut from the image the maker associates with the Φ30mm X30S-UZ/BZ30/50-MH-3, not the Φ20mm X20S/L-UM15/30/50-MH-4. The reference is the same image as the source, not independent visual confirmation of the X20."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The photo shows the X30 actuator rather than the listed X20 actuator.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a manufacturer-confirmed image of the X20S/L-UM15/30/50-MH-4 family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://www.vaxor-motor.com/product/"
+  ],
+  "summary": "The photo shows the VAXOR X30S-UZ/BZ30/50-MH-3 actuator, not the listed X20 family."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing is a cut-out product shot of a VAXOR joint actuator.\"},\"category\":{\"result\":\"pass\",\"note\":\"The maker identifies the pictured product as a micro joint actuator.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is cut from the image the maker associates with the Φ30mm X30S-UZ/BZ30/50-MH-3, not the Φ20mm X20S/L-UM15/30/50-MH-4. The reference is the same image as the source, not independent visual confirmation of the X20.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The photo shows the X30 actuator rather than the listed X20 actuator.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a manufacturer-confirmed image of the X20S/L-UM15/30/50-MH-4 family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://www.vaxor-motor.com/product/\"],\"summary\":\"The photo shows the VAXOR X30S-UZ/BZ30/50-MH-3 actuator, not the listed X20 family.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,86 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "35bfc03afbb4",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca962cafffeyiKYFNFW1rmMwK",
+ "started": "2026-12-02T06:20:57Z",
+ "seconds": 21,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fairino.com/FR/8.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The image shows an articulated robot arm, consistent with the cobot listing."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "Fairino's FR30 product page uses the same source image URL recorded in photo.json and identifies the product as FR30. The listing is a crop of source.jpg."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-video.jpg",
+   "refs/02-video.jpg",
+   "https://www.fairino.com/FR/8.html"
+  ],
+  "summary": "The listing shows the Fairino FR30 arm pictured on the manufacturer's FR30 product page."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The image shows an articulated robot arm, consistent with the cobot listing.\"},\"identity\":{\"result\":\"pass\",\"note\":\"Fairino's FR30 product page uses the same source image URL recorded in photo.json and identifies the product as FR30. The listing is a crop of source.jpg.\"}},\"defects\":[],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-video.jpg\",\"refs/02-video.jpg\",\"https://www.fairino.com/FR/8.html\"],\"summary\":\"The listing shows the Fairino FR30 arm pictured on the manufacturer's FR30 product page.\"}",
+ "sandbox": true
+}

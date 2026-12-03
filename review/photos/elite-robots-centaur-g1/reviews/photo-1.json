@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "d6da92d64f4b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca9ce1b7ffeYNmimuawfwL7FU",
+ "started": "2026-12-02T06:13:37Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.elibot.com/about/news/centaur-g1-wheeled-humanoid-robot",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.elibot.com/product/wheeled",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The listing crop omits the mobile base, but the matching robot in refs/01-maker.jpg is shown on a mobile platform with two manipulator arms."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The head, torso, arms and waist match the Centaur-G1 pictured in refs/01-maker.jpg. The maker's product page also identifies the source image as Centaur-G1."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The image cuts off the mobile base, making the robot's mobile-manipulator form difficult to recognize.",
+    "where": "listing.jpg",
+    "fix_hint": "Use a full-body image showing the mobile base and arms."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://www.elibot.com/product/wheeled",
+   "https://www.elibot.com/about/news/centaur-g1-wheeled-humanoid-robot"
+  ],
+  "summary": "The image shows the Elite Robots Centaur-G1, although the crop hides its mobile base."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The listing crop omits the mobile base, but the matching robot in refs/01-maker.jpg is shown on a mobile platform with two manipulator arms.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The head, torso, arms and waist match the Centaur-G1 pictured in refs/01-maker.jpg. The maker's product page also identifies the source image as Centaur-G1.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The image cuts off the mobile base, making the robot's mobile-manipulator form difficult to recognize.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Use a full-body image showing the mobile base and arms.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://www.elibot.com/product/wheeled\",\"https://www.elibot.com/about/news/centaur-g1-wheeled-humanoid-robot\"],\"summary\":\"The image shows the Elite Robots Centaur-G1, although the crop hides its mobile base.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,94 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "dc41aa9b5cae",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca49f947ffekL2NF5uXy7XLCV",
+ "started": "2026-12-02T07:44:11Z",
+ "seconds": 93,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a single robot product as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured low-profile transport platform matches the autonomous mobile robot described on NEURA's MAV page."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The listing matches the MAV image in refs/02-maker.jpg, which the maker uses in the general MAV 'Body In Detail' section. The page lists MAV 500, MAV1500 and MAV+ but does not identify that image as MAV+ specifically."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The pictured MAV variant cannot be verified as MAV+ from the available references.",
+    "where": "listing.jpg",
+    "fix_hint": "Obtain a manufacturer image or documentation explicitly identifying the pictured variant as MAV+."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://neura-robotics.com/products/mav/"
+  ],
+  "summary": "The image shows a NEURA MAV mobile robot, but the evidence does not establish that it is the MAV+ variant."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a single robot product as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured low-profile transport platform matches the autonomous mobile robot described on NEURA's MAV page.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The listing matches the MAV image in refs/02-maker.jpg, which the maker uses in the general MAV 'Body In Detail' section. The page lists MAV 500, MAV1500 and MAV+ but does not identify that image as MAV+ specifically.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The pictured MAV variant cannot be verified as MAV+ from the available references.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Obtain a manufacturer image or documentation explicitly identifying the pictured variant as MAV+.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://neura-robotics.com/products/mav/\"],\"summary\":\"The image shows a NEURA MAV mobile robot, but the evidence does not establish that it is the MAV+ variant.\"}",
+ "sandbox": true
+}

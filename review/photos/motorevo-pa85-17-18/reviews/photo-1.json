@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "0bc10a0980da",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca54ce7cffeaJZG5XCa2T2Ker",
+ "started": "2026-12-02T07:32:21Z",
+ "seconds": 28,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image shows a single cylindrical mechanical product, not a banner or diagram."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured flanged rotary unit is consistent with an actuator."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The source image URL names PA85-17-18, but the maker's product page does not visibly associate the pictured unit with that model. The independent reference is a decorative gear image, not a matching model reference."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The photo's identity as the PA85-17-18 cannot be independently verified from the available reference or maker page.",
+    "where": "listing.jpg",
+    "fix_hint": "Find a maker-labelled model or PA-family image and compare it with the listing photo."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://service.motorevo.cn/product.html"
+  ],
+  "summary": "The listing shows an actuator-like product, but its identification as the Motorevo PA85-17-18 remains unverified."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image shows a single cylindrical mechanical product, not a banner or diagram.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured flanged rotary unit is consistent with an actuator.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The source image URL names PA85-17-18, but the maker's product page does not visibly associate the pictured unit with that model. The independent reference is a decorative gear image, not a matching model reference.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The photo's identity as the PA85-17-18 cannot be independently verified from the available reference or maker page.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Find a maker-labelled model or PA-family image and compare it with the listing photo.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://service.motorevo.cn/product.html\"],\"summary\":\"The listing shows an actuator-like product, but its identification as the Motorevo PA85-17-18 remains unverified.\"}",
+ "sandbox": true
+}

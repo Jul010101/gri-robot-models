@@ -1,0 +1,125 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "b719259d8c19",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca665fa6ffegEX52Ol8GSwTsp",
+ "started": "2026-12-02T07:13:10Z",
+ "seconds": 25,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-media.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.worldrobotconference.com/expo/company/514.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.linkerbot.cn",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robotic hand as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The articulated, five-fingered hand fits the dexterous-hand category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The conference exhibitor page labels the exact original image URL recorded in photo.json as Linker Hand L20, not O20. The listing is a cut-out of that original image."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The O20 listing uses a photo identified by its source as the Linker Hand L20.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with an image independently identified as Linker Hand O20."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "photo.json",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-media.jpg",
+   "refs/04-video.jpg",
+   "refs/05-video.jpg",
+   "https://www.linkerbot.cn",
+   "https://www.worldrobotconference.com/expo/company/514.html"
+  ],
+  "summary": "The listing photo shows the Linker Hand L20, not the Linker Hand O20."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robotic hand as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The articulated, five-fingered hand fits the dexterous-hand category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The conference exhibitor page labels the exact original image URL recorded in photo.json as Linker Hand L20, not O20. The listing is a cut-out of that original image.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The O20 listing uses a photo identified by its source as the Linker Hand L20.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with an image independently identified as Linker Hand O20.\"}],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"photo.json\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-media.jpg\",\"refs/04-video.jpg\",\"refs/05-video.jpg\",\"https://www.linkerbot.cn\",\"https://www.worldrobotconference.com/expo/company/514.html\"],\"summary\":\"The listing photo shows the Linker Hand L20, not the Linker Hand O20.\"}",
+ "sandbox": true
+}

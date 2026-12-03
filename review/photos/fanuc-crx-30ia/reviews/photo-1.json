@@ -1,0 +1,62 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "5f22b4f93342",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca943bf5ffeoa7bOdHw95FXcd",
+ "started": "2026-12-02T06:23:04Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanucamerica.com/products/robot/crx-30ia",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://www.fanucamerica.com/products/robot/crx-30ia)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The photo shows a robot arm as its main subject, with material-handling equipment attached."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is an articulated robot arm, consistent with the cobot listing."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The arm is marked FANUC Robot CR…30i…, consistent with the CRX-30iA; part of the model marking is obscured by a strap."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./listing.jpg",
+   "./photo.json",
+   "https://www.fanucamerica.com/products/robot/crx-30ia (access returned 403)"
+  ],
+  "summary": "The photo shows a FANUC robot arm whose visible marking is consistent with the CRX-30iA listing."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The photo shows a robot arm as its main subject, with material-handling equipment attached.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is an articulated robot arm, consistent with the cobot listing.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The arm is marked FANUC Robot CR…30i…, consistent with the CRX-30iA; part of the model marking is obscured by a strap.\"}},\"defects\":[],\"sources_checked\":[\"./listing.jpg\",\"./photo.json\",\"https://www.fanucamerica.com/products/robot/crx-30ia (access returned 403)\"],\"summary\":\"The photo shows a FANUC robot arm whose visible marking is consistent with the CRX-30iA listing.\"}",
+ "sandbox": true
+}

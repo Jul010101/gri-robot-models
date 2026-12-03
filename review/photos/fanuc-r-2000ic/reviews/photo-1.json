@@ -1,0 +1,78 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "86c1f569047e",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca931706ffenupOixF9NCB6ua",
+ "started": "2026-12-02T06:24:19Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.fanucamerica.com/products/robot/r-2000ic-210f",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://www.fanucamerica.com/products/robot/r-2000ic-210f)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robot arm as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is an articulated industrial arm."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The arm bears FANUC R-2000iC markings and is consistent in construction with the R-2000iC arms in the reference images. The exact variant is not needed for this family listing."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./photo.json",
+   "./listing.jpg",
+   "./refs/01-video.jpg",
+   "./refs/02-video.jpg",
+   "https://www.fanucamerica.com/products/robot/r-2000ic-210f (access returned 403)"
+  ],
+  "summary": "The listing photo shows a FANUC R-2000iC-family industrial robot arm."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robot arm as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is an articulated industrial arm.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The arm bears FANUC R-2000iC markings and is consistent in construction with the R-2000iC arms in the reference images. The exact variant is not needed for this family listing.\"}},\"defects\":[],\"sources_checked\":[\"./photo.json\",\"./listing.jpg\",\"./refs/01-video.jpg\",\"./refs/02-video.jpg\",\"https://www.fanucamerica.com/products/robot/r-2000ic-210f (access returned 403)\"],\"summary\":\"The listing photo shows a FANUC R-2000iC-family industrial robot arm.\"}",
+ "sandbox": true
+}

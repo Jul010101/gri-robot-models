@@ -1,0 +1,101 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "c0cdb0cc590c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc9dd8056ffete5YlRFU878KmW",
+ "started": "2026-12-02T09:42:40Z",
+ "seconds": 24,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.intertrans-sci.com/products/harmonic/detail/HD-XX-XXX-U-III",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.intertrans-sci.com/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.intertrans-sci.com/products/harmonic/detail/CSG-XX-XXX-P-I",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The image is a product photo of a single mechanical reducer."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a harmonic reducer, matching the listing category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is a crop of source.jpg. The maker publishes that source image on its CSG-P Series Gen I page, not its HD-U Series Gen III page. The HD-U reference also shows a different housing and central face."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses a CSG-P Series Gen I photo for the HD-U Series Gen III.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified HD-U Series Gen III product image from the maker."
+   }
+  ],
+  "sources_checked": [
+   "./listing.jpg",
+   "./source.jpg",
+   "./refs/01-maker.jpg",
+   "./photo.json",
+   "https://www.intertrans-sci.com/",
+   "https://www.intertrans-sci.com/products/harmonic/detail/HD-XX-XXX-U-III",
+   "https://www.intertrans-sci.com/products/harmonic/detail/CSG-XX-XXX-P-I"
+  ],
+  "summary": "The photo shows the maker's CSG-P Series Gen I harmonic reducer, not the listed HD-U Series Gen III."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The image is a product photo of a single mechanical reducer.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a harmonic reducer, matching the listing category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is a crop of source.jpg. The maker publishes that source image on its CSG-P Series Gen I page, not its HD-U Series Gen III page. The HD-U reference also shows a different housing and central face.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses a CSG-P Series Gen I photo for the HD-U Series Gen III.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified HD-U Series Gen III product image from the maker.\"}],\"sources_checked\":[\"./listing.jpg\",\"./source.jpg\",\"./refs/01-maker.jpg\",\"./photo.json\",\"https://www.intertrans-sci.com/\",\"https://www.intertrans-sci.com/products/harmonic/detail/HD-XX-XXX-U-III\",\"https://www.intertrans-sci.com/products/harmonic/detail/CSG-XX-XXX-P-I\"],\"summary\":\"The photo shows the maker's CSG-P Series Gen I harmonic reducer, not the listed HD-U Series Gen III.\"}",
+ "sandbox": true
+}

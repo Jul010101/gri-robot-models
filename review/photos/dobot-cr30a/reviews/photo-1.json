@@ -1,0 +1,78 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "045202556c69",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaa34298ffe6mSm5qDIs7sA77",
+ "started": "2026-12-02T06:06:39Z",
+ "seconds": 13,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "listing.jpg shows a robot arm as its subject, with a camera attached."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The image shows a collaborative robot arm, consistent with the cobot listing."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The arm is marked DOBOT CR5A, a sister model in the CRA family. Dobot lists both CR5A and CR30A in that family; the criteria allow sister models where size is the distinguishing factor. The supplied reference image is identified on Dobot’s page as CRH Series, so it is not a CR30A reference."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "photo.json",
+   "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html"
+  ],
+  "summary": "The photo shows a Dobot CRA-family cobot, marked CR5A, which is acceptable under the sister-model criterion for the CR30A listing."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"listing.jpg shows a robot arm as its subject, with a camera attached.\"},\"category\":{\"result\":\"pass\",\"note\":\"The image shows a collaborative robot arm, consistent with the cobot listing.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The arm is marked DOBOT CR5A, a sister model in the CRA family. Dobot lists both CR5A and CR30A in that family; the criteria allow sister models where size is the distinguishing factor. The supplied reference image is identified on Dobot’s page as CRH Series, so it is not a CR30A reference.\"}},\"defects\":[],\"sources_checked\":[\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"photo.json\",\"https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html\"],\"summary\":\"The photo shows a Dobot CRA-family cobot, marked CR5A, which is acceptable under the sister-model criterion for the CR30A listing.\"}",
+ "sandbox": true
+}

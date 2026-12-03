@@ -1,0 +1,109 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "4f642d46d011",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaabd574ffe807RDTMJdVBjAf",
+ "started": "2026-12-02T05:57:17Z",
+ "seconds": 15,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-media.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-media.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dex-robot.com/en/dexhand",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image shows a single robotic hand as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is a multi-fingered dexterous hand."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing is a cut-out of source.jpg. The maker's product navigation pairs that exact source image with the MP product label and lists a separate Concept product image; it does not identify the pictured hand as the Concept Version."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The Concept Version listing uses the DexHand021 MP product image.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with an image independently verified by DexRobot as the DexHand021 Concept Version."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-media.jpg",
+   "refs/02-media.jpg",
+   "refs/03-video.jpg",
+   "refs/04-video.jpg",
+   "https://www.dex-robot.com/en/dexhand"
+  ],
+  "summary": "The photo shows the DexHand021 MP, not the listed DexHand021 Concept Version."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image shows a single robotic hand as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is a multi-fingered dexterous hand.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing is a cut-out of source.jpg. The maker's product navigation pairs that exact source image with the MP product label and lists a separate Concept product image; it does not identify the pictured hand as the Concept Version.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The Concept Version listing uses the DexHand021 MP product image.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with an image independently verified by DexRobot as the DexHand021 Concept Version.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-media.jpg\",\"refs/02-media.jpg\",\"refs/03-video.jpg\",\"refs/04-video.jpg\",\"https://www.dex-robot.com/en/dexhand\"],\"summary\":\"The photo shows the DexHand021 MP, not the listed DexHand021 Concept Version.\"}",
+ "sandbox": true
+}

@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "a1c12d45076d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca952f60ffe64TCy7J143Mv71",
+ "started": "2026-12-02T06:22:02Z",
+ "seconds": 16,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-commons.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "fail",
+    "note": "listing.jpg is a stylized icon of an enclosed machine with a control panel, not a photo of a robot product."
+   },
+   "category": {
+    "result": "fail",
+    "note": "The icon depicts an enclosed machine, not a collaborative robot arm like those visible in the references."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing image does not depict the CRX-10iA/L arm shown in the references; it is an unlabelled machine-tool icon."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing uses an enclosed machine-tool icon instead of an image of the FANUC CRX-10iA/L cobot.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified product photo of the FANUC CRX-10iA/L or its visually equivalent CRX family."
+   }
+  ],
+  "sources_checked": [
+   "listing.jpg",
+   "photo.json",
+   "refs/01-video.jpg",
+   "refs/02-video.jpg",
+   "refs/03-commons.jpg"
+  ],
+  "summary": "The listing shows a generic machine-tool icon, not the FANUC CRX-10iA/L collaborative robot arm."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"fail\",\"note\":\"listing.jpg is a stylized icon of an enclosed machine with a control panel, not a photo of a robot product.\"},\"category\":{\"result\":\"fail\",\"note\":\"The icon depicts an enclosed machine, not a collaborative robot arm like those visible in the references.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing image does not depict the CRX-10iA/L arm shown in the references; it is an unlabelled machine-tool icon.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing uses an enclosed machine-tool icon instead of an image of the FANUC CRX-10iA/L cobot.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified product photo of the FANUC CRX-10iA/L or its visually equivalent CRX family.\"}],\"sources_checked\":[\"listing.jpg\",\"photo.json\",\"refs/01-video.jpg\",\"refs/02-video.jpg\",\"refs/03-commons.jpg\"],\"summary\":\"The listing shows a generic machine-tool icon, not the FANUC CRX-10iA/L collaborative robot arm.\"}",
+ "sandbox": true
+}

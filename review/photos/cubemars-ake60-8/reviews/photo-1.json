@@ -1,0 +1,93 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "d33f4d8077d1",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dcaaf3d59fferlCe9jB1DnW9hj",
+ "started": "2026-12-02T05:53:34Z",
+ "seconds": 20,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image is a product photo of a circular actuator."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured motorized unit matches the actuator category."
+   },
+   "identity": {
+    "result": "pass",
+    "note": "The six-spoke face, central fasteners and exposed copper windings match the actuator marked AKE60-8 in refs/02-maker.jpg; refs/01-maker.jpg also shows the AKE60-8 marking."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The cut-out removes a small section of the actuator's outer rim at the bottom; the rim is intact in the source image.",
+    "where": "listing.jpg",
+    "fix_hint": "Correct the mask or use the intact source image."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg"
+  ],
+  "summary": "The photo matches the CubeMars AKE60-8 actuator, though its cut-out has a small missing section at the bottom."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image is a product photo of a circular actuator.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured motorized unit matches the actuator category.\"},\"identity\":{\"result\":\"pass\",\"note\":\"The six-spoke face, central fasteners and exposed copper windings match the actuator marked AKE60-8 in refs/02-maker.jpg; refs/01-maker.jpg also shows the AKE60-8 marking.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The cut-out removes a small section of the actuator's outer rim at the bottom; the rim is intact in the source image.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Correct the mask or use the intact source image.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\"],\"summary\":\"The photo matches the CubeMars AKE60-8 actuator, though its cut-out has a small missing section at the bottom.\"}",
+ "sandbox": true
+}

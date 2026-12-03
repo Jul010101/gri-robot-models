@@ -1,0 +1,85 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "f8f65b5b263b",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca55f1d7ffeotm0sEYPlbFBT1",
+ "started": "2026-12-02T07:31:06Z",
+ "seconds": 40,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://service.motorevo.cn/product.html",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing shows a single cylindrical mechanical product, not a banner or diagram."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured product is consistent with a rotary actuator or integrated motor joint, the category described by the listing."
+   },
+   "identity": {
+    "result": "uncertain",
+    "note": "The listing matches source.jpg, but there is no visible model marking. The maker page lists PA-series planetary motors without identifying this image as PA76-15-25-ZHK. The independent reference is a decorative gear image and does not establish a visual match; the source image filename alone is insufficient to confirm identity."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The pictured actuator cannot be independently verified as the PA76-15-25-ZHK or its family.",
+    "where": "listing.jpg",
+    "fix_hint": "Obtain a maker image or product document explicitly associating the pictured unit with this model or its family."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "https://service.motorevo.cn/product.html"
+  ],
+  "summary": "The photo shows an actuator-like product, but the available evidence does not establish its model identity."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing shows a single cylindrical mechanical product, not a banner or diagram.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured product is consistent with a rotary actuator or integrated motor joint, the category described by the listing.\"},\"identity\":{\"result\":\"uncertain\",\"note\":\"The listing matches source.jpg, but there is no visible model marking. The maker page lists PA-series planetary motors without identifying this image as PA76-15-25-ZHK. The independent reference is a decorative gear image and does not establish a visual match; the source image filename alone is insufficient to confirm identity.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The pictured actuator cannot be independently verified as the PA76-15-25-ZHK or its family.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Obtain a maker image or product document explicitly associating the pictured unit with this model or its family.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"https://service.motorevo.cn/product.html\"],\"summary\":\"The photo shows an actuator-like product, but the available evidence does not establish its model identity.\"}",
+ "sandbox": true
+}

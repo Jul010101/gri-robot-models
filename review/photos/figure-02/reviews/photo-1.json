@@ -1,0 +1,125 @@
+{
+ "role": "photo",
+ "protocol": 3,
+ "version": "0b0a6a0a7543",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dca918b77ffeUaN26PDYydf0V8",
+ "started": "2026-12-02T06:26:00Z",
+ "seconds": 18,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "photo.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "listing.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "source.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/05-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/06-commons.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.figure.ai/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "product_photo": {
+    "result": "pass",
+    "note": "The listing image depicts a humanoid robot as its subject."
+   },
+   "category": {
+    "result": "pass",
+    "note": "The pictured robot has a human-like head, torso, arms and legs, consistent with the humanoid category."
+   },
+   "identity": {
+    "result": "fail",
+    "note": "The listing robot is marked “F.03” and has a covered torso and shoulders. The Figure 02 references show a different design with exposed round shoulder joints and “F.02” markings; the maker’s current site identifies Figure 03 as a separate model."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The Figure 02 listing uses a photo of Figure 03.",
+    "where": "listing.jpg",
+    "fix_hint": "Replace it with a verified Figure 02 image, such as a suitable maker image matching refs/02-maker.jpg or refs/03-maker.jpg."
+   }
+  ],
+  "sources_checked": [
+   "photo.json",
+   "listing.jpg",
+   "source.jpg",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "refs/04-video.jpg",
+   "refs/05-video.jpg",
+   "refs/06-commons.jpg",
+   "https://www.figure.ai/"
+  ],
+  "summary": "The listing photo shows Figure AI’s Figure 03, not Figure 02."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"product_photo\":{\"result\":\"pass\",\"note\":\"The listing image depicts a humanoid robot as its subject.\"},\"category\":{\"result\":\"pass\",\"note\":\"The pictured robot has a human-like head, torso, arms and legs, consistent with the humanoid category.\"},\"identity\":{\"result\":\"fail\",\"note\":\"The listing robot is marked “F.03” and has a covered torso and shoulders. The Figure 02 references show a different design with exposed round shoulder joints and “F.02” markings; the maker’s current site identifies Figure 03 as a separate model.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The Figure 02 listing uses a photo of Figure 03.\",\"where\":\"listing.jpg\",\"fix_hint\":\"Replace it with a verified Figure 02 image, such as a suitable maker image matching refs/02-maker.jpg or refs/03-maker.jpg.\"}],\"sources_checked\":[\"photo.json\",\"listing.jpg\",\"source.jpg\",\"refs/01-maker.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"refs/04-video.jpg\",\"refs/05-video.jpg\",\"refs/06-commons.jpg\",\"https://www.figure.ai/\"],\"summary\":\"The listing photo shows Figure AI’s Figure 03, not Figure 02.\"}",
+ "sandbox": true
+}
