@@ -169,7 +169,7 @@ def test_source_changes_evidence_basis_and_conditional_prompt(bundle, tmp_path):
     for spdx in ('MIT', 'Apache-2.0', 'CC-BY-SA-4.0'):
         assert 'corresponding_source_complete' not in reviewers.evidence_prompt('robot', facts_for(spdx=spdx))
     assert 'corresponding_source_complete' not in reviewers.EVIDENCE_CRITERIA
-    assert reviewers.PROTOCOL == 3
+    assert reviewers.PROTOCOL == 4
 
 
 def test_version_changed_only_for_gpl_metadata(bundle, tmp_path, monkeypatch):
@@ -194,11 +194,19 @@ def test_version_changed_only_for_gpl_metadata(bundle, tmp_path, monkeypatch):
     assert permissive == h.hexdigest()[:12]
 
 
-@pytest.mark.parametrize('mode', ['valid', 'no_reads', 'no_criterion', 'unavailable'])
+@pytest.mark.parametrize('mode', ['valid', 'no_reads', 'no_criterion', 'unavailable',
+                                  'geometry_failed', 'no_projection'])
 def test_reviewer_enforces_archive_reads_and_criterion(bundle, tmp_path, monkeypatch, mode):
+    from gri_models.review import source_geometry
+    def verify(*args):
+        if mode == 'geometry_failed':
+            raise ValueError('copied projection changed')
+        return {'meshes': [{'projection': 'source-geometry/00000.jsonl'}]}
+    monkeypatch.setattr(source_geometry, 'verify', verify)
     packet_dir = tmp_path / 'packet'
     packet_dir.mkdir()
     source = evidence.source_packet(bundle(), packet_dir)
+    source['geometry'] = {'file': 'source-geometry/closure.json'}
     if mode == 'unavailable':
         source = {'metadata': source['metadata'], 'inspection': 'unavailable'}
     facts = facts_for(source)
@@ -206,6 +214,8 @@ def test_reviewer_enforces_archive_reads_and_criterion(bundle, tmp_path, monkeyp
     monkeypatch.setattr(reviewers, 'SANDBOX', tmp_path / 'gri-review')
     criteria = {} if mode == 'no_criterion' else {'corresponding_source_complete': {'result': 'pass'}}
     reads = ['facts.json']
+    if mode != 'no_projection':
+        reads.append('source-geometry/00000.jsonl')
     if mode != 'no_reads':
         reads += source.get('required_reads', [])
     events = [
@@ -223,3 +233,47 @@ def test_reviewer_enforces_archive_reads_and_criterion(bundle, tmp_path, monkeyp
                         folder=packet_dir, required=('facts.json',))
     assert ('invalid' not in rec) == (mode == 'valid')
     assert rec['evidence_basis'] == evidence.evidence_basis(facts)
+
+
+def test_facts_refresh_upgrades_legacy_extracted_source_packet(bundle, tmp_path, monkeypatch):
+    import shutil
+    import struct
+    from gri_models.review import source_geometry
+
+    mesh = bytes(80) + struct.pack('<I12fH', 1, *([0.] * 12), 0)
+    members = [('upstream/robot.urdf', b'<robot><mesh filename="mesh.stl"/></robot>'),
+               ('upstream/mesh.stl', mesh), ('upstream/LICENSE', b'GPL')]
+    m = bundle(members)
+    m['provenance']['repository'] = 'https://example.org/repo'
+    originals = dict(members)
+    monkeypatch.setattr(source_geometry, 'upstream_bytes',
+                        lambda repo, commit, name: originals['upstream/' + name])
+    monkeypatch.setattr(evidence, 'ROOT', tmp_path)
+    monkeypatch.setattr(evidence, 'robot_row', lambda slug: {})
+    monkeypatch.setattr(evidence, 'model_names', lambda entry: {})
+    out = tmp_path / 'review/robot'
+    out.mkdir(parents=True)
+    model = tmp_path / 'robots/robot'
+    model.mkdir(parents=True)
+    (model / 'manifest.json').write_text(json.dumps(m))
+    source = evidence.source_packet(m, out)
+    assert source['geometry']['status'] == 'verified'
+    source['required_reads'].remove(source.pop('geometry')['file'])
+    shutil.rmtree(out / 'source-geometry')
+    # Preserve precisely the legacy extracted members/inventory, without projections.
+    preserved = {p: p.read_bytes() for p in (out / 'corresponding-source').rglob('*') if p.is_file()}
+    facts = {'gri_listing': dict.fromkeys(
+        ('name', 'maker', 'maker_website', 'family', 'category', 'photo_source_page')),
+        'gri_specs': [], 'asset': {'names_inside_file': {}},
+        'licence': evidence.licence_block(m, model / 'LICENSE', out), 'corresponding_source': source}
+    before = evidence.evidence_basis(facts)
+    (out / 'facts.json').write_text(json.dumps(facts))
+    assert evidence.refresh_specs({'gri': 'robot'})
+    updated = json.loads((out / 'facts.json').read_text())
+    upgraded = updated['corresponding_source']
+    assert upgraded['geometry']['status'] == 'verified'
+    assert upgraded['geometry']['file'] in upgraded['required_reads']
+    source_geometry.verify(out, upgraded, tmp_path / 'cache/git')
+    assert evidence.evidence_basis(updated) != before
+    assert all(p.read_bytes() == data for p, data in preserved.items())
+    assert not evidence.refresh_specs({'gri': 'robot'})

@@ -488,6 +488,11 @@ def source_packet(m: dict, out: Path) -> dict:
                 required.append(entrypoint['file'])
             result.update(inspection='ready', inventory=inventory_path, required_reads=required,
                           members=inventory['members'])
+            from . import source_geometry
+            result['geometry'] = source_geometry.prepare(
+                out, result, (m.get('provenance') or {}).get('repository', ''), ROOT / 'cache' / 'git')
+            if result['geometry'].get('file'):
+                required.append(result['geometry']['file'])
     except Exception as exc:
         result['error'] = f'{type(exc).__name__}: {exc}'[:400]
     finally:
@@ -665,10 +670,17 @@ def refresh_specs(entry: dict) -> bool:
     if licence != facts.get('licence'):
         facts['licence'] = licence
         names_changed = True
+    if (m.get('license_info') or {}).get('spdx') == 'GPL-3.0' and m.get('corresponding_source'):
+        # `review.run facts` also upgrades legacy packets without rebuilding renders.
+        # source_packet revalidates the pinned archive and existing extracted bytes.
+        source = source_packet(m, out)
+        if source != facts.get('corresponding_source'):
+            facts['corresponding_source'] = source
+            names_changed = True
     changed = listing_sha(facts) != before
     if changed or names_changed:
         (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))
-    return changed
+    return changed or names_changed
 
 
 def refresh_refs(entry: dict) -> list[dict]:
