@@ -61,7 +61,8 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
 
 CATALOG = [
     dict(gri='clearpath-robotics-dingo', cat='amr',
-         src='file:gri_models/sources/wrappers/clearpath_do100.urdf.xacro',
+         src='git:https://github.com/global-robot-index/robot-models@7b618453db74dffd9503a78519327660e073b530:'
+             'gri_models/sources/wrappers/clearpath_do100.urdf.xacro',
          variant='Dingo-O (DO100) — standard bare four-mecanum-wheel platform',
          author='Clearpath Robotics (geometry); GRI (assembly wrapper)', origin='maker',
          license_file='../../../LICENSE',
@@ -73,7 +74,14 @@ CATALOG = [
                     'https://github.com/clearpathrobotics/clearpath_common/blob/'
                     '66fac2a24fb6a4de6ded310e415def115f0b258d/'
                     'clearpath_platform_description/urdf/do100/do100.urdf.xacro'],
-         claims=['The published Dingo listing specifies omnidirectional mobility, 13 kg weight, 20 kg payload '
+          ref_images=[
+              dict(url='https://s3.amazonaws.com/assets.clearpathrobotics.com/wp-content/uploads/2023/10/09122116/Dingo-O-web-4.png',
+                   page='https://clearpathrobotics.com/dingo-indoor-mobile-robot/',
+                   note='Manufacturer Dingo-O bare-platform gallery photograph; close-up of chassis and mecanum wheels.'),
+              dict(url='https://s3.amazonaws.com/assets.clearpathrobotics.com/wp-content/uploads/2026/07/16102106/DingoO_Website_1.png',
+                   page='https://clearpathrobotics.com/dingo-indoor-mobile-robot/',
+                   note='Manufacturer overall Dingo-O product rendering. Two upright antennas shown here are absent from the source model.')],
+          claims=['The published Dingo listing specifies omnidirectional mobility, 13 kg weight, 20 kg payload '
                  'and 1.3 m/s speed, matching the maker Dingo product page. This is Dingo-O, not differential-drive '
                  'Dingo-D. The maker page gives 686 × 517 × 114 mm; unscaled DO100 source geometry measures '
                  'approximately 686.34 × 517.16 × 111.25 mm.',
@@ -81,8 +89,10 @@ CATALOG = [
                  'with omni_4wd control and four mecanum wheels. Original mirrored wheel scales, joints and '
                  'visual transforms are retained. No external sensors, mounts or payload geometry are added.'],
          limits=(dict(en='Shows the standard bare Dingo-O omnidirectional platform, not Dingo-D. Optional sensor, '
-                         'navigation, manipulation and charging packages are not fitted.',
-                      zh='展示标准裸机Dingo-O全向移动平台，而非Dingo-D；未安装选配传感器、导航、机械臂或充电套件。'),
+                          'navigation, manipulation and charging packages are not fitted. The source model also omits '
+                          'the upright antennas visible in the manufacturer’s overall product rendering.',
+                       zh='展示标准裸机Dingo-O全向移动平台，而非Dingo-D；未安装选配传感器、导航、机械臂或充电套件。'
+                          '源模型也未包含制造商整体产品渲染图中可见的直立天线。'),
                  dict(en='Unscaled maker geometry is approximately 686.34 × 517.16 × 111.25 mm, versus the maker’s '
                          '686 × 517 × 114 mm specification. The approximately 2.75 mm height difference is retained.',
                       zh='未经缩放的制造商几何约为686.34×517.16×111.25毫米，厂家规格为686×517×114毫米。'

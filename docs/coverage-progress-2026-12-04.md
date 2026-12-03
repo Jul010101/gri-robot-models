@@ -58,6 +58,26 @@ Code and N2 records pushed through `ef3cb57`; later outcomes remain incremental.
 
 No extra manufacturer messages have been sent in this continuation.
 
+### Dingo-O publication
+
+Clearpath Dingo-O (`32778ec9ae8c`) passed independent visual/evidence gates,
+published and passed smoke checks. Bare four-mecanum-wheel configuration is
+supported by the listing's omnidirectional specifications. The source omits
+upright antennas visible in the maker's hero rendering; this is disclosed.
+The assembly wrapper is public at `7b618453db74dffd9503a78519327660e073b530`.
+Notices deployed in `dpl_9wrkVB2c5b63mvGCNGbHhxMeaBp7`.
+
+Reference fetches initially failed TLS and silently fell back to a GitHub
+placeholder. Recovered the source auditor's original manufacturer image bytes,
+verified their SHA-256 hashes, rebuilt references, and recorded the original
+download method (same S3 object via virtual-host URL, certificate verification
+disabled for dotted-bucket mismatch). Both genuine references were confirmed
+in the packet before the successful independent visual review.
+
+Latest live DB count: **197/2,052**; 1,792 source-audit-pending, 27 new requests,
+34 earlier requests, one variant hold and one geometry hold. Five complete
+robots were added during this continuation. No claim of full coverage.
+
 ## Additional bounded source audit
 
 No acceptance-ready import found for these specific leads; this is not a

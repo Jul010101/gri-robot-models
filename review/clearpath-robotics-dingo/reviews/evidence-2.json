@@ -1,0 +1,160 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "32778ec9ae8c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc26b38d3ffeMx8klP4zwXcEbW",
+ "started": "2026-12-03T20:24:50Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf/do100/do100.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/global-robot-index/robot-models/tree/7b618453db74/gri_models/sources/wrappers",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/global-robot-index/robot-models/7b618453db74dffd9503a78519327660e073b530/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/global-robot-index/robot-models/7b618453db74dffd9503a78519327660e073b530/gri_models/sources/wrappers/clearpath_do100.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://clearpathrobotics.com/dingo-indoor-mobile-robot/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/clearpath-robotics-dingo",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/clearpath-robotics-dingo)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf/do100/drivetrain/wheels.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/meshes/do100",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The wrapper instantiates Clearpath's DO100 macro; the maker's wheel source identifies it as Dingo-O. Clearpath's Dingo page matches the listing's 13 kg weight, 20 kg payload and 1.3 m/s speed."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The wrapper selects omni_4wd and mecanum wheels front and rear. The maker's wheel source identifies these as Dingo-O wheels, and the wrapper adds no optional attachments."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The wrapper declares Apache-2.0. The maker's platform package declares BSD, and its pinned repository supplies a BSD-3-Clause license; no separate restrictive notice was found in the inspected DO100 mesh directory."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, derivatives and distribution; BSD-3-Clause permits redistribution with or without modification, subject to notice and non-endorsement conditions. Both license texts are in package-LICENSE.txt."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 686 × 517 × 111 mm is consistent with the maker's 686 × 517 × 114 mm specification; the height difference is about 2.4%."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The converted model reports four continuous wheel joints, but neither the supplied listing specifications nor the inspected maker page publishes a comparable joint DoF count."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes a chassis and four mecanum wheels, matching the reported five components and the displayed groups. Mount and IMU links exist in the source without visible geometry; the listing discloses omitted accessories and antennas."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/global-robot-index/robot-models/tree/7b618453db74/gri_models/sources/wrappers",
+   "https://raw.githubusercontent.com/global-robot-index/robot-models/7b618453db74dffd9503a78519327660e073b530/gri_models/sources/wrappers/clearpath_do100.urdf.xacro",
+   "https://raw.githubusercontent.com/global-robot-index/robot-models/7b618453db74dffd9503a78519327660e073b530/LICENSE",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/meshes/do100",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf/do100/do100.urdf.xacro",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf/do100/drivetrain/wheels.urdf.xacro",
+   "https://clearpathrobotics.com/dingo-indoor-mobile-robot/",
+   "https://globalrobotindex.com/en/robots/clearpath-robotics-dingo (fetch returned HTTP 429)"
+  ],
+  "summary": "The source and maker evidence support the Dingo-O identity, variant, dimensions and licensing; a published joint DoF count was not available for comparison."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper instantiates Clearpath's DO100 macro; the maker's wheel source identifies it as Dingo-O. Clearpath's Dingo page matches the listing's 13 kg weight, 20 kg payload and 1.3 m/s speed.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper selects omni_4wd and mecanum wheels front and rear. The maker's wheel source identifies these as Dingo-O wheels, and the wrapper adds no optional attachments.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper declares Apache-2.0. The maker's platform package declares BSD, and its pinned repository supplies a BSD-3-Clause license; no separate restrictive notice was found in the inspected DO100 mesh directory.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display, derivatives and distribution; BSD-3-Clause permits redistribution with or without modification, subject to notice and non-endorsement conditions. Both license texts are in package-LICENSE.txt.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 686 × 517 × 111 mm is consistent with the maker's 686 × 517 × 114 mm specification; the height difference is about 2.4%.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The converted model reports four continuous wheel joints, but neither the supplied listing specifications nor the inspected maker page publishes a comparable joint DoF count.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes a chassis and four mecanum wheels, matching the reported five components and the displayed groups. Mount and IMU links exist in the source without visible geometry; the listing discloses omitted accessories and antennas.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/global-robot-index/robot-models/tree/7b618453db74/gri_models/sources/wrappers\",\n    \"https://raw.githubusercontent.com/global-robot-index/robot-models/7b618453db74dffd9503a78519327660e073b530/gri_models/sources/wrappers/clearpath_do100.urdf.xacro\",\n    \"https://raw.githubusercontent.com/global-robot-index/robot-models/7b618453db74dffd9503a78519327660e073b530/LICENSE\",\n    \"https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description\",\n    \"https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/meshes/do100\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf/do100/do100.urdf.xacro\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf/do100/drivetrain/wheels.urdf.xacro\",\n    \"https://clearpathrobotics.com/dingo-indoor-mobile-robot/\",\n    \"https://globalrobotindex.com/en/robots/clearpath-robotics-dingo (fetch returned HTTP 429)\"\n  ],\n  \"summary\": \"The source and maker evidence support the Dingo-O identity, variant, dimensions and licensing; a published joint DoF count was not available for comparison.\"\n}",
+ "sandbox": true,
+ "listing_sha": "6fd2bd6ec19f",
+ "evidence_basis": "d5df0752edf1"
+}
