@@ -1,0 +1,151 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "3b0d528209fd",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc2de7678ffeE3BvPew1CkNJDT",
+ "started": "2026-12-03T18:18:57Z",
+ "seconds": 1069,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/robots/rbvogui/rbvogui.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3cbe9c9/robots/rbvogui",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_sensors/0b86070f82b588cae5dd3abfe36fb6e478b7807e/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RobotnikAutomation/robotnik_sensors/tree/0b86070f82b588cae5dd3abfe36fb6e478b7807e",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://robotnik.eu/products/mobile-robots/rb-vogui/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/urdf/bases/rbvogui/rbvogui_base.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/RobotnikAutomation/robotnik_description/git/trees/48b4d3cbe9c9db56cca7b6b1976890547c431d95?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/RobotnikAutomation/robotnik_sensors/git/trees/0b86070f82b588cae5dd3abfe36fb6e478b7807e?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's pinned file names the robot rbvogui, and its product page distinguishes the 150 kg RB-VOGUI base from the arm-equipped RB-VOGUI+. The listing does not specify a hardware revision; the source does not establish a serial-number range."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source instantiates four steering wheels and two SICK S300 scanners; the measured model is 530 mm high. The specific claim that this is the original 2021 configuration could not be independently verified from the sources opened."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Both pinned repositories have root BSD-3-Clause licences. The repository trees inspected show no separate mesh licence or exclusion for the assets used."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both licences permit redistribution with or without modification, subject to notice preservation and non-endorsement. Both notices appear in package-LICENSE.txt."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The listing supplies no comparable dimension. The reported 2021 datasheet dimensions and the claimed comparison with the 2024 revision were not independently verified; the source base does confirm a 736 mm wheelbase from its ±0.368 m wheel offsets."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The expanded description reports four steering and four wheel joints, but the listing supplies no comparable published DoF count."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The source supports the stated steering, scanner, camera and IMU assembly, and the explode note describes link separation. However, the visitor-facing claim that it represents the original 2021 configuration rather than the 2024 Outdoor Scan configuration could not be verified against those datasheets."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The visitor-facing historical configuration and datasheet comparison is not independently substantiated by the sources available for this review.",
+    "where": "model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "Supply the cited 2021 and July 2024 maker datasheets for verification, or qualify or remove the historical comparison."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3cbe9c9/robots/rbvogui",
+   "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/robots/rbvogui/rbvogui.urdf.xacro",
+   "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/urdf/bases/rbvogui/rbvogui_base.urdf.xacro",
+   "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/LICENSE",
+   "https://github.com/RobotnikAutomation/robotnik_sensors/tree/0b86070f82b588cae5dd3abfe36fb6e478b7807e",
+   "https://raw.githubusercontent.com/RobotnikAutomation/robotnik_sensors/0b86070f82b588cae5dd3abfe36fb6e478b7807e/LICENSE",
+   "https://api.github.com/repos/RobotnikAutomation/robotnik_description/git/trees/48b4d3cbe9c9db56cca7b6b1976890547c431d95?recursive=1",
+   "https://api.github.com/repos/RobotnikAutomation/robotnik_sensors/git/trees/0b86070f82b588cae5dd3abfe36fb6e478b7807e?recursive=1",
+   "https://robotnik.eu/products/mobile-robots/rb-vogui/"
+  ],
+  "summary": "The maker's RB-VOGUI source and permissive licences support publication, but the historical configuration claim and dimensional comparison remain unverified."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker's pinned file names the robot rbvogui, and its product page distinguishes the 150 kg RB-VOGUI base from the arm-equipped RB-VOGUI+. The listing does not specify a hardware revision; the source does not establish a serial-number range.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The source instantiates four steering wheels and two SICK S300 scanners; the measured model is 530 mm high. The specific claim that this is the original 2021 configuration could not be independently verified from the sources opened.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"Both pinned repositories have root BSD-3-Clause licences. The repository trees inspected show no separate mesh licence or exclusion for the assets used.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Both licences permit redistribution with or without modification, subject to notice preservation and non-endorsement. Both notices appear in package-LICENSE.txt.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The listing supplies no comparable dimension. The reported 2021 datasheet dimensions and the claimed comparison with the 2024 revision were not independently verified; the source base does confirm a 736 mm wheelbase from its ±0.368 m wheel offsets.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The expanded description reports four steering and four wheel joints, but the listing supplies no comparable published DoF count.\"},\"no_fabrication\":{\"result\":\"uncertain\",\"note\":\"The source supports the stated steering, scanner, camera and IMU assembly, and the explode note describes link separation. However, the visitor-facing claim that it represents the original 2021 configuration rather than the 2024 Outdoor Scan configuration could not be verified against those datasheets.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The visitor-facing historical configuration and datasheet comparison is not independently substantiated by the sources available for this review.\",\"where\":\"model_on_gri.limitations_shown_to_visitors\",\"fix_hint\":\"Supply the cited 2021 and July 2024 maker datasheets for verification, or qualify or remove the historical comparison.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3cbe9c9/robots/rbvogui\",\"https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/robots/rbvogui/rbvogui.urdf.xacro\",\"https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/urdf/bases/rbvogui/rbvogui_base.urdf.xacro\",\"https://raw.githubusercontent.com/RobotnikAutomation/robotnik_description/48b4d3cbe9c9db56cca7b6b1976890547c431d95/LICENSE\",\"https://github.com/RobotnikAutomation/robotnik_sensors/tree/0b86070f82b588cae5dd3abfe36fb6e478b7807e\",\"https://raw.githubusercontent.com/RobotnikAutomation/robotnik_sensors/0b86070f82b588cae5dd3abfe36fb6e478b7807e/LICENSE\",\"https://api.github.com/repos/RobotnikAutomation/robotnik_description/git/trees/48b4d3cbe9c9db56cca7b6b1976890547c431d95?recursive=1\",\"https://api.github.com/repos/RobotnikAutomation/robotnik_sensors/git/trees/0b86070f82b588cae5dd3abfe36fb6e478b7807e?recursive=1\",\"https://robotnik.eu/products/mobile-robots/rb-vogui/\"],\"summary\":\"The maker's RB-VOGUI source and permissive licences support publication, but the historical configuration claim and dimensional comparison remain unverified.\"}",
+ "sandbox": true,
+ "listing_sha": "cff5a057dd1f",
+ "evidence_basis": "2464b9f2549e"
+}

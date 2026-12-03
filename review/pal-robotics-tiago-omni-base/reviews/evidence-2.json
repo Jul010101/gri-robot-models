@@ -1,0 +1,159 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "053f59888eec",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc2b6a830ffejaMg5s6V5CsEka",
+ "started": "2026-12-03T19:02:26Z",
+ "seconds": 44,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_urdf_utils/f5871001173e140b48d7a41debf04cc76babf1d2/urdf/laser/sick_tim571_laser.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/omni_base_description/robots/omni_base.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/pal_urdf_utils/f5871001173e140b48d7a41debf04cc76babf1d2/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://pal-robotics.com/robot/tiago-omni-base/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pal-robotics/pal_urdf_utils/tree/f5871001173e140b48d7a41debf04cc76babf1d2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pal-robotics/omni_base_robot/tree/70fa272c16da/omni_base_description/robots",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/README.md)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/omni_base_description/urdf/base/base.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/pal-robotics/pal_urdf_utils/git/trees/f5871001173e140b48d7a41debf04cc76babf1d2?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/pal-robotics/omni_base_robot/git/trees/70fa272c16daf2147b5827948fb90bc6e30f9478?recursive=1",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "PAL’s source names the robot omni_base and defines four wheel units. PAL’s TIAGo OMNI Base page describes four mecanum wheels, two LiDARs, a 100 kg payload and 500 × 720 × 310 mm dimensions, consistent with the listing and model. The source does not identify a hardware revision or serial range."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source defaults to front and rear sick-571 lasers, no camera and no add-on, and defines four wheel units. The TIM571 xacro references the TIM551 shell mesh; that substitution is disclosed to visitors."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "Both pinned repositories have an Apache-2.0 root licence. Their complete repository trees show the relevant meshes and no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. The package LICENSE contains both repository licence texts. Preserve applicable notices and identify modifications as required by section 4."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 716 × 497 × 330 mm is consistent with PAL’s 720 × 500 × 310 mm specification; the height difference is approximately 6.5% and is disclosed."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The model has four continuous wheel joints, consistent with PAL’s four-wheel description, but neither the supplied listing nor the maker page gives a comparable joint DoF specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported component groups and four moving wheel joints are consistent with the source expansion. The explode note limits it to visual link separation, and the camera, add-on and reused laser-shell limitations are disclosed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://pal-robotics.com/robot/tiago-omni-base/",
+   "https://github.com/pal-robotics/omni_base_robot/tree/70fa272c16da/omni_base_description/robots",
+   "https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/omni_base_description/robots/omni_base.urdf.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/omni_base_description/urdf/base/base.urdf.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/LICENSE",
+   "https://api.github.com/repos/pal-robotics/omni_base_robot/git/trees/70fa272c16daf2147b5827948fb90bc6e30f9478?recursive=1",
+   "https://github.com/pal-robotics/pal_urdf_utils/tree/f5871001173e140b48d7a41debf04cc76babf1d2",
+   "https://raw.githubusercontent.com/pal-robotics/pal_urdf_utils/f5871001173e140b48d7a41debf04cc76babf1d2/urdf/laser/sick_tim571_laser.urdf.xacro",
+   "https://raw.githubusercontent.com/pal-robotics/pal_urdf_utils/f5871001173e140b48d7a41debf04cc76babf1d2/LICENSE",
+   "https://api.github.com/repos/pal-robotics/pal_urdf_utils/git/trees/f5871001173e140b48d7a41debf04cc76babf1d2?recursive=1"
+  ],
+  "summary": "The maker’s model matches the TIAGo OMNI Base and is permissively licensed, with its dimensional and sensor-geometry limitations disclosed; a published joint DoF comparison is unavailable."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"PAL’s source names the robot omni_base and defines four wheel units. PAL’s TIAGo OMNI Base page describes four mecanum wheels, two LiDARs, a 100 kg payload and 500 × 720 × 310 mm dimensions, consistent with the listing and model. The source does not identify a hardware revision or serial range.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source defaults to front and rear sick-571 lasers, no camera and no add-on, and defines four wheel units. The TIM571 xacro references the TIM551 shell mesh; that substitution is disclosed to visitors.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"Both pinned repositories have an Apache-2.0 root licence. Their complete repository trees show the relevant meshes and no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. The package LICENSE contains both repository licence texts. Preserve applicable notices and identify modifications as required by section 4.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 716 × 497 × 330 mm is consistent with PAL’s 720 × 500 × 310 mm specification; the height difference is approximately 6.5% and is disclosed.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The model has four continuous wheel joints, consistent with PAL’s four-wheel description, but neither the supplied listing nor the maker page gives a comparable joint DoF specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported component groups and four moving wheel joints are consistent with the source expansion. The explode note limits it to visual link separation, and the camera, add-on and reused laser-shell limitations are disclosed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://pal-robotics.com/robot/tiago-omni-base/\",\n    \"https://github.com/pal-robotics/omni_base_robot/tree/70fa272c16da/omni_base_description/robots\",\n    \"https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/omni_base_description/robots/omni_base.urdf.xacro\",\n    \"https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/omni_base_description/urdf/base/base.urdf.xacro\",\n    \"https://raw.githubusercontent.com/pal-robotics/omni_base_robot/70fa272c16daf2147b5827948fb90bc6e30f9478/LICENSE\",\n    \"https://api.github.com/repos/pal-robotics/omni_base_robot/git/trees/70fa272c16daf2147b5827948fb90bc6e30f9478?recursive=1\",\n    \"https://github.com/pal-robotics/pal_urdf_utils/tree/f5871001173e140b48d7a41debf04cc76babf1d2\",\n    \"https://raw.githubusercontent.com/pal-robotics/pal_urdf_utils/f5871001173e140b48d7a41debf04cc76babf1d2/urdf/laser/sick_tim571_laser.urdf.xacro\",\n    \"https://raw.githubusercontent.com/pal-robotics/pal_urdf_utils/f5871001173e140b48d7a41debf04cc76babf1d2/LICENSE\",\n    \"https://api.github.com/repos/pal-robotics/pal_urdf_utils/git/trees/f5871001173e140b48d7a41debf04cc76babf1d2?recursive=1\"\n  ],\n  \"summary\": \"The maker’s model matches the TIAGo OMNI Base and is permissively licensed, with its dimensional and sensor-geometry limitations disclosed; a published joint DoF comparison is unavailable.\"\n}",
+ "sandbox": true,
+ "listing_sha": "85845834948e",
+ "evidence_basis": "988f93555494"
+}

@@ -1,0 +1,181 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "0164603eea69",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc314a14bffeZmseIgXrq40bPD",
+ "started": "2026-12-03T17:19:47Z",
+ "seconds": 1099,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/user_manual_husky",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_config/tree/ccb72ffd6cf67006e751124d4ec8f9797d2d9562",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23ceb8bc2001NS4n7iOJiCjfwe",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/clearpathrobotics/clearpath_common/git/trees/66fac2a24fb6a4de6ded310e415def115f0b258d?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/clearpathrobotics/clearpath_config/git/trees/ccb72ffd6cf67006e751124d4ec8f9797d2d9562?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_sensors_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/a300/a300_default.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The expanded model is named husky_a300 in facts.json, and the rendered four-wheel platform resembles the maker's A300 reference. Clearpath's manual distinguishes the A300 from the A200 and specifies a 990 × 698 mm platform in the listing's approximate 100 kg payload class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The expanded link list names four wheels, front and rear bumpers, and a top plate; these are consistent with the rendered model and the stated variant. The pinned A300 default configuration also specifies both bumpers and the top plate."
+   },
+   "licence_covers_asset": {
+    "result": "uncertain",
+    "note": "The pinned maker repository has a BSD-3-Clause root licence, and both description packages declare BSD. However, the local assembly wrapper and its source location are not available in the review folder, while source_repository, commit and source_folder_url are blank. The claimed complete provenance and applicability to every file used cannot be verified."
+   },
+   "licence_permits_use": {
+    "result": "uncertain",
+    "note": "The shipped Apache-2.0 text permits public display, derivatives and redistribution, and the pinned repository's BSD-3-Clause licence permits redistribution with or without modification subject to notice preservation. Both notices are in package-LICENSE.txt, but permission for the complete asset cannot be established without verifying its assembly and all dependencies."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 990 × 698 × 381 mm is consistent with the maker manual's 990 × 698 × 372 mm; the height difference is approximately 2.4%."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The model has four continuous wheel joints, but the listing supplies no comparable degrees-of-freedom specification."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The expanded link names and render support the stated wheels, bumpers and top plate, and the pinned default YAML specifies a Phidgets IMU at the claimed coordinates. The assembly wrapper is unavailable, so its IMU placement, unmodified macro use and claim that only controller integration was disabled cannot be independently confirmed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The assembly wrapper's source repository, commit and folder URL are blank, and the wrapper itself is not available for inspection. This prevents verification of complete geometry provenance, licence coverage and the production team's assembly claims.",
+    "where": "facts.json asset.source_repository, asset.commit, asset.source_folder_url and clearpath_a300.urdf.xacro",
+    "fix_hint": "Provide the exact wrapper and a stable source URL or package copy, identify every included macro and mesh at pinned revisions, and document any modifications and applicable notices."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "sheet.png",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_sensors_description/package.xml",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/a300/a300_default.yaml",
+   "https://github.com/clearpathrobotics/clearpath_config/tree/ccb72ffd6cf67006e751124d4ec8f9797d2d9562",
+   "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/user_manual_husky",
+   "https://api.github.com/repos/clearpathrobotics/clearpath_common/git/trees/66fac2a24fb6a4de6ded310e415def115f0b258d?recursive=1",
+   "https://api.github.com/repos/clearpathrobotics/clearpath_config/git/trees/ccb72ffd6cf67006e751124d4ec8f9797d2d9562?recursive=1"
+  ],
+  "summary": "The model and dimensions are consistent with Husky A300, but incomplete assembly provenance prevents establishing licence coverage for the complete asset."
+ },
+ "raw": "ariant_label\":{\"result\":\"pass\",\"note\":\"The expanded link list names four wheels, front and rear bumpers, and a top plate; these are consistent with the rendered model and the stated variant. The pinned A300 default configuration also specifies both bumpers and the top plate.\"},\"licence_covers_asset\":{\"result\":\"uncertain\",\"note\":\"The pinned maker repository has a BSD-3-Clause root licence, and both description packages declare BSD. However, the local assembly wrapper and its source location are not available in the review folder, while source_repository, commit and source_folder_url are blank. The claimed complete provenance and applicability to every file used cannot be verified.\"},\"licence_permits_use\":{\"result\":\"uncertain\",\"note\":\"The shipped Apache-2.0 text permits public display, derivatives and redistribution, and the pinned repository's BSD-3-Clause licence permits redistribution with or without modification subject to notice preservation. Both notices are in package-LICENSE.txt, but permission for the complete asset cannot be established without verifying its assembly and all dependencies.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 990 × 698 × 381 mm is consistent with the maker manual's 990 × 698 × 372 mm; the height difference is approximately 2.4%.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The model has four continuous wheel joints, but the listing supplies no comparable degrees-of-freedom specification.\"},\"no_fabrication\":{\"result\":\"uncertain\",\"note\":\"The expanded link names and render support the stated wheels, bumpers and top plate, and the pinned default YAML specifies a Phidgets IMU at the claimed coordinates. The assembly wrapper is unavailable, so its IMU placement, unmodified macro use and claim that only controller integration was disabled cannot be independently confirmed.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The assembly wrapper's source repository, commit and folder URL are blank, and the wrapper itself is not available for inspection. This prevents verification of complete geometry provenance, licence coverage and the production team's assembly claims.\",\"where\":\"facts.json asset.source_repository, asset.commit, asset.source_folder_url and clearpath_a300.urdf.xacro\",\"fix_hint\":\"Provide the exact wrapper and a stable source URL or package copy, identify every included macro and mesh at pinned revisions, and document any modifications and applicable notices.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"sheet.png\",\"https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description\",\"https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/urdf\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_sensors_description/package.xml\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/a300/a300_default.yaml\",\"https://github.com/clearpathrobotics/clearpath_config/tree/ccb72ffd6cf67006e751124d4ec8f9797d2d9562\",\"https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/user_manual_husky\",\"https://api.github.com/repos/clearpathrobotics/clearpath_common/git/trees/66fac2a24fb6a4de6ded310e415def115f0b258d?recursive=1\",\"https://api.github.com/repos/clearpathrobotics/clearpath_config/git/trees/ccb72ffd6cf67006e751124d4ec8f9797d2d9562?recursive=1\"],\"summary\":\"The model and dimensions are consistent with Husky A300, but incomplete assembly provenance prevents establishing licence coverage for the complete asset.\"}",
+ "sandbox": true,
+ "listing_sha": "39e12a7eb593",
+ "evidence_basis": "75347dc0add6"
+}

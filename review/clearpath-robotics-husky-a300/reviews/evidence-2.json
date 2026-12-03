@@ -1,0 +1,159 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "c275a3b2c384",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc2b83f83ffecvHWAulycJpFRQ",
+ "started": "2026-12-03T19:00:42Z",
+ "seconds": 44,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/user_manual_husky",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/global-robot-index/robot-models/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f/gri_models/sources/wrappers/clearpath_a300.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/global-robot-index/robot-models/tree/33e1e1f5f4e5/gri_models/sources/wrappers",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23d47ed7d001cTaFgAN8aelkek",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/a300/a300_default.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/meshes/a300",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_sensors_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/global-robot-index/robot-models/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f/LICENSE",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The wrapper names the robot husky_a300 and instantiates Clearpath's A300 macro. Clearpath documents Husky A300 separately from A200; the measured size and approximately 100 kg payload class are consistent with the A300 manual."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The wrapper selects outdoor front and rear wheels and instantiates front and rear bumpers and the default top plate. These attachments also appear in Clearpath's pinned A300 default configuration."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The wrapper declares Apache-2.0. The pinned Clearpath repository has a BSD-3-Clause root licence, and both platform and sensor description packages declare BSD; the inspected A300 mesh directory shows no separate licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, modification and distribution; BSD-3-Clause permits redistribution with or without modification, subject to notice and non-endorsement conditions. Both licence texts and the Clearpath copyright notice appear in package-LICENSE.txt."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 990 × 698 × 381 mm is consistent with the maker manual's 990 × 698 × 372 mm; the height difference is about 2.4%."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The model has four continuous wheel joints, but the provided listing has no published DoF value for comparison."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The wrapper instantiates the stated wheels, bumpers, top plate and IMU, and the supplied expanded-joint list supports the four wheel joints. The visitor limitations and explode note do not claim optional payloads or a real disassembly procedure. The pinned default configuration confirms the IMU position and attachments; the assertion that all imported geometry is unmodified was not independently verified file by file."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/global-robot-index/robot-models/tree/33e1e1f5f4e5/gri_models/sources/wrappers",
+   "https://raw.githubusercontent.com/global-robot-index/robot-models/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f/gri_models/sources/wrappers/clearpath_a300.urdf.xacro",
+   "https://raw.githubusercontent.com/global-robot-index/robot-models/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f/LICENSE",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/meshes/a300",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_sensors_description/package.xml",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/a300/a300_default.yaml",
+   "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/user_manual_husky"
+  ],
+  "summary": "The A300 identity, configuration, dimensions and licensing are supported; a numerical DoF comparison is unavailable."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper names the robot husky_a300 and instantiates Clearpath's A300 macro. Clearpath documents Husky A300 separately from A200; the measured size and approximately 100 kg payload class are consistent with the A300 manual.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper selects outdoor front and rear wheels and instantiates front and rear bumpers and the default top plate. These attachments also appear in Clearpath's pinned A300 default configuration.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper declares Apache-2.0. The pinned Clearpath repository has a BSD-3-Clause root licence, and both platform and sensor description packages declare BSD; the inspected A300 mesh directory shows no separate licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display, modification and distribution; BSD-3-Clause permits redistribution with or without modification, subject to notice and non-endorsement conditions. Both licence texts and the Clearpath copyright notice appear in package-LICENSE.txt.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 990 × 698 × 381 mm is consistent with the maker manual's 990 × 698 × 372 mm; the height difference is about 2.4%.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The model has four continuous wheel joints, but the provided listing has no published DoF value for comparison.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The wrapper instantiates the stated wheels, bumpers, top plate and IMU, and the supplied expanded-joint list supports the four wheel joints. The visitor limitations and explode note do not claim optional payloads or a real disassembly procedure. The pinned default configuration confirms the IMU position and attachments; the assertion that all imported geometry is unmodified was not independently verified file by file.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/global-robot-index/robot-models/tree/33e1e1f5f4e5/gri_models/sources/wrappers\",\n    \"https://raw.githubusercontent.com/global-robot-index/robot-models/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f/gri_models/sources/wrappers/clearpath_a300.urdf.xacro\",\n    \"https://raw.githubusercontent.com/global-robot-index/robot-models/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f/LICENSE\",\n    \"https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description\",\n    \"https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/meshes/a300\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_sensors_description/package.xml\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/a300/a300_default.yaml\",\n    \"https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/user_manual_husky\"\n  ],\n  \"summary\": \"The A300 identity, configuration, dimensions and licensing are supported; a numerical DoF comparison is unavailable.\"\n}",
+ "sandbox": true,
+ "listing_sha": "39e12a7eb593",
+ "evidence_basis": "d8d3bf4af97e"
+}

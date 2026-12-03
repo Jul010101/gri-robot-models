@@ -5,7 +5,7 @@
  "asset": false,
  "options": [],
  "category": "amr",
- "variant": "RB-VOGUI — four steering wheels, two S300 scanners and two D435 cameras",
+ "variant": "RB-VOGUI — original 530 mm-high base, four-wheel steering, S300 scanners",
  "model": {
   "file": "model.glb",
   "format": "glb",
@@ -32,6 +32,8 @@
  },
  "modes": [
   "orbit",
+  "explode",
+  "parts",
   "joints"
  ],
  "bodies": [
@@ -123,7 +125,7 @@
   {
    "node": "n5",
    "name": "front_right_base_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": null,
    "ex": [
     0.0,
@@ -140,7 +142,7 @@
   {
    "node": "n6",
    "name": "front_right_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": "n5",
    "ex": [
     0.0001,
@@ -157,7 +159,7 @@
   {
    "node": "n7",
    "name": "front_left_base_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": null,
    "ex": [
     0.0,
@@ -174,7 +176,7 @@
   {
    "node": "n8",
    "name": "front_left_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": "n7",
    "ex": [
     0.0001,
@@ -191,7 +193,7 @@
   {
    "node": "n9",
    "name": "back_left_base_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": null,
    "ex": [
     0.0,
@@ -208,7 +210,7 @@
   {
    "node": "n10",
    "name": "back_left_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": "n9",
    "ex": [
     0.0001,
@@ -225,7 +227,7 @@
   {
    "node": "n11",
    "name": "back_right_base_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": null,
    "ex": [
     0.0,
@@ -242,7 +244,7 @@
   {
    "node": "n12",
    "name": "back_right_wheel",
-   "part": "body",
+   "part": "wheel",
    "parent": "n11",
    "ex": [
     0.0001,
@@ -259,7 +261,7 @@
   {
    "node": "n13",
    "name": "imu_base_link",
-   "part": "body",
+   "part": "sensor",
    "parent": null,
    "ex": [
     0.0,
@@ -276,7 +278,7 @@
   {
    "node": "n14",
    "name": "front_laser_base_link",
-   "part": "body",
+   "part": "sensor",
    "parent": null,
    "ex": [
     0.0,
@@ -293,7 +295,7 @@
   {
    "node": "n15",
    "name": "rear_laser_base_link",
-   "part": "body",
+   "part": "sensor",
    "parent": null,
    "ex": [
     0.0,
@@ -310,7 +312,7 @@
   {
    "node": "n16",
    "name": "front_rgbd_camera_link",
-   "part": "body",
+   "part": "sensor",
    "parent": null,
    "ex": [
     0.0,
@@ -327,7 +329,7 @@
   {
    "node": "n17",
    "name": "rear_rgbd_camera_link",
-   "part": "body",
+   "part": "sensor",
    "parent": null,
    "ex": [
     0.0,
@@ -350,7 +352,18 @@
     "n1",
     "n2",
     "n3",
-    "n4",
+    "n4"
+   ],
+   "anchor": [
+    -0.012,
+    0.3976,
+    0.0
+   ],
+   "fields": []
+  },
+  {
+   "part": "wheel",
+   "nodes": [
     "n5",
     "n6",
     "n7",
@@ -358,7 +371,18 @@
     "n9",
     "n10",
     "n11",
-    "n12",
+    "n12"
+   ],
+   "anchor": [
+    0.368,
+    0.2111,
+    0.1953
+   ],
+   "fields": []
+  },
+  {
+   "part": "sensor",
+   "nodes": [
     "n13",
     "n14",
     "n15",
@@ -366,9 +390,9 @@
     "n17"
    ],
    "anchor": [
-    -0.084,
-    0.2612,
-    0.0286
+    0.1174,
+    0.333,
+    0.129
    ],
    "fields": []
   }
@@ -563,7 +587,7 @@
   "origin": "maker",
   "converted": {
    "tool": "gri-models 0.2.1",
-   "at": "2026-12-03T17:38:36Z"
+   "at": "2026-12-03T18:00:54Z"
   },
   "ai": {
    "used": false
@@ -601,8 +625,8 @@
    "zh": "转换时源图像纹理被简化为网格平均颜色；印刷标记以及仅由纹理表现的相机或扫描仪表面细节未被保留。"
   },
   {
-   "en": "Identity check unresolved: the unscaled source assembly measures about 1161 × 761 × 530 mm; the cited July 2024 datasheet lists 1044 × 776 × 742 mm. This source configuration has not been verified as the same hardware revision. Geometry has not been rescaled or supplemented.",
-   "zh": "型号核对未解决：未缩放的源装配约为1161×761×530毫米，所引用的2024年7月数据表为1044×776×742毫米。尚未确认此源配置对应相同硬件修订版，未缩放或补造几何。"
+   "en": "Shows the original 530 mm-high base configuration documented in Robotnik’s 2021 datasheet. The S300 scanners extend the model’s overall footprint beyond the nominal chassis dimensions. It does not represent the taller Outdoor Scan configuration in the July 2024 datasheet.",
+   "zh": "展示Robotnik 2021年数据表记载的530毫米高底盘配置。S300扫描仪使模型整体占地尺寸超出标称底盘尺寸，不代表2024年7月数据表中更高的Outdoor Scan配置。"
   }
  ],
  "verification": {
@@ -618,7 +642,7 @@
     "id": "parts",
     "ok": true,
     "level": "block",
-    "detail": "1 parts"
+    "detail": "3 parts"
    },
    {
     "id": "explode-finite",

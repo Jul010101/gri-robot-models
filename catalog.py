@@ -972,18 +972,27 @@ CATALOG += [
     dict(gri='robotnik-rb-vogui', cat='amr',
          src='git:https://github.com/RobotnikAutomation/robotnik_description@48b4d3cbe9c9db56cca7b6b1976890547c431d95:'
              'robots/rbvogui/rbvogui.urdf.xacro',
-         variant='RB-VOGUI — four steering wheels, two S300 scanners and two D435 cameras',
+          variant='RB-VOGUI — original 530 mm-high base, four-wheel steering, S300 scanners',
          author='Robotnik Automation S.L.', origin='maker',
-         opts=dict(packages={'robotnik_sensors':
+          opts=dict(parts={r'^(front|back)_(left|right)_(base_)?wheel$': 'wheel',
+                           r'^(front|rear)_(laser_base|rgbd_camera)_link$': 'sensor',
+                           r'^imu_base_link$': 'sensor'}, packages={'robotnik_sensors':
                             'git:https://github.com/RobotnikAutomation/robotnik_sensors@'
                             '0b86070f82b588cae5dd3abfe36fb6e478b7807e:robotnik_sensors'},
                    xacro_args={'gazebo_ignition': 'false', 'prefix': '', 'namespace': 'robot'}),
-         ref_pages=['https://robotnik.eu/products/mobile-robots/rb-vogui',
+          ref_pages=['https://robotnik.eu/products/mobile-robots/rb-vogui',
+                     'https://robotnik.eu/wp-content/uploads/2021/06/Robotnik-RB-VOGUI-Datasheet-210628-EN-1.pdf',
                     'https://robotnik.eu/wp-content/uploads/2024/07/Robotnik_Datasheet_RB-VOGUI_2024_EN.pdf'],
          claims=['Robotnik separately names RB-VOGUI, RB-VOGUI+ and RB-VOGUI-XL. This entry uses the rbvogui file, '
                  'not the plus or XL variants. Its 736 mm wheelbase matches the manufacturer RB-VOGUI drawing. '
                  'The original assembly includes battery, lights, docking contact, VectorNav IMU, two SICK S300 '
-                 'scanners and two Intel D435 cameras; no manipulator is added.'],
+                  'scanners and two Intel D435 cameras; no manipulator is added.',
+                  'Robotnik’s 2021 datasheet (JB.04.21) documents the 1040 × 650 × 530 mm RB-VOGUI base, '
+                  '150 kg payload, 235 mm wheels and approximately 735 mm wheelbase. The source chassis is '
+                  '1040 × 650 mm and reaches 530 mm above ground, with approximately 235 mm wheels and '
+                  '736 mm wheelbase. Protruding S300 scanners extend the overall source bounds to 1161 × 761 mm. '
+                  'This supports the original base configuration, not the taller Outdoor Scan configuration '
+                  'in the July 2024 datasheet. The generic GRI listing does not specify a hardware revision.'],
          limits=(dict(en='Shows the maker’s pinned RB-VOGUI simulation assembly, not RB-VOGUI+ or XL. Published '
                          'datasheets differ across revisions; the source does not establish a serial-number range.',
                       zh='展示制造商发布的固定版本RB-VOGUI仿真装配，不代表RB-VOGUI+或XL。'
@@ -991,11 +1000,11 @@ CATALOG += [
                  dict(en='Source image textures are reduced to average mesh colours during conversion; printed '
                          'markings and texture-only camera or scanner surface details are not reproduced.',
                       zh='转换时源图像纹理被简化为网格平均颜色；印刷标记以及仅由纹理表现的相机或扫描仪表面细节未被保留。'),
-                 dict(en='Identity check unresolved: the unscaled source assembly measures about 1161 × 761 × 530 mm; '
-                         'the cited July 2024 datasheet lists 1044 × 776 × 742 mm. This source configuration has not '
-                         'been verified as the same hardware revision. Geometry has not been rescaled or supplemented.',
-                      zh='型号核对未解决：未缩放的源装配约为1161×761×530毫米，所引用的2024年7月数据表为'
-                         '1044×776×742毫米。尚未确认此源配置对应相同硬件修订版，未缩放或补造几何。'))),
+                  dict(en='Shows the original 530 mm-high base configuration documented in Robotnik’s 2021 datasheet. '
+                          'The S300 scanners extend the model’s overall footprint beyond the nominal chassis dimensions. '
+                          'It does not represent the taller Outdoor Scan configuration in the July 2024 datasheet.',
+                       zh='展示Robotnik 2021年数据表记载的530毫米高底盘配置。S300扫描仪使模型整体占地尺寸'
+                          '超出标称底盘尺寸，不代表2024年7月数据表中更高的Outdoor Scan配置。'))),
     # ESTUN's own description package (maintainer and author at estun.com, Apache-2.0); meshes are Git LFS:
     # git lfs pull --include "meshes/<model>/visual/**". Only the two types GRI lists by exact name.
     # The GRI listings have no photo; ESTUN's product pages (cookie redirect) give the references.

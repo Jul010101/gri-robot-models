@@ -1,0 +1,37 @@
+# Clearpath Warthog W200 3D model
+
+**Model shown:** Warthog W200 — standard yellow four-wheel platform  
+Interactive 3D, specs and sources: [Clearpath Warthog W200 on Global Robot Index](https://globalrobotindex.com/en/robots/clearpath-robotics-warthog-ugv#model3d).
+
+## Original source (credit)
+
+| | |
+|---|---|
+| Geometry by | Clearpath Robotics (geometry); GRI (assembly wrapper) |
+| Published as | the manufacturer's own model files |
+| Repository | [global-robot-index/robot-models](https://github.com/global-robot-index/robot-models) at commit [`33e1e1f5f4e5`](https://github.com/global-robot-index/robot-models/tree/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f) |
+| File | [`gri_models/sources/wrappers/clearpath_w200.urdf.xacro`](https://github.com/global-robot-index/robot-models/blob/33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f/gri_models/sources/wrappers/clearpath_w200.urdf.xacro) (Xacro) |
+| Also uses | `clearpath_platform_description` from [clearpathrobotics/clearpath_common](https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description) at `66fac2a24fb6` (BSD-3-Clause) |
+| Licence | Apache-2.0: full text and every notice in [LICENSE](LICENSE) |
+
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
+
+## What Global Robot Index changed
+
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 2 component groups (body, wheel) for the 3D viewer; 4 documented joints kept.
+- Xacro package clearpath_platform_description taken from https://github.com/clearpathrobotics/clearpath_common at 66fac2a24fb6
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
+
+**Known limitations:** Shows the manufacturer’s standard four-outdoor-wheel configuration. Optional payloads, tracks, manipulators and alternative wheel configurations are not represented. The unscaled maker geometry measures about 1524 × 1391 × 830 mm; the manual lists 1520 × 1380 × 830 mm. These small length/width differences are retained.
+
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/clearpath-robotics-warthog-ugv--fd16baefcb8e.glb) (version `fd16baefcb8e`), or rebuild it with `python -m gri_models.build =clearpath-robotics-warthog-ugv`.
+- Size: 0.83 m tall, 58712 triangles, 306 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/clearpath-robotics-warthog-ugv/`](../../review/clearpath-robotics-warthog-ugv/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

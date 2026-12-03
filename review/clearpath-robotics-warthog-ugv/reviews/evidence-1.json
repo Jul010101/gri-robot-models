@@ -1,0 +1,166 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "d8ca7ad1e365",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc303dffcffeP2X38KGoJYVff1",
+ "started": "2026-12-03T17:38:05Z",
+ "seconds": 61,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/warthog/user_manual_warthog",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/clearpathrobotics/clearpath_config/git/trees/ccb72ffd6cf67006e751124d4ec8f9797d2d9562?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/clearpathrobotics/clearpath_common/git/trees/66fac2a24fb6a4de6ded310e415def115f0b258d?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/w200/w200_default.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/common/types/platform.py",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/platform/platform.py",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The expanded robot is named warthog_w200 in facts.json. Clearpath's pinned platform.py identifies W200 as Warthog V2; the maker manual's 280 kg base weight and 272 kg payload match the listing. The rendered platform also resembles the maker's Warthog image."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "sheet.png shows a yellow four-wheel platform without visible payloads or tracks. The maker manual identifies four-wheel skid steer and standard tires; the pinned default configuration specifies no attachments."
+   },
+   "licence_covers_asset": {
+    "result": "uncertain",
+    "note": "The pinned maker package declares BSD in package.xml, and its repository has a BSD-3-Clause licence. However, the assembly wrapper itself and its source repository are not available or identified: facts.json leaves source_repository, commit and source_folder_url blank. The shipped Apache text alone does not establish that it applies to the wrapper or that the claimed assembly is unmodified."
+   },
+   "licence_permits_use": {
+    "result": "uncertain",
+    "note": "The maker repository's BSD-3-Clause terms permit redistribution with or without modification and notice preservation; its notice is included in package-LICENSE.txt. Apache-2.0 also permits the requested uses, but its application to the unavailable wrapper cannot be verified."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "facts.json measures 1.524 × 1.391 × 0.830 m overall; the maker's manual specifies 1.52 × 1.38 × 0.83 m."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "facts.json reports four continuous wheel joints, consistent with the four wheels shown, but the listing and opened maker manual provide no comparable published joint DoF count."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The render shows no obvious optional payload or exposed internal hardware, and facts.json lists four wheel joints. But the actual assembly wrapper is unavailable, so the claim that only ROS controller integration was disabled and no geometry was fabricated cannot be independently confirmed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The assembly wrapper's source repository, commit and source folder URL are blank, and the wrapper itself is not supplied. Its licence application and the claim of unmodified maker geometry cannot be verified.",
+    "where": "facts.json asset.source_repository, asset.commit, asset.source_folder_url and clearpath_w200.urdf.xacro",
+    "fix_hint": "Provide the complete wrapper at a pinned, accessible source location with its copyright and licence notice, and document its inputs and changes so the assembly can be checked against the maker files."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "sheet.png",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml",
+   "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/warthog/user_manual_warthog",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/w200/w200_default.yaml",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/common/types/platform.py",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/platform/platform.py",
+   "https://api.github.com/repos/clearpathrobotics/clearpath_common/git/trees/66fac2a24fb6a4de6ded310e415def115f0b258d?recursive=1",
+   "https://api.github.com/repos/clearpathrobotics/clearpath_config/git/trees/ccb72ffd6cf67006e751124d4ec8f9797d2d9562?recursive=1"
+  ],
+  "summary": "The model matches Warthog in appearance and size, but publication remains uncertain because the assembly wrapper and its licence provenance cannot be verified."
+ },
+ "raw": "json. Clearpath's pinned platform.py identifies W200 as Warthog V2; the maker manual's 280 kg base weight and 272 kg payload match the listing. The rendered platform also resembles the maker's Warthog image.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"sheet.png shows a yellow four-wheel platform without visible payloads or tracks. The maker manual identifies four-wheel skid steer and standard tires; the pinned default configuration specifies no attachments.\"},\"licence_covers_asset\":{\"result\":\"uncertain\",\"note\":\"The pinned maker package declares BSD in package.xml, and its repository has a BSD-3-Clause licence. However, the assembly wrapper itself and its source repository are not available or identified: facts.json leaves source_repository, commit and source_folder_url blank. The shipped Apache text alone does not establish that it applies to the wrapper or that the claimed assembly is unmodified.\"},\"licence_permits_use\":{\"result\":\"uncertain\",\"note\":\"The maker repository's BSD-3-Clause terms permit redistribution with or without modification and notice preservation; its notice is included in package-LICENSE.txt. Apache-2.0 also permits the requested uses, but its application to the unavailable wrapper cannot be verified.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"facts.json measures 1.524 × 1.391 × 0.830 m overall; the maker's manual specifies 1.52 × 1.38 × 0.83 m.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"facts.json reports four continuous wheel joints, consistent with the four wheels shown, but the listing and opened maker manual provide no comparable published joint DoF count.\"},\"no_fabrication\":{\"result\":\"uncertain\",\"note\":\"The render shows no obvious optional payload or exposed internal hardware, and facts.json lists four wheel joints. But the actual assembly wrapper is unavailable, so the claim that only ROS controller integration was disabled and no geometry was fabricated cannot be independently confirmed.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The assembly wrapper's source repository, commit and source folder URL are blank, and the wrapper itself is not supplied. Its licence application and the claim of unmodified maker geometry cannot be verified.\",\"where\":\"facts.json asset.source_repository, asset.commit, asset.source_folder_url and clearpath_w200.urdf.xacro\",\"fix_hint\":\"Provide the complete wrapper at a pinned, accessible source location with its copyright and licence notice, and document its inputs and changes so the assembly can be checked against the maker files.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"sheet.png\",\"https://github.com/clearpathrobotics/clearpath_common/tree/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/LICENSE\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/66fac2a24fb6a4de6ded310e415def115f0b258d/clearpath_platform_description/package.xml\",\"https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/warthog/user_manual_warthog\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/w200/w200_default.yaml\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/common/types/platform.py\",\"https://raw.githubusercontent.com/clearpathrobotics/clearpath_config/ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/platform/platform.py\",\"https://api.github.com/repos/clearpathrobotics/clearpath_common/git/trees/66fac2a24fb6a4de6ded310e415def115f0b258d?recursive=1\",\"https://api.github.com/repos/clearpathrobotics/clearpath_config/git/trees/ccb72ffd6cf67006e751124d4ec8f9797d2d9562?recursive=1\"],\"summary\":\"The model matches Warthog in appearance and size, but publication remains uncertain because the assembly wrapper and its licence provenance cannot be verified.\"}",
+ "sandbox": true,
+ "listing_sha": "1db2e29612f7",
+ "evidence_basis": "6af0001ab723"
+}
