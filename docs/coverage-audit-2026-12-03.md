@@ -33,6 +33,35 @@ These require different source discovery and geometry checks from full robots.
 
 ## Candidate acceptance
 
+`registry/coverage-queue.json` tracks every published listing by exact slug.
+Initial reconciliation: 186 live, 35 missing listings with an existing
+permission/identity request, and 1,831 awaiting source audit. The last number
+does **not** mean those listings lack usable files. Existing requests are
+linked to prevent duplicate outreach; their replies still need review.
+
+### Fastest-first execution order
+
+1. Exact model + clear geometry licence + all meshes present + standalone
+   URDF/MJCF: build first.
+2. Same evidence, but Xacro expansion, multiple repositories, CAD tessellation
+   or documented joint/pose fixes required: next batch.
+3. Ambiguous variant, incomplete geometry or unclear rights: resolve the
+   specific blocker with the manufacturer before publication.
+4. No source found after checking the manufacturer's resources: request an
+   exact-version model and redistribution permission.
+
+An outreach request should identify the affected listings, request URDF/MJCF
+with meshes or a complete STEP assembly (GLB/FBX/OBJ also usable for exterior
+display), ask for hardware revision, dimensions and joint information where
+available, and explicitly cover web display, conversion and downloadable
+redistribution with maker attribution. Never imply an exterior-only CAD model
+contains validated articulation or internal components.
+
+Check existing permission and maker-contact records first. Send external
+email only through the GRI HighLevel sub-account, with a dry run and a recorded
+message ID. Previously sent requests remain pending rather than being resent
+as a new batch.
+
 Count an import candidate only when a currently published listing without 3D
 matches a specific source model, its licence covers the geometry and permits
 redistribution, and the referenced geometry exists. A family-name match alone
