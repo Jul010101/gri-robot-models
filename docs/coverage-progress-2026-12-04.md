@@ -224,4 +224,9 @@ licensed A-generation geometry or use a separately sourced GX8C listing.
 
 CR16 build passed all automatic checks: 7 bodies, 6 revolute joints,
 232 × 395 × 1232 mm, 65,596 faces, approximately 327 KB. Existing deployed
-Dobot notices already include CR16. Independent reviews are running.
+Dobot notices already include CR16. Both independent reviews passed.
+Published version `3fa3eef8107a`; initial release-image fetch timed out,
+separate full smoke retry passed. Reconciled live count is now **200/2,134**.
+The queue records 1,860 pending source audits, seven partially audited source
+leads, 30 newly requested listings, 34 earlier requests, two variant holds and
+one geometry hold.

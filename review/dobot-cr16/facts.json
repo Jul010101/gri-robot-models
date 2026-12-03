@@ -1,5 +1,6 @@
 {
  "key": "dobot-cr16",
+ "model_version": "3fa3eef8107a",
  "gri_listing": {
   "slug": "dobot-cr16",
   "name": "CR16",
@@ -24,7 +25,7 @@
   }
  ],
  "asset": {
-  "variant_label": "CR16",
+  "variant_label": "CR16 — maker bare six-axis arm (not CR16A or CR16LA)",
   "options_shown": [],
   "source_repository": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4",
   "commit": "7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
@@ -55,7 +56,11 @@
     "joint6 (revolute)"
    ]
   },
-  "import_notes": []
+  "import_notes": [],
+  "claims_to_verify": [
+   "The maker CR16 page identifies 16 kg payload, 1000 mm working radius and 1223 mm maximum reach. Its dimensioned drawing matches source offsets of 176.5, 512, 363 and 125 mm; 512 + 363 + 125 = 1000 mm. The pinned cr16_robot.urdf contains six revolute joints and seven visual meshes, with one additional fixed dummy-root joint.",
+   "The repository root LICENSE is MIT, Copyright 2026 Dobot, and covers the supplied CR16 assets. All seven referenced STL files were checked; none is an identical copy of its corresponding CR10 mesh. Original source geometry, transforms and joint limits are retained."
+  ]
  },
  "licence": {
   "detected": {
@@ -96,7 +101,12 @@
     "components": 1
    }
   ],
-  "explode_note": "Visual separation of the documented links; not a disassembly procedure."
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "Shows the bare CR16 arm, not CR16A or CR16LA. Controller, cables, optional SafeSkin and end-effector tooling are not represented.",
+   "Unscaled zero-pose geometry measures approximately 231.8 × 395.0 × 1231.8 mm; the maker drawing gives 1223 mm upright height. The source terminal joint offset is 108.4 mm versus 111.4 mm in the drawing. These differences have not been corrected.",
+   "Source J3 limits are approximately ±163.9°, versus the maker’s ±160°. Source velocity limits are approximately 179.9°/s for J1–J2 and 222.9°/s for J3–J6, versus the maker’s 120°/s and 180°/s. Simulation limits are retained and are not physical operating specifications."
+  ]
  },
  "reference_images": [
   {
@@ -109,22 +119,49 @@
   {
    "file": "refs/02-maker.jpg",
    "kind": "maker",
-   "image_url": "https://www.dobot-robots.com/media/upload/cr-list/lists/cr16-ys(1).png",
-   "page": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "image_url": "https://de.dobot-robots.com/media/upload/cr-list/lists/cr16-ys(1).png",
+   "page": "https://de.dobot-robots.com/products/cr-series/cr16.html",
+   "note": "Official bare-arm product image visibly marked DOBOT CR16; no payload tooling."
+  },
+  {
+   "file": "refs/03-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://de.dobot-robots.com/media/upload/industrial/pd_poster.jpg",
+   "page": "https://de.dobot-robots.com/products/cr-series/cr16.html",
    "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/04-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://de.dobot-robots.com/media/upload/case/C7F44526-7654-42d4-BC8A-52DA28EA0316.png",
+   "page": "https://de.dobot-robots.com/products/cr-series/cr16.html",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/05-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/3SUE1gwk07Q/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=3SUE1gwk07Q",
+   "note": "thumbnail of the video 'DOBOT CR16 Gearbox screwdriving' (Dobot Robotics, official channel); may show other robots, people or a mock-up"
   }
  ],
  "measured": {
   "height_m": 1.232,
-  "footprint_m": [
+  "overall_extent_m": [
    0.232,
    0.395
   ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
   "moving_joints": 6,
   "components": 7,
   "joint_types": [
    "revolute"
   ],
+  "base_footprint_m": [
+   0.232,
+   0.186
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)",
   "reach_from_joint2_m": 1.092,
   "reach_note": "farthest geometry point from the 2nd joint axis in the shipped (zero) pose"
  },
@@ -176,7 +213,7 @@
     "id": "plausible-scale",
     "ok": true,
     "level": "block",
-    "detail": "1.232 m"
+    "detail": "1.232 m (need 0.03 < height < 4.0)"
    }
   ],
   "viewer": [
@@ -314,6 +351,5 @@
    "minY": -0.08368971180499328,
    "gpuMB": 1.8
   }
- },
- "model_version": "0b20be80d2c0"
+ }
 }

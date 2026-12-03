@@ -1,0 +1,181 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "3fa3eef8107a",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1ffa2caffeGxhCwa2UnUZVhk",
+ "started": "2026-12-03T22:22:20Z",
+ "seconds": 56,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr16_robot.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dobot-robots.com/products/cr-series/russian.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://de.dobot-robots.com/products/cr-series/cr16.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://de.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/git/trees/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/contents/dobot_rviz/meshes/cr16?ref=7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/contents/dobot_rviz?ref=7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/contents/dobot_rviz/meshes/cr10?ref=7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The listing name and reference image identify CR16, and the maker's pinned URDF names cr16_robot. Dobot identifies CR16 as a 16 kg, 1000 mm working-radius CR-series robot. The listing's CR A-Series family label is inconsistent and needs correction."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The URDF references seven CR16 arm meshes and six revolute joints, with no tooling or other options. Its bare-CR16 label matches the source."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository README identifies the project licence as MIT; its root licence applies without a mesh exclusion. The CR16 mesh directory contains the seven referenced STLs and no separate licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned MIT licence permits use, modification, publication, distribution and sale, subject to preservation of the copyright and permission notices. The supplied facts state that this licence ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 1.092 m distance to the farthest geometry point from joint 2 is within 15% of Dobot's 1.000 m working radius, although the measurement definitions differ. The listing supplies no height or footprint specification for comparison; Dobot calls 1.223 m maximum reach, not height."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The URDF has six revolute joints and one fixed dummy joint; the listing and Dobot's product table both give six axes."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven displayed components and six joints correspond to the source links and joints. The explode note describes visual separation rather than internal disassembly, and omitted accessories and differing simulation limits are disclosed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing identifies the family as CR A-Series, while Dobot places CR16 in the CR series and identifies CR16A as a separate CRA-series model. This creates a hardware-generation ambiguity despite the CR16 name and image.",
+    "where": "gri_listing.family",
+    "fix_hint": "Correct the family to CR series and retain the explicit distinction from CR16A."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "refs/01-photo.jpg",
+   "refs/02-maker.jpg",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf",
+   "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e",
+   "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr16_robot.urdf",
+   "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE",
+   "https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/package.xml",
+   "https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/contents/dobot_rviz/meshes/cr16?ref=7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
+   "https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/contents/dobot_rviz/meshes/cr10?ref=7807ef8fb31e8f86a76cd474a4a9cddffef6eca9",
+   "https://de.dobot-robots.com/products/cr-series/cr16.html",
+   "https://de.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+   "https://www.dobot-robots.com/products/cr-series/russian.html"
+  ],
+  "summary": "The source supports a licensed bare CR16 model, but the listing's incorrect CR A-Series family label should be corrected."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The listing name and reference image identify CR16, and the maker's pinned URDF names cr16_robot. Dobot identifies CR16 as a 16 kg, 1000 mm working-radius CR-series robot. The listing's CR A-Series family label is inconsistent and needs correction.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF references seven CR16 arm meshes and six revolute joints, with no tooling or other options. Its bare-CR16 label matches the source.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository README identifies the project licence as MIT; its root licence applies without a mesh exclusion. The CR16 mesh directory contains the seven referenced STLs and no separate licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned MIT licence permits use, modification, publication, distribution and sale, subject to preservation of the copyright and permission notices. The supplied facts state that this licence ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 1.092 m distance to the farthest geometry point from joint 2 is within 15% of Dobot's 1.000 m working radius, although the measurement definitions differ. The listing supplies no height or footprint specification for comparison; Dobot calls 1.223 m maximum reach, not height.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF has six revolute joints and one fixed dummy joint; the listing and Dobot's product table both give six axes.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The seven displayed components and six joints correspond to the source links and joints. The explode note describes visual separation rather than internal disassembly, and omitted accessories and differing simulation limits are disclosed.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The listing identifies the family as CR A-Series, while Dobot places CR16 in the CR series and identifies CR16A as a separate CRA-series model. This creates a hardware-generation ambiguity despite the CR16 name and image.\",\n      \"where\": \"gri_listing.family\",\n      \"fix_hint\": \"Correct the family to CR series and retain the explicit distinction from CR16A.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"refs/01-photo.jpg\",\n    \"refs/02-maker.jpg\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e/dobot_rviz/urdf\",\n    \"https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/tree/7807ef8fb31e\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/urdf/cr16_robot.urdf\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/LICENSE\",\n    \"https://raw.githubusercontent.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4/7807ef8fb31e8f86a76cd474a4a9cddffef6eca9/dobot_rviz/package.xml\",\n    \"https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/contents/dobot_rviz/meshes/cr16?ref=7807ef8fb31e8f86a76cd474a4a9cddffef6eca9\",\n    \"https://api.github.com/repos/Dobot-Arm/DOBOT_6Axis_ROS2_V4/contents/dobot_rviz/meshes/cr10?ref=7807ef8fb31e8f86a76cd474a4a9cddffef6eca9\",\n    \"https://de.dobot-robots.com/products/cr-series/cr16.html\",\n    \"https://de.dobot-robots.com/products/cra-series/dobot-cra-series.html\",\n    \"https://www.dobot-robots.com/products/cr-series/russian.html\"\n  ],\n  \"summary\": \"The source supports a licensed bare CR16 model, but the listing's incorrect CR A-Series family label should be corrected.\"\n}",
+ "sandbox": true,
+ "listing_sha": "1ed3c214f61c",
+ "evidence_basis": "92768df9dc00"
+}
