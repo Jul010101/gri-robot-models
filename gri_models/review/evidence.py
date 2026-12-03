@@ -190,6 +190,29 @@ def sheet(out: Path, files: list[tuple[str, Path]], refs: list[dict], title: str
     return f
 
 
+MANDATORY_RENDER_VIEWS = ('front', 'perspective', 'parts')
+
+
+def _valid_image(path: Path) -> bool:
+    """True when path is a nonempty file that Pillow can open and decode as an image."""
+    try:
+        if not path.is_file() or path.stat().st_size == 0:
+            return False
+        with Image.open(path) as im:
+            im.load()
+        return True
+    except Exception:
+        return False
+
+
+def packet_renders_valid(out: Path) -> bool:
+    """Fail-closed packet completeness: the mandatory renders (front, perspective,
+    parts) must exist and be valid nonempty image files before a packet is ready
+    to be declared ok or sent to visual review."""
+    rd = out / 'renders'
+    return all(_valid_image(rd / f'{view}.png') for view in MANDATORY_RENDER_VIEWS)
+
+
 def robot_row(slug: str) -> dict:
     rows = rest('GET', f'robots?select=id,slug,name_en,model_family,category_slug,image_url,image_source_url,'
                         f'companies(name_en,website)&slug=eq.{slug}')

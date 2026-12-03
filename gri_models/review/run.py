@@ -58,10 +58,12 @@ def entries(flt: str = '') -> list[dict]:
 
 
 def _packet(e: dict) -> str:
-    from .evidence import build
+    from .evidence import build, packet_renders_valid
     t = time.time()
     try:
         build(e)
+        if not packet_renders_valid(ROOT / 'review' / e['key']):
+            return f"{e['key']} FAILED packet not ready: mandatory renders missing or invalid"
         return f"{e['key']} ok {round(time.time() - t)}"
     except Exception as x:  # noqa: BLE001 - one broken package must not stop the batch
         return f"{e['key']} FAILED {type(x).__name__}: {x}"
@@ -71,6 +73,9 @@ def fresh(key: str) -> bool:
     """Evidence packet newer than the built model (rebuilds invalidate it)."""
     d, glb = ROOT / 'review' / key, ROOT / 'robots' / key / 'model.glb'
     if not ((d / 'sheet.png').exists() and (d / 'facts.json').exists()):
+        return False
+    from . import evidence
+    if not evidence.packet_renders_valid(d):
         return False
     made_for = json.loads((d / 'facts.json').read_text()).get('model_version')
     if made_for:  # same GLB bytes and metadata -> the packet still describes this model
@@ -255,7 +260,12 @@ def smoke(site: str, key: str, slug: str, v: str) -> str | None:
     want = f'/models/{key}--{v}.glb'
     err = 'not checked'
     for _ in range(6):
-        code, raw = _http('GET', f'{site}/en/robots/{slug}?smoke={v}')
+        try:
+            code, raw = _http('GET', f'{site}/en/robots/{slug}?smoke={v}')
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as x:
+            err = f'{type(x).__name__}: {x}'
+            time.sleep(10)
+            continue
         body = raw.decode(errors='replace')
         if code != 200:
             err = f'robot page HTTP {code}'
@@ -264,7 +274,12 @@ def smoke(site: str, key: str, slug: str, v: str) -> str | None:
         elif 'id="model3d"' not in body and key == slug:
             err = 'crawlable model section missing'
         else:
-            code, raw = _http('GET', f'{site}{want}', timeout=120)
+            try:
+                code, raw = _http('GET', f'{site}{want}', timeout=120)
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as x:
+                err = f'{type(x).__name__}: {x}'
+                time.sleep(10)
+                continue
             local = (ROOT / 'robots' / key / 'model.glb').stat().st_size
             if code != 200:
                 err = f'GLB HTTP {code}'
@@ -285,7 +300,10 @@ def _release_files(key: str, v: str) -> str | None:
     for k in ('preview_url', 'front_url'):
         if not meta.get(k):
             return f'{k} missing'
-        code, _ = _http('GET', meta[k], timeout=60)
+        try:
+            code, _ = _http('GET', meta[k], timeout=60)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as x:
+            return f'{k} {type(x).__name__}: {x}'
         if code != 200:
             return f'{k} HTTP {code}'
     return None
@@ -333,7 +351,10 @@ def _flush(ctx: dict) -> None:
     service(site, 'site', 'refresh')
     time.sleep(20)
     for key, slug, v in batch:
-        problem = smoke(site, key, slug, v)
+        try:
+            problem = smoke(site, key, slug, v)
+        except Exception as ex:  # safety net: a smoke hiccup never crashes the whole batch
+            problem = f'unexpected smoke error: {type(ex).__name__}: {ex}'
         if problem:
             rb = service(site, key, 'rollback', reason=f'smoke test failed: {problem}')
             print(f'{key}: SMOKE FAILED ({problem}) -> {rb.get("message")}', flush=True)
