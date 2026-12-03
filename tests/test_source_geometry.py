@@ -93,6 +93,9 @@ def packet(tmp_path, monkeypatch, upstream_available=True):
 def test_complete_packet_recomputed(tmp_path, monkeypatch):
     source = packet(tmp_path, monkeypatch)
     assert source['geometry']['references'] == 2 and source['geometry']['meshes'] == 1
+    closure = (tmp_path / source['geometry']['file']).read_text()
+    assert len(closure.splitlines()) > 20
+    assert max(map(len, closure.splitlines())) < 2000  # reader truncates long lines
     g.verify(tmp_path, source, tmp_path / 'cache')
     assert g.prepare(tmp_path, source, 'https://example.org/repo', tmp_path / 'cache') == source['geometry']
 

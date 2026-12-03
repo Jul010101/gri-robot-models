@@ -17,7 +17,7 @@ from pathlib import Path, PurePosixPath
 
 from lxml import etree
 
-SCHEMA = 1
+SCHEMA = 2  # pageable closure receipts; facet projections remain JSON-lines
 MAX_TRIANGLES = 1_000_000
 MAX_TOTAL_TRIANGLES = 3_000_000
 MAX_XML = 4 * 1024 * 1024
@@ -236,10 +236,15 @@ def derive(root: Path, source: dict, repository: str, cache: Path, write: bool =
                 r['sha256'] == r['pinned_sha256'] for r in comparisons)}
 
 
+def encoded_closure(report: dict) -> bytes:
+    """Keep the exhaustive reference map pageable by line-based review tools."""
+    return (json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n').encode()
+
+
 def prepare(root: Path, source: dict, repository: str, cache: Path) -> dict:
     try:
         report = derive(root, source, repository, cache, write=True)
-        data = encoded(report)
+        data = encoded_closure(report)
         # Upstream availability can change without changing the archive or geometry.
         # Keep each receipt immutable while allowing a later verified receipt.
         file = f'source-geometry/v{SCHEMA}/{source["metadata"]["sha256"]}/closure-{sha(data)}.json'
@@ -257,6 +262,6 @@ def verify(root: Path, source: dict, cache: Path) -> dict:
         raise ValueError('source geometry or upstream comparison unverified')
     report = derive(root, source, geometry['repository'], cache)
     data = safe_file(root, geometry['file'], 16 * 1024 * 1024)
-    if not report['upstream_verified'] or data != encoded(report) or sha(data) != geometry['sha256']:
+    if not report['upstream_verified'] or data != encoded_closure(report) or sha(data) != geometry['sha256']:
         raise ValueError('source geometry evidence differs')
     return report
