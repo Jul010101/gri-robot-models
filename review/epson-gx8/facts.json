@@ -1,0 +1,378 @@
+{
+ "key": "epson-gx8",
+ "model_version": "03a7c969c8d3",
+ "gri_listing": {
+  "slug": "epson-gx8",
+  "name": "GX8",
+  "maker": "Epson Robots",
+  "maker_website": "https://epson.com/robots",
+  "family": null,
+  "category": "industrial-arm",
+  "page": "https://globalrobotindex.com/en/robots/epson-gx8",
+  "photo_source_page": "https://epson.com/For-Work/Robots/SCARA/Epson-GX8-SCARA-Robot---650mm/p/RGX8-A652SSTD"
+ },
+ "gri_specs": [
+  {
+   "field_key": "payload_kg",
+   "value_num": 8,
+   "unit": "kg",
+   "grade": "B"
+  },
+  {
+   "field_key": "reach_mm",
+   "value_num": 650,
+   "value_max": 450,
+   "unit": "mm",
+   "grade": "B"
+  },
+  {
+   "field_key": "repeatability_mm",
+   "value_num": 0.015,
+   "unit": "mm",
+   "grade": "B"
+  },
+  {
+   "field_key": "cycle_time_s",
+   "value_num": 0.28,
+   "value_max": 0.33,
+   "unit": "s",
+   "grade": "B"
+  },
+  {
+   "field_key": "arm_type",
+   "value_text": "SCARA",
+   "unit": "",
+   "grade": "B"
+  },
+  {
+   "field_key": "mounting",
+   "value_text": "Tabletop, ceiling or wall",
+   "unit": "",
+   "grade": "B"
+  },
+  {
+   "field_key": "ip_rating",
+   "value_text": "IP65 (Protected model)",
+   "unit": "",
+   "grade": "B"
+  }
+ ],
+ "asset": {
+  "variant_label": "GX8-C452S — C-generation, 450 mm reach, 200 mm Z stroke, standard tabletop",
+  "options_shown": [],
+  "source_repository": "https://github.com/Epson-Robots/epson-robot-ros2",
+  "commit": "7ead19a7189e052ab7fb49fdc6922f484f893cdd",
+  "file_in_repository": "epson_robot_description/models/GX8-C452S/urdf/epson_robot.urdf.xacro",
+  "format": "xacro",
+  "source_folder_url": "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e/epson_robot_description/models/GX8-C452S/urdf",
+  "publisher_type": "maker",
+  "names_inside_file": {
+   "file": "epson_robot.urdf.xacro",
+   "name_attr": "EPSON_GX8-C452S",
+   "links": [
+    "world",
+    "base_link",
+    "j1_link",
+    "j2_link",
+    "j3_link",
+    "j4_link"
+   ],
+   "joints": [
+    "base_joint (fixed)",
+    "j1_joint (revolute)",
+    "j2_joint (revolute)",
+    "j3_joint (prismatic)",
+    "j4_joint (revolute)"
+   ],
+   "xacro_arguments_used": {},
+   "expanded_from": "names read from the URDF produced by expanding the xacro with these arguments"
+  },
+  "import_notes": [],
+  "claims_to_verify": [
+   "Epson GX series Manual Rev.10, pp.144–145, decodes GX8-C452S as 450 mm arm length, 200 mm joint-3 stroke, standard environment (IP20), tabletop mounting and standard rear cable routing. Pages 150–152 share the standard-model dimensional drawings across GX8-A/GX8-B/GX8-C452S; p.404 groups A/B/C under GX8. The generic GRI GX8 listing explicitly includes 450/550/650 mm and tabletop/ceiling/wall configurations with 8 kg maximum (4 kg rated) payload. This is the identified C-generation configuration, not a claim to depict the original 2022 A-generation.",
+   "The pinned maker Xacro has four independent joints: J1/J2/J4 revolute and J3 prismatic. Its 200 mm and 250 mm horizontal joint offsets give 450 mm reach. J3 is a zero-size kinematic intermediary; its descendant J4 carries the shaft mesh, which inherits both J3 translation and J4 rotation. No separate flange or missing shaft is reconstructed.",
+   "All four referenced STL meshes and all three included Xacros exist at the pin. The root Apache-2.0 licence names Seiko Epson Corporation; epson_robot_description/package.xml also declares Apache-2.0. The root LICENSE and NOTICE.txt are retained.",
+   "Maker limits and transforms are unchanged: J1 -1.08210456234225 to 4.22369721593205 rad (approximately -62 to 242 degrees), J2 +/-2.57 rad, J3 -0.200000061035156 to 0 m, J4 +/-6.28318623410345 rad. J1 has a 304-degree span centred at +90 degrees. J2 is approximately +/-147.250153 degrees versus the manual +/-147.5 degrees. Rounded 1.57-radian visual rotations are retained. Independently transformed zero-pose geometry is approximately 599.54 x 268.84 x 708.73 mm; the shared drawing gives 709 mm height."
+  ]
+ },
+ "licence": {
+  "detected": {
+   "spdx": "Apache-2.0",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "Apache License"
+  },
+  "licence_file_excerpt": "== LICENSE ==\n\nApache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Work\n[...]\n== NOTICE.txt ==\n\n﻿                    OPEN SOURCE SOFTWARE LICENSE\n\nA-1) This product includes open source software programs listed in Section B) according to the license terms of each open source software program.\nA-2) We provide the source code of several open source software programs, such as GPL Programs and LGPL Programs (each is defined in Section B) according to the license terms of each open source software program until five (5) years after the discontinuation of the products. If you desire to receive the source code above, please contact Epson's customer support of your region. You shall comply with the license terms of each open source software program.\nA-3) We provide the binary code of several open source software programs, such as Artistic-1.0 Programs (each is defined in Section B) according to the license terms of each open source software program until five (5) years after the discontinuation of the products. If you desire to receive the binary code above, please contact Epson's customer support of your region. You shall comply with the license terms of each open source software program.\n\nB) The list of open source software programs which this product includes are as follows.\n\n\n[...]\n======================================================================\nApache License 2.0\n\n  <ros2_controllers 2.47.0>\n    \n\n-----\n\nApache License\nVersion 2.0, January 2004\nhttp://www.apache.org/licenses/\n\nTERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n1. Definitions.\n\n\"License\" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.\n\n\"Licensor\" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.\n\n\"Legal Entity\" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, \"control\" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.\n\n\"You\" (or \"Your\") shall mean an individual or Legal Entity exercising permissions granted by this License.\n\n\"Source\" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.\n\n\"Object\" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.\n\n\"Work\" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).\n\n\"Derivative Works\" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.\n\n\"Contribution\" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity auth\n[...]\n======================================================================\n\n2025-07-14T19:58:08+09:00 0002 00 EAE1553C\n",
+  "package_licence_file": "package-LICENSE.txt"
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "base",
+    "components": 1
+   },
+   {
+    "part": "arm",
+    "components": 2
+   },
+   {
+    "part": "wrist",
+    "components": 1
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "Shows GX8-C452S: C-generation, 450 mm reach, 200 mm Z stroke, standard IP20 tabletop configuration with rear cable routing. It does not depict the original 2022 A-generation, 550/650 mm arms, long-stroke, wall/ceiling, bottom-cable, ESD, cleanroom or IP65 versions. The controller, optional tooling and installation cabling are not represented.",
+   "Retains Epson’s precise source limits and rounded 1.57-radian visual rotations. J1 is -62 to 242 degrees in the source coordinate convention; J2 is approximately +/-147.250153 degrees rather than the manual +/-147.5 degrees. J3 has no separate visible solid: its translation moves the shaft carried by J4. The shaft is grouped as wrist; no separate flange geometry is invented."
+  ]
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-photo.jpg",
+   "kind": "photo",
+   "image_url": "https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/epson-gx8.png?v=1795903190",
+   "page": "https://epson.com/For-Work/Robots/SCARA/Epson-GX8-SCARA-Robot---650mm/p/RGX8-A652SSTD",
+   "note": "GRI listing photo, cut out from the maker's website; may show another variant or a costume"
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://mediaserver.goepson.com/adaptivemedia/rendition?id=2c1e7b98fd43a8e641a3e8595d768f544f71ff4d&vid=2c1e7b98fd43a8e641a3e8595d768f544f71ff4d&prid=1200Wx1200H&clid=SAPDAM&prclid=banner&assetDescr=GX8C-452S_Product_04_690x460%402x",
+   "page": "https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8",
+   "note": "Maker GX8C-452S standard tabletop configuration, Product 04; not the cleanroom hero image."
+  },
+  {
+   "file": "refs/03-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://mediaserver.goepson.com/adaptivemedia/rendition?id=8513e947b3dd19b4e0ff08181db0d7e743955325&vid=8513e947b3dd19b4e0ff08181db0d7e743955325&prid=1200Wx1200H&clid=SAPDAM&prclid=banner&assetDescr=GX8C-452C_Product_01_hero_690x460%402x",
+   "page": "https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/04-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://mediaserver.goepson.com/adaptivemedia/rendition?id=deaa0542abe61dd5ba16b2795e9ab7dad3748d08&vid=deaa0542abe61dd5ba16b2795e9ab7dad3748d08&prid=1200Wx1200H&clid=SAPDAM&prclid=banner&assetDescr=GX8C-452E_Product_02_690x460%402x",
+   "page": "https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  }
+ ],
+ "measured": {
+  "height_m": 0.709,
+  "overall_extent_m": [
+   0.6,
+   0.269
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 4,
+  "components": 4,
+  "joint_types": [
+   "prismatic",
+   "revolute"
+  ],
+  "base_footprint_m": [
+   0.185,
+   0.269
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)",
+  "reach_from_joint2_m": 0.486,
+  "reach_note": "farthest geometry point from the 2nd joint axis in the shipped (zero) pose"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "4 nodes in GLB, 4 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "3 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "207 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.709 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "212536 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "4 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "3 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.600 x 0.709 x 0.269 m vs manifest h 0.709"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "40000 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "4 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "4/4 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 0.60 m from centre (size 0.71 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "4 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 0.39 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "1.1 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 40000,
+   "verts": 19946,
+   "meshes": 4,
+   "bytes": 212536,
+   "size": [
+    0.599540114402771,
+    0.7087318301200867,
+    0.26884305477142334
+   ],
+   "minY": -0.025818619118126704,
+   "gpuMB": 1.1
+  }
+ }
+}

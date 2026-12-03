@@ -5,7 +5,7 @@
  "asset": false,
  "options": [],
  "category": "cobot",
- "variant": "CR16",
+ "variant": "CR16 — maker bare six-axis arm (not CR16A or CR16LA)",
  "model": {
   "file": "model.glb",
   "format": "glb",
@@ -389,8 +389,8 @@
   "author": "Dobot (DOBOT_6Axis_ROS2_V4)",
   "origin": "maker",
   "converted": {
-   "tool": "gri-models 0.1.0",
-   "at": "2026-11-29T14:13:44Z"
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-03T22:20:52Z"
   },
   "ai": {
    "used": false
@@ -404,7 +404,20 @@
   "attribution": "MIT License"
  },
  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
- "limitations": [],
+ "limitations": [
+  {
+   "en": "Shows the bare CR16 arm, not CR16A or CR16LA. Controller, cables, optional SafeSkin and end-effector tooling are not represented.",
+   "zh": "展示CR16裸臂，而非CR16A或CR16LA；不包含控制器、线缆、选配SafeSkin或末端工具。"
+  },
+  {
+   "en": "Unscaled zero-pose geometry measures approximately 231.8 × 395.0 × 1231.8 mm; the maker drawing gives 1223 mm upright height. The source terminal joint offset is 108.4 mm versus 111.4 mm in the drawing. These differences have not been corrected.",
+   "zh": "未经缩放的零位几何约为231.8×395.0×1231.8毫米，厂家图纸直立高度为1223毫米。源模型末端关节偏移为108.4毫米，图纸为111.4毫米；未修正这些差异。"
+  },
+  {
+   "en": "Source J3 limits are approximately ±163.9°, versus the maker’s ±160°. Source velocity limits are approximately 179.9°/s for J1–J2 and 222.9°/s for J3–J6, versus the maker’s 120°/s and 180°/s. Simulation limits are retained and are not physical operating specifications.",
+   "zh": "源模型J3限位约为±163.9°，厂家规格为±160°。源模型J1–J2速度限值约179.9°/秒，J3–J6约222.9°/秒，厂家分别为120°/秒和180°/秒。保留仿真限值，不作为实际运行规格。"
+  }
+ ],
  "verification": {
   "status": "auto-checked",
   "checks": [
@@ -454,7 +467,7 @@
     "id": "plausible-scale",
     "ok": true,
     "level": "block",
-    "detail": "1.232 m"
+    "detail": "1.232 m (need 0.03 < height < 4.0)"
    }
   ],
   "reviewed_by": null,

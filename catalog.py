@@ -832,8 +832,37 @@ CATALOG += [
     # Dobot (DOBOT_6Axis_ROS2_V4, MIT) - README: "CR Series: CR3, CR5, CR7, CR10, CR12, CR16, CR20, CR30H"
     *[dict(gri=f'dobot-{g}', cat='cobot', src=DOBOT + f'{f}_robot.urdf', variant=v, author='Dobot (DOBOT_6Axis_ROS2_V4)', origin='maker')
       for g, f, v in (('cr3', 'cr3', 'CR3'), ('cr5', 'cr5', 'CR5'), ('cr7', 'cr7', 'CR7'), ('cr10', 'cr10', 'CR10'), ('cr12', 'cr12', 'CR12'),
-                      ('cr16', 'cr16', 'CR16'), ('cr-30h', 'cr30h', 'CR30H'), ('cr5af', 'cr5af', 'CR5AF'), ('cr10af', 'cr10af', 'CR10AF'),
+                      ('cr-30h', 'cr30h', 'CR30H'), ('cr5af', 'cr5af', 'CR5AF'), ('cr10af', 'cr10af', 'CR10AF'),
                       ('cr20af', 'cr20af', 'CR20AF'), ('nova-2', 'nova2', 'Nova 2'), ('nova-5', 'nova5', 'Nova 5'))],
+    dict(gri='dobot-cr16', cat='cobot', src=DOBOT + 'cr16_robot.urdf',
+         variant='CR16 — maker bare six-axis arm (not CR16A or CR16LA)',
+         author='Dobot (DOBOT_6Axis_ROS2_V4)', origin='maker',
+         license='MIT', license_file='LICENSE',
+         ref_pages=['https://de.dobot-robots.com/products/cr-series/cr16.html',
+                    'https://de.dobot-robots.com/media/upload/cr/size-cr16.jpg'],
+         ref_images=[dict(url='https://de.dobot-robots.com/media/upload/cr-list/lists/cr16-ys(1).png',
+                          page='https://de.dobot-robots.com/products/cr-series/cr16.html',
+                          note='Official bare-arm product image visibly marked DOBOT CR16; no payload tooling.')],
+         claims=['The maker CR16 page identifies 16 kg payload, 1000 mm working radius and 1223 mm maximum reach. '
+                 'Its dimensioned drawing matches source offsets of 176.5, 512, 363 and 125 mm; '
+                 '512 + 363 + 125 = 1000 mm. The pinned cr16_robot.urdf contains six revolute joints and '
+                 'seven visual meshes, with one additional fixed dummy-root joint.',
+                 'The repository root LICENSE is MIT, Copyright 2026 Dobot, and covers the supplied CR16 assets. '
+                 'All seven referenced STL files were checked; none is an identical copy of its corresponding '
+                 'CR10 mesh. Original source geometry, transforms and joint limits are retained.'],
+         limits=(dict(en='Shows the bare CR16 arm, not CR16A or CR16LA. Controller, cables, optional SafeSkin and '
+                         'end-effector tooling are not represented.',
+                      zh='展示CR16裸臂，而非CR16A或CR16LA；不包含控制器、线缆、选配SafeSkin或末端工具。'),
+                 dict(en='Unscaled zero-pose geometry measures approximately 231.8 × 395.0 × 1231.8 mm; '
+                         'the maker drawing gives 1223 mm upright height. The source terminal joint offset is '
+                         '108.4 mm versus 111.4 mm in the drawing. These differences have not been corrected.',
+                      zh='未经缩放的零位几何约为231.8×395.0×1231.8毫米，厂家图纸直立高度为1223毫米。'
+                         '源模型末端关节偏移为108.4毫米，图纸为111.4毫米；未修正这些差异。'),
+                 dict(en='Source J3 limits are approximately ±163.9°, versus the maker’s ±160°. Source velocity '
+                         'limits are approximately 179.9°/s for J1–J2 and 222.9°/s for J3–J6, versus the maker’s '
+                         '120°/s and 180°/s. Simulation limits are retained and are not physical operating specifications.',
+                      zh='源模型J3限位约为±163.9°，厂家规格为±160°。源模型J1–J2速度限值约179.9°/秒，'
+                         'J3–J6约222.9°/秒，厂家分别为120°/秒和180°/秒。保留仿真限值，不作为实际运行规格。'))),
     # Held: CR6AL. Its meshes in DOBOT_6Axis_ROS2_V4 are byte-identical copies of the CR10 meshes, while its
     # joint offsets belong to another layout, so the links float apart (independent visual review, 2 Dec 2026).
     # Dobot desktop arms (MIT, Dobot's own MG400_ROS and M1Pro-ROS). The MG400 is a parallel-link arm: its file

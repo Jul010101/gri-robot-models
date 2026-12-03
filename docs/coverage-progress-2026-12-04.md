@@ -204,5 +204,24 @@ one variant-identity hold and one source-geometry hold. Counts are snapshots
 of a changing directory, not a fixed denominator.
 
 `dobot-cr16` has now become published, removing its prior listing-status
-blocker. Its exact official source is being audited next; CR16A/CR16LA and
-the defective CR6AL source must not be substituted.
+blocker. Its existing catalog entry uses official
+`Dobot-Arm/DOBOT_6Axis_ROS2_V4@7807ef8fb31e8f86a76cd474a4a9cddffef6eca9`,
+`dobot_rviz/urdf/cr16_robot.urdf`, MIT Copyright 2026 Dobot.
+All seven STLs resolve; none duplicates its corresponding CR10 mesh.
+The official CR16 drawing matches 176.5/512/363/125 mm source dimensions.
+Review must retain disclosures: source upright bounds 1231.8 mm versus drawing
+1223 mm, terminal offset 108.4 versus 111.4 mm, J3 source limits approximately
+±163.9° versus published ±160°, and source velocities not hardware guarantees.
+The exact CR16 bare-arm build is underway; no CR16A/CR16LA substitution.
+
+Epson licence notice deployment is ready: website commit `e028a24`,
+`dpl_6YoZgHpTdcmn8aMPSSVH3RuQg256`. Visual review passed, but independent
+evidence review **failed identity**: the current listing's maker source/photo
+represents GX8-A652S, not GX8-C452S. This supersedes the initial import
+recommendation above. Shared family drawings do not establish that this
+listing represents the newer generation. No publication: obtain exact
+licensed A-generation geometry or use a separately sourced GX8C listing.
+
+CR16 build passed all automatic checks: 7 bodies, 6 revolute joints,
+232 × 395 × 1232 mm, 65,596 faces, approximately 327 KB. Existing deployed
+Dobot notices already include CR16. Independent reviews are running.

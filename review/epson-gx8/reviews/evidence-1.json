@@ -1,0 +1,194 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "03a7c969c8d3",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc201f0d4ffeaanPFbD1ZBIdkn",
+ "started": "2026-12-03T22:19:49Z",
+ "seconds": 56,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/urdf/epson_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e/epson_robot_description/models/GX8-C452S/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://epson.com/For-Work/Robots/SCARA/Epson-GX8-SCARA-Robot---650mm/p/RGX8-A652SSTD",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23dfe42b6001enj4tL7mvcLGnl",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23dfe4076001GSekUOzyBXZxKR",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/urdf/epson_robot_property.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23dfe4076001GSekUOzyBXZxKR",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23dfe42b6001enj4tL7mvcLGnl",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "fail",
+    "note": "The pinned Xacro identifies EPSON_GX8-C452S, whereas the listing’s maker photo source identifies the 650 mm GX8-A652S. Epson markets GX8C separately from GX8; the source is a different generation and reach configuration, despite belonging to the GX8 family."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The Xacro names GX8-C452S. Its 200 mm and 250 mm horizontal joint offsets give a 450 mm arm, and its J3 limits give approximately 200 mm stroke. The maker’s GX8C page identifies the corresponding standard S product imagery."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned description package declares Apache-2.0; its model and mesh folders contain the referenced files and show no separate mesh licence. The repository root licence names Seiko Epson Corporation."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. The shipped package-LICENSE.txt includes the licence, Epson copyright and NOTICE; redistribution must also preserve applicable notices and identify modifications."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The source kinematics give 450 mm reach, within the listing’s stated 450–650 mm range, but the specified maker photo product is the 650 mm A-generation configuration. The reported 486 mm measurement is from joint 2 to the farthest geometry, not the published base-axis-to-tool reach; the claimed 709 mm drawing was not available to verify."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The Xacro has three revolute joints and one prismatic joint; Epson’s repository README describes SCARA robots as having four axes, consistent with the reported four moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The Xacro contains four visible mesh links and four moving joints, with a zero-size J3 link and J4 as its child. The disclosed limitations and link-based explode description do not claim reconstructed internals or optional tooling."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The model is GX8-C452S, not the A-generation GX8 represented by the listing’s manufacturer source; the source configuration also has a 450 mm rather than 650 mm reach. A variant disclosure does not resolve the generation mismatch.",
+    "where": "GRI GX8 listing and 3D model",
+    "fix_hint": "Use a licensed A-generation GX8 asset matching the listing, or publish this asset on a separately identified GX8C listing with its own sources and specifications."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e/epson_robot_description/models/GX8-C452S/urdf",
+   "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd",
+   "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S",
+   "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/meshes",
+   "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/urdf/epson_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/urdf/epson_robot_property.xacro",
+   "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/package.xml",
+   "https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/LICENSE",
+   "https://epson.com/For-Work/Robots/SCARA/Epson-GX8-SCARA-Robot---650mm/p/RGX8-A652SSTD",
+   "https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8"
+  ],
+  "summary": "The Apache-licensed model is adequately identified as GX8-C452S, but it fails the identity gate because the listing is sourced to an A-generation GX8 rather than GX8C."
+ },
+ "raw": "lt\": \"pass\",\n      \"note\": \"The Xacro names GX8-C452S. Its 200 mm and 250 mm horizontal joint offsets give a 450 mm arm, and its J3 limits give approximately 200 mm stroke. The maker’s GX8C page identifies the corresponding standard S product imagery.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned description package declares Apache-2.0; its model and mesh folders contain the referenced files and show no separate mesh licence. The repository root licence names Seiko Epson Corporation.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. The shipped package-LICENSE.txt includes the licence, Epson copyright and NOTICE; redistribution must also preserve applicable notices and identify modifications.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The source kinematics give 450 mm reach, within the listing’s stated 450–650 mm range, but the specified maker photo product is the 650 mm A-generation configuration. The reported 486 mm measurement is from joint 2 to the farthest geometry, not the published base-axis-to-tool reach; the claimed 709 mm drawing was not available to verify.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The Xacro has three revolute joints and one prismatic joint; Epson’s repository README describes SCARA robots as having four axes, consistent with the reported four moving joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The Xacro contains four visible mesh links and four moving joints, with a zero-size J3 link and J4 as its child. The disclosed limitations and link-based explode description do not claim reconstructed internals or optional tooling.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"critical\",\n      \"issue\": \"The model is GX8-C452S, not the A-generation GX8 represented by the listing’s manufacturer source; the source configuration also has a 450 mm rather than 650 mm reach. A variant disclosure does not resolve the generation mismatch.\",\n      \"where\": \"GRI GX8 listing and 3D model\",\n      \"fix_hint\": \"Use a licensed A-generation GX8 asset matching the listing, or publish this asset on a separately identified GX8C listing with its own sources and specifications.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e/epson_robot_description/models/GX8-C452S/urdf\",\n    \"https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd\",\n    \"https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S\",\n    \"https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/meshes\",\n    \"https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/urdf/epson_robot.urdf.xacro\",\n    \"https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/models/GX8-C452S/urdf/epson_robot_property.xacro\",\n    \"https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/epson_robot_description/package.xml\",\n    \"https://raw.githubusercontent.com/Epson-Robots/epson-robot-ros2/7ead19a7189e052ab7fb49fdc6922f484f893cdd/LICENSE\",\n    \"https://epson.com/For-Work/Robots/SCARA/Epson-GX8-SCARA-Robot---650mm/p/RGX8-A652SSTD\",\n    \"https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8\"\n  ],\n  \"summary\": \"The Apache-licensed model is adequately identified as GX8-C452S, but it fails the identity gate because the listing is sourced to an A-generation GX8 rather than GX8C.\"\n}",
+ "sandbox": true,
+ "listing_sha": "829e57484c34",
+ "evidence_basis": "caec31b3d616"
+}
