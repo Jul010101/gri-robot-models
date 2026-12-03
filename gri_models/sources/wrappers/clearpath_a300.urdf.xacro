@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: Apache-2.0
+GRI assembly wrapper; all robot geometry and kinematics are Clearpath's BSD-licensed files.
+clearpath_common: 66fac2a24fb6a4de6ded310e415def115f0b258d
+Configuration: clearpath_config@ccb72ffd6cf67006e751124d4ec8f9797d2d9562
+clearpath_config/sample/a300/a300_default.yaml
+Only controller integration is disabled; standard attachments and IMU are retained.
+-->
+<robot name="husky_a300" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="gazebo_controllers" default=""/>
+  <xacro:arg name="use_platform_controllers" default="false"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/common.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/a300.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/attachments/bumper.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/attachments/top_plate.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_sensors_description)/urdf/phidgets_spatial.urdf.xacro"/>
+  <xacro:a300 control="diff_4wd" front_wheels="outdoor" rear_wheels="outdoor"/>
+  <xacro:bumper name="front_bumper" parent_link="front_bumper_mount">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:bumper>
+  <xacro:bumper name="rear_bumper" parent_link="rear_bumper_mount">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:bumper>
+  <xacro:top_plate name="top_plate" model="default" parent_link="default_mount">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:top_plate>
+  <xacro:phidgets_spatial name="imu_0" parent_link="base_link">
+    <origin xyz="0.059 0 0.161275" rpy="0 0 0"/>
+  </xacro:phidgets_spatial>
+</robot>

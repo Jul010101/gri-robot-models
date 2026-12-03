@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "b9b441a798f2",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc343e0e0ffe7O3a6sq6NAWZXo",
+ "started": "2026-12-03T16:28:11Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.noetixrobotics.com/en/detail/N2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Noetix-Robotics/noetix_n2_gym/153aad12dcc44aeafe378efe2f652873b02e0d89/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Noetix-Robotics/noetix_n2_gym/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2/urdf/N2.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc4/resources/robots/N2/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Noetix-Robotics/noetix_n2_gym/blob/153aad12dcc44aeafe378efe2f652873b02e0d89/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://noetixrobotics.com/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Noetix Robotics repository contains an N2 URDF named N2; its measured 1.139 m height is close to the listing’s 1.18 m. The source does not identify a hardware revision, as the viewer limitation states."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "N2.urdf contains 18 revolute joints and two fixed hand joints. The repository also contains a separately named N2_10dof.urdf, which is not the selected file."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root BSD 3-Clause licence; the N2 and meshes directories show no separate licence or mesh exclusion. The URDF references meshes in that directory."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The BSD 3-Clause licence permits redistribution and use with or without modification, subject to preserving its copyright notice, conditions and disclaimer and respecting its non-endorsement clause. facts.json says the licence copy ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height of 1.139 m is approximately 3.5% below the listing’s 1.18 m, within the stated tolerance. No comparable footprint or reach spec is supplied."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The source and measured model have 18 moving joints, but the supplied listing specs do not state DoF. The maker’s product page returned no text, and the claimed comprehensive manual was not available to verify its published DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The stated 18-joint simulation configuration, fixed hands, link-based component groups and visual-only explode note are consistent with the URDF and supplied model views. No unsupported internal hardware or optional equipment is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "sheet.png",
+   "https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc4/resources/robots/N2/urdf",
+   "https://raw.githubusercontent.com/Noetix-Robotics/noetix_n2_gym/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2/urdf/N2.urdf",
+   "https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2",
+   "https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2/meshes",
+   "https://github.com/Noetix-Robotics/noetix_n2_gym/blob/153aad12dcc44aeafe378efe2f652873b02e0d89/README.md",
+   "https://raw.githubusercontent.com/Noetix-Robotics/noetix_n2_gym/153aad12dcc44aeafe378efe2f652873b02e0d89/LICENSE",
+   "https://www.noetixrobotics.com/en/detail/N2",
+   "https://noetixrobotics.com/"
+  ],
+  "summary": "The pinned N2 simulation model and BSD licence support publication, although the claimed manufacturer-manual DoF and dimensions could not be independently verified."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned Noetix Robotics repository contains an N2 URDF named N2; its measured 1.139 m height is close to the listing’s 1.18 m. The source does not identify a hardware revision, as the viewer limitation states.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"N2.urdf contains 18 revolute joints and two fixed hand joints. The repository also contains a separately named N2_10dof.urdf, which is not the selected file.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root BSD 3-Clause licence; the N2 and meshes directories show no separate licence or mesh exclusion. The URDF references meshes in that directory.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The BSD 3-Clause licence permits redistribution and use with or without modification, subject to preserving its copyright notice, conditions and disclaimer and respecting its non-endorsement clause. facts.json says the licence copy ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured height of 1.139 m is approximately 3.5% below the listing’s 1.18 m, within the stated tolerance. No comparable footprint or reach spec is supplied.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The source and measured model have 18 moving joints, but the supplied listing specs do not state DoF. The maker’s product page returned no text, and the claimed comprehensive manual was not available to verify its published DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The stated 18-joint simulation configuration, fixed hands, link-based component groups and visual-only explode note are consistent with the URDF and supplied model views. No unsupported internal hardware or optional equipment is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sheet.png\",\n    \"https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc4/resources/robots/N2/urdf\",\n    \"https://raw.githubusercontent.com/Noetix-Robotics/noetix_n2_gym/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2/urdf/N2.urdf\",\n    \"https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2\",\n    \"https://github.com/Noetix-Robotics/noetix_n2_gym/tree/153aad12dcc44aeafe378efe2f652873b02e0d89/resources/robots/N2/meshes\",\n    \"https://github.com/Noetix-Robotics/noetix_n2_gym/blob/153aad12dcc44aeafe378efe2f652873b02e0d89/README.md\",\n    \"https://raw.githubusercontent.com/Noetix-Robotics/noetix_n2_gym/153aad12dcc44aeafe378efe2f652873b02e0d89/LICENSE\",\n    \"https://www.noetixrobotics.com/en/detail/N2\",\n    \"https://noetixrobotics.com/\"\n  ],\n  \"summary\": \"The pinned N2 simulation model and BSD licence support publication, although the claimed manufacturer-manual DoF and dimensions could not be independently verified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "dae1d0a70d12",
+ "evidence_basis": "00148b337d8f"
+}

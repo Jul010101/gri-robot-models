@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: Apache-2.0
+GRI assembly wrapper; all robot geometry and kinematics are Clearpath's BSD-licensed files.
+clearpath_common: 66fac2a24fb6a4de6ded310e415def115f0b258d
+Configuration: clearpath_config@ccb72ffd6cf67006e751124d4ec8f9797d2d9562
+clearpath_config/sample/w200/w200_default.yaml
+Standard four outdoor wheels, no optional attachments. Controller integration is disabled.
+-->
+<robot name="warthog_w200" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="gazebo_controllers" default=""/>
+  <xacro:arg name="use_platform_controllers" default="false"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/common.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/w200/w200.urdf.xacro"/>
+  <xacro:w200 control="diff_4wd" front_wheels="outdoor" rear_wheels="outdoor" color="yellow"/>
+</robot>

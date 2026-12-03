@@ -60,6 +60,59 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    *[dict(gri=slug, cat='amr',
+           src=f'file:gri_models/sources/wrappers/clearpath_{model}.urdf.xacro',
+           variant=variant, author='Clearpath Robotics (geometry); GRI (assembly wrapper)', origin='maker',
+           license_file='../../../LICENSE',
+           opts=dict(packages={
+               package: 'git:https://github.com/clearpathrobotics/clearpath_common@'
+                        '66fac2a24fb6a4de6ded310e415def115f0b258d:' + package
+               for package in packages}),
+           ref_pages=['https://docs.clearpathrobotics.com/docs/ros/supported-components/',
+                      'https://docs.clearpathrobotics.com/docs/ros/config/yaml/platform/drivetrain',
+                      'https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/' +
+                      ('husky/a300/user_manual_husky' if model == 'a300' else 'warthog/user_manual_warthog'),
+                      'https://github.com/clearpathrobotics/clearpath_config/blob/'
+                      f'ccb72ffd6cf67006e751124d4ec8f9797d2d9562/clearpath_config/sample/{model}/{model}_default.yaml'],
+           claims=[claim,
+                   'Local Apache-2.0 assembly wrapper instantiates unmodified BSD-3-Clause maker macros and meshes '
+                   'from clearpath_common@66fac2a24fb6a4de6ded310e415def115f0b258d. '
+                   'Configuration follows clearpath_config@ccb72ffd6cf67006e751124d4ec8f9797d2d9562. '
+                   'Only ROS controller integration is disabled; no geometry is fabricated.'],
+           limits=(dict(en='Shows the manufacturer’s standard four-outdoor-wheel configuration. Optional payloads, '
+                           'tracks, manipulators and alternative wheel configurations are not represented.',
+                        zh='展示制造商标准四轮户外轮胎配置，不包含选配载荷、履带、机械臂或其他车轮配置。'),
+                   dict(en='The unscaled maker geometry measures about 990 × 698 × 381 mm; the manual lists '
+                           '990 × 698 × 372 mm. The 9 mm height difference has not been corrected by scaling.',
+                        zh='未经缩放的制造商几何模型约为990×698×381毫米；手册标注990×698×372毫米。'
+                           '未通过缩放修正9毫米高度差。') if model == 'a300' else
+                   dict(en='The unscaled maker geometry measures about 1524 × 1391 × 830 mm; the manual lists '
+                           '1520 × 1380 × 830 mm. These small length/width differences are retained.',
+                        zh='未经缩放的制造商几何模型约为1524×1391×830毫米；手册标注1520×1380×830毫米。'
+                           '保留了这些较小的长宽差异。')))
+      for slug, model, variant, packages, claim in (
+          ('clearpath-robotics-husky-a300', 'a300',
+           'Husky A300 — standard outdoor wheels, both bumpers and top plate',
+           ('clearpath_platform_description', 'clearpath_sensors_description'),
+           'Clearpath identifies Husky A300 separately from A200. The pinned a300_default.yaml specifies front and '
+           'rear bumpers, default top plate and Phidgets IMU at xyz 0.059 0 0.161275 m; all are instantiated.'),
+          ('clearpath-robotics-warthog-ugv', 'w200',
+           'Warthog W200 — standard yellow four-wheel platform',
+           ('clearpath_platform_description',),
+           'Clearpath maps Warthog to W200. Its default drivetrain is diff_4wd with four outdoor wheels; '
+           'the pinned w200_default.yaml specifies no optional attachments.'))],
+    dict(gri='noetix-n2', cat='humanoid',
+         src='git:https://github.com/Noetix-Robotics/noetix_n2_gym@153aad12dcc44aeafe378efe2f652873b02e0d89:'
+             'resources/robots/N2/urdf/N2.urdf',
+         variant='N2 maker simulation configuration (18 moving joints)',
+         author='Noetix Robotics', origin='maker',
+         ref_pages=['https://web.noetixrobotics.com/docs/通用人形机器人/N2%20综合使用文档'],
+         claims=['The manufacturer N2 comprehensive manual links this training repository and describes '
+                 '18 DoF (four per arm and five per leg), with standing dimensions 1140 × 491.38 × 280 mm. '
+                 'This is the complete N2 URDF, not the reduced N2_10dof training variant.'],
+         limits=(dict(en='Shows the manufacturer’s pinned 18-joint simulation configuration with fixed hands. '
+                         'The source does not identify a hardware revision or serial-number range.',
+                      zh='展示制造商发布的18关节仿真配置，双手固定。源文件未注明硬件修订版本或序列号范围。'),)),
     dict(gri='fourier-gr-1', cat='humanoid',
          src='git:https://github.com/FFTAI/Wiki-GRx-Models@7d96c758f048fe1bf92b3258864d94771ae0c093:'
              'GRX/GR1/gr1t1/urdf/gr1t1_fourier_hand_6dof.urdf',
