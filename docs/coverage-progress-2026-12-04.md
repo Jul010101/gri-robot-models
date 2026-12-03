@@ -121,3 +121,28 @@ Further bounded audit found no exact import-ready source:
 - Ghost Robotics discovery yielded no acceptance-ready pinned model.
 Web search was unavailable for this slice; findings concern inspected GitHub
 sources only, not all possible manufacturer CAD.
+
+### Next bounded candidates
+
+- myCobot 320 M5 and Pi: exact official 2022 URDFs were located at
+  `elephantrobotics/mycobot_ros@8a2347b5db17d46b4955546fa862c61b61bcc035`.
+  Initial builds exposed ignored COLLADA millimetre units, producing a false
+  208 m height. The importer now applies file units to mesh vertices and scene
+  translations before URDF transforms, preserving metre-valued joint offsets.
+  Corrected M5 dimensions are 144 × 221 × 553 mm; Pi 153 × 210 × 554 mm.
+  Twenty-four unit tests and the 200-test full suite passed. A follow-up audit
+  of all 226 catalog entries found no other Elephant entries affected; the
+  216 cached millimetre DAEs are not 216 published models. Independent model
+  reviews are running; neither candidate is approved or published yet.
+- Doosan A0509F: `doosan-robotics/doosan-robot2` at
+  `243af5d1a071f030818bbcd6e9e5ee23d9edacae` supplies `a0509.white.urdf`
+  under `dsr_description2/urdf/` and Apache-2.0 notices. The bounded audit
+  resolved all 28 mesh references, but did not establish F/S exterior
+  equivalence or finish texture dependency checks. Exact-variant research
+  continues; shared reach and payload alone are insufficient.
+- Leju Kuavo: `LejuRobotics/kuavo-ros-opensource` at
+  `0db682cc6efc426fe6e7cbc7d36d01c9f58bec14` supplies
+  `src/kuavo_assets/models/biped_s45/urdf/biped_s45.urdf`, with all 38 mesh
+  references resolving. The generic listing is not yet mapped to hardware
+  version 4.5 and its selectable hands; third-party hand provenance remains
+  unverified. Root MIT alone does not settle those questions.

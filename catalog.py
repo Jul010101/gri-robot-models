@@ -60,6 +60,37 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    *[dict(gri=f'elephant-robotics-mycobot-320-{version}', cat='cobot',
+           src='git:https://github.com/elephantrobotics/mycobot_ros@'
+               '8a2347b5db17d46b4955546fa862c61b61bcc035:'
+               f'mycobot_description/urdf/mycobot_320_{version}_2022/new_mycobot_pro_320_{version}_2022.urdf',
+           variant=f'myCobot 320 {version.upper()} — maker 2022 bare six-axis arm',
+           author='Elephant Robotics', origin='maker', license='BSD-2-Clause',
+           license_file=['mycobot_description/LICENSE', 'LICENSE'],
+           ref_pages=[f'https://www.elephantrobotics.com/mycobot-320-{version}-cn/',
+                      f'https://docs.elephantrobotics.com/docs/mycobot_320_{version}_en/'
+                      f'11-ApplicationBaseROS/11.1-ROS1/11.1.{section}-320{version.upper()}/11.1.{section}.4-基础功能.html',
+                      'https://github.com/elephantrobotics/mycobot_ros/blob/'
+                      '8a2347b5db17d46b4955546fa862c61b61bcc035/'
+                      f'mycobot_320/{package}/launch/mycobot_320_slider.launch'],
+           claims=[f'The maker ROS manual explicitly identifies the 2022 myCobot 320-{version.upper()} and '
+                   f'prescribes {package}/mycobot_320_slider.launch. At the pinned commit that launch file '
+                   f'selects mycobot_320_{version}_2022/new_mycobot_pro_320_{version}_2022.urdf. '
+                   'The exact published listing and maker product page specify 350 mm reach and 1000 g payload. '
+                   'The source has seven visual links and six revolute joints; the variant-specific base meshes '
+                   'and all original joint/visual transforms are retained.',
+                   'The description package and its mesh assets carry BSD-2-Clause, Copyright 2020 Elephant '
+                   'Robotics (mycobot_description/LICENSE). The repository README separately states BSD-3-Clause; '
+                   'its root notice, including the upstream placeholder copyright name, is retained alongside '
+                   'the package notice without replacing the specific description-package licence.'],
+           limits=(dict(en=f'Shows the maker’s documented 2022 myCobot 320 {version.upper()} bare-arm configuration. '
+                           'Optional grippers, cameras and AI-kit equipment are not fitted. This is not a claim '
+                           'that all later hardware revisions have identical geometry.',
+                        zh=f'展示制造商文档中的2022版myCobot 320 {version.upper()}裸臂配置；'
+                           '未安装选配夹爪、相机或人工智能套件，不代表后续所有硬件修订版的几何均相同。'),))
+      for version, section, package in (
+          ('m5', '1', 'new_mycobot_320'),
+          ('pi', '2', 'new_mycobot_320_pi'))],
     dict(gri='clearpath-robotics-dingo', cat='amr',
          src='git:https://github.com/global-robot-index/robot-models@7b618453db74dffd9503a78519327660e073b530:'
              'gri_models/sources/wrappers/clearpath_do100.urdf.xacro',

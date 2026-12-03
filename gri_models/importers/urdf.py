@@ -12,6 +12,43 @@ from lxml import etree
 from ..ir import Body, Joint, Piece, RobotIR
 
 GREY = np.array([0.7, 0.7, 0.72, 1.0])
+MAX_COLLADA_BYTES = 256 * 1024 * 1024
+
+
+def _load_collada(path: Path):
+    """Load file coordinates without unit conversion; return metres per file unit.
+
+    trimesh currently records COLLADA units but does not apply them. Neutralising
+    the declaration in memory also prevents double conversion with loaders that
+    do apply units. The original resolver preserves relative texture references.
+    """
+    with path.open('rb') as stream:
+        data = stream.read(MAX_COLLADA_BYTES + 1)
+    if len(data) > MAX_COLLADA_BYTES:
+        raise ValueError('COLLADA file exceeds size limit')
+    # Large numeric arrays are normal in DAE; bound the file, prohibit DTDs and
+    # entities instead of relying on the XML parser's small text-node limit.
+    parser = etree.XMLParser(resolve_entities=False, load_dtd=False, no_network=True, huge_tree=True)
+    root = etree.fromstring(data.lstrip(), parser)
+    if root.getroottree().docinfo.doctype:
+        raise ValueError('COLLADA DTDs are unsupported')
+    ns = etree.QName(root).namespace
+    tag = lambda name: f'{{{ns}}}{name}' if ns else name
+    if root.tag != tag('COLLADA'):
+        raise ValueError('not a COLLADA document')
+    assets = root.findall(tag('asset'))
+    units = assets[0].findall(tag('unit')) if assets else []
+    if len(assets) > 1 or len(units) > 1:
+        raise ValueError('ambiguous COLLADA units')
+    unit = float(units[0].get('meter', 'nan')) if units else 1.0
+    if not np.isfinite(unit) or unit <= 0:
+        raise ValueError('COLLADA unit must be finite and positive')
+    if units:
+        units[0].set('meter', '1')
+        units[0].set('name', 'meter')
+    loaded = trimesh.load(BytesIO(etree.tostring(root)), file_type='dae', force=None,
+                          resolver=trimesh.resolvers.FilePathResolver(path))
+    return loaded, unit
 
 
 def _mesh_color(geom) -> np.ndarray | None:
@@ -156,23 +193,22 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
                     continue
                 if p not in cache:
                     try:
-                        try:
+                        unit = 1.0
+                        if p.suffix.lower() == '.dae':
+                            loaded, unit = _load_collada(p)
+                        else:
                             loaded = trimesh.load(str(p), force=None)
-                        except Exception:
-                            if p.suffix.lower() != '.dae':
-                                raise
-                            # some exported COLLADA files start with a blank line before the XML declaration
-                            import io
-                            loaded = trimesh.load(io.BytesIO(p.read_bytes().lstrip()), file_type='dae', force=None)
-                            notes.append(f'repaired mesh {p.name}: leading whitespace before XML declaration')
                     except Exception as e:  # unreadable mesh: skip, but record
                         notes.append(f'unreadable mesh {p.name}: {type(e).__name__}')
                         cache[p] = []
                         continue
-                    if isinstance(loaded, trimesh.Scene):
-                        cache[p] = [(gm, Tm) for gm, Tm in _scene_items(loaded)]
-                    else:
-                        cache[p] = [(loaded, np.eye(4))]
+                    # U precedes Tm so scene translations, as well as vertices,
+                    # become metres. URDF joint/visual translations remain outside.
+                    U = np.diag([unit, unit, unit, 1.0])
+                    items = _scene_items(loaded) if isinstance(loaded, trimesh.Scene) else [(loaded, np.eye(4))]
+                    cache[p] = [(gm, U @ Tm) for gm, Tm in items]
+                    if unit != 1.0:
+                        notes.append(f'COLLADA units: {p.name}, {unit:g} metres per file unit')
                 scale = np.asarray(g.mesh.scale if g.mesh.scale is not None else [1, 1, 1], float) * np.ones(3)
                 S = np.diag([*scale, 1.0])
                 parts = [(gm, Tv @ S @ Tm) for gm, Tm in cache[p]]
