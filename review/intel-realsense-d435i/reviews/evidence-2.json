@@ -1,0 +1,104 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "1cf5ebf489e8",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc3776a35ffeNL5dA19pujiDBW",
+ "started": "2026-12-03T15:31:53Z",
+ "seconds": 34,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/d435i.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/realsense_d435i",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.realsenseai.com/products/depth-camera-d435i/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned README identifies the model as Intel's RealSense D435i; the MJCF names it d435i. The maker identifies D435i as a D435 with an added IMU, and its 90 × 25 × 25 mm dimensions match the measured model."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The pinned MJCF has one d435i body, visual camera meshes and no joints, consistent with the exterior, non-articulated variant label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned model README says the model is released under Apache-2.0 and describes the camera mesh derivation. No mesh exclusion is stated in the checked model sources."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form; section 4 specifies licence and notice conditions. The repository licence includes the Intel copyright notice, and facts.json states that this licence file ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 90 × 25 × 25 mm matches both the listing and the manufacturer's D435i physical dimensions."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The MJCF has no joints and the converted model has zero moving joints, but the listing provides no comparable mechanical DoF specification. The maker's IMU 6DoF refers to motion sensing, not articulation."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The pinned MJCF contains one camera body and no joints. The displayed single body group, orbit mode and limitations describing an exterior model without moving joints or internal electronics are consistent with it."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/realsense_d435i",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/d435i.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/LICENSE",
+   "https://www.realsenseai.com/products/depth-camera-d435i/"
+  ],
+  "summary": "The source identifies and depicts the D435i at the correct size under an Apache-2.0 licence; a mechanical DoF comparison is unavailable."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned README identifies the model as Intel's RealSense D435i; the MJCF names it d435i. The maker identifies D435i as a D435 with an added IMU, and its 90 × 25 × 25 mm dimensions match the measured model.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The pinned MJCF has one d435i body, visual camera meshes and no joints, consistent with the exterior, non-articulated variant label.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned model README says the model is released under Apache-2.0 and describes the camera mesh derivation. No mesh exclusion is stated in the checked model sources.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form; section 4 specifies licence and notice conditions. The repository licence includes the Intel copyright notice, and facts.json states that this licence file ships in the package.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 90 × 25 × 25 mm matches both the listing and the manufacturer's D435i physical dimensions.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The MJCF has no joints and the converted model has zero moving joints, but the listing provides no comparable mechanical DoF specification. The maker's IMU 6DoF refers to motion sensing, not articulation.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The pinned MJCF contains one camera body and no joints. The displayed single body group, orbit mode and limitations describing an exterior model without moving joints or internal electronics are consistent with it.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/realsense_d435i\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/README.md\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/d435i.xml\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/LICENSE\",\"https://www.realsenseai.com/products/depth-camera-d435i/\"],\"summary\":\"The source identifies and depicts the D435i at the correct size under an Apache-2.0 licence; a mechanical DoF comparison is unavailable.\"}",
+ "sandbox": true,
+ "listing_sha": "a9f64332db8a",
+ "evidence_basis": "1185ed7ba716"
+}

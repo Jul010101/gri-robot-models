@@ -1,0 +1,104 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "1cf5ebf489e8",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc3a45233ffegLUc3AcxggGjIU",
+ "started": "2026-12-03T14:42:50Z",
+ "seconds": 31,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/d435i.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/realsense_d435i",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.realsenseai.com/product-family/430-series/",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Menagerie README identifies the asset as Intel RealSense D435i, and the MJCF names it d435i. The maker lists D435i as a D430-series camera with depth, RGB and an IMU."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The pinned MJCF contains one d435i body with visual meshes and no joints, consistent with the exterior, non-articulated label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned model README says the model is released under Apache-2.0 and describes importing and recoloring the camera mesh. No separate mesh exclusion is identified in the model description."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned Apache-2.0 license grants public display, derivative works and distribution in source or object form, including commercial use, subject to its license and notice conditions. The supplied facts identify the repository license as the copy shipped in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 90 × 25 × 25 mm matches the listing dimensions and the maker's D430-series physical dimensions."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The MJCF has no joints and the converted model reports zero moving joints, but the listing provides no comparable DoF specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The MJCF has one body and no joints; the stated single body group, orbit mode and exterior-only limitations do not claim internal electronics or moving hardware."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/google-deepmind/mujoco_menagerie/tree/main/realsense_d435i",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/README.md",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/d435i.xml",
+   "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/LICENSE",
+   "https://www.realsenseai.com/product-family/430-series/"
+  ],
+  "summary": "The source identifies the D435i exterior model, its Apache-2.0 license permits the intended use, and its measured dimensions match the listing; no comparable DoF specification is provided."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned Menagerie README identifies the asset as Intel RealSense D435i, and the MJCF names it d435i. The maker lists D435i as a D430-series camera with depth, RGB and an IMU.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The pinned MJCF contains one d435i body with visual meshes and no joints, consistent with the exterior, non-articulated label.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned model README says the model is released under Apache-2.0 and describes importing and recoloring the camera mesh. No separate mesh exclusion is identified in the model description.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The pinned Apache-2.0 license grants public display, derivative works and distribution in source or object form, including commercial use, subject to its license and notice conditions. The supplied facts identify the repository license as the copy shipped in the package.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 90 × 25 × 25 mm matches the listing dimensions and the maker's D430-series physical dimensions.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The MJCF has no joints and the converted model reports zero moving joints, but the listing provides no comparable DoF specification.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The MJCF has one body and no joints; the stated single body group, orbit mode and exterior-only limitations do not claim internal electronics or moving hardware.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/google-deepmind/mujoco_menagerie/tree/main/realsense_d435i\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/README.md\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/d435i.xml\",\"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/79a68d43c43bf2a2b281495be4c0fe7759506db2/realsense_d435i/LICENSE\",\"https://www.realsenseai.com/product-family/430-series/\"],\"summary\":\"The source identifies the D435i exterior model, its Apache-2.0 license permits the intended use, and its measured dimensions match the listing; no comparable DoF specification is provided.\"}",
+ "sandbox": true,
+ "listing_sha": "a9f64332db8a",
+ "evidence_basis": "1185ed7ba716"
+}

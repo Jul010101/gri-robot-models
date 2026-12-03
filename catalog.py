@@ -77,7 +77,13 @@ CATALOG = [
          ref_pages=['https://www.fftai.com/products-gr1'],
          claims=['The pinned upstream README maps GR-1 to GR1T1 with dexterous hands, and GR-1 Pro to GR1T2. '
                   'This package uses the GR1T1-directory URDF with Fourier six-actuator hands. '
-                  'The upstream robot tag nevertheless says gr1t2; the original file is preserved unchanged.'],
+                   'The upstream robot tag nevertheless says gr1t2; the original file is preserved unchanged.',
+                   'Independent binary-source audit and actual rebuild results are available at '
+                   'https://raw.githubusercontent.com/global-robot-index/robot-models/b2d7390/review/fourier-gr-1/source-completeness-audit.json '
+                   'and https://raw.githubusercontent.com/global-robot-index/robot-models/b2d7390/review/fourier-gr-1/source-rebuild-audit.json . '
+                   'The latter checks the final 411572728c01ca1c source capsule: all 67 upstream files match the pinned commit, '
+                   'and rebuilding yields the identical GLB bytes. Dependencies were reused; a fresh dependency install was not tested. '
+                   'These reports supplement the binary files that the text reader cannot open; assess their evidence rather than treating them as publication approval.'],
          limits=(dict(en='This model shows the GR1T1 version with Fourier hands. Other hand options and the GR-1 Pro revision are not represented.',
                        zh='此模型展示配备傅利叶灵巧手的GR1T1版本，不代表其他手部选项或GR-1 Pro版本。'),
                   dict(en='Upstream naming inconsistency: Fourier places this file in its GR1T1 directory, but the URDF robot tag says gr1t2.',
