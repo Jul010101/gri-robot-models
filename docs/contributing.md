@@ -18,9 +18,28 @@
 |---|---|---|
 | MuJoCo Menagerie | MJCF for maker descriptions we already import (e.g. Doosan, Techman, Dobot, Booster K1) with tuned visuals | not submitted |
 | robot_descriptions.py | new entries for official maker repos (Deep Robotics, LinkerBot, Booster, Dobot, Techman, Rokae, FANUC CRX) | not submitted |
-| maker repos | issues/PRs: missing LICENSE files (FAIR Innovation, JAKA, AUBO, EngineAI), broken DAE headers (Doosan H2017), relative `meshdir` in Doosan MJCF | not submitted |
+| maker repos | missing/ambiguous licences and source defects | Permission/identity requests sent 2 Dec; see `docs/permission-requests.md` and `registry/permissions.json`. Nine additional targeted HighLevel source requests sent 3 Dec; see `registry/coverage-outreach-2026-12-03.json`. Code-fix PRs are separate. |
 
 GRI never depends on acceptance upstream: the catalog points at pinned commits and keeps working.
+
+### Source and licence policy (owner approval, 3 December 2026)
+
+Accurate manufacturer exterior-only models are acceptable with explicit
+limitations and no invented motion or internal structure. Non-commercial
+licences remain excluded. GPL/CC BY-SA can be accepted with their obligations
+fulfilled; approval is not a blanket licence-policy override.
+
+The implemented GPL path requires a per-package public corresponding-source
+archive, local and remote hash/size validation, retained licence/notices, and
+an independent `corresponding_source_complete` pass bound to the current
+manifest and packet. Archive inventories alone are not proof of completeness.
+The GLB's README links its corresponding source next to the model download.
+CC BY-SA needs its own applicable attribution/share-alike checks; the new
+GPL-specific code does not automatically approve it.
+
+Requests sent through HighLevel are recorded with `highlevel:<id>` and exact
+listing slugs. Check both permission and coverage-outreach registries before
+new contact. Neither a request nor a reply makes a listing manufacturer-verified.
 
 ## Manufacturer workflow
 

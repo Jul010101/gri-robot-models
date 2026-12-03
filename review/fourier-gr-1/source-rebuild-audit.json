@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "audit_type": "independent final-capsule verification and actual isolated rebuild",
+  "auditor": "OpenAI GPT-6 Astra review subagent",
+  "date": "2026-12-03",
+  "verdict": "pass_for_local_source_integrity_and_rebuild_correspondence",
+  "publication_approval": false,
+  "archive": {
+    "path": "cache/sources/fourier-gr-1--411572728c01ca1c-source.tar.gz",
+    "sha256": "411572728c01ca1ca602f090227181c0e85b71189439e8ab22020202ad64085a",
+    "bytes": 12819851,
+    "expected_hash_matches": true,
+    "previous_archive_sha256": "28ecf306c1e1e51c98349794d9c0636162137682b0174796163f21fafe29c135"
+  },
+  "checks": [
+    {
+      "id": "upstream-unchanged",
+      "result": "pass",
+      "files_compared": 67,
+      "method": "Compared complete upstream regular-file name sets and every member's actual bytes between previous and final tar archives. Sets are identical. All 67 files also equal git show at commit 7d96c758f048fe1bf92b3258864d94771ae0c093 and the current cache checkout files.",
+      "dependency_audit": "The previous report's 59 unique STL dependency hashes and pinned URDF/licence verification therefore remain applicable to these unchanged upstream bytes."
+    },
+    {
+      "id": "embedded-prior-audit",
+      "result": "pass",
+      "path": "SOURCE_AUDIT.json",
+      "sha256": "df303a13b135dfcc295df1d472fea0e91e1725bd685ccb95e3061cb1cd41be1f",
+      "detail": "Byte-identical to review/fourier-gr-1/source-completeness-audit.json. This is the preceding-capsule report, not an assertion that its old archive hash identifies the final capsule."
+    },
+    {
+      "id": "build-instructions-corrected",
+      "result": "pass",
+      "path": "BUILD.md",
+      "sha256": "7ec93a84d19ecf5a66b112ed2a4f2e360fae4386a68369b10eab443fa169267a",
+      "detail": "Now requires Node.js >=18 and npm; includes npm ci; removes the invalid offline git-init suggestion; documents the exact pinned online clone; explicitly states catalog.py is Apache-2.0 and GRI-authored manifest/review metadata is CC BY 4.0."
+    },
+    {
+      "id": "root-package-licence-corrected",
+      "result": "pass",
+      "detail": "Both package.json license and package-lock.json packages[''].license now say Apache-2.0. The gltfpack dependency retains its separate MIT licence.",
+      "package_json_sha256": "a14120b9c07ffc44d1d821bc8d40f3217f2f659ddfcab2d26287232bf7fbc726",
+      "package_lock_sha256": "a2725781eb25d3aa02f7977469e81ba2828b3417e8987e2e6b45d3eea99d4761"
+    },
+    {
+      "id": "actual-rebuild",
+      "result": "pass",
+      "exit_code": 0,
+      "detail": "Executed archived converter code in scratch and produced model.glb and manifest.json. All 48 converter files supplied in the archive were checked after execution and remain byte-identical to the archive."
+    },
+    {
+      "id": "glb-byte-correspondence",
+      "result": "pass",
+      "detail": "Actual rebuilt GLB equals worktree GLB byte-for-byte, not merely by reported metadata. Worktree GLB hash was also identical before the build.",
+      "sha256_rebuilt": "13d16473fa48ed42936434d94dc5b7da40e5c0fa66c3e23faec6d0e0c0f96564",
+      "sha256_worktree_before": "13d16473fa48ed42936434d94dc5b7da40e5c0fa66c3e23faec6d0e0c0f96564",
+      "sha256_worktree_after": "13d16473fa48ed42936434d94dc5b7da40e5c0fa66c3e23faec6d0e0c0f96564",
+      "bytes": 1140284,
+      "worktree_path": "robots/fourier-gr-1/model.glb"
+    },
+    {
+      "id": "structure-and-grouping-correspondence",
+      "result": "pass",
+      "bodies": 69,
+      "glb_mesh_nodes_reported_by_build_check": 69,
+      "joints": 54,
+      "mimic_joints": 10,
+      "virtual_drivers_without_moves": 0,
+      "parts": ["torso", "leg", "foot", "arm", "head", "hand"],
+      "height_m": 1.613,
+      "detail": "Entire generated bodies, joints and parts arrays equal current worktree manifest arrays, including grouping metadata."
+    },
+    {
+      "id": "build-validation",
+      "result": "expected_licensing_failure_only",
+      "passed": ["component-boundaries", "parts", "explode-finite", "joint-pivots-inside", "size", "meshes-complete", "plausible-scale"],
+      "failed": ["licence"],
+      "detail": "Archived catalog intentionally excludes self-referential corresponding-source registration. Generated manifest therefore reports GPL-3.0 -> review and verification.status=failed; this does not prevent producing the matching geometry and is not publication eligibility.",
+      "database_height_check": "Not run in isolated credential-free rebuild."
+    },
+    {
+      "id": "retained-upstream-licence",
+      "result": "pass",
+      "rebuilt_license_sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "detail": "Rebuilt LICENSE equals previously verified upstream GPL version 3 licence. Generated geometry retains upstream licensing; converter source and catalog.py are Apache-2.0."
+    },
+    {
+      "id": "source-cache-preservation",
+      "result": "pass",
+      "commit_before_and_after": "7d96c758f048fe1bf92b3258864d94771ae0c093",
+      "tracked_status_before_and_after": "",
+      "detail": "Read-only Git operations used GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. A scratch-only git wrapper replaced only checkout -q of this exact pin with a HEAD equality check, preventing the archived resolver from writing to the shared source checkout."
+    }
+  ],
+  "execution": {
+    "scratch_directory": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/fourier-source-rebuild-wrvrwfrv",
+    "cwd_relative_to_scratch": "converter",
+    "command": "/Users/julieng/Projects/GRI/data/robot-models/.venv/bin/python -m gri_models.build '=fourier-gr-1' --no-render",
+    "python": "3.12.16",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "gltfpack": "1.3.0",
+    "reused_python_environment": "/Users/julieng/Projects/GRI/data/robot-models/.venv",
+    "node_modules_symlink_target": "/Users/julieng/Projects/GRI/data/robot-models/node_modules",
+    "source_repo_symlink_target": "/Users/julieng/Projects/GRI/worktrees/models-coverage-batch/cache/git/https-github-com-fftai-wiki-grx-models",
+    "isolation": [
+      "Removed SUPABASE* and GRI_* environment variables and PYTHONPATH/PYTHONHOME before running.",
+      "Set PYTHONDONTWRITEBYTECODE=1; directed npm, matplotlib and XDG caches into scratch.",
+      "Set npm_config_offline=true; no dependency installation or publication performed.",
+      "The only worktree file written by this audit is review/fourier-gr-1/source-rebuild-audit.json."
+    ],
+    "requirements_versions": {
+      "mujoco": "4.0.1",
+      "trimesh": "5.2.2",
+      "fast_simplification": "0.2.0",
+      "robot_descriptions": "3.4.0",
+      "yourdfpy": "0.0.60",
+      "xacro": "2.1.1",
+      "PyYAML": "6.0.4",
+      "numpy": "2.5.5",
+      "lxml": "6.2.0",
+      "pycollada": "0.9.3",
+      "matplotlib": "3.11.2",
+      "pypdf": "7.2.0",
+      "pytest": "9.2.0"
+    },
+    "all_13_declared_python_versions_match_installed": true,
+    "installed_gltfpack_version_matches_lock": true,
+    "build_output": "fourier-gr-1: 69 bodies, 54 joints, 220000 faces, 1113 KB, h=1.613 m, parts=['torso', 'leg', 'foot', 'arm', 'head', 'hand'], licence=GPL-3.0(review), checks=failed ['licence'] [2s]",
+    "warnings": [
+      "trimesh/triangles.py:302: RuntimeWarning: divide by zero encountered in divide",
+      "trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide"
+    ],
+    "warning_outcome": "Build completed successfully; these warnings did not prevent exact GLB equality.",
+    "setup_note": "Initial extraction attempt with the system Python rejected tarfile.extractall(filter=...) before extraction. Retried after explicitly validating that every archive member was a regular file or directory with a non-absolute, non-traversing path."
+  },
+  "manifest_differences": {
+    "geometry_metadata_equal": true,
+    "differing_top_level_keys": ["corresponding_source_verification", "provenance", "corresponding_source", "license_info", "verification"],
+    "explanation": "Source registration/receipt and share-alike promotion exist only in the worktree build. Worktree verification also includes its database height check. The sole provenance difference is conversion timestamp: scratch 2026-12-03T15:25:53Z versus worktree 2026-12-03T15:25:29Z."
+  },
+  "remaining_blockers": {
+    "local_source_integrity_or_geometry_reproduction": [],
+    "publication_out_of_scope": [
+      "The upstream gr1t2 XML name versus GR1T1 path/README inconsistency remains unchanged and must be handled by independent product-identity review.",
+      "This audit does not replace independent visual/licensing gates or a fresh public-archive integrity check at publication."
+    ]
+  },
+  "limitations": [
+    "Reused installed Python environment and node_modules rather than fresh pip install/npm ci. Declared direct versions match, but fresh registry installation, package integrity revalidation and complete transitive-environment reproducibility were not tested.",
+    "Used a verified pinned local source-cache symlink instead of cloning from the documented upstream URL; Git checkout was suppressed only after checking HEAD equality. Converter files themselves were unmodified.",
+    "Verified the final local capsule hash, not its current public storage availability or remote bytes.",
+    "Exact rebuilt GLB equality establishes correspondence for this capsule, installed toolchain and observed worktree GLB; it is not a visual/mechanical identity certificate or a guarantee for future changed artifacts."
+  ]
+}

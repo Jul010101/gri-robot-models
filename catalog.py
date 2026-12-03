@@ -68,12 +68,12 @@ CATALOG = [
          opts=dict(parts={r'^(left|right)_hand_(yaw|roll|pitch)_link$': 'arm'}),
          corresponding_source=dict(
              url='https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/models/sources/'
-                 'fourier-gr-1--28ecf306c1e1e51c-source.tar.gz',
-             sha256='28ecf306c1e1e51c98349794d9c0636162137682b0174796163f21fafe29c135',
-             bytes=12810635,
+                 'fourier-gr-1--411572728c01ca1c-source.tar.gz',
+             sha256='411572728c01ca1ca602f090227181c0e85b71189439e8ab22020202ad64085a',
+             bytes=12819851,
              upstream_commit='7d96c758f048fe1bf92b3258864d94771ae0c093',
              upstream_file='GRX/GR1/gr1t1/urdf/gr1t1_fourier_hand_6dof.urdf',
-             local_file='sources/fourier-gr-1--28ecf306c1e1e51c-source.tar.gz'),
+             local_file='sources/fourier-gr-1--411572728c01ca1c-source.tar.gz'),
          ref_pages=['https://www.fftai.com/products-gr1'],
          claims=['The pinned upstream README maps GR-1 to GR1T1 with dexterous hands, and GR-1 Pro to GR1T2. '
                   'This package uses the GR1T1-directory URDF with Fourier six-actuator hands. '
