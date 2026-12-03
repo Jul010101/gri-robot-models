@@ -1,0 +1,151 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "e8d78a03f686",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc225a57dffeJ36AnAdWJILnLU",
+ "started": "2026-12-03T21:40:49Z",
+ "seconds": 35,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.elephantrobotics.com/mycobot-320-pi-cn/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/urdf/mycobot_320_pi_2022/new_mycobot_pro_320_pi_2022.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17/mycobot_description/urdf/mycobot_320_pi_2022",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23dda87db0017xKO1dnzz95Fkp",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/elephant-robotics-mycobot-320-pi",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/elephant-robotics-mycobot-320-pi)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.elephantrobotics.com/mycobot-320-pi-cn/parameter/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_320/new_mycobot_320_pi/launch/mycobot_320_slider.launch",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker repository README explicitly links this URDF as “mycobot 320 pi 2022”; the maker's parameter page identifies myCobot 320 Pi 2022 with 350 mm reach and 1000 g payload, matching facts.json. The URDF's internal robot name is the generic “firefighter”, not the product name."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The maker identifies the linked file as the 2022 Pi model. Its URDF contains seven arm links and six revolute joints, with no gripper, camera or AI-kit links."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The referenced URDF and seven DAE files are under mycobot_description, whose pinned LICENSE is BSD-2-Clause. The source folder shows no separate mesh licence or exclusion; the repository root also has a BSD-3-Clause notice."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both BSD notices permit redistribution with or without modification subject to notice preservation; BSD-3 also prohibits unauthorized endorsement. Both complete notices are present in package-LICENSE.txt. These terms permit commercial display, conversion and redistribution."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 384 mm from joint 2 to the farthest geometry point is approximately 9.7% above the maker's 350 mm working radius, within the stated tolerance, although the measurement definitions differ."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The maker's parameter page specifies six degrees of freedom; the pinned URDF contains six revolute joints, matching the six measured moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The URDF contains seven visual links and six revolute joints, consistent with the reported component groups and joint mode. The limitation explicitly excludes optional equipment, and the explode note describes link separation rather than internal disassembly."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17/mycobot_description/urdf/mycobot_320_pi_2022",
+   "https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/urdf/mycobot_320_pi_2022/new_mycobot_pro_320_pi_2022.urdf",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_320/new_mycobot_320_pi/launch/mycobot_320_slider.launch",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/LICENSE",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/LICENSE",
+   "https://www.elephantrobotics.com/mycobot-320-pi-cn/",
+   "https://www.elephantrobotics.com/mycobot-320-pi-cn/parameter/",
+   "https://globalrobotindex.com/en/robots/elephant-robotics-mycobot-320-pi (fetch returned 429)"
+  ],
+  "summary": "The maker identifies the source as the 2022 myCobot 320 Pi, and the supplied model measurements, six joints and packaged permissive licence notices support publication."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The maker repository README explicitly links this URDF as “mycobot 320 pi 2022”; the maker's parameter page identifies myCobot 320 Pi 2022 with 350 mm reach and 1000 g payload, matching facts.json. The URDF's internal robot name is the generic “firefighter”, not the product name.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The maker identifies the linked file as the 2022 Pi model. Its URDF contains seven arm links and six revolute joints, with no gripper, camera or AI-kit links.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The referenced URDF and seven DAE files are under mycobot_description, whose pinned LICENSE is BSD-2-Clause. The source folder shows no separate mesh licence or exclusion; the repository root also has a BSD-3-Clause notice.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Both BSD notices permit redistribution with or without modification subject to notice preservation; BSD-3 also prohibits unauthorized endorsement. Both complete notices are present in package-LICENSE.txt. These terms permit commercial display, conversion and redistribution.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 384 mm from joint 2 to the farthest geometry point is approximately 9.7% above the maker's 350 mm working radius, within the stated tolerance, although the measurement definitions differ.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The maker's parameter page specifies six degrees of freedom; the pinned URDF contains six revolute joints, matching the six measured moving joints.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The URDF contains seven visual links and six revolute joints, consistent with the reported component groups and joint mode. The limitation explicitly excludes optional equipment, and the explode note describes link separation rather than internal disassembly.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17/mycobot_description/urdf/mycobot_320_pi_2022\",\"https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/urdf/mycobot_320_pi_2022/new_mycobot_pro_320_pi_2022.urdf\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_320/new_mycobot_320_pi/launch/mycobot_320_slider.launch\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/LICENSE\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/LICENSE\",\"https://www.elephantrobotics.com/mycobot-320-pi-cn/\",\"https://www.elephantrobotics.com/mycobot-320-pi-cn/parameter/\",\"https://globalrobotindex.com/en/robots/elephant-robotics-mycobot-320-pi (fetch returned 429)\"],\"summary\":\"The maker identifies the source as the 2022 myCobot 320 Pi, and the supplied model measurements, six joints and packaged permissive licence notices support publication.\"}",
+ "sandbox": true,
+ "listing_sha": "bd4ffd8f8e90",
+ "evidence_basis": "954e1cae032e"
+}

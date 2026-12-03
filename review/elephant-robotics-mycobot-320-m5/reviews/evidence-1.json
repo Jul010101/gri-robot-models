@@ -1,0 +1,156 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "8a6e3758437c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc2263fd9ffeX7BI8ku083Lqyx",
+ "started": "2026-12-03T21:40:10Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.elephantrobotics.com/mycobot-320-m5-cn/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/urdf/mycobot_320_m5_2022/new_mycobot_pro_320_m5_2022.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17/mycobot_description/urdf/mycobot_320_m5_2022",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23dd9ed28001aTs11E1HFYgUON",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/elephant-robotics-mycobot-320-m5",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/elephant-robotics-mycobot-320-m5)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_320/launch/new_mycobot_320/mycobot_320_slider.launch",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_320/launch/new_mycobot_320/mycobot_320_slider.l"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/elephantrobotics/mycobot_ros/git/trees/8a2347b5db17d46b4955546fa862c61b61bcc035?recursive=1",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://api.github.com/repos/elephantrobotics/mycobot_ros/git/trees/8a2347b5db17d46b4955546fa862c61b61bcc035?recursive=1)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned repository README explicitly identifies the exact URDF as “mycobot 320 m5 2022.” The maker’s product page identifies myCobot 320 M5 and gives 350 mm reach and 1000 g payload, matching the listing. The URDF’s internal robot name is the generic “firefighter,” but the README resolves its identity."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The README identifies the 2022 M5 URDF separately from gripper variants; the URDF contains seven arm links and no gripper, consistent with the bare-arm label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The URDF references meshes within mycobot_description; that package declares BSD in package.xml and contains the Elephant Robotics BSD-2-Clause licence. The repository also supplies BSD-3-Clause terms. No separate restrictive mesh notice is evident in the source folder."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Both BSD notices permit redistribution and modification subject to notice preservation; BSD-3-Clause also prohibits unauthorized endorsement. Both complete notices are present in package-LICENSE.txt."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 386 mm distance from joint 2 to the farthest geometry point is about 10% above the listed 350 mm reach, within the specified tolerance, though the measurement definitions differ."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The URDF has six revolute joints, consistent with the maker’s description of a six-axis robot."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven visual links and six revolute joints support the stated parts and joint modes; the explode note describes visual separation, and the limitations explicitly exclude optional equipment. The claim that all original transforms were retained was not independently verified from the converted file."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17/mycobot_description/urdf/mycobot_320_m5_2022",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/urdf/mycobot_320_m5_2022/new_mycobot_pro_320_m5_2022.urdf",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/package.xml",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/LICENSE",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/LICENSE",
+   "https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/README.md",
+   "https://www.elephantrobotics.com/mycobot-320-m5-cn/"
+  ],
+  "summary": "The maker identifies the source as the 2022 myCobot 320 M5 bare arm, and the documented geometry, measured scale and shipped BSD notices support publication."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned repository README explicitly identifies the exact URDF as “mycobot 320 m5 2022.” The maker’s product page identifies myCobot 320 M5 and gives 350 mm reach and 1000 g payload, matching the listing. The URDF’s internal robot name is the generic “firefighter,” but the README resolves its identity.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The README identifies the 2022 M5 URDF separately from gripper variants; the URDF contains seven arm links and no gripper, consistent with the bare-arm label.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The URDF references meshes within mycobot_description; that package declares BSD in package.xml and contains the Elephant Robotics BSD-2-Clause licence. The repository also supplies BSD-3-Clause terms. No separate restrictive mesh notice is evident in the source folder.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Both BSD notices permit redistribution and modification subject to notice preservation; BSD-3-Clause also prohibits unauthorized endorsement. Both complete notices are present in package-LICENSE.txt.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 386 mm distance from joint 2 to the farthest geometry point is about 10% above the listed 350 mm reach, within the specified tolerance, though the measurement definitions differ.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The URDF has six revolute joints, consistent with the maker’s description of a six-axis robot.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The seven visual links and six revolute joints support the stated parts and joint modes; the explode note describes visual separation, and the limitations explicitly exclude optional equipment. The claim that all original transforms were retained was not independently verified from the converted file.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/elephantrobotics/mycobot_ros/tree/8a2347b5db17/mycobot_description/urdf/mycobot_320_m5_2022\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/urdf/mycobot_320_m5_2022/new_mycobot_pro_320_m5_2022.urdf\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/package.xml\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/mycobot_description/LICENSE\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/LICENSE\",\"https://raw.githubusercontent.com/elephantrobotics/mycobot_ros/8a2347b5db17d46b4955546fa862c61b61bcc035/README.md\",\"https://www.elephantrobotics.com/mycobot-320-m5-cn/\"],\"summary\":\"The maker identifies the source as the 2022 myCobot 320 M5 bare arm, and the documented geometry, measured scale and shipped BSD notices support publication.\"}",
+ "sandbox": true,
+ "listing_sha": "ad14a8e345c7",
+ "evidence_basis": "8805538e1ed1"
+}

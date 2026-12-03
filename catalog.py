@@ -60,6 +60,63 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    dict(gri='epson-gx8', cat='industrial-arm',
+         src='git:https://github.com/Epson-Robots/epson-robot-ros2@'
+             '7ead19a7189e052ab7fb49fdc6922f484f893cdd:'
+             'epson_robot_description/models/GX8-C452S/urdf/epson_robot.urdf.xacro',
+         variant='GX8-C452S — C-generation, 450 mm reach, 200 mm Z stroke, standard tabletop',
+         author='Seiko Epson Corporation', origin='maker', license='Apache-2.0',
+         license_file=['LICENSE', 'NOTICE.txt'],
+         opts=dict(parts={r'^base_link$': 'base', r'^j[12]_link$': 'arm',
+                          r'^j[34]_link$': 'wrist'}),
+         ref_pages=[
+             'https://files.support.epson.com/far/docs/gx_robot_r10.pdf',
+             'https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8',
+             'https://files.support.epson.com/far/docs/scara_gx8_robot_specification_sheet_cpd-62188_final.pdf'],
+         ref_images=[
+             dict(url='https://mediaserver.goepson.com/adaptivemedia/rendition?'
+                      'id=2c1e7b98fd43a8e641a3e8595d768f544f71ff4d&'
+                      'vid=2c1e7b98fd43a8e641a3e8595d768f544f71ff4d&'
+                      'prid=1200Wx1200H&clid=SAPDAM&prclid=banner&'
+                      'assetDescr=GX8C-452S_Product_04_690x460%402x',
+                  page='https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8',
+                  note='Maker GX8C-452S standard tabletop configuration, Product 04; not the cleanroom hero image.')],
+         claims=[
+             'Epson GX series Manual Rev.10, pp.144–145, decodes GX8-C452S as 450 mm arm length, '
+             '200 mm joint-3 stroke, standard environment (IP20), tabletop mounting and standard rear cable routing. '
+             'Pages 150–152 share the standard-model dimensional drawings across GX8-A/GX8-B/GX8-C452S; '
+             'p.404 groups A/B/C under GX8. The generic GRI GX8 listing explicitly includes 450/550/650 mm '
+             'and tabletop/ceiling/wall configurations with 8 kg maximum (4 kg rated) payload. This is the '
+             'identified C-generation configuration, not a claim to depict the original 2022 A-generation.',
+             'The pinned maker Xacro has four independent joints: J1/J2/J4 revolute and J3 prismatic. '
+             'Its 200 mm and 250 mm horizontal joint offsets give 450 mm reach. J3 is a zero-size '
+             'kinematic intermediary; its descendant J4 carries the shaft mesh, which inherits both '
+             'J3 translation and J4 rotation. No separate flange or missing shaft is reconstructed.',
+             'All four referenced STL meshes and all three included Xacros exist at the pin. '
+             'The root Apache-2.0 licence names Seiko Epson Corporation; epson_robot_description/package.xml '
+             'also declares Apache-2.0. The root LICENSE and NOTICE.txt are retained.',
+             'Maker limits and transforms are unchanged: J1 -1.08210456234225 to 4.22369721593205 rad '
+             '(approximately -62 to 242 degrees), J2 +/-2.57 rad, J3 -0.200000061035156 to 0 m, '
+             'J4 +/-6.28318623410345 rad. J1 has a 304-degree span centred at +90 degrees. '
+             'J2 is approximately +/-147.250153 degrees versus the manual +/-147.5 degrees. '
+             'Rounded 1.57-radian visual rotations are retained. Independently transformed zero-pose '
+             'geometry is approximately 599.54 x 268.84 x 708.73 mm; the shared drawing gives 709 mm height.'],
+         limits=(
+             dict(en='Shows GX8-C452S: C-generation, 450 mm reach, 200 mm Z stroke, standard IP20 tabletop '
+                     'configuration with rear cable routing. It does not depict the original 2022 A-generation, '
+                     '550/650 mm arms, long-stroke, wall/ceiling, bottom-cable, ESD, cleanroom or IP65 versions. '
+                     'The controller, optional tooling and installation cabling are not represented.',
+                  zh='展示GX8-C452S：C代、450毫米臂展、200毫米Z轴行程、标准IP20台面安装及后部出线配置。'
+                     '不代表2022年原始A代、550/650毫米臂展、长行程、壁挂/吊装、底部出线、防静电、洁净室或IP65版本。'
+                     '未展示控制器、可选末端工具及安装线缆。'),
+             dict(en='Retains Epson’s precise source limits and rounded 1.57-radian visual rotations. '
+                     'J1 is -62 to 242 degrees in the source coordinate convention; J2 is approximately '
+                     '+/-147.250153 degrees rather than the manual +/-147.5 degrees. J3 has no separate '
+                     'visible solid: its translation moves the shaft carried by J4. The shaft is grouped '
+                     'as wrist; no separate flange geometry is invented.',
+                  zh='保留爱普生源文件的精确关节限位及取整为1.57弧度的视觉旋转。'
+                     '源坐标约定下J1为-62至242度；J2约为正负147.250153度，而非手册中的正负147.5度。'
+                     'J3没有独立可见实体，其平移带动J4承载的轴；轴归入腕部，不虚构独立法兰几何。'))),
     *[dict(gri=f'elephant-robotics-mycobot-320-{version}', cat='cobot',
            src='git:https://github.com/elephantrobotics/mycobot_ros@'
                '8a2347b5db17d46b4955546fa862c61b61bcc035:'

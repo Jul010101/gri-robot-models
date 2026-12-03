@@ -133,16 +133,76 @@ sources only, not all possible manufacturer CAD.
   Twenty-four unit tests and the 200-test full suite passed. A follow-up audit
   of all 226 catalog entries found no other Elephant entries affected; the
   216 cached millimetre DAEs are not 216 published models. Independent model
-  reviews are running; neither candidate is approved or published yet.
+  reviews both passed. Both are published: M5 `8a6e3758437c`, Pi
+  `e8d78a03f686`. M5 smoke passed immediately; Pi's image request timed out
+  during TLS connection and its separate full smoke retry passed.
+  Maker notices deployed in website commit `06a5835`,
+  deployment `dpl_8jkchq2DJnrcmNovqDQfTiAXGoL7`.
 - Doosan A0509F: `doosan-robotics/doosan-robot2` at
   `243af5d1a071f030818bbcd6e9e5ee23d9edacae` supplies `a0509.white.urdf`
   under `dsr_description2/urdf/` and Apache-2.0 notices. The bounded audit
-  resolved all 28 mesh references, but did not establish F/S exterior
-  equivalence or finish texture dependency checks. Exact-variant research
-  continues; shared reach and payload alone are insufficient.
+  resolved all 28 mesh references. Follow-up parsed all referenced DAEs and
+  found no external image textures. Official manuals distinguish the S
+  force-torque-sensor variant (903 mm reach) from the 900 mm base model and
+  identify F as non-FTS, but do not map the F exterior to this URDF. F remains
+  held for exact maker geometry evidence. Other missing Doosan entries are
+  A0509S/A0912F/A0912S, also without exact suffixed descriptions; unsuffixed
+  models are already cataloged. Shared reach and payload are insufficient.
 - Leju Kuavo: `LejuRobotics/kuavo-ros-opensource` at
   `0db682cc6efc426fe6e7cbc7d36d01c9f58bec14` supplies
   `src/kuavo_assets/models/biped_s45/urdf/biped_s45.urdf`, with all 38 mesh
   references resolving. The generic listing is not yet mapped to hardware
   version 4.5 and its selectable hands; third-party hand provenance remains
   unverified. Root MIT alone does not settle those questions.
+
+### Official CAD leads requiring rights or configuration evidence
+
+- Hanwha now supplies exact HCR-3A/5A/12A CAD through official announcement
+  `https://hanwharobotics.com/en/newsroom/download_view?menuSeq=85&bbsTypeSeq=12&bbsSeq=133`
+  (28 August 2026). HCR-3A attachment 115 has SHA-256
+  `152de5116851fa4e363eeff7996e3db33525b5cff86a43c0b24911b9af3adc8c`,
+  containing `Body HCR3A R00 3D.stp` (27 manifold solid BREP entities).
+  No external document references were found, but completeness needs rendering.
+  Download permission for integration/planning is not a public redistribution
+  licence. Tenth authorized targeted request sent via GRI HighLevel to
+  `rbt_sales@hanwha.com`: `highlevel:g3hPUVImiLsrOMx6nYIH`. Official contact
+  verified in Hanwha's June 2025 brochure. Prior-contact checks covered local
+  registries, production outreach/contacts and all accessible GRI HighLevel
+  contacts/conversations/messages. All ten authorized new requests are now used.
+- Han's Robot / Huayan official `https://www.huayan-robotics.net/service/download/3dmoxing`
+  lists HY-15 (1192), HY7 (1191), ECHO15 (1190), Echo-05 (1189), Echo 3 (1188).
+  Download requires information submission; none submitted. No inspected archive
+  or redistribution licence yet.
+- Epson official `Epson-Robots/epson-robot-ros2` at
+  `7ead19a7189e052ab7fb49fdc6922f484f893cdd` includes
+  `epson_robot_description/models/GX8-C452S/urdf/epson_robot.urdf.xacro`.
+  Four STL references resolve; `j3` is an explicit zero-size primitive.
+  Apache-2.0 notices exist. Follow-up resolved the configuration: Epson's
+  `https://files.support.epson.com/far/docs/gx_robot_r10.pdf` pp.144–145
+  identifies C452S as 450 mm reach, 200 mm Z stroke, Standard/IP20, tabletop;
+  pp.150–152 share drawings across GX8-A/B/C452S, and p.404 groups them as GX8.
+  The listing explicitly covers multiple lengths/configurations, so a clearly
+  labelled C-generation representation is supported, not a claim to show the
+  original 2022 A model. Four actuated joints include a geometry-less J3 whose
+  child J4 carries the translating/rotating shaft. Import/build now underway.
+- Kassow's Bosch Rexroth ROS2 guide says descriptions must be requested from
+  Kassow; mentioning `kr810/urdf/kr810_description.urdf.xacro` establishes
+  neither downloadable source nor geometry rights.
+- Denso HS035A1-N: inspected official ROS2 tree did not supply that exact model;
+  its selectable Z strokes also need explicit configuration mapping.
+- Elite DC300: no complete exact assembly established in the inspected official
+  sources. `arc-base@2a742519649c3127cbf52409f7703f20634a6eb0` is a Java plugin,
+  not a robot geometry package.
+
+### Updated listing scope
+
+Live reconciliation after myCobot publication found **82 newly published
+listings** since the 2,052-listing baseline; none had disappeared. The queue now
+covers **2,134 listings, 199 with published 3D**, with 1,869 source audits
+pending, 30 named listings covered by ten new requests, 34 earlier requests,
+one variant-identity hold and one source-geometry hold. Counts are snapshots
+of a changing directory, not a fixed denominator.
+
+`dobot-cr16` has now become published, removing its prior listing-status
+blocker. Its exact official source is being audited next; CR16A/CR16LA and
+the defective CR6AL source must not be substituted.

@@ -1,0 +1,346 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "epson-gx8",
+ "robot": "epson-gx8",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "GX8-C452S — C-generation, 450 mm reach, 200 mm Z stroke, standard tabletop",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 4,
+  "faces": 40000,
+  "bytes": 212536
+ },
+ "height_m": 0.709,
+ "size_m": [
+  0.6,
+  0.269,
+  0.709
+ ],
+ "faces": 40000,
+ "bytes": 212536,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2028,
+    0.1727,
+    0.0064
+   ],
+   "faces": 10000
+  },
+  {
+   "node": "n1",
+   "name": "j1_link",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0998,
+    0.1742,
+    -0.046
+   ],
+   "c": [
+    -0.103,
+    0.3468,
+    -0.0396
+   ],
+   "faces": 10000
+  },
+  {
+   "node": "n2",
+   "name": "j2_link",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.3029,
+    0.3034,
+    -0.0461
+   ],
+   "c": [
+    0.1001,
+    0.476,
+    -0.0397
+   ],
+   "faces": 10000
+  },
+  {
+   "node": "n3",
+   "name": "j4_link",
+   "part": "wrist",
+   "parent": "n2",
+   "ex": [
+    0.4477,
+    0.335,
+    -0.0484
+   ],
+   "c": [
+    0.2449,
+    0.5077,
+    -0.042
+   ],
+   "faces": 10000
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.2028,
+    0.1727,
+    0.0064
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2"
+   ],
+   "anchor": [
+    -0.103,
+    0.3468,
+    -0.0396
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n3"
+   ],
+   "anchor": [
+    0.2449,
+    0.5077,
+    -0.042
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "j1_joint",
+   "type": "revolute",
+   "origin": [
+    -0.205,
+    0.3181,
+    -0.0394
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -1.0821,
+    4.2237
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "name": "j2_joint",
+   "type": "revolute",
+   "origin": [
+    -0.005,
+    0.3751,
+    -0.0394
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.57,
+    2.57
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "name": "j3_joint",
+   "type": "prismatic",
+   "origin": [
+    0.245,
+    0.2991,
+    -0.0394
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -0.2,
+    0.0
+   ],
+   "depth": 4,
+   "child": null,
+   "moves": [
+    "n3"
+   ]
+  },
+  {
+   "name": "j4_joint",
+   "type": "revolute",
+   "origin": [
+    0.245,
+    0.2991,
+    -0.0394
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 5,
+   "child": "n3",
+   "moves": [
+    "n3"
+   ]
+  }
+ ],
+ "source": "Epson-Robots/epson-robot-ros2 / epson_robot",
+ "source_url": "https://github.com/Epson-Robots/epson-robot-ros2/tree/7ead19a7189e/epson_robot_description/models/GX8-C452S/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/Epson-Robots/epson-robot-ros2",
+  "commit": "7ead19a7189e052ab7fb49fdc6922f484f893cdd",
+  "file": "epson_robot_description/models/GX8-C452S/urdf/epson_robot.urdf.xacro",
+  "format": "xacro",
+  "author": "Seiko Epson Corporation",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-03T22:01:40Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Shows GX8-C452S: C-generation, 450 mm reach, 200 mm Z stroke, standard IP20 tabletop configuration with rear cable routing. It does not depict the original 2022 A-generation, 550/650 mm arms, long-stroke, wall/ceiling, bottom-cable, ESD, cleanroom or IP65 versions. The controller, optional tooling and installation cabling are not represented.",
+   "zh": "展示GX8-C452S：C代、450毫米臂展、200毫米Z轴行程、标准IP20台面安装及后部出线配置。不代表2022年原始A代、550/650毫米臂展、长行程、壁挂/吊装、底部出线、防静电、洁净室或IP65版本。未展示控制器、可选末端工具及安装线缆。"
+  },
+  {
+   "en": "Retains Epson’s precise source limits and rounded 1.57-radian visual rotations. J1 is -62 to 242 degrees in the source coordinate convention; J2 is approximately +/-147.250153 degrees rather than the manual +/-147.5 degrees. J3 has no separate visible solid: its translation moves the shaft carried by J4. The shaft is grouped as wrist; no separate flange geometry is invented.",
+   "zh": "保留爱普生源文件的精确关节限位及取整为1.57弧度的视觉旋转。源坐标约定下J1为-62至242度；J2约为正负147.250153度，而非手册中的正负147.5度。J3没有独立可见实体，其平移带动J4承载的轴；轴归入腕部，不虚构独立法兰几何。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "4 nodes in GLB, 4 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "3 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "207 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.709 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}
