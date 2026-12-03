@@ -61,10 +61,11 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
 
 CATALOG = [
     *[dict(gri=slug, cat='amr',
-           src=f'file:gri_models/sources/wrappers/clearpath_{model}.urdf.xacro',
+           src='git:https://github.com/global-robot-index/robot-models@33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f:'
+               f'gri_models/sources/wrappers/clearpath_{model}.urdf.xacro',
            variant=variant, author='Clearpath Robotics (geometry); GRI (assembly wrapper)', origin='maker',
            license_file='../../../LICENSE',
-           opts=dict(packages={
+           opts=dict(parts={r'^(front|rear)_(left|right)_wheel_link$': 'wheel'}, packages={
                package: 'git:https://github.com/clearpathrobotics/clearpath_common@'
                         '66fac2a24fb6a4de6ded310e415def115f0b258d:' + package
                for package in packages}),
@@ -944,6 +945,57 @@ CATALOG += [
                  'pal_sea_arm_description/urdf/arm/arm_limits/pal-sea-arm-standalone/arm.limits.xacro (joints 2 and 4) and '
                  '.../pal-sea-arm-standalone/spherical-wrist.limits.xacro (joint 6: 172 / -98), and joints 1, 3 and 5 '
                  'are continuous in the model.']),
+    dict(gri='pal-robotics-tiago-omni-base', cat='amr',
+         src='git:https://github.com/pal-robotics/omni_base_robot@70fa272c16daf2147b5827948fb90bc6e30f9478:'
+             'omni_base_description/robots/omni_base.urdf.xacro',
+         variant='TIAGo OMNI Base — four mecanum wheels, two SICK TIM571 laser sensors',
+         author='PAL Robotics', origin='maker',
+          opts=dict(packages=PAL_UTILS, parts={r'^wheel_(front|rear)_(left|right)_link$': 'wheel',
+                                             r'^base_(front|rear)_laser_link$': 'sensor'},
+                   xacro_args={'front_laser_model': 'sick-571', 'rear_laser_model': 'sick-571',
+                               'add_on_module': 'no-add-on', 'camera_model': 'no-camera'}),
+         ref_pages=['https://pal-robotics.com/robot/tiago-omni-base',
+                    'https://pal-robotics.com/wp-content/uploads/2024/05/TIAGo-OMNI-Base-Datasheet-2023.pdf'],
+         claims=['PAL identifies TIAGo OMNI Base as a four-mecanum-wheel platform, approximately 720 × 500 × 310 mm. '
+                 'The maker model instantiates four wheel/suspension units with 488 mm wheel-pair separation, '
+                 'matching the dimensioned datasheet. Default sensors and no-add-on/no-camera configuration are retained.',
+                 'pal_urdf_utils@f5871001173e140b48d7a41debf04cc76babf1d2/urdf/laser/sick_tim571_laser.urdf.xacro '
+                 'intentionally references meshes/laser/sick_tim551.stl for the TIM571 shell.'],
+         limits=(dict(en='The maker’s TIM571 laser descriptions reuse TIM551 shell geometry. No camera or raised '
+                         'add-on module is fitted. The source does not identify a hardware revision or serial-number range.',
+                      zh='制造商的TIM571激光雷达描述复用了TIM551外壳几何。未安装相机或增高附加模块。'
+                         '源文件未注明硬件修订版本或序列号范围。'),
+                 dict(en='The unscaled source assembly measures about 716 × 497 × 330 mm, versus the advertised '
+                         '720 × 500 × 310 mm. The source geometry is retained without dimensional correction.',
+                      zh='未缩放的源装配约为716×497×330毫米，而宣传尺寸为720×500×310毫米。'
+                         '保留源几何，未进行尺寸修正。'))),
+    dict(gri='robotnik-rb-vogui', cat='amr',
+         src='git:https://github.com/RobotnikAutomation/robotnik_description@48b4d3cbe9c9db56cca7b6b1976890547c431d95:'
+             'robots/rbvogui/rbvogui.urdf.xacro',
+         variant='RB-VOGUI — four steering wheels, two S300 scanners and two D435 cameras',
+         author='Robotnik Automation S.L.', origin='maker',
+         opts=dict(packages={'robotnik_sensors':
+                            'git:https://github.com/RobotnikAutomation/robotnik_sensors@'
+                            '0b86070f82b588cae5dd3abfe36fb6e478b7807e:robotnik_sensors'},
+                   xacro_args={'gazebo_ignition': 'false', 'prefix': '', 'namespace': 'robot'}),
+         ref_pages=['https://robotnik.eu/products/mobile-robots/rb-vogui',
+                    'https://robotnik.eu/wp-content/uploads/2024/07/Robotnik_Datasheet_RB-VOGUI_2024_EN.pdf'],
+         claims=['Robotnik separately names RB-VOGUI, RB-VOGUI+ and RB-VOGUI-XL. This entry uses the rbvogui file, '
+                 'not the plus or XL variants. Its 736 mm wheelbase matches the manufacturer RB-VOGUI drawing. '
+                 'The original assembly includes battery, lights, docking contact, VectorNav IMU, two SICK S300 '
+                 'scanners and two Intel D435 cameras; no manipulator is added.'],
+         limits=(dict(en='Shows the maker’s pinned RB-VOGUI simulation assembly, not RB-VOGUI+ or XL. Published '
+                         'datasheets differ across revisions; the source does not establish a serial-number range.',
+                      zh='展示制造商发布的固定版本RB-VOGUI仿真装配，不代表RB-VOGUI+或XL。'
+                         '不同修订版的数据表存在差异，源文件未注明序列号范围。'),
+                 dict(en='Source image textures are reduced to average mesh colours during conversion; printed '
+                         'markings and texture-only camera or scanner surface details are not reproduced.',
+                      zh='转换时源图像纹理被简化为网格平均颜色；印刷标记以及仅由纹理表现的相机或扫描仪表面细节未被保留。'),
+                 dict(en='Identity check unresolved: the unscaled source assembly measures about 1161 × 761 × 530 mm; '
+                         'the cited July 2024 datasheet lists 1044 × 776 × 742 mm. This source configuration has not '
+                         'been verified as the same hardware revision. Geometry has not been rescaled or supplemented.',
+                      zh='型号核对未解决：未缩放的源装配约为1161×761×530毫米，所引用的2024年7月数据表为'
+                         '1044×776×742毫米。尚未确认此源配置对应相同硬件修订版，未缩放或补造几何。'))),
     # ESTUN's own description package (maintainer and author at estun.com, Apache-2.0); meshes are Git LFS:
     # git lfs pull --include "meshes/<model>/visual/**". Only the two types GRI lists by exact name.
     # The GRI listings have no photo; ESTUN's product pages (cookie redirect) give the references.
