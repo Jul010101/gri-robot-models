@@ -1,0 +1,342 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "clearpath-robotics-dingo",
+ "robot": "clearpath-robotics-dingo",
+ "asset": false,
+ "options": [],
+ "category": "amr",
+ "variant": "Dingo-O (DO100) — standard bare four-mecanum-wheel platform",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 5,
+  "faces": 220000,
+  "bytes": 1095612
+ },
+ "height_m": 0.111,
+ "size_m": [
+  0.686,
+  0.517,
+  0.111
+ ],
+ "faces": 220000,
+ "bytes": 1095612,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "chassis_link",
+   "part": "body",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0031,
+    0.0637,
+    0.0002
+   ],
+   "faces": 9874
+  },
+  {
+   "node": "n1",
+   "name": "front_left_wheel_link",
+   "part": "wheel",
+   "parent": "n0",
+   "ex": [
+    0.2016,
+    -0.0095,
+    -0.1475
+   ],
+   "c": [
+    0.285,
+    0.0501,
+    -0.2105
+   ],
+   "faces": 78110
+  },
+  {
+   "node": "n2",
+   "name": "front_right_wheel_link",
+   "part": "wheel",
+   "parent": "n0",
+   "ex": [
+    0.2018,
+    -0.0095,
+    0.1473
+   ],
+   "c": [
+    0.285,
+    0.0501,
+    0.2105
+   ],
+   "faces": 78110
+  },
+  {
+   "node": "n3",
+   "name": "rear_left_wheel_link",
+   "part": "wheel",
+   "parent": "n0",
+   "ex": [
+    -0.2002,
+    -0.0096,
+    -0.1494
+   ],
+   "c": [
+    -0.285,
+    0.0501,
+    -0.2103
+   ],
+   "faces": 78110
+  },
+  {
+   "node": "n4",
+   "name": "rear_right_wheel_link",
+   "part": "wheel",
+   "parent": "n0",
+   "ex": [
+    -0.2003,
+    -0.0096,
+    0.1493
+   ],
+   "c": [
+    -0.285,
+    0.0501,
+    0.2103
+   ],
+   "faces": 78110
+  }
+ ],
+ "parts": [
+  {
+   "part": "body",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0031,
+    0.0637,
+    0.0002
+   ],
+   "fields": []
+  },
+  {
+   "part": "wheel",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    -0.285,
+    0.0501,
+    -0.2103
+   ],
+   "fields": []
+  }
+ ],
+ "joints": [
+  {
+   "name": "front_left_wheel_joint",
+   "type": "continuous",
+   "origin": [
+    0.285,
+    0.0501,
+    -0.2104
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": null,
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1"
+   ]
+  },
+  {
+   "name": "front_right_wheel_joint",
+   "type": "continuous",
+   "origin": [
+    0.285,
+    0.0501,
+    0.2104
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": null,
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2"
+   ]
+  },
+  {
+   "name": "rear_left_wheel_joint",
+   "type": "continuous",
+   "origin": [
+    -0.285,
+    0.0501,
+    -0.2104
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": null,
+   "depth": 2,
+   "child": "n3",
+   "moves": [
+    "n3"
+   ]
+  },
+  {
+   "name": "rear_right_wheel_joint",
+   "type": "continuous",
+   "origin": [
+    -0.285,
+    0.0501,
+    0.2104
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": null,
+   "depth": 2,
+   "child": "n4",
+   "moves": [
+    "n4"
+   ]
+  }
+ ],
+ "source": " / wrappers",
+ "source_url": "",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "",
+  "commit": "",
+  "file": "clearpath_do100.urdf.xacro",
+  "format": "xacro",
+  "author": "Clearpath Robotics (geometry); GRI (assembly wrapper)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-03T19:44:38Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "xacro package clearpath_platform_description taken from https://github.com/clearpathrobotics/clearpath_common at 66fac2a24fb6"
+  ],
+  "packages": [
+   {
+    "name": "clearpath_platform_description",
+    "repository": "https://github.com/clearpathrobotics/clearpath_common",
+    "commit": "66fac2a24fb6a4de6ded310e415def115f0b258d",
+    "path": "clearpath_platform_description",
+    "license": "BSD-3-Clause",
+    "notices": [
+     "LICENSE"
+    ]
+   }
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Shows the standard bare Dingo-O omnidirectional platform, not Dingo-D. Optional sensor, navigation, manipulation and charging packages are not fitted.",
+   "zh": "展示标准裸机Dingo-O全向移动平台，而非Dingo-D；未安装选配传感器、导航、机械臂或充电套件。"
+  },
+  {
+   "en": "Unscaled maker geometry is approximately 686.34 × 517.16 × 111.25 mm, versus the maker’s 686 × 517 × 114 mm specification. The approximately 2.75 mm height difference is retained.",
+   "zh": "未经缩放的制造商几何约为686.34×517.16×111.25毫米，厂家规格为686×517×114毫米。保留约2.75毫米的高度差。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "5 nodes in GLB, 5 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "2 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1069 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "xacro package clearpath_platform_description taken from https://github.com/clearpathrobotics/clearpath_common at 66fac2a24fb6"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.111 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

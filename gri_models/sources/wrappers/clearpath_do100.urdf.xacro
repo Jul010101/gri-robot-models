@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: Apache-2.0
+GRI assembly wrapper; all robot geometry and kinematics are Clearpath's BSD-licensed files.
+clearpath_common: 66fac2a24fb6a4de6ded310e415def115f0b258d
+Standard bare Dingo-O: four mecanum wheels, no optional sensor or payload attachments.
+Retains the maker's mirrored wheel scales and all original joint/visual transforms.
+-->
+<robot name="dingo_do100" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="gazebo_controllers" default=""/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/common.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/do100/do100.urdf.xacro"/>
+  <xacro:do100 control="omni_4wd" front_wheels="mecanum" rear_wheels="mecanum"/>
+</robot>

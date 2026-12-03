@@ -60,6 +60,33 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    dict(gri='clearpath-robotics-dingo', cat='amr',
+         src='file:gri_models/sources/wrappers/clearpath_do100.urdf.xacro',
+         variant='Dingo-O (DO100) — standard bare four-mecanum-wheel platform',
+         author='Clearpath Robotics (geometry); GRI (assembly wrapper)', origin='maker',
+         license_file='../../../LICENSE',
+         opts=dict(parts={r'^(front|rear)_(left|right)_wheel_link$': 'wheel'},
+                   packages={'clearpath_platform_description':
+                             'git:https://github.com/clearpathrobotics/clearpath_common@'
+                             '66fac2a24fb6a4de6ded310e415def115f0b258d:clearpath_platform_description'}),
+         ref_pages=['https://clearpathrobotics.com/dingo-indoor-mobile-robot/',
+                    'https://github.com/clearpathrobotics/clearpath_common/blob/'
+                    '66fac2a24fb6a4de6ded310e415def115f0b258d/'
+                    'clearpath_platform_description/urdf/do100/do100.urdf.xacro'],
+         claims=['The published Dingo listing specifies omnidirectional mobility, 13 kg weight, 20 kg payload '
+                 'and 1.3 m/s speed, matching the maker Dingo product page. This is Dingo-O, not differential-drive '
+                 'Dingo-D. The maker page gives 686 × 517 × 114 mm; unscaled DO100 source geometry measures '
+                 'approximately 686.34 × 517.16 × 111.25 mm.',
+                 'Apache-2.0 GRI assembly wrapper instantiates the unmodified BSD-3-Clause maker DO100 macro '
+                 'with omni_4wd control and four mecanum wheels. Original mirrored wheel scales, joints and '
+                 'visual transforms are retained. No external sensors, mounts or payload geometry are added.'],
+         limits=(dict(en='Shows the standard bare Dingo-O omnidirectional platform, not Dingo-D. Optional sensor, '
+                         'navigation, manipulation and charging packages are not fitted.',
+                      zh='展示标准裸机Dingo-O全向移动平台，而非Dingo-D；未安装选配传感器、导航、机械臂或充电套件。'),
+                 dict(en='Unscaled maker geometry is approximately 686.34 × 517.16 × 111.25 mm, versus the maker’s '
+                         '686 × 517 × 114 mm specification. The approximately 2.75 mm height difference is retained.',
+                      zh='未经缩放的制造商几何约为686.34×517.16×111.25毫米，厂家规格为686×517×114毫米。'
+                         '保留约2.75毫米的高度差。'))),
     *[dict(gri=slug, cat='amr',
            src='git:https://github.com/global-robot-index/robot-models@33e1e1f5f4e5a510783a0bbb7fcd538edad3dc9f:'
                f'gri_models/sources/wrappers/clearpath_{model}.urdf.xacro',
