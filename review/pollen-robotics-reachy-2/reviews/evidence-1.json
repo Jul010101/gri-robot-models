@@ -1,0 +1,134 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b8a0e92f33e5",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc3a50390ffeFNMSZUlNycCqxx",
+ "started": "2026-12-03T14:42:05Z",
+ "seconds": 45,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/reachy2_mujoco/description/modified_urdf/reachy2.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.pollen-robotics.com/reachy/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy2_mujoco/tree/f6d8284e812d/reachy2_mujoco/description/modified_urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23c5b34d5001sPM0JOdtCgWoJV",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/pollen-robotics/reachy2_mujoco/git/trees/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/pollen-robotics/reachy2_mujoco/tree/f6d8284e812d/reachy2_mujoco/description/modified_urdf/obj_meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's repository describes Reachy 2 in MuJoCo, and the URDF names the robot 'reachy2'. The 1.42 m model is consistent with the maker's 136–166 cm adjustable-height Reachy 2, not the smaller Reachy Mini."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies this as Pollen Robotics' Reachy 2 simulation model, consistent with the repository README and URDF. The source includes a mobile base, arms and grippers."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root Apache-2.0 licence; the URDF and its referenced meshes are in the repository. No separate mesh restriction is evident in the source and mesh folders checked."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including conversions. Section 4 requires preservation of applicable notices, a licence copy and notices of changes."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.42 m, within the maker's published 1.36–1.66 m adjustable range. The listing records those endpoints in reverse order."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The maker specifies seven DoF per arm; the URDF has seven named shoulder, elbow and wrist axes per arm. The 34 moving joints also include head, tripod, gripper and mimic joints and are not 34 independent arm DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The groups and joint mode correspond to source links and joints; the explode note explicitly disclaims a disassembly procedure. The stated flattened gripper mimic relationships are mathematically consistent with the URDF. Wheels are fixed in this simulation source."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The height spec stores 166 cm as the value and 136 cm as the maximum, reversing the maker's 136–166 cm range.",
+    "where": "gri_specs.height_cm",
+    "fix_hint": "Store 136 cm as the lower value and 166 cm as the maximum."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/pollen-robotics/reachy2_mujoco/tree/f6d8284e812d/reachy2_mujoco/description/modified_urdf",
+   "https://github.com/pollen-robotics/reachy2_mujoco/tree/f6d8284e812d/reachy2_mujoco/description/modified_urdf/obj_meshes",
+   "https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/README.md",
+   "https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/LICENSE",
+   "https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/reachy2_mujoco/description/modified_urdf/reachy2.urdf",
+   "https://api.github.com/repos/pollen-robotics/reachy2_mujoco/git/trees/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6?recursive=1",
+   "https://www.pollen-robotics.com/reachy/"
+  ],
+  "summary": "The source is a permissively licensed Reachy 2 simulation model consistent with the product and measured height, but the listing's height-range endpoints should be corrected."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository describes Reachy 2 in MuJoCo, and the URDF names the robot 'reachy2'. The 1.42 m model is consistent with the maker's 136–166 cm adjustable-height Reachy 2, not the smaller Reachy Mini.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies this as Pollen Robotics' Reachy 2 simulation model, consistent with the repository README and URDF. The source includes a mobile base, arms and grippers.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root Apache-2.0 licence; the URDF and its referenced meshes are in the repository. No separate mesh restriction is evident in the source and mesh folders checked.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including conversions. Section 4 requires preservation of applicable notices, a licence copy and notices of changes.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured height is 1.42 m, within the maker's published 1.36–1.66 m adjustable range. The listing records those endpoints in reverse order.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker specifies seven DoF per arm; the URDF has seven named shoulder, elbow and wrist axes per arm. The 34 moving joints also include head, tripod, gripper and mimic joints and are not 34 independent arm DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The groups and joint mode correspond to source links and joints; the explode note explicitly disclaims a disassembly procedure. The stated flattened gripper mimic relationships are mathematically consistent with the URDF. Wheels are fixed in this simulation source.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The height spec stores 166 cm as the value and 136 cm as the maximum, reversing the maker's 136–166 cm range.\",\n      \"where\": \"gri_specs.height_cm\",\n      \"fix_hint\": \"Store 136 cm as the lower value and 166 cm as the maximum.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/pollen-robotics/reachy2_mujoco/tree/f6d8284e812d/reachy2_mujoco/description/modified_urdf\",\n    \"https://github.com/pollen-robotics/reachy2_mujoco/tree/f6d8284e812d/reachy2_mujoco/description/modified_urdf/obj_meshes\",\n    \"https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/README.md\",\n    \"https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/LICENSE\",\n    \"https://raw.githubusercontent.com/pollen-robotics/reachy2_mujoco/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/reachy2_mujoco/description/modified_urdf/reachy2.urdf\",\n    \"https://api.github.com/repos/pollen-robotics/reachy2_mujoco/git/trees/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6?recursive=1\",\n    \"https://www.pollen-robotics.com/reachy/\"\n  ],\n  \"summary\": \"The source is a permissively licensed Reachy 2 simulation model consistent with the product and measured height, but the listing's height-range endpoints should be corrected.\"\n}",
+ "sandbox": true,
+ "listing_sha": "d5020ef491f7",
+ "evidence_basis": "35272bbeee64"
+}

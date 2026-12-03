@@ -60,6 +60,60 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    dict(gri='fourier-gr-1', cat='humanoid',
+         src='git:https://github.com/FFTAI/Wiki-GRx-Models@7d96c758f048fe1bf92b3258864d94771ae0c093:'
+             'GRX/GR1/gr1t1/urdf/gr1t1_fourier_hand_6dof.urdf',
+         variant='GR-1 (GR1T1) with Fourier six-actuator hands',
+         author='Fourier Intelligence', origin='maker',
+         opts=dict(parts={r'^(left|right)_hand_(yaw|roll|pitch)_link$': 'arm'}),
+         corresponding_source=dict(
+             url='https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/models/sources/'
+                 'fourier-gr-1--28ecf306c1e1e51c-source.tar.gz',
+             sha256='28ecf306c1e1e51c98349794d9c0636162137682b0174796163f21fafe29c135',
+             bytes=12810635,
+             upstream_commit='7d96c758f048fe1bf92b3258864d94771ae0c093',
+             upstream_file='GRX/GR1/gr1t1/urdf/gr1t1_fourier_hand_6dof.urdf',
+             local_file='sources/fourier-gr-1--28ecf306c1e1e51c-source.tar.gz'),
+         ref_pages=['https://www.fftai.com/products-gr1'],
+         claims=['The pinned upstream README maps GR-1 to GR1T1 with dexterous hands, and GR-1 Pro to GR1T2. '
+                  'This package uses the GR1T1-directory URDF with Fourier six-actuator hands. '
+                  'The upstream robot tag nevertheless says gr1t2; the original file is preserved unchanged.'],
+         limits=(dict(en='This model shows the GR1T1 version with Fourier hands. Other hand options and the GR-1 Pro revision are not represented.',
+                       zh='此模型展示配备傅利叶灵巧手的GR1T1版本，不代表其他手部选项或GR-1 Pro版本。'),
+                  dict(en='Upstream naming inconsistency: Fourier places this file in its GR1T1 directory, but the URDF robot tag says gr1t2.',
+                       zh='上游命名存在不一致：傅利叶将此文件置于GR1T1目录中，但URDF的robot标签写为gr1t2。'))),
+    *[dict(gri=f'intel-realsense-{model}', cat='other-component',
+           src='git:https://github.com/realsenseai/realsense-ros@960306819f45006ca3f903aa046bed32c509679a:'
+               f'realsense2_description/urdf/test_{model}_camera.urdf.xacro',
+           variant=f'RealSense {model.upper()} — exterior camera model, no articulation',
+           author='Intel / RealSense', origin='maker',
+           opts=dict(xacro_args={'add_plug': 'false'}),
+           ref_pages=[f'https://www.intelrealsense.com/depth-camera-{model}/'],
+           limits=(dict(en='Official exterior camera geometry. No moving joints, internal electronics or optical performance are represented.',
+                         zh='官方相机外观几何模型，不展示运动关节、内部电子元件或光学性能。'),
+                    *([dict(en='The manufacturer mesh is a simplified shell: the front face omits the visible lenses and optical-window details.',
+                            zh='制造商网格为简化外壳：正面省略了可见镜头及光学窗口细节。')]
+                      if model in ('d405', 'd415') else [])))
+      for model in ('d405', 'd415', 'd435', 'd455')],
+    dict(gri='pollen-robotics-reachy-2', cat='mobile-manipulator',
+         src='git:https://github.com/pollen-robotics/reachy2_mujoco@f6d8284e812d3b96b557e2e844d55bd09d6e3ee6:'
+             'reachy2_mujoco/description/modified_urdf/reachy2.urdf',
+         variant='Reachy 2 — Pollen Robotics simulation model',
+         author='Pollen Robotics', origin='maker',
+         ref_pages=['https://www.pollen-robotics.com/reachy/']),
+    dict(gri='intel-realsense-d435i', cat='other-component',
+         src='menagerie:realsense_d435i/d435i.xml',
+         variant='RealSense D435i — exterior camera model, no articulation',
+         author='Intel / Binit Shah / Google DeepMind', origin='lab',
+          ref_pages=['https://www.realsenseai.com/products/depth-camera-d435i/'],
+          ref_images=[dict(url='https://www.realsenseai.com/wp-content/uploads/2025/07/D435i.png',
+                           page='https://www.realsenseai.com/products/depth-camera-d435i/',
+                           note='Product image embedded in the manufacturer page titled D435i, which describes the D435 camera with an added IMU.')],
+         limits=(dict(en='Exterior camera model derived from Intel RealSense geometry. No moving joints, internal electronics or optical performance are represented.',
+                      zh='基于Intel RealSense几何文件的相机外观模型，不展示运动关节、内部电子元件或光学性能。'),),
+         claims=['Menagerie realsense_d435i/README.md identifies the D435i and describes derivation from IntelRealSense/realsense-ros. '
+                 'The package LICENSE is Apache-2.0 with Copyright 2023 Intel Corporation. '
+                 'The MJCF contains one camera body with visual meshes and no joints.']),
     # --- MuJoCo Menagerie (the original 20) ---
     dict(gri='unitree-g1', cat='humanoid', src='menagerie:unitree_g1/g1_with_hands.xml', variant='G1 29-DoF with 3-finger hands', author=MJ, origin='lab',
          options=['dex3-1', 'waist-3dof', 'wrist-2dof'], limits=G1_VISOR),  # robot_options keys this geometry shows

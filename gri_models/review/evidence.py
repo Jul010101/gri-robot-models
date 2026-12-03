@@ -14,10 +14,16 @@ CPU only (matplotlib + Pillow); never calls sips or other macOS image services.
 from __future__ import annotations
 
 import hashlib
+import gzip
+from contextlib import contextmanager
 import json
 import re
 import subprocess
-from pathlib import Path
+import shutil
+import tarfile
+import tempfile
+import urllib.request
+from pathlib import Path, PurePosixPath
 
 import matplotlib
 matplotlib.use('Agg')
@@ -300,6 +306,8 @@ def build(entry: dict) -> Path:
         'technical_checks': {'build': [c for c in m['verification']['checks']],
                              'viewer': chk.get('checks', []), 'stats': chk.get('stats', {})},
     }
+    if (m.get('license_info') or {}).get('spdx') == 'GPL-3.0' and m.get('corresponding_source'):
+        facts['corresponding_source'] = source_packet(m, out)
     (out / 'facts.json').write_text(json.dumps(facts, indent=1, ensure_ascii=False))
     sheet(out, files, refs, f"{facts['gri_listing']['maker']} {facts['gri_listing']['name']} - {m.get('variant') or key}")
     for f in ('dump.bin',):
@@ -311,6 +319,181 @@ def listing_sha(facts: dict) -> str:
     """Fingerprint of the GRI listing data a reviewer compared the model with."""
     blob = json.dumps([facts.get('gri_listing'), sorted(facts.get('gri_specs') or [], key=json.dumps)], sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
+
+MAX_REVIEW_TAR_BYTES = 2 * 1024 * 1024 * 1024
+MAX_TAR_EXTENSION_BYTES = 1024 * 1024
+
+
+@contextmanager
+def bounded_review_tar(compressed):
+    """Bound decompression and scan raw records BEFORE tarfile processes extensions.
+
+    PAX size/sparse overrides are deliberately unsupported: they can change the
+    parser's record boundaries relative to this scan. Bound extension chains too,
+    since tarfile processes consecutive extensions recursively.
+    """
+    with tempfile.TemporaryFile() as raw:
+        total = 0
+        with gzip.GzipFile(fileobj=compressed, mode='rb') as gz:
+            while chunk := gz.read(min(1024 * 1024, MAX_REVIEW_TAR_BYTES - total + 1)):
+                total += len(chunk)
+                if total > MAX_REVIEW_TAR_BYTES:
+                    raise ValueError('decompressed tar exceeds review limit')
+                raw.write(chunk)
+        raw.seek(0)
+        count = chain = extension_bytes = 0
+        while True:
+            header = raw.read(512)
+            if not header or header == bytes(512):
+                break
+            if len(header) != 512:
+                raise ValueError('truncated tar header')
+            # frombuf parses only this fixed-size header, never extension payloads.
+            info = tarfile.TarInfo.frombuf(header, 'utf-8', 'surrogateescape')
+            count += 1
+            if count > 20000 or info.size < 0:
+                raise ValueError('tar record count or size invalid')
+            end = raw.tell() + ((info.size + 511) // 512) * 512
+            if end > total:
+                raise ValueError('truncated tar payload')
+            if info.type in (tarfile.XHDTYPE, tarfile.XGLTYPE, tarfile.GNUTYPE_LONGNAME, tarfile.GNUTYPE_LONGLINK):
+                chain += 1
+                extension_bytes += info.size
+                if info.size > MAX_TAR_EXTENSION_BYTES or extension_bytes > 8 * MAX_TAR_EXTENSION_BYTES or chain > 8:
+                    raise ValueError('tar extension exceeds review limit')
+                payload = raw.read(info.size)
+                if info.type in (tarfile.XHDTYPE, tarfile.XGLTYPE):
+                    pos = 0
+                    while pos < len(payload):
+                        space = payload.find(b' ', pos, pos + 12)
+                        if space < 0 or not payload[pos:space].isdigit():
+                            raise ValueError('invalid PAX record')
+                        length = int(payload[pos:space])
+                        if length <= space - pos + 1 or pos + length > len(payload):
+                            raise ValueError('invalid PAX record length')
+                        record = payload[space + 1:pos + length]
+                        key, sep, value = record.partition(b'=')
+                        if not sep or not value.endswith(b'\n') or key not in {
+                                b'path', b'linkpath', b'mtime', b'atime', b'ctime',
+                                b'uid', b'gid', b'uname', b'gname', b'comment', b'charset', b'hdrcharset'}:
+                            raise ValueError('unsupported PAX field (size/sparse overrides prohibited)')
+                        pos += length
+            else:
+                chain = 0
+                if info.type not in (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE):
+                    raise ValueError('unsupported tar record type')
+                if info.size > 256 * 1024 * 1024:
+                    raise ValueError('tar member exceeds review limit')
+            raw.seek(end)
+        raw.seek(0)
+        yield raw
+
+
+def source_packet(m: dict, out: Path) -> dict:
+    """Download the pinned public archive; expose inert numbered files, never execute it.
+
+    No archive paths become filesystem paths. Links, special files, traversal,
+    duplicate names and oversized archives fail closed. Inventory retains original
+    names and SHA256s so reviewers can follow URDF references without running code.
+    """
+    from ..copyleft import metadata
+    result = {'metadata': m.get('corresponding_source'), 'inspection': 'unavailable'}
+    stage = None
+    try:
+        source = metadata(m.get('corresponding_source'), m.get('provenance') or {})
+        if source['bytes'] > 512 * 1024 * 1024:
+            raise ValueError('archive exceeds 512 MiB review download limit')
+
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                return None
+
+        with tempfile.TemporaryFile() as downloaded:
+            digest, size = hashlib.sha256(), 0
+            with urllib.request.build_opener(NoRedirect).open(source['url'], timeout=120) as response:
+                while chunk := response.read(min(1024 * 1024, source['bytes'] - size + 1)):
+                    size += len(chunk)
+                    if size > source['bytes']:
+                        raise ValueError('archive byte length mismatch')
+                    digest.update(chunk)
+                    downloaded.write(chunk)
+            if size != source['bytes'] or digest.hexdigest() != source['sha256']:
+                raise ValueError('archive SHA256 or byte length mismatch')
+            downloaded.seek(0)
+            stage = Path(tempfile.mkdtemp(prefix='source-packet-', dir=out))
+            rows, seen, expanded = [], set(), 0
+            # Numbered files cannot introduce AGENTS.md, .opencode, imports or hooks.
+            with bounded_review_tar(downloaded) as raw, tarfile.open(fileobj=raw, mode='r:') as archive:
+                for number, member in enumerate(archive):
+                    name = PurePosixPath(member.name)
+                    if (number >= 20000 or name.is_absolute() or '..' in name.parts
+                            or '\\' in member.name or name.as_posix() in seen
+                            or any(ord(c) < 32 for c in member.name)):
+                        raise ValueError('unsafe archive path, duplicate or member limit exceeded')
+                    seen.add(name.as_posix())
+                    if member.isdir():
+                        continue
+                    if not member.isfile() or member.issparse():
+                        raise ValueError('archive links, sparse and special files are not supported')
+                    expanded += member.size
+                    if member.size > 256 * 1024 * 1024 or expanded > 2 * 1024 * 1024 * 1024:
+                        raise ValueError('archive exceeds expanded review size limit')
+                    target = f'{number:05d}.txt'
+                    h = hashlib.sha256()
+                    with archive.extractfile(member) as src, (stage / target).open('wb') as dst:
+                        while chunk := src.read(1024 * 1024):
+                            h.update(chunk)
+                            dst.write(chunk)
+                    (stage / target).chmod(0o444)
+                    rows.append({'archive_path': member.name, 'file': target,
+                                 'bytes': member.size, 'sha256': h.hexdigest()})
+            if not rows:
+                raise ValueError('archive contains no regular files')
+            relative = f'corresponding-source/{source["sha256"]}'
+            final = out / relative
+            final.parent.mkdir(exist_ok=True)
+            # Same digest has identical contents. Never overwrite a packet being reviewed.
+            if final.exists():
+                if final.is_symlink():
+                    raise ValueError('source packet directory is a symlink')
+                for row in rows:
+                    existing = final / row['file']
+                    if (existing.is_symlink() or not existing.is_file()
+                            or existing.stat().st_size != row['bytes']):
+                        raise ValueError('existing source packet contents differ from archive')
+                    with existing.open('rb') as saved:
+                        if hashlib.file_digest(saved, 'sha256').hexdigest() != row['sha256']:
+                            raise ValueError('existing source packet contents differ from archive')
+                shutil.rmtree(stage)
+            else:
+                stage.rename(final)
+            stage = None
+            inventory = {'archive': source, 'members': [
+                {**r, 'file': f'{relative}/{r["file"]}'} for r in rows]}
+            inventory_path = f'{relative}/inventory.json'
+            (out / inventory_path).write_text(json.dumps(inventory, indent=1))
+            required = [inventory_path]
+            for row in inventory['members']:
+                name = PurePosixPath(row['archive_path'])
+                if (row['archive_path'].endswith(source['upstream_file'])
+                        or name.name in ('BUILD.md', 'catalog.py', 'requirements.txt')
+                        or re.match(r'(?i)^(licen[cs]e|notice|copying)([._-]|$)', name.name)):
+                    required.append(row['file'])
+            converter = [r for r in inventory['members']
+                         if 'gri_models' in PurePosixPath(r['archive_path']).parts
+                         and r['archive_path'].endswith('.py')]
+            if converter:
+                entrypoint = next((r for r in converter if r['archive_path'].endswith('/build.py')), converter[0])
+                required.append(entrypoint['file'])
+            result.update(inspection='ready', inventory=inventory_path, required_reads=required,
+                          members=inventory['members'])
+    except Exception as exc:
+        result['error'] = f'{type(exc).__name__}: {exc}'[:400]
+    finally:
+        if stage is not None:
+            shutil.rmtree(stage, ignore_errors=True)
+    return result
 
 
 # Parts of facts.json that describe the rendered file rather than the evidence (identity, source,

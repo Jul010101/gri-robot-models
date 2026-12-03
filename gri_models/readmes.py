@@ -107,6 +107,12 @@ def page(key: str, m: dict, name: str, live: str | None) -> str:
                  f'(version `{live}`), or rebuild it with `python -m gri_models.build ={key}`.')
     else:
         L.append(f'- `model.glb` (not stored in git): rebuild it with `python -m gri_models.build ={key}`.')
+    if lic.get('spdx') == 'GPL-3.0':
+        source = m.get('corresponding_source') or {}
+        if source.get('url'):
+            L.append(f'- Converted geometry is GPL-3.0: [download corresponding source]({source["url"]}) '
+                     f'(SHA256 `{source.get("sha256")}`). Retain [LICENSE](LICENSE) and all notices. '
+                     'The converter toolkit remains Apache-2.0.')
     L.append(f'- Size: {m.get("height_m")} m tall, {model.get("faces") or m.get("faces")} triangles, '
              f'{round((m.get("bytes") or 0) / 1024)} KB.')
     fid = m.get('fidelity') or {}

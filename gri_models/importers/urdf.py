@@ -67,6 +67,44 @@ def _resolve(fname: str, base: Path, mesh_dir: Path | None, packages: dict | Non
     return next((c for c in cands if c and c.is_file()), None)
 
 
+def _flatten_mimics(tree) -> list[str]:
+    """Resolve q_child = m*q_leader+b before yourdfpy computes any transforms."""
+    joints = {j.get('name'): j for j in tree.getroot().findall('joint')}
+    resolved, visiting, changed = {}, set(), []
+
+    def resolve(name):
+        if name not in joints:
+            raise ValueError(f'mimic leader missing: {name}')
+        if name in visiting:
+            raise ValueError(f'cyclic mimic chain: {name}')
+        if name in resolved:
+            return resolved[name]
+        visiting.add(name)
+        mimic = joints[name].find('mimic')
+        if mimic is None:
+            result = (name, 1.0, 0.0)
+        else:
+            leader, scale, offset = resolve(mimic.get('joint'))
+            m, b = float(mimic.get('multiplier', '1')), float(mimic.get('offset', '0'))
+            result = (leader, m * scale, m * offset + b)
+        visiting.remove(name)
+        resolved[name] = result
+        return result
+
+    for name in joints:
+        resolve(name)
+    for name, joint in joints.items():
+        mimic = joint.find('mimic')
+        if mimic is not None:
+            leader, scale, offset = resolved[name]
+            if leader != mimic.get('joint'):
+                mimic.set('joint', leader)
+                mimic.set('multiplier', repr(scale))
+                mimic.set('offset', repr(offset))
+                changed.append(name)
+    return ['mimic chains flattened to actuated leaders: ' + ', '.join(changed)] if changed else []
+
+
 def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None = None,
          mesh_colours: bool = False, packages: dict | None = None, renames: dict | None = None) -> RobotIR:
     """renames: mesh file name exactly as written in the file -> path to use instead (corrects a wrong path
@@ -75,13 +113,14 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
     renames = renames or {}
     mesh_dir = Path(mesh_dir) if mesh_dir else None
     kw = dict(build_scene_graph=True, load_meshes=False, build_collision_scene_graph=False, load_collision_meshes=False)
+    tree = etree.parse(str(path))
+    notes = _flatten_mimics(tree)
     try:
-        u = yourdfpy.URDF.load(str(path), **kw)
+        u = yourdfpy.URDF.load(BytesIO(etree.tostring(tree)), **kw)
     except ValueError as e:
         # collision shapes yourdfpy cannot parse (e.g. <capsule>) are not needed for the visual model
         if 'Unknown tag' not in str(e):
             raise
-        tree = etree.parse(str(path))
         for c in tree.getroot().iter('collision'):
             c.getparent().remove(c)
         u = yourdfpy.URDF.load(BytesIO(etree.tostring(tree)), **kw)
@@ -90,7 +129,7 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
     mats = {m.name: m for m in (u.robot.materials or [])}
     parent_of = {j.child: j.parent for j in u.robot.joints}
     T = {l.name: u.get_transform(l.name) for l in u.robot.links}
-    notes, cache = [], {}
+    cache = {}
 
     bodies = []
     for link in u.robot.links:

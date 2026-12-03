@@ -44,6 +44,9 @@ def gate(m: dict) -> str | None:
         return 'blocking check failed: ' + ', '.join(c['id'] for c in m['verification']['checks'] if not c['ok'] and c['level'] == 'block')
     if m['license_info']['status'] not in ('allowed', 'share-alike'):
         return f"licence {m['license_info']['spdx']} is {m['license_info']['status']}"
+    from .copyleft import source_error
+    if problem := source_error(m, remote=True):
+        return problem
     if m['fidelity']['level'] <= 2 and 'internals' in m['modes']:
         return 'reconstructed model cannot show internals'
     return None

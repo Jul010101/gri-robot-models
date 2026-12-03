@@ -90,10 +90,30 @@ def evaluate(key: str, version: str) -> tuple[dict, str, str]:
     G['A'] = _g(True if a == ('pass', 'pass') else (False if 'fail' in a else None),
                 f'evidence reviewer: {a[0]}; visual reviewer: {a[1]}', eby + vby)
     # B licensing
+    from ..copyleft import source_error
+    # decide --publish uses these gates rather than publish.gate: verify once
+    # per evaluation and reuse for B/H, including already-staged versions.
+    source_problem = source_error(m, remote=True)
+    if m['license_info']['spdx'] == 'GPL-3.0':
+        from ..copyleft import metadata
+        try:
+            current_source = metadata(m.get('corresponding_source'), m.get('provenance') or {})
+            packet = json.loads((ROOT / 'review' / key / 'facts.json').read_text())
+            packet_source = packet.get('corresponding_source') or {}
+            if packet_source.get('metadata') != current_source or packet_source.get('inspection') != 'ready':
+                raise ValueError('packet source does not match current manifest or is not inspectable')
+        except (ValueError, OSError, TypeError, AttributeError) as exc:
+            source_problem = f'GPL corresponding-source evidence stale: regenerate packet and review ({exc})'
+    if m['license_info']['spdx'] == 'GPL-3.0' and (
+            not (d / 'LICENSE').is_file() or not (d / 'LICENSE').read_text().strip()):
+        source_problem = 'GPL-3.0 retained LICENSE is missing or empty'
     pol = m['license_info']['status'] in ('allowed', 'share-alike')
     lb = (_crit(evi, 'licence_covers_asset'), _crit(evi, 'licence_permits_use'))
-    G['B'] = _g(False if not pol or 'fail' in lb else (True if lb == ('pass', 'pass') else None),
-                f"policy {m['license_info']['spdx']} -> {m['license_info']['status']}; reviewer coverage {lb[0]}, use {lb[1]}", det + eby)
+    if m['license_info']['spdx'] == 'GPL-3.0':
+        lb += (_crit(evi, 'corresponding_source_complete'),)
+    pol = pol and not source_problem
+    G['B'] = _g(False if not pol or 'fail' in lb else (True if all(x == 'pass' for x in lb) else None),
+                f"policy {m['license_info']['spdx']} -> {m['license_info']['status']}; reviewer coverage/use/source {lb}; {source_problem or 'source integrity OK (completeness requires reviewer)'}", det + eby)
     # C geometry
     bad = failed(GEOMETRY_CHECKS, vchk) + failed(['component-boundaries', 'meshes-complete', 'plausible-scale', 'explode-finite'], build)
     vc_names = ['proportions', 'limb_count', 'completeness', 'attachment', 'mesh_quality', 'materials']
@@ -141,6 +161,7 @@ def evaluate(key: str, version: str) -> tuple[dict, str, str]:
     # H transparency
     notice = LICENCE_FILE.exists() and key in LICENCE_FILE.read_text()
     h_ok = all([m.get('source'), m.get('source_url'), m.get('license'), m['provenance'].get('commit'), m['fidelity'].get('label')]) and notice
+    h_ok = h_ok and not source_problem
     G['H'] = _g(h_ok, 'source, commit, licence, fidelity label and public licence notice present' if h_ok
                 else f'missing provenance field or licence notice (notice listed: {notice})', det)
 

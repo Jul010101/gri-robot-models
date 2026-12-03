@@ -72,6 +72,62 @@ ROS-Industrial repository is community-maintained; its provenance must remain
 explicit. Pending variant, licence or completeness questions are recorded
 separately, not counted as confirmed additions.
 
+## Overnight execution and decisions
+
+The initial table above is the baseline, not a rolling total. The queue's
+`generated` timestamp and counts identify its latest reconciliation.
+
+- A3 Ultra was an omitted import; its exact P1.0 manufacturer model is live.
+- The bounded cached-source check did not substantiate a promise of dozens of
+  immediate additional industrial arms. Many filenames match existing models
+  or variants without a published listing. This does not establish that all
+  remaining industrial-arm listings lack source files.
+- Seven exact candidates were built: Reachy 2, Fourier GR-1/GR1T1, and
+  RealSense D405/D415/D435/D435i/D455. Each requires independent review.
+  D436 was excluded because its upstream Xacro references D435 geometry.
+- D405/D415 manufacturer shells omit visible front optical details. They must
+  disclose these omissions; “no optical performance” alone is inadequate.
+- Reachy 2 exposed chained-mimic and meshless-driver bugs. Source import now
+  composes mimic offsets before baking the rest pose; the website applies only
+  delta motion afterward. Regression tests cover both sides.
+- Small static camera models need size validation suited to components.
+  They expose orbit only, with no invented articulation or exploded internals.
+- Owner approval now permits GPL/CC BY-SA with full compliance, and accurate
+  exterior-only geometry. NC remains excluded. Implemented GPL support is
+  deliberately per-package: global GPL policy remains review-required.
+  A public hash-verified source archive, retained licence, and an independent
+  `corresponding_source_complete` pass are required before publication.
+
+### Manufacturer requests sent
+
+Nine new targeted requests were sent through the GRI HighLevel account after
+dry runs and duplicate checks: Efort, Inspire, Yaskawa, Kofon, MOONS, EYOUBOT,
+Comau, CubeMars and Hikrobot. They explicitly name 27 listings and request exact
+files/revisions and conversion, web-display and download rights. These are
+requests, not manufacturer approvals or 27 guaranteed additions.
+
+Message IDs, contact-source URLs and send results are in
+`registry/coverage-outreach-2026-12-03.json`; finished request text is under
+`docs/requests/2026-12-03/`. Do not resend these as fresh outreach. The tenth
+candidate, Jinan Keya, was held because the proposed email was not directly
+verified on an official page. Existing requests from 2 December were not chased.
+
+### Remaining roadmap
+
+1. Finish independent reviews of these seven candidates; publish only passed
+   versions and retain exact held reasons for the others.
+2. Reconcile the live database into the full coverage queue and link the 27
+   newly requested listings to their existing message IDs.
+3. Audit the next exact matches from official repositories/CAD catalogs.
+   Expand source discovery beyond robot_descriptions/Menagerie; suppress
+   family-only false matches (for example hydraulic Atlas vs electric Atlas).
+4. Review manufacturer replies for exact rights/revisions before importing.
+   Do not describe a reply or permission request as maker verification.
+
+No defensible total “eventually achievable” count exists until exact-source
+audits and manufacturer replies establish it. Unaudited listings must not be
+reported as licensing-blocked or no-source.
+
 ## Reproduction
 
 Read published listings through `gri_models.sources.gri_db.robots()`, filter

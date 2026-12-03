@@ -18,12 +18,18 @@ def now() -> str:
 
 
 def version(key: str) -> str:
-    """Content hash of what visitors would receive: GLB bytes + the metadata the viewer reads."""
+    """GLB + viewer metadata; GPL also binds source metadata and retained notices."""
     from ..publish import db_meta
     d = ROOT / 'robots' / key
     m = json.loads((d / 'manifest.json').read_text())
     h = hashlib.sha256((d / 'model.glb').read_bytes())
     h.update(json.dumps(db_meta(m), sort_keys=True).encode())
+    if (m.get('license_info') or {}).get('spdx') == 'GPL-3.0':
+        # Scope this addition to GPL: active permissive reviews keep their versions.
+        h.update(json.dumps({'corresponding_source': m.get('corresponding_source'),
+                             'license_info': m['license_info']}, sort_keys=True).encode())
+        if (d / 'LICENSE').exists():
+            h.update((d / 'LICENSE').read_bytes())
     return h.hexdigest()[:12]
 
 

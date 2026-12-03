@@ -169,6 +169,28 @@ def linear_to_display(rgba):
     return np.concatenate([rgb, c[3:]])
 
 
+def _retained_joints(joints):
+    """Keep visual motion and its drivers, removing dangling dependencies transitively."""
+    available = {j['name']: j for j in joints}
+    while True:
+        dangling = [name for name, j in available.items()
+                    if j.get('mimic') and j['mimic']['joint'] not in available]
+        if not dangling:
+            break
+        for name in dangling:
+            del available[name]
+    needed = {name for name, j in available.items() if j['moves']}
+    pending = list(needed)
+    while pending:
+        j = available[pending.pop()]
+        if j.get('mimic'):
+            leader = j['mimic']['joint']
+            if leader not in needed:
+                needed.add(leader)
+                pending.append(leader)
+    return [j for j in joints if j['name'] in needed]
+
+
 def build(entry: dict, render: bool = True) -> dict:
     # 'asset' entries are extra assemblies of one GRI robot (e.g. G1 with Dex3-1 hands), stored under their own key
     slug, cat = entry.get('asset') or entry['gri'], entry['cat']
@@ -267,16 +289,13 @@ def build(entry: dict, render: bool = True) -> dict:
             j = {**j, 'limit': [float(x) for x in lims[j['name']]],
                  'type': 'revolute' if j['type'] == 'continuous' else j['type']}
         moves = [node_of[k] for k in subtree(j['child']) if k in meshes]
-        if not moves:
-            continue
         joints.append({'name': j['name'], 'type': j['type'], 'origin': r4(j['origin']), 'axis': r4(j['axis']),
                        'limit': [round(x, 4) for x in j['limit']] if j['limit'] else None,
                        'depth': depth[j['child']], 'child': node_of.get(j['child']), 'moves': moves})
         if j.get('mimic'):  # a coupled joint follows its leader (q = multiplier * q_leader + offset)
             joints[-1]['mimic'] = {'joint': j['mimic'][0], 'multiplier': round(j['mimic'][1], 6), 'offset': round(j['mimic'][2], 6)}
     # a coupled joint whose leader is not animated would swing on its own: keep it still as well
-    names = {j['name'] for j in joints}
-    joints = [j for j in joints if 'mimic' not in j or j['mimic']['joint'] in names]
+    joints = _retained_joints(joints)
 
     if entry.get('license_file') and entry.get('declared_license'):  # repository licence file + a manifest licence
         files = entry['license_file']
@@ -294,6 +313,16 @@ def build(entry: dict, render: bool = True) -> dict:
         res.license_text = res.license_file.read_text()
     spdx = spdx_of(res, entry.get('license') or (entry.get('declared_license') or {}).get('spdx'))
     lic_status = license_status(spdx)
+    corresponding_source = source_verification = None
+    if spdx == 'GPL-3.0' and entry.get('corresponding_source'):
+        from .copyleft import prepare
+        corresponding_source, source_verification = prepare(
+            entry['corresponding_source'],
+            {'commit': res.commit,
+             'file': str(res.path.relative_to(res.repo_dir)) if res.repo_dir in res.path.parents else res.path.name},
+            ROOT / 'cache')
+        if res.license_file:
+            lic_status = 'share-alike'
     used = getattr(ir, 'packages_used', None) or []
     others = []
     for k, r in used:  # geometry from another repository (e.g. Robotiq grippers on a Kinova arm) keeps its notices
@@ -347,6 +376,9 @@ def build(entry: dict, render: bool = True) -> dict:
         'limitations': list(entry.get('limits', [])),
     }
     manifest['verification'] = validate.run(manifest, glb, opts, gri_height(entry['gri']))
+    if corresponding_source:
+        manifest['corresponding_source'] = corresponding_source
+        manifest['corresponding_source_verification'] = source_verification
     (out_dir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     if render:
         from .processing import render as rnd

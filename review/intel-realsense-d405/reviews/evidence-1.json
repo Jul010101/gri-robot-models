@@ -1,0 +1,127 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "0f9af711bf11",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc3a8560bffezhTEZBRq8EDdjN",
+ "started": "2026-12-03T14:38:27Z",
+ "seconds": 41,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d405_camera.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/blob/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.realsenseai.com/cn/product-family/d405-series/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d405.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's test file includes sensor_d405; _d405.urdf.xacro describes the RealSense 405 in its peripheral case and references d405.stl. The maker identifies D405 as the compact stereo depth camera."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source describes the peripheral camera exterior, with fixed joints and the optional USB plug disabled by default, consistent with the label and options in facts.json."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The description package declares Apache License 2.0; the D405 xacro has an Apache-2.0 notice and references the mesh in the same package. The mesh directory shows no separate licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 sections 2 and 4 permit public display, modification and redistribution in source or object form, subject to licence and applicable notice requirements. facts.json states that the repository licence ships with the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured envelope of approximately 23 × 42 × 42 mm matches the maker's 42 × 42 × 23 mm peripheral dimensions, allowing for orientation."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No published DoF specification is provided. The source has fixed camera joints and the converted model reports zero moving joints, consistent with its static-camera description."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The single body, orbit-only mode and exterior-only limitation are consistent with the source's one camera visual mesh and fixed joints. No internal hardware or optional plug is claimed."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d405_camera.urdf.xacro",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d405.urdf.xacro",
+   "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/package.xml",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "https://www.realsenseai.com/cn/product-family/d405-series/"
+  ],
+  "summary": "The source identifies the D405 peripheral camera, its measured dimensions match the maker's specifications, and the applicable Apache-2.0 licence permits the intended use."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's test file includes sensor_d405; _d405.urdf.xacro describes the RealSense 405 in its peripheral case and references d405.stl. The maker identifies D405 as the compact stereo depth camera.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes the peripheral camera exterior, with fixed joints and the optional USB plug disabled by default, consistent with the label and options in facts.json.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The description package declares Apache License 2.0; the D405 xacro has an Apache-2.0 notice and references the mesh in the same package. The mesh directory shows no separate licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 sections 2 and 4 permit public display, modification and redistribution in source or object form, subject to licence and applicable notice requirements. facts.json states that the repository licence ships with the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured envelope of approximately 23 × 42 × 42 mm matches the maker's 42 × 42 × 23 mm peripheral dimensions, allowing for orientation.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"No published DoF specification is provided. The source has fixed camera joints and the converted model reports zero moving joints, consistent with its static-camera description.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The single body, orbit-only mode and exterior-only limitation are consistent with the source's one camera visual mesh and fixed joints. No internal hardware or optional plug is claimed.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d405_camera.urdf.xacro\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d405.urdf.xacro\",\n    \"https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/package.xml\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE\",\n    \"https://www.realsenseai.com/cn/product-family/d405-series/\"\n  ],\n  \"summary\": \"The source identifies the D405 peripheral camera, its measured dimensions match the maker's specifications, and the applicable Apache-2.0 licence permits the intended use.\"\n}",
+ "sandbox": true,
+ "listing_sha": "de2a68c4f2b0",
+ "evidence_basis": "18f8fb052665"
+}

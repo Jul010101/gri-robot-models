@@ -1,0 +1,128 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "2bd864fd77f5",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc3a7b6a0ffe8NDkMHIivBwT7Y",
+ "started": "2026-12-03T14:39:08Z",
+ "seconds": 65,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d415_camera.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/blob/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.realsenseai.com/cn/product-family/d415-family/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d415.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source invokes sensor_d415; its included description identifies the RealSense 415 camera in its aluminum peripheral case. The maker identifies the listing product as the D415 depth camera."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source describes the D415 exterior case, uses the d415.stl mesh, and has fixed joints. The test file defaults add_plug to false, consistent with the supplied expansion and label."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The D415 description carries an Apache-2.0 notice and references d415.stl in the same repository. The mesh directory contains no separate licence file or stated exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form; section 4 requires licence and applicable notice preservation and notices of changes."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 98.87 × 20.05 × 23 mm matches the maker's 99 × 20 × 23 mm specification."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The model has zero moving joints and its source joints are fixed, but the supplied listing has no published DoF specification for comparison."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source provides one camera-body visual mesh with fixed joints; the shown body group, orbit mode and stated exterior-only limitations are consistent with it."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d415_camera.urdf.xacro",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d415.urdf.xacro",
+   "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description",
+   "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes",
+   "https://github.com/realsenseai/realsense-ros/blob/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "https://www.realsenseai.com/cn/product-family/d415-family/"
+  ],
+  "summary": "The maker's D415 exterior model and its dimensions match the listing, and the repository's Apache-2.0 licence permits the proposed use; no comparable published DoF specification was supplied."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The source invokes sensor_d415; its included description identifies the RealSense 415 camera in its aluminum peripheral case. The maker identifies the listing product as the D415 depth camera.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The source describes the D415 exterior case, uses the d415.stl mesh, and has fixed joints. The test file defaults add_plug to false, consistent with the supplied expansion and label.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The D415 description carries an Apache-2.0 notice and references d415.stl in the same repository. The mesh directory contains no separate licence file or stated exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form; section 4 requires licence and applicable notice preservation and notices of changes.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 98.87 × 20.05 × 23 mm matches the maker's 99 × 20 × 23 mm specification.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The model has zero moving joints and its source joints are fixed, but the supplied listing has no published DoF specification for comparison.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source provides one camera-body visual mesh with fixed joints; the shown body group, orbit mode and stated exterior-only limitations are consistent with it.\"}},\"defects\":[],\"sources_checked\":[\"./facts.json\",\"https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf\",\"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d415_camera.urdf.xacro\",\"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d415.urdf.xacro\",\"https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description\",\"https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes\",\"https://github.com/realsenseai/realsense-ros/blob/960306819f45006ca3f903aa046bed32c509679a/LICENSE\",\"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE\",\"https://www.realsenseai.com/cn/product-family/d415-family/\"],\"summary\":\"The maker's D415 exterior model and its dimensions match the listing, and the repository's Apache-2.0 licence permits the proposed use; no comparable published DoF specification was supplied.\"}",
+ "sandbox": true,
+ "listing_sha": "9fd7708d480b",
+ "evidence_basis": "58121b62e61c"
+}

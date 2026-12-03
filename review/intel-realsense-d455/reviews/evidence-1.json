@@ -1,0 +1,127 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "1157548a32d5",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc3a5b4c9ffefYkUNRJkrZzvzU",
+ "started": "2026-12-03T14:41:20Z",
+ "seconds": 45,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d455_camera.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/blob/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.realsenseai.com/product-family/450-series/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d455.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned test file invokes sensor_d455, whose macro references d455.stl and describes the D455 peripheral case. Its 124 × 26 × 29 mm dimensions match the maker’s D455 specifications. An introductory macro comment says 430, but the specific macro, mesh and dimensions consistently identify D455."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source uses the D455 exterior mesh, fixed joints and, by default, no USB plug; facts.json reports the same plug setting and zero moving joints."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The description package declares Apache License 2.0; the D455 macro has an Apache-2.0 header and references the mesh in the same package. The mesh directory lists no separate restrictive licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form; section 4 requires licence and applicable notice preservation. The facts state that the repository licence ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 124 × 26 × 29 mm matches the maker’s published D455 dimensions of 124 × 26 × 29 mm, with axes reordered."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The source joints are fixed and the converted model has zero moving joints, consistent with an unarticulated camera; the listing gives no comparable published DoF specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The single body group, orbit-only mode and stated absence of moving joints, electronics and optical performance are consistent with the source’s exterior mesh and fixed joints."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d455_camera.urdf.xacro",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d455.urdf.xacro",
+   "https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/package.xml",
+   "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE",
+   "https://www.realsenseai.com/product-family/450-series/"
+  ],
+  "summary": "The asset matches the D455 exterior and its published dimensions, and the identified Apache-2.0 licence permits the intended use; the listing provides no DoF specification for comparison."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned test file invokes sensor_d455, whose macro references d455.stl and describes the D455 peripheral case. Its 124 × 26 × 29 mm dimensions match the maker’s D455 specifications. An introductory macro comment says 430, but the specific macro, mesh and dimensions consistently identify D455.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source uses the D455 exterior mesh, fixed joints and, by default, no USB plug; facts.json reports the same plug setting and zero moving joints.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The description package declares Apache License 2.0; the D455 macro has an Apache-2.0 header and references the mesh in the same package. The mesh directory lists no separate restrictive licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form; section 4 requires licence and applicable notice preservation. The facts state that the repository licence ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 124 × 26 × 29 mm matches the maker’s published D455 dimensions of 124 × 26 × 29 mm, with axes reordered.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The source joints are fixed and the converted model has zero moving joints, consistent with an unarticulated camera; the listing gives no comparable published DoF specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The single body group, orbit-only mode and stated absence of moving joints, electronics and optical performance are consistent with the source’s exterior mesh and fixed joints.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/realsenseai/realsense-ros/tree/960306819f45/realsense2_description/urdf\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/test_d455_camera.urdf.xacro\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d455.urdf.xacro\",\n    \"https://github.com/realsenseai/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/package.xml\",\n    \"https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/LICENSE\",\n    \"https://www.realsenseai.com/product-family/450-series/\"\n  ],\n  \"summary\": \"The asset matches the D455 exterior and its published dimensions, and the identified Apache-2.0 licence permits the intended use; the listing provides no DoF specification for comparison.\"\n}",
+ "sandbox": true,
+ "listing_sha": "0bb2d1f11dd1",
+ "evidence_basis": "2c2ed17ade78"
+}
