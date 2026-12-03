@@ -1,0 +1,134 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "919d38a61ba9",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc4dff917ffeyhfOQ4y0RMc2H1",
+ "started": "2026-12-03T08:58:04Z",
+ "seconds": 39,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/README_EN.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/a3_ultra_p1d0/urdf/model.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/A3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23b203ee6001aLi9DYZ4tpQ4Nz",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/A3Ultra",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "AgiBot's pinned README identifies the directory as A3 Ultra P1.0, and the maker's product page identifies A3 Ultra as a full-size humanoid. The URDF retains the T3D0 name, but the README explicitly says the P1.0 and T3.0 base URDFs are identical; it cautions that the assets do not establish a complete hardware release history."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The pinned README identifies the P1.0 directory as the latest dexterous-hand model; model.urdf names the robot A3_ULTRA_T3D0 and contains articulated hands. The label describes both facts."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README says the repository contents are licensed under Mulan PSL v2 and describes the STL meshes and URDFs as repository assets. The inspected mesh directory shows no separate licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Mulan PSL v2 sections 1 and 4 permit use, modification and distribution with or without modification, subject to providing the licence and retaining notices. The supplied facts state that the source licence copy ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.737 m versus the listing's 1.74 m. No comparable footprint or reach specification is supplied; the reported root-link footprint is not a standing footprint."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned README describes 31 body joints plus 16 movable finger joints per hand, totaling 63. The URDF has 12 mimic declarations, leaving 51 modeled non-mimic joints, consistent with the listing's 51 total DoF; this does not prove the sold hand's independent actuation."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The README and URDF support the named variant, articulated hands and modeled joint count; the 12 reported coupling relationships match the URDF mimic declarations. The explode note and visitor limitation appropriately distinguish modeled links and joint counts from disassembly and verified physical actuation."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/urdf",
+   "https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/meshes",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/README_EN.md",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/a3_ultra_p1d0/urdf/model.urdf",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/LICENSE.txt",
+   "https://www.agibot.com/products/A3",
+   "https://www.agibot.com/products/A3Ultra"
+  ],
+  "summary": "The maker's pinned A3 Ultra asset, its permissive repository licence and the disclosed joint-model limitations support publication, with the exact sold hand configuration unverified."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"AgiBot's pinned README identifies the directory as A3 Ultra P1.0, and the maker's product page identifies A3 Ultra as a full-size humanoid. The URDF retains the T3D0 name, but the README explicitly says the P1.0 and T3.0 base URDFs are identical; it cautions that the assets do not establish a complete hardware release history.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The pinned README identifies the P1.0 directory as the latest dexterous-hand model; model.urdf names the robot A3_ULTRA_T3D0 and contains articulated hands. The label describes both facts.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned README says the repository contents are licensed under Mulan PSL v2 and describes the STL meshes and URDFs as repository assets. The inspected mesh directory shows no separate licence or exclusion.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Mulan PSL v2 sections 1 and 4 permit use, modification and distribution with or without modification, subject to providing the licence and retaining notices. The supplied facts state that the source licence copy ships in the package.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured height is 1.737 m versus the listing's 1.74 m. No comparable footprint or reach specification is supplied; the reported root-link footprint is not a standing footprint.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The pinned README describes 31 body joints plus 16 movable finger joints per hand, totaling 63. The URDF has 12 mimic declarations, leaving 51 modeled non-mimic joints, consistent with the listing's 51 total DoF; this does not prove the sold hand's independent actuation.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The README and URDF support the named variant, articulated hands and modeled joint count; the 12 reported coupling relationships match the URDF mimic declarations. The explode note and visitor limitation appropriately distinguish modeled links and joint counts from disassembly and verified physical actuation.\"}},\"defects\":[],\"sources_checked\":[\"facts.json\",\"https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/urdf\",\"https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/meshes\",\"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/README_EN.md\",\"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/a3_ultra_p1d0/urdf/model.urdf\",\"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09/LICENSE.txt\",\"https://www.agibot.com/products/A3\",\"https://www.agibot.com/products/A3Ultra\"],\"summary\":\"The maker's pinned A3 Ultra asset, its permissive repository licence and the disclosed joint-model limitations support publication, with the exact sold hand configuration unverified.\"}",
+ "sandbox": true,
+ "listing_sha": "34fddf11d4c7",
+ "evidence_basis": "8d10c31e6582"
+}

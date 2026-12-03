@@ -1,0 +1,125 @@
+{
+ "role": "evidence",
+ "protocol": 3,
+ "version": "b2e33da79c06",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc4ebdbdbffevyV2hVLJRDrVP2",
+ "started": "2026-12-03T08:45:05Z",
+ "seconds": 179,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/a3_ultra_p1d0/urdf/model.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/README_EN.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/LICENSE",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/LICENSE)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/A3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agibot.com/products/A3Ultra",
+   "ok": false,
+   "note": "Request timed out"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/AgibotTech/A3-A3U-robot-model/git/trees/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77?recursive=1",
+   "ok": false,
+   "note": "Request timed out"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "AgiBot's pinned README identifies the directory as A3 Ultra P1.0. The URDF retains the name A3_ULTRA_T3D0; the README says the P1.0 and T3.0 base URDFs are identical. Its measured 1.737 m height matches the listing's 1.74 m. The README cautions that hardware-revision differences require product documentation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label accurately identifies the P1.0 directory, dexterous hands and T3D0 source robot name. The pinned README describes that directory as the latest dexterous-hand model."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README says the repository contents are licensed under Mulan PSL v2 and describes the model directories as containing STL meshes and URDF descriptions; it states no mesh exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Mulan PSL v2 sections 1 and 4 permit use, modification and distribution with or without modification, subject to providing the licence and retaining specified notices. The facts identify the shipped LICENSE as a copy of the source licence."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured height is 1.737 m versus the listing's 1.74 m, a difference of approximately 0.2%. No comparable reach or footprint specification is provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned README confirms 31 body joints plus 16 movable finger joints per hand. The 63 modeled joints include 12 mimic joints, consistent with 51 non-mimic joints and the listing's 51 DoF; this does not independently establish physical actuator count."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source README supports the modeled body and dexterous hands and the 63-joint description. The viewer limitations distinguish modeled joints from independently actuated DoF, and the explode note describes visual separation rather than physical disassembly."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/urdf",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/README_EN.md",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/LICENSE.txt",
+   "https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/a3_ultra_p1d0/urdf/model.urdf",
+   "https://www.agibot.com/products/A3"
+  ],
+  "summary": "The maker's source supports the A3 Ultra model and its labeled configuration, with compatible permissive licence terms and no identified publication-blocking defect."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"AgiBot's pinned README identifies the directory as A3 Ultra P1.0. The URDF retains the name A3_ULTRA_T3D0; the README says the P1.0 and T3.0 base URDFs are identical. Its measured 1.737 m height matches the listing's 1.74 m. The README cautions that hardware-revision differences require product documentation.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label accurately identifies the P1.0 directory, dexterous hands and T3D0 source robot name. The pinned README describes that directory as the latest dexterous-hand model.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README says the repository contents are licensed under Mulan PSL v2 and describes the model directories as containing STL meshes and URDF descriptions; it states no mesh exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Mulan PSL v2 sections 1 and 4 permit use, modification and distribution with or without modification, subject to providing the licence and retaining specified notices. The facts identify the shipped LICENSE as a copy of the source licence.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured height is 1.737 m versus the listing's 1.74 m, a difference of approximately 0.2%. No comparable reach or footprint specification is provided.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README confirms 31 body joints plus 16 movable finger joints per hand. The 63 modeled joints include 12 mimic joints, consistent with 51 non-mimic joints and the listing's 51 DoF; this does not independently establish physical actuator count.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source README supports the modeled body and dexterous hands and the 63-joint description. The viewer limitations distinguish modeled joints from independently actuated DoF, and the explode note describes visual separation rather than physical disassembly.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/AgibotTech/A3-A3U-robot-model/tree/4a7d69bd5d09/a3_ultra_p1d0/urdf\",\n    \"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/README_EN.md\",\n    \"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/LICENSE.txt\",\n    \"https://raw.githubusercontent.com/AgibotTech/A3-A3U-robot-model/4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77/a3_ultra_p1d0/urdf/model.urdf\",\n    \"https://www.agibot.com/products/A3\"\n  ],\n  \"summary\": \"The maker's source supports the A3 Ultra model and its labeled configuration, with compatible permissive licence terms and no identified publication-blocking defect.\"\n}",
+ "sandbox": true,
+ "listing_sha": "34fddf11d4c7",
+ "evidence_basis": "f55189d36c27"
+}

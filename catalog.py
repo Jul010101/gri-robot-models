@@ -500,6 +500,20 @@ CATALOG += [
          claims=['README_EN.md of the repository at the pinned commit lists the A3 versions T2.0, T2.5, T3.0 and "P1.0 (latest)" '
                  '(a3_p1d0/) and says "The version order is T2.0 -> T2.5 -> T3.0 -> P1.0, with P1.0 being the latest version" and '
                  '"Without dexterous hands, each model has 31 movable joints"; a3_p1d0/urdf/model.urdf has 31 revolute joints.']),
+    dict(gri='agibot-a3-ultra', cat='humanoid', src=AGIBOT_A3 + 'a3_ultra_p1d0/urdf/model.urdf',
+         opts=dict(parts={r'^(left|right)_hand_camera_Link$': 'hand'}),
+         variant='A3 Ultra, P1.0 directory with dexterous hands (source robot name A3_ULTRA_T3D0)',
+         author='AgiBot (A3-A3U-robot-model)', origin='maker',
+         ref_pages=['https://www.agibot.com/products/A3'],
+         limits=(dict(en="This is AgiBot's A3 Ultra model from the P1.0 directory. AgiBot says its base URDF is identical to T3.0: "
+                        "31 movable body joints plus 16 finger joints per hand. These 63 modeled joints are not a verified "
+                        "count of independently actuated degrees of freedom, and the hand configuration may differ from the robot sold.",
+                      zh='此模型来自智元A3 Ultra的P1.0目录。智元说明其基础URDF与T3.0相同：本体31个可动关节，每只手16个手指关节。'
+                         '这63个建模关节不代表已核实的独立驱动自由度，手部配置可能与实际销售的机器人不同。'),),
+         claims=['README_EN.md at the pinned commit identifies a3_ultra_p1d0 as A3 Ultra P1.0 (latest), '
+                 'and says the base URDF and MJCF are identical to T3.0. The URDF robot name remains A3_ULTRA_T3D0.',
+                 'a3_ultra_p1d0/urdf/model.urdf contains 63 revolute joints: 31 body joints and 16 finger joints per hand. '
+                 'This is a source-file joint count, not a claim that it equals the commercial listing DOF specification.']),
     # AgiBot G2 (genie_sim_robot_model, Apache-2.0; THIRD_PARTY_NOTICES section 7 names the G2 body, both arm
     # versions and both grippers as AgiBot's own files). The package default is used: crs arms with OmniPicker
     # grippers; the choice is disclosed. Zero pose holds the arms straight out, so they are lowered to the sides.
