@@ -1,0 +1,187 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "f7c2bb5e49ce",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1b4b93effe3UOvrO1xKpx69b",
+ "started": "2026-12-03T23:44:10Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/eco65",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/eco65)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e4b73dc001eGIep7jbEauMkA",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/ECO65OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/ECO65",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e4b91340011bnF5niq8vxbXY",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e4b91340011bnF5niq8vxbXY",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned maker repository contains eco65.urdf with robot name rm_eco65. The maker's ECO65 parameters give six axes, 5 kg payload and 610 mm working radius, matching the listing facts."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The plain ECO65 URDF references the ordinary link_6.dae, not the separately listed force-sensor terminal meshes. Maker ROS documentation distinguishes ECO65 from ECO65_6F and ECO65_6FB."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README explicitly states that all rm_robot packages are Apache 2.0; rm_description includes the referenced model files. Its package.xml instead says BSD, but no separate restrictive mesh licence was found in the inspected asset directories."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, derivatives and redistribution, including converted forms, subject to its notice and redistribution conditions. package-LICENSE.txt includes the root copyright notice and full Apache terms. The inconsistent BSD package metadata is disclosed, though the package notice mislabels its source."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 98 × 110 mm base footprint is consistent with the maker's 110 mm diameter base. The reported 647 mm zero-pose distance from joint 2 is about 6% above the 610 mm working radius, but is not the same measurement; it supports scale plausibility, not a validated maximum reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned URDF defines six revolute joints, matching both the reported converted model and the maker's six degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "uncertain",
+    "note": "The URDF supports seven links and six joints, and the stated explode limitation does not claim internal disassembly. The converted geometry, flange grouping and rounded manifest limits were not independently available for inspection, so their exact correspondence cannot be confirmed."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The shipped licence heading says 'licence declared in the package manifest' and the following text says Apache-2.0 was declared for this package, but the actual rm_description/package.xml declares BSD. The repository-wide README separately declares Apache-2.0.",
+    "where": "package-LICENSE.txt, lines 17–21; rm_description/package.xml",
+    "fix_hint": "Relabel the notice as the repository-wide README declaration and accurately disclose the conflicting BSD package metadata without implying that package.xml declares Apache-2.0."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/ECO65",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/ECO65OntologyParameters/"
+  ],
+  "summary": "The ECO65 identity, licence and principal scale and joint checks pass, but the shipped licence notice mislabels the package metadata and the converted model's exact presentation could not be independently verified."
+ },
+ "raw": " and 610 mm working radius, matching the listing facts.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The plain ECO65 URDF references the ordinary link_6.dae, not the separately listed force-sensor terminal meshes. Maker ROS documentation distinguishes ECO65 from ECO65_6F and ECO65_6FB.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README explicitly states that all rm_robot packages are Apache 2.0; rm_description includes the referenced model files. Its package.xml instead says BSD, but no separate restrictive mesh licence was found in the inspected asset directories.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 permits public display, derivatives and redistribution, including converted forms, subject to its notice and redistribution conditions. package-LICENSE.txt includes the root copyright notice and full Apache terms. The inconsistent BSD package metadata is disclosed, though the package notice mislabels its source.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 98 × 110 mm base footprint is consistent with the maker's 110 mm diameter base. The reported 647 mm zero-pose distance from joint 2 is about 6% above the 610 mm working radius, but is not the same measurement; it supports scale plausibility, not a validated maximum reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned URDF defines six revolute joints, matching both the reported converted model and the maker's six degrees of freedom.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The URDF supports seven links and six joints, and the stated explode limitation does not claim internal disassembly. The converted geometry, flange grouping and rounded manifest limits were not independently available for inspection, so their exact correspondence cannot be confirmed.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The shipped licence heading says 'licence declared in the package manifest' and the following text says Apache-2.0 was declared for this package, but the actual rm_description/package.xml declares BSD. The repository-wide README separately declares Apache-2.0.\",\n      \"where\": \"package-LICENSE.txt, lines 17–21; rm_description/package.xml\",\n      \"fix_hint\": \"Relabel the notice as the repository-wide README declaration and accurately disclose the conflicting BSD package metadata without implying that package.xml declares Apache-2.0.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/ECO65\",\n    \"https://develop.realman-robotics.com/en/robot/ros/description\",\n    \"https://develop.realman-robotics.com/en/robot/robotParameter/ECO65OntologyParameters/\"\n  ],\n  \"summary\": \"The ECO65 identity, licence and principal scale and joint checks pass, but the shipped licence notice mislabels the package metadata and the converted model's exact presentation could not be independently verified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "07b995009c87",
+ "evidence_basis": "935ed37f5817"
+}

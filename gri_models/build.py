@@ -38,13 +38,13 @@ def gri_height(slug: str) -> float | None:
 
 
 def declared_license(d: dict, alone: bool = True) -> Path:
-    """Licence file for a licence the owner declares only in manifests (package.xml, README).
+    """Licence file for a licence the owner declares in quoted sources (e.g. package.xml, README).
 
     `d` = {'spdx', 'where': [statements quoting where the owner declares it], 'holder'}. The text
     says exactly what was declared and where, then reproduces the standard licence text. With
     `alone` false the repository also has its own licence file, shipped next to this one."""
-    text = (f"{d['spdx']}, as declared by the repository owner"
-            + ("; the repository has no separate licence file.\n" if alone else " for this package, next to the repository's licence file.\n")
+    text = (f"{d['spdx']}, as declared by the repository owner in the sources quoted below"
+            + ("; the repository has no separate licence file.\n" if alone else ".\n")
             + ''.join(f'- {w}\n' for w in d['where'])
             + f"Copyright notice: {d.get('holder') or 'none is given in the repository.'}\n\n"
             + (Path(__file__).parent / 'license_texts' / f"{d['spdx']}.txt").read_text())
@@ -57,10 +57,10 @@ def declared_license(d: dict, alone: bool = True) -> Path:
 def combined_license(repo_dir: Path, files, declared: Path | None = None) -> Path:
     """One licence file carrying every notice that applies, e.g. the repository's licence and the
     package's own licence, each reproduced in full under the path it comes from. `declared` adds a
-    licence the owner states only in the package manifest."""
+    licence declaration from the quoted sources."""
     parts = [f'== {f} ==\n\n' + (repo_dir / f).read_text(errors='ignore').strip() for f in files]
     if declared:
-        parts.append('== licence declared in the package manifest ==\n\n' + declared.read_text().strip())
+        parts.append('== additional licence declaration ==\n\n' + declared.read_text().strip())
     text = '\n\n'.join(parts) + '\n'
     out = ROOT / 'cache' / 'licenses' / f"combined-{hashlib.sha256(text.encode()).hexdigest()[:10]}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)

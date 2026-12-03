@@ -1,0 +1,188 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "b1814a9fc78d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1b8e082ffeSLQ3F0VO3HCVDw",
+ "started": "2026-12-03T23:39:38Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/eco63",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/eco63)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO63/eco63.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO63",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e474bd7001qfYRIaW4co72Vd",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/ECO63OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco63",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/ECO63",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e476eec001Q7LX25QYkg6K67",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e476eec001Q7LX25QYkg6K67",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned maker repository identifies the URDF as rm_eco63. RealMan’s ECO63 parameters specify six axes, 3 kg payload and 900 mm working radius, matching the listing and the source’s size class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source is the plain eco63 URDF, with the ordinary link6 mesh; the maker’s ROS documentation distinguishes ECO63 from ECO63_6F and ECO63_6FB. The 917 mm sensor-version claim was not independently confirmed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README says all rm_robot packages are Apache-2.0; the referenced ECO63 mesh directories show no separate licence. The rm_description package.xml nevertheless declares BSD, an inconsistency disclosed in the visitor limitations."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, derivatives and redistribution, subject to its conditions. The shipped package-LICENSE.txt includes the original copyright notice and full licence text."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 0.937 m distance from joint 2 to the farthest geometry is within approximately 4% of the maker’s 0.900 m working radius, although these are different measurements and do not independently establish maximum workspace. The reported 98 × 110 mm base is consistent within tolerance with the maker’s 110 mm diameter."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned URDF contains six revolute joints, matching both the measured joint count and the maker’s six degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The seven source links and six revolute joints support the disclosed link-level parts and joint modes; the explode note disclaims disassembly and the limitations exclude sensors, tools and controller. The detailed mesh-integrity and conversion claims were not independently verified."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The shipped licence file’s heading says Apache-2.0 is the licence declared in the package manifest, but the source rm_description/package.xml actually declares BSD. The README separately declares Apache-2.0 for all packages.",
+    "where": "package-LICENSE.txt, heading at line 17",
+    "fix_hint": "Correct the heading and explicitly distinguish the README’s Apache declaration from the package.xml BSD declaration without altering the original source notices."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO63",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO63/eco63.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco63",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/ECO63",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/ECO63OntologyParameters/",
+   "https://globalrobotindex.com/en/robots/eco63 (fetch returned 429)"
+  ],
+  "summary": "The source and maker documentation support the ECO63 model and permissible use, but the shipped licence heading should be corrected to accurately describe the conflicting package metadata."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned maker repository identifies the URDF as rm_eco63. RealMan’s ECO63 parameters specify six axes, 3 kg payload and 900 mm working radius, matching the listing and the source’s size class.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The source is the plain eco63 URDF, with the ordinary link6 mesh; the maker’s ROS documentation distinguishes ECO63 from ECO63_6F and ECO63_6FB. The 917 mm sensor-version claim was not independently confirmed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned README says all rm_robot packages are Apache-2.0; the referenced ECO63 mesh directories show no separate licence. The rm_description package.xml nevertheless declares BSD, an inconsistency disclosed in the visitor limitations.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 permits public display, derivatives and redistribution, subject to its conditions. The shipped package-LICENSE.txt includes the original copyright notice and full licence text.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The reported 0.937 m distance from joint 2 to the farthest geometry is within approximately 4% of the maker’s 0.900 m working radius, although these are different measurements and do not independently establish maximum workspace. The reported 98 × 110 mm base is consistent within tolerance with the maker’s 110 mm diameter.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The pinned URDF contains six revolute joints, matching both the measured joint count and the maker’s six degrees of freedom.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The seven source links and six revolute joints support the disclosed link-level parts and joint modes; the explode note disclaims disassembly and the limitations exclude sensors, tools and controller. The detailed mesh-integrity and conversion claims were not independently verified.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The shipped licence file’s heading says Apache-2.0 is the licence declared in the package manifest, but the source rm_description/package.xml actually declares BSD. The README separately declares Apache-2.0 for all packages.\",\"where\":\"package-LICENSE.txt, heading at line 17\",\"fix_hint\":\"Correct the heading and explicitly distinguish the README’s Apache declaration from the package.xml BSD declaration without altering the original source notices.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO63\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO63/eco63.urdf\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco63\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/ECO63\",\"https://develop.realman-robotics.com/en/robot/ros/description\",\"https://develop.realman-robotics.com/en/robot/robotParameter/ECO63OntologyParameters/\",\"https://globalrobotindex.com/en/robots/eco63 (fetch returned 429)\"],\"summary\":\"The source and maker documentation support the ECO63 model and permissible use, but the shipped licence heading should be corrected to accurately describe the conflicting package metadata.\"}",
+ "sandbox": true,
+ "listing_sha": "bf11227863ee",
+ "evidence_basis": "2ab24fcd47ef"
+}

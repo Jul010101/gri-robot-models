@@ -272,5 +272,29 @@ and ECO65 standard product image
 (`5a6da1cb5730a669c2a5e9fe54bdfe78b03fc9edff3ef4c159ca041f3c713a77`).
 Reference refresh preserved original URLs and labels; the reused RM65/RM75
 marketing hero is explicitly not independent identity evidence.
-Corrected five-model reviews are running. RML63's humanoid listing category
-is separately being checked against its manufacturer-described standalone arm.
+Corrected five-model reviews are running. RML63's listing category was corrected
+from `humanoid` to `industrial-arm` using existing `curate.py`, with evidence in
+`data/pipeline/data/curated/rml63.json` and the curation log. Other product
+fields/specifications were preserved. Refresh RML63 review facts after the
+active batch completes so its publication decision uses the corrected listing.
+
+Latest RealMan checkpoint: ECO63 `b1814a9fc78d`, RM65 `d7f3e3a5bc72` and
+RM75 `4069479cd8df` are published and smoke-verified. Live reconciliation is
+203/2,134. RML63's initial silhouette failure was resolved with the official
+paired orthogonal drawing: the same link is straight-looking in one projection
+and curved in the perpendicular view. Raw source curvature is authentic, not
+an invented hardware-generation difference. Revised visual review passed.
+Drawing SHA-256:
+`f4421ac86fd910bb6819e460d16a2dc2041f29e1d5f167d956200c0101366e3d`.
+
+Generic licence headers now accurately refer to quoted owner declarations,
+not automatically to package.xml. Corrected package notices retain the original
+copyright and full Apache text. Website commit `5d296a8`, deployment
+`dpl_DcpfBuLC5uzMKyQR7UTWGRrzxKEP`, is ready. Final RML63 and ECO65 evidence
+reviews pass; their publication checks are running.
+
+Reliability commit `28e0ef9` rejects incomplete/invalid required renders before
+review and retries transient smoke-test transport errors; exhausted/unexpected
+failures trigger existing rollback handling. Parent verified 11 targeted tests;
+full suite passed 211 tests. The next bounded source audit covers Topstar,
+Borunte, Siasun, remaining Rokae variants and Neuromeka.

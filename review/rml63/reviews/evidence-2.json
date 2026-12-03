@@ -1,0 +1,164 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "a0206cff7c74",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1b6b8a6ffel7yaiCyoJY35fF",
+ "started": "2026-12-03T23:41:59Z",
+ "seconds": 45,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/rml63",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/rml63)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RML63/rml_63_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RML63",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e49728000183X4Ub9qZOWLsr",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/RML63OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RML63",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e498c50001QD7ARSKG9UzFQd",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned maker repository identifies the asset as RML63. Its URDF has a 172 mm first-joint offset and a 115 mm terminal offset, consistent with the maker's RML63 II standard dimensions. The maker specifies 900 mm reach and 3 kg payload."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The plain RML63 URDF references unsuffixed meshes and has six revolute joints. The maker documents standard, 6F and 6FB separately, with the standard version at 900 mm."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README says all rm_robot packages are Apache-2.0; the URDF and its seven referenced meshes are within rm_description. The package.xml instead says BSD, an inconsistency, but no separate restrictive mesh licence was found in the inspected folders."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form. The shipped package-LICENSE.txt preserves the root copyright notice and includes the licence text, although it incorrectly describes the package manifest's declaration."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 905 mm distance from joint 2 to the farthest geometry is close to the maker's 900 mm standard working radius, though the measurements are not identical definitions. The 1.072 m pose height is not a reach measurement."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned URDF contains six revolute joints, matching both the listing's six axes and the maker's description of six rotating joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes seven links and six joints, consistent with the reported component groups and joint mode. The explode note describes visual link separation rather than internal disassembly, and the limitations exclude sensors and end tools."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The shipped licence file says under 'licence declared in the package manifest' that Apache-2.0 is declared for the package. The actual rm_description/package.xml declares BSD. The README does declare Apache-2.0 for all packages, but it is not the package manifest.",
+    "where": "package-LICENSE.txt, lines 17–21",
+    "fix_hint": "Correct the heading and statement to distinguish the README's Apache-2.0 declaration from package.xml's BSD declaration; retain the original notices and obtain upstream clarification of the inconsistency."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RML63",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RML63",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RML63/rml_63_description.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/RML63OntologyParameters/",
+   "https://develop.realman-robotics.com/en/robot/ros/description"
+  ],
+  "summary": "The model matches the documented standard RML63 and has a permissive repository licence, but the shipped licence file incorrectly attributes the Apache declaration to package.xml."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned maker repository identifies the asset as RML63. Its URDF has a 172 mm first-joint offset and a 115 mm terminal offset, consistent with the maker's RML63 II standard dimensions. The maker specifies 900 mm reach and 3 kg payload.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The plain RML63 URDF references unsuffixed meshes and has six revolute joints. The maker documents standard, 6F and 6FB separately, with the standard version at 900 mm.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README says all rm_robot packages are Apache-2.0; the URDF and its seven referenced meshes are within rm_description. The package.xml instead says BSD, an inconsistency, but no separate restrictive mesh licence was found in the inspected folders.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form. The shipped package-LICENSE.txt preserves the root copyright notice and includes the licence text, although it incorrectly describes the package manifest's declaration.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 905 mm distance from joint 2 to the farthest geometry is close to the maker's 900 mm standard working radius, though the measurements are not identical definitions. The 1.072 m pose height is not a reach measurement.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned URDF contains six revolute joints, matching both the listing's six axes and the maker's description of six rotating joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source describes seven links and six joints, consistent with the reported component groups and joint mode. The explode note describes visual link separation rather than internal disassembly, and the limitations exclude sensors and end tools.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The shipped licence file says under 'licence declared in the package manifest' that Apache-2.0 is declared for the package. The actual rm_description/package.xml declares BSD. The README does declare Apache-2.0 for all packages, but it is not the package manifest.\",\n      \"where\": \"package-LICENSE.txt, lines 17–21\",\n      \"fix_hint\": \"Correct the heading and statement to distinguish the README's Apache-2.0 declaration from package.xml's BSD declaration; retain the original notices and obtain upstream clarification of the inconsistency.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RML63\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RML63\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RML63/rml_63_description.urdf\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\n    \"https://develop.realman-robotics.com/en/robot/robotParameter/RML63OntologyParameters/\",\n    \"https://develop.realman-robotics.com/en/robot/ros/description\"\n  ],\n  \"summary\": \"The model matches the documented standard RML63 and has a permissive repository licence, but the shipped licence file incorrectly attributes the Apache declaration to package.xml.\"\n}",
+ "sandbox": true,
+ "listing_sha": "45d3d71228a2",
+ "evidence_basis": "15a16b1d2a49"
+}

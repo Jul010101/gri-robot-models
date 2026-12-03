@@ -78,7 +78,12 @@ CATALOG = [
            ref_images=[dict(
                url='https://www.realman-robotics.cn/prop/products-images/机械臂/' + image,
                page=f'https://www.realman-robotics.cn/cn/products/{slug}.html',
-               note=f'Maker product-page image explicitly labelled {model} 标准版 (Standard).')],
+                note=f'Maker product-page image explicitly labelled {model} 标准版 (Standard).'),
+                *([dict(
+                    url='https://develop.realman-robotics.com/realman/docs/images/multimedia/en/robot/robotParameter/RML63OntologyParameters/RML_63_image1.png',
+                    page='https://develop.realman-robotics.com/en/robot/robotParameter/RML63OntologyParameters/',
+                    note='Official paired orthogonal RML63 drawing: the same upper link appears straight/tapered in one view and curved in the perpendicular view. Compare matching orientations; dimensions include 1072.1 mm height, 172 mm base offset, 380/405 mm arm segments.')]
+                  if slug == 'rml63' else [])],
            claims=[
                f'The live {slug} listing and its official product-page source identify the Standard '
                '900 mm, 3 kg, six-axis arm; the same page separately specifies the 917 mm '

@@ -1,0 +1,165 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "4069479cd8df",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1d96211ffeWuDcc4w1I4uCsA",
+ "started": "2026-12-03T23:04:07Z",
+ "seconds": 44,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/rm75",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/rm75)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM75",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e26ed22001e724xP79DnHXff",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned maker URDF is named rm_75_description and has seven revolute joints. The maker's RM75 documentation specifies seven degrees of freedom, 5 kg payload and a 610 mm standard working radius; its 144 mm standard terminal offset also matches the URDF."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The plain RM75 URDF uses the ordinary link_7 mesh, not the separately listed force-sensor terminal meshes. The maker distinguishes the 610 mm standard version from 6FB and 6F versions."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README explicitly states that all rm_robot packages are Apache 2.0 licensed, and the referenced meshes are in rm_description. Its package.xml inconsistently declares BSD; that inconsistency is disclosed and does not explicitly exclude meshes from the repository-wide grant."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 section 2 permits public display, derivatives and distribution, including commercially. Redistribution is conditional: section 4 requires recipients to receive a copy of the licence. The shipped notice alone does not satisfy that requirement."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 611 mm maximum geometry distance from joint 2 is consistent with the maker's 610 mm standard working radius. The 851 mm zero-pose height is not itself the working radius."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned URDF contains seven revolute joints, matching the maker's seven degrees of freedom and the reported converted-model count."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The URDF defines a base and seven moving links, consistent with the eight reported components and seven joints. The viewer describes link separation as visual rather than disassembly and discloses excluded equipment. Mesh-level and serializer claims not independently confirmed were not relied upon."
+   }
+  },
+  "defects": [
+   {
+    "severity": "critical",
+    "issue": "The package LICENSE is only the upstream copyright and Apache boilerplate notice, not the full Apache 2.0 licence. Section 4(a) requires a copy of the licence to be given to recipients; linking to it in the boilerplate is not a copy.",
+    "where": "GRI package LICENSE; facts.json licence.licence_file_excerpt",
+    "fix_hint": "Include the complete Apache License 2.0 text with the redistributed model, retain the upstream copyright notice, and provide any required modification notices."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM75",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+   "https://www.apache.org/licenses/LICENSE-2.0.txt"
+  ],
+  "summary": "The model matches the RM75 Standard, but the package must include the full Apache 2.0 licence before redistribution."
+ },
+ "raw": "{\"verdict\":\"fail\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned maker URDF is named rm_75_description and has seven revolute joints. The maker's RM75 documentation specifies seven degrees of freedom, 5 kg payload and a 610 mm standard working radius; its 144 mm standard terminal offset also matches the URDF.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The plain RM75 URDF uses the ordinary link_7 mesh, not the separately listed force-sensor terminal meshes. The maker distinguishes the 610 mm standard version from 6FB and 6F versions.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned README explicitly states that all rm_robot packages are Apache 2.0 licensed, and the referenced meshes are in rm_description. Its package.xml inconsistently declares BSD; that inconsistency is disclosed and does not explicitly exclude meshes from the repository-wide grant.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache 2.0 section 2 permits public display, derivatives and distribution, including commercially. Redistribution is conditional: section 4 requires recipients to receive a copy of the licence. The shipped notice alone does not satisfy that requirement.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The reported 611 mm maximum geometry distance from joint 2 is consistent with the maker's 610 mm standard working radius. The 851 mm zero-pose height is not itself the working radius.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The pinned URDF contains seven revolute joints, matching the maker's seven degrees of freedom and the reported converted-model count.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The URDF defines a base and seven moving links, consistent with the eight reported components and seven joints. The viewer describes link separation as visual rather than disassembly and discloses excluded equipment. Mesh-level and serializer claims not independently confirmed were not relied upon.\"}},\"defects\":[{\"severity\":\"critical\",\"issue\":\"The package LICENSE is only the upstream copyright and Apache boilerplate notice, not the full Apache 2.0 licence. Section 4(a) requires a copy of the licence to be given to recipients; linking to it in the boilerplate is not a copy.\",\"where\":\"GRI package LICENSE; facts.json licence.licence_file_excerpt\",\"fix_hint\":\"Include the complete Apache License 2.0 text with the redistributed model, retain the upstream copyright notice, and provide any required modification notices.\"}],\"sources_checked\":[\"facts.json\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM75\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes\",\"https://develop.realman-robotics.com/en/robot/ros/description\",\"https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/\",\"https://www.apache.org/licenses/LICENSE-2.0.txt\"],\"summary\":\"The model matches the RM75 Standard, but the package must include the full Apache 2.0 licence before redistribution.\"}",
+ "sandbox": true,
+ "listing_sha": "117577f7bff6",
+ "evidence_basis": "195244e7e43a"
+}

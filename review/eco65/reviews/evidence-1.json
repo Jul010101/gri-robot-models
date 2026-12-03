@@ -1,0 +1,157 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "f7c2bb5e49ce",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1d8b630ffeHhat1u9w2v7q9J",
+ "started": "2026-12-03T23:04:51Z",
+ "seconds": 1689,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/eco65",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/eco65)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/ECO65OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.apache.org/licenses/LICENSE-2.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e31d5f8001mjTaQ3ddeF4VED",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned maker URDF identifies rm_eco65. The maker’s ECO65 documentation specifies six axes, 5 kg payload and 610 mm working radius, matching the listing; its 79.5 mm ECO65-B terminal offset also matches joint6 in the URDF."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The plain ECO65 URDF references link_6.dae, not the separately listed force-variant terminal meshes; its 79.5 mm terminal joint offset matches the maker’s ECO65-B rather than the 6F or 6FB offsets."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README expressly says all rm_robot packages are Apache 2.0 licensed, and the URDF references meshes in rm_description. That package’s XML says BSD, an inconsistent declaration disclosed in the visitor limitations; no restrictive mesh exclusion was found in the opened sources."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 sections 2 and 4 permit public display, derivatives and redistribution, subject to conditions. However, the supplied package licence excerpt is only the upstream copyright boilerplate, not the full licence copy required by section 4(a); see defect."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 647 mm maximum geometry distance from joint 2 is approximately 6% above the maker’s 610 mm working radius. These are different measurements, so this is a scale-consistency check, not validation of maximum reach. No comparable height or footprint specification was provided."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned URDF has six revolute joints, matching the six measured moving joints and the maker’s six degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes seven links and six joints, consistent with the reported component groups and joint mode. The limitations distinguish visual link separation from disassembly and exclude sensor variants and external equipment. Individual mesh integrity and manifest-rounding claims were not independently verified."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The shipped LICENSE is reported as a copy of the upstream file, which contains only an Apache copyright notice and a link, not the full Apache 2.0 licence text. Apache 2.0 section 4(a) requires recipients to receive a copy of the licence.",
+    "where": "GRI package LICENSE",
+    "fix_hint": "Include the complete Apache 2.0 licence text alongside the preserved copyright notice, and ensure conversion/change notices and any applicable NOTICE obligations are met."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/ECO65OntologyParameters/",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://www.apache.org/licenses/LICENSE-2.0"
+  ],
+  "summary": "The source matches the standard ECO65 and the licence permits the intended use, but the package should include the full Apache 2.0 licence text before redistribution."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned maker URDF identifies rm_eco65. The maker’s ECO65 documentation specifies six axes, 5 kg payload and 610 mm working radius, matching the listing; its 79.5 mm ECO65-B terminal offset also matches joint6 in the URDF.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The plain ECO65 URDF references link_6.dae, not the separately listed force-variant terminal meshes; its 79.5 mm terminal joint offset matches the maker’s ECO65-B rather than the 6F or 6FB offsets.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned README expressly says all rm_robot packages are Apache 2.0 licensed, and the URDF references meshes in rm_description. That package’s XML says BSD, an inconsistent declaration disclosed in the visitor limitations; no restrictive mesh exclusion was found in the opened sources.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache 2.0 sections 2 and 4 permit public display, derivatives and redistribution, subject to conditions. However, the supplied package licence excerpt is only the upstream copyright boilerplate, not the full licence copy required by section 4(a); see defect.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The reported 647 mm maximum geometry distance from joint 2 is approximately 6% above the maker’s 610 mm working radius. These are different measurements, so this is a scale-consistency check, not validation of maximum reach. No comparable height or footprint specification was provided.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The pinned URDF has six revolute joints, matching the six measured moving joints and the maker’s six degrees of freedom.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source describes seven links and six joints, consistent with the reported component groups and joint mode. The limitations distinguish visual link separation from disassembly and exclude sensor variants and external equipment. Individual mesh integrity and manifest-rounding claims were not independently verified.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The shipped LICENSE is reported as a copy of the upstream file, which contains only an Apache copyright notice and a link, not the full Apache 2.0 licence text. Apache 2.0 section 4(a) requires recipients to receive a copy of the licence.\",\"where\":\"GRI package LICENSE\",\"fix_hint\":\"Include the complete Apache 2.0 licence text alongside the preserved copyright notice, and ensure conversion/change notices and any applicable NOTICE obligations are met.\"}],\"sources_checked\":[\"./facts.json\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65\",\"https://develop.realman-robotics.com/en/robot/robotParameter/ECO65OntologyParameters/\",\"https://develop.realman-robotics.com/en/robot/ros/description\",\"https://www.apache.org/licenses/LICENSE-2.0\"],\"summary\":\"The source matches the standard ECO65 and the licence permits the intended use, but the package should include the full Apache 2.0 licence text before redistribution.\"}",
+ "sandbox": true,
+ "listing_sha": "07b995009c87",
+ "evidence_basis": "c3d951f28bad"
+}

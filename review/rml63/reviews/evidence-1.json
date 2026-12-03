@@ -1,0 +1,180 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "a0206cff7c74",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1b82007ffeNSiXFitKtvGLlX",
+ "started": "2026-12-03T23:40:27Z",
+ "seconds": 48,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/rml63",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/rml63)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RML63/rml_63_description.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RML63",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/RML63OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RML63",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e482cc6001iy0pnh3bI022zX",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned URDF identifies rml_63_description and uses RML63 meshes. The maker documents the RML63 standard arm as 3 kg payload, 900 mm working radius, and six rotating joints; its 172 mm joint-1 offset identifies the type II geometry in the maker's parameters."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The plain RML63 URDF references the standard RML63 meshes, not the separately named 6F meshes, and has six revolute joints. The maker lists the standard working radius as 900 mm and distinguishes the force-sensor versions."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README states that all rm_robot packages are Apache 2.0; the URDF and its seven referenced meshes are in rm_description. No separate mesh licence was found in the inspected directories. The package.xml says BSD, an inconsistent declaration that is disclosed in the visitor limitations."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The root licence grants Apache-2.0. Its section 2 permits public display, derivatives and distribution; section 4 imposes notice and licence-copy conditions. The shipped package-LICENSE.txt includes the copyright notice and full licence, although one added heading is misleading."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 0.905 m zero-pose distance from joint 2 is consistent with the maker's 0.900 m standard working radius, though it is not an independent validation of maximum workspace. The 1.072 m overall height is not a working-radius measurement."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The URDF has six revolute joints, matching both the six measured moving joints and the maker's description of six rotating joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source describes seven links and six revolute joints, consistent with the stated components and joint mode. The explode note limits the view to visual link separation, and the visitor limitations exclude sensors, tools and external equipment. The converted geometry and exact component assignments could not be independently inspected from the supplied evidence."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing classifies the product as a humanoid robot, although the source and maker describe a standalone robotic arm. The production claim that the catalogue classification is industrial-arm is contradicted by facts.json, which records category and arm_type as humanoid.",
+    "where": "GRI listing category and arm_type",
+    "fix_hint": "Classify it as a robotic or industrial arm; retain anthropomorphic or humanoid only as an arm description if appropriate."
+   },
+   {
+    "severity": "minor",
+    "issue": "The shipped licence heading says 'licence declared in the package manifest' immediately before an Apache-2.0 declaration, but the pinned rm_description/package.xml actually declares BSD. The README separately declares Apache-2.0 for all packages.",
+    "where": "package-LICENSE.txt, lines 17–20",
+    "fix_hint": "Rename the heading to identify the repository README declaration and explicitly distinguish it from the BSD package.xml declaration."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RML63",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RML63/rml_63_description.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RML63",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/RML63OntologyParameters/",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://globalrobotindex.com/en/robots/rml63 (fetch returned 429)"
+  ],
+  "summary": "The source matches the standard RML63 arm and has a permissive repository licence, but the listing's humanoid classification and a misleading packaged-licence heading should be corrected."
+ },
+ "raw": "aker lists the standard working radius as 900 mm and distinguishes the force-sensor versions.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned README states that all rm_robot packages are Apache 2.0; the URDF and its seven referenced meshes are in rm_description. No separate mesh licence was found in the inspected directories. The package.xml says BSD, an inconsistent declaration that is disclosed in the visitor limitations.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The root licence grants Apache-2.0. Its section 2 permits public display, derivatives and distribution; section 4 imposes notice and licence-copy conditions. The shipped package-LICENSE.txt includes the copyright notice and full licence, although one added heading is misleading.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The reported 0.905 m zero-pose distance from joint 2 is consistent with the maker's 0.900 m standard working radius, though it is not an independent validation of maximum workspace. The 1.072 m overall height is not a working-radius measurement.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The URDF has six revolute joints, matching both the six measured moving joints and the maker's description of six rotating joints.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source describes seven links and six revolute joints, consistent with the stated components and joint mode. The explode note limits the view to visual link separation, and the visitor limitations exclude sensors, tools and external equipment. The converted geometry and exact component assignments could not be independently inspected from the supplied evidence.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The listing classifies the product as a humanoid robot, although the source and maker describe a standalone robotic arm. The production claim that the catalogue classification is industrial-arm is contradicted by facts.json, which records category and arm_type as humanoid.\",\"where\":\"GRI listing category and arm_type\",\"fix_hint\":\"Classify it as a robotic or industrial arm; retain anthropomorphic or humanoid only as an arm description if appropriate.\"},{\"severity\":\"minor\",\"issue\":\"The shipped licence heading says 'licence declared in the package manifest' immediately before an Apache-2.0 declaration, but the pinned rm_description/package.xml actually declares BSD. The README separately declares Apache-2.0 for all packages.\",\"where\":\"package-LICENSE.txt, lines 17–20\",\"fix_hint\":\"Rename the heading to identify the repository README declaration and explicitly distinguish it from the BSD package.xml declaration.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RML63\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RML63/rml_63_description.urdf\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes\",\"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RML63\",\"https://develop.realman-robotics.com/en/robot/robotParameter/RML63OntologyParameters/\",\"https://develop.realman-robotics.com/en/robot/ros/description\",\"https://globalrobotindex.com/en/robots/rml63 (fetch returned 429)\"],\"summary\":\"The source matches the standard RML63 arm and has a permissive repository licence, but the listing's humanoid classification and a misleading packaged-licence heading should be corrected.\"}",
+ "sandbox": true,
+ "listing_sha": "dca19c636a7c",
+ "evidence_basis": "93773b5dbbac"
+}

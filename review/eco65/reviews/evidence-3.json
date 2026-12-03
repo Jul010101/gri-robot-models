@@ -1,0 +1,152 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "f7c2bb5e49ce",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1ada089ffeO6jfw68aVeNJBU",
+ "started": "2026-12-03T23:51:55Z",
+ "seconds": 37,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.realman-robotics.cn/cn/products/eco65.html",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/eco65",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/eco65)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s pinned URDF names the robot rm_eco65. The manufacturer identifies ECO65 Standard as a 6-axis, 5 kg arm with 610 mm reach, matching the listing’s stated class."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The plain ECO65 URDF uses link_6.dae, not the separately named force-sensor meshes. The manufacturer distinguishes the 610 mm Standard from the 627 mm force-sensor version."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README explicitly says all rm_robot packages are Apache 2.0; the ECO65 meshes are in rm_description. Its package.xml instead says BSD, an inconsistency disclosed in the visitor limitations. No separate restrictive mesh notice was found in the inspected directories."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 permits public display, derivative works and distribution in source or object form, subject to its conditions. package-LICENSE.txt preserves the root copyright notice and includes the full terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 98 × 110 mm base is consistent with the maker’s 107 mm diameter. The reported 647 mm zero-pose geometry distance is within about 6% of the 610 mm working radius, but is not the same measurement and does not independently validate maximum reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The URDF contains six revolute joints, matching both the measured count and the manufacturer’s six DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The URDF contains seven links and six joints, consistent with the reported groups and joint mode. The limitations exclude optional sensors and tools, and the explode note describes visual separation rather than internal disassembly. Detailed claims about mesh integrity and manifest rounding were not independently verified."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65",
+   "https://www.realman-robotics.cn/cn/products/eco65.html",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://globalrobotindex.com/en/robots/eco65"
+  ],
+  "summary": "The maker’s ECO65 Standard description, six-joint source and repository-wide Apache grant support publication, with the disclosed package metadata inconsistency and measurement limitations."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker’s pinned URDF names the robot rm_eco65. The manufacturer identifies ECO65 Standard as a 6-axis, 5 kg arm with 610 mm reach, matching the listing’s stated class.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The plain ECO65 URDF uses link_6.dae, not the separately named force-sensor meshes. The manufacturer distinguishes the 610 mm Standard from the 627 mm force-sensor version.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README explicitly says all rm_robot packages are Apache 2.0; the ECO65 meshes are in rm_description. Its package.xml instead says BSD, an inconsistency disclosed in the visitor limitations. No separate restrictive mesh notice was found in the inspected directories.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 permits public display, derivative works and distribution in source or object form, subject to its conditions. package-LICENSE.txt preserves the root copyright notice and includes the full terms.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 98 × 110 mm base is consistent with the maker’s 107 mm diameter. The reported 647 mm zero-pose geometry distance is within about 6% of the 610 mm working radius, but is not the same measurement and does not independently validate maximum reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF contains six revolute joints, matching both the measured count and the manufacturer’s six DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF contains seven links and six joints, consistent with the reported groups and joint mode. The limitations exclude optional sensors and tools, and the explode note describes visual separation rather than internal disassembly. Detailed claims about mesh integrity and manifest rounding were not independently verified.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO65\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/ECO65/eco65.urdf\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/eco65\",\n    \"https://www.realman-robotics.cn/cn/products/eco65.html\",\n    \"https://develop.realman-robotics.com/en/robot/ros/description\",\n    \"https://globalrobotindex.com/en/robots/eco65\"\n  ],\n  \"summary\": \"The maker’s ECO65 Standard description, six-joint source and repository-wide Apache grant support publication, with the disclosed package metadata inconsistency and measurement limitations.\"\n}",
+ "sandbox": true,
+ "listing_sha": "07b995009c87",
+ "evidence_basis": "1f496960f9a8"
+}

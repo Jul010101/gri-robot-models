@@ -1,0 +1,165 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "4069479cd8df",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1b56506ffeusA7iE2xb59a56",
+ "started": "2026-12-03T23:43:26Z",
+ "seconds": 44,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "grep",
+  "grep",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM75",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e4ad1c6001pdIugmtHZA5W2H",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e4ad14c001WeGF3uJ6T6Da4A",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/rm75",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/rm75)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's pinned RM75 URDF names rm_75_description and has seven revolute joints. The manufacturer's RM75-B documentation identifies the standard version as seven-axis, 5 kg payload and 610 mm working radius, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The plain RM75 URDF uses link_7.dae rather than a force-sensor-specific terminal mesh. The maker distinguishes the standard B version from 6F and 6FB; the label matches the available evidence."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README explicitly says all rm_robot packages are Apache 2.0; the referenced description and meshes are in rm_description. Its package.xml instead says BSD, an inconsistency disclosed in the visitor limitations. No separate restrictive mesh licence was found in the opened RM75 mesh directory."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form; section 4 sets notice and redistribution conditions. The shipped package-LICENSE.txt includes the root copyright notice and full licence text."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 611 mm distance from joint 2 to the farthest geometry is consistent with the maker's 610 mm working radius, though the definitions differ. The URDF's 256, 210 and 144 mm joint offsets also total 610 mm; the reported 851 mm zero-pose height is not itself a reach measurement."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source URDF contains seven revolute joints, matching both the reported converted model and the manufacturer's seven-axis RM75-B specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source has eight links and seven joints, consistent with the reported eight components and enabled joint mode. The visitor limitations exclude sensors, end tools and internal disassembly claims. The individual mesh integrity and unmodified-conversion claims were not independently verified."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The shipped licence heading says 'licence declared in the package manifest' immediately before describing Apache-2.0, but the source rm_description/package.xml actually declares BSD. The visitor limitations correctly disclose the inconsistency.",
+    "where": "package-LICENSE.txt, lines 17–21",
+    "fix_hint": "Rename the heading to identify the repository README declaration rather than the package manifest, and retain the BSD discrepancy disclosure."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM75",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://globalrobotindex.com/en/robots/rm75 (returned HTTP 429)"
+  ],
+  "summary": "The source and maker documentation support the RM75 Standard model and permitted use, with a minor misleading heading in the shipped licence file."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's pinned RM75 URDF names rm_75_description and has seven revolute joints. The manufacturer's RM75-B documentation identifies the standard version as seven-axis, 5 kg payload and 610 mm working radius, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The plain RM75 URDF uses link_7.dae rather than a force-sensor-specific terminal mesh. The maker distinguishes the standard B version from 6F and 6FB; the label matches the available evidence.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README explicitly says all rm_robot packages are Apache 2.0; the referenced description and meshes are in rm_description. Its package.xml instead says BSD, an inconsistency disclosed in the visitor limitations. No separate restrictive mesh licence was found in the opened RM75 mesh directory.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form; section 4 sets notice and redistribution conditions. The shipped package-LICENSE.txt includes the root copyright notice and full licence text.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 611 mm distance from joint 2 to the farthest geometry is consistent with the maker's 610 mm working radius, though the definitions differ. The URDF's 256, 210 and 144 mm joint offsets also total 610 mm; the reported 851 mm zero-pose height is not itself a reach measurement.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source URDF contains seven revolute joints, matching both the reported converted model and the manufacturer's seven-axis RM75-B specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source has eight links and seven joints, consistent with the reported eight components and enabled joint mode. The visitor limitations exclude sensors, end tools and internal disassembly claims. The individual mesh integrity and unmodified-conversion claims were not independently verified.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The shipped licence heading says 'licence declared in the package manifest' immediately before describing Apache-2.0, but the source rm_description/package.xml actually declares BSD. The visitor limitations correctly disclose the inconsistency.\",\n      \"where\": \"package-LICENSE.txt, lines 17–21\",\n      \"fix_hint\": \"Rename the heading to identify the repository README declaration rather than the package manifest, and retain the BSD discrepancy disclosure.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM75\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\n    \"https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/\",\n    \"https://develop.realman-robotics.com/en/robot/ros/description\",\n    \"https://globalrobotindex.com/en/robots/rm75 (returned HTTP 429)\"\n  ],\n  \"summary\": \"The source and maker documentation support the RM75 Standard model and permitted use, with a minor misleading heading in the shipped licence file.\"\n}",
+ "sandbox": true,
+ "listing_sha": "117577f7bff6",
+ "evidence_basis": "4a2505e30fd1"
+}

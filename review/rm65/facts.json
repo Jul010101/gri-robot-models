@@ -1,0 +1,352 @@
+{
+ "key": "rm65",
+ "model_version": "d7f3e3a5bc72",
+ "gri_listing": {
+  "slug": "rm65",
+  "name": "RM65 Standard",
+  "maker": "睿尔曼智能科技（北京）股份有限公司",
+  "maker_website": "https://www.realman-robotics.cn/",
+  "family": null,
+  "category": "industrial-arm",
+  "page": "https://globalrobotindex.com/en/robots/rm65",
+  "photo_source_page": null
+ },
+ "gri_specs": [
+  {
+   "field_key": "dof",
+   "value_num": 6.0,
+   "unit": "axes",
+   "grade": "C"
+  },
+  {
+   "field_key": "arm_type",
+   "value_text": "articulated",
+   "grade": "C"
+  },
+  {
+   "field_key": "payload_kg",
+   "value_num": 5.0,
+   "unit": "kg",
+   "grade": "C"
+  },
+  {
+   "field_key": "reach_mm",
+   "value_num": 610.0,
+   "unit": "mm",
+   "grade": "C"
+  },
+  {
+   "field_key": "weight_kg",
+   "value_num": 7.2,
+   "unit": "kg",
+   "grade": "C"
+  },
+  {
+   "field_key": "repeatability_mm",
+   "value_num": 0.05,
+   "unit": "mm",
+   "grade": "C"
+  }
+ ],
+ "asset": {
+  "variant_label": "RM65 Standard — 6 axes, 5 kg payload, 610 mm reach; no 6F/6FB sensor",
+  "options_shown": [],
+  "source_repository": "https://github.com/RealManRobot/rm_robot",
+  "commit": "62869d45c2c66b8a0ee6265612ebb812a0f2ad5f",
+  "file_in_repository": "rm_description/urdf/RM65/rm_65.urdf",
+  "format": "urdf",
+  "source_folder_url": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM65",
+  "publisher_type": "maker",
+  "names_inside_file": {
+   "file": "rm_65.urdf",
+   "name_attr": "rm_65_description",
+   "links": [
+    "base_link",
+    "Link1",
+    "Link2",
+    "Link3",
+    "Link4",
+    "Link5",
+    "Link6"
+   ],
+   "joints": [
+    "joint1 (revolute)",
+    "joint2 (revolute)",
+    "joint3 (revolute)",
+    "joint4 (revolute)",
+    "joint5 (revolute)",
+    "joint6 (revolute)"
+   ]
+  },
+  "import_notes": [],
+  "claims_to_verify": [
+   "The live rm65 listing and its exact manufacturer source page identify 6 axes, 5 kg payload and 610 mm reach. The manufacturer distinguishes Standard from the 627 mm six-axis force-sensor version. Official ROS documentation maps ordinary 65/75/eco65 model selectors separately from _6f/_6fb variants.",
+   "The pinned plain URDF resolves 7 visual DAE meshes and 7 collision STL meshes, including the base and every moving link. All STL byte lengths match their binary triangle counts; DAEs contain geometry, declare metre units and have no external image dependencies. No Xacro expansion is needed.",
+   "The root LICENSE grants Apache-2.0, copyright 2024 realman-robotics. The pinned README explicitly says \"All packages of rm_robot are licensed under the Apache 2.0 license.\" rm_description/package.xml instead declares BSD and contains TODO author/maintainer fields. This metadata inconsistency is disclosed, not rewritten; the Apache-2.0 assessment relies on the explicit repository-wide grant. The shipped LICENSE preserves the original root notice and adds the full standard Apache-2.0 text with the pinned declaration evidence; it is not byte-identical to the root notice.",
+   "Source joint transforms, visual transforms and limits are unmodified inputs. The existing manifest serializer rounds joint limits to four decimal places in radians (visible for ECO65); no replacement physical limits are introduced. The terminal link is a separate approximately 68 x 73 x 29 mm tool-interface mesh, grouped as flange without splitting or inventing geometry. Zero-pose package height is not the manufacturer working radius.",
+   "Source zero-pose forward kinematics gives 610 mm from the shoulder joint to the terminal joint for RM65/RM75 (256 + 210 + 144 mm), above a 240.5 mm base offset. Their official hero image files are byte-identical and cannot independently prove six versus seven axes; use the maker model documentation and source joint chains."
+  ]
+ },
+ "licence": {
+  "detected": {
+   "spdx": "Apache-2.0",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "Copyright 2024 realman-robotics"
+  },
+  "licence_file_excerpt": "== LICENSE ==\n\nCopyright 2024 realman-robotics\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\n\n[...]\n== licence declared in the package manifest ==\n\nApache-2.0, as declared by the repository owner for this package, next to the repository's licence file.\n- https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md: \"All packages of rm_robot are licensed under the Apache 2.0 license.\"\n- https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE: \"Copyright 2024 realman-robotics\" and \"Licensed under the Apache License, Version 2.0\".\nCopyright notice: 2024 realman-robotics\n\nApache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which ",
+  "package_licence_file": "package-LICENSE.txt"
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "base",
+    "components": 1
+   },
+   {
+    "part": "arm",
+    "components": 3
+   },
+   {
+    "part": "wrist",
+    "components": 2
+   },
+   {
+    "part": "flange",
+    "components": 1
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "Shows the RM65 Standard arm only. Excludes 6F/6FB force-sensor versions, vision variants, end tools, external controller and installation geometry. The flange group is the original terminal tool-interface mesh.",
+   "Maker transforms and joint limits are unmodified inputs, including rounded rotations. The manifest rounds joint limits to four decimal places in radians. Displayed dimensions describe the zero pose, not the 610 mm working radius. Root LICENSE/README grant Apache-2.0; package.xml inconsistently says BSD and retains TODO author/maintainer fields."
+  ]
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://develop.realman-robotics.com/realman/docs/images/multimedia/en/robot/ros/description/image-1.png",
+   "page": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  }
+ ],
+ "measured": {
+  "height_m": 0.851,
+  "overall_extent_m": [
+   0.098,
+   0.123
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 6,
+  "components": 7,
+  "joint_types": [
+   "revolute"
+  ],
+  "base_footprint_m": [
+   0.098,
+   0.11
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)",
+  "reach_from_joint2_m": 0.611,
+  "reach_note": "farthest geometry point from the 2nd joint axis in the shipped (zero) pose"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "341 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.851 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "349428 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "7 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.098 x 0.851 x 0.123 m vs manifest h 0.851"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "55832 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "7 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "7/7 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 0.82 m from centre (size 0.85 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "6 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 0.45 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "1.8 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 55832,
+   "verts": 36709,
+   "meshes": 7,
+   "bytes": 349428,
+   "size": [
+    0.09849990159273148,
+    0.850500226020813,
+    0.12302814424037933
+   ],
+   "minY": -0.048648717613113734,
+   "gpuMB": 1.8
+  }
+ }
+}

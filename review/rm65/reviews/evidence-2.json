@@ -1,0 +1,173 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "d7f3e3a5bc72",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1b607b3ffeQ0vr3DysFsnrkz",
+ "started": "2026-12-03T23:42:44Z",
+ "seconds": 41,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/ros/description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/rm65",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/rm65)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM65/rm_65.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM65",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e4a234a001iJMYj5pFg5lXTm",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://develop.realman-robotics.com/en/robot/robotParameter/RM65OntologyParameters/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23e4a3a01001LiwgR2KT5ABVDA",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's pinned RM65 URDF names rm_65_description and has six revolute joints. Its 256, 210 and 144 mm link offsets match the maker's RM65-B parameters. The maker identifies RM65-B as the standard 5 kg, 610 mm version in its Gen 3 documentation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The maker's ROS documentation distinguishes ordinary RM65 from RM65_6F and RM65_6FB. The plain RM65 URDF uses the ordinary RM65 mesh paths; the maker specifies 6 axes, 5 kg and 610 mm for the standard version."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README states that all rm_robot packages are licensed under Apache 2.0, and rm_description/package.xml describes the package as containing 3D models. The manifest separately says BSD; this inconsistency is disclosed in the visitor limitations."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 permits public display, derivative works and redistribution in source or converted object form, subject to its notice and other conditions. package-LICENSE.txt preserves the root copyright notice and supplies the full licence."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 611 mm shoulder-axis-to-geometry measurement is consistent with the maker's 610 mm working radius, although the definitions differ. The 98 × 110 mm base measurement is consistent within tolerance with the maker's 110 mm base diameter."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source URDF and converted-model measurements both show six moving revolute joints; the maker specifies six degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The URDF contains a base and six moving links, consistent with the seven reported components and six joints. The explode note describes visual separation rather than disassembly, and the limitations exclude tools, force-sensor versions and internal equipment."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The shipped licence heading says 'licence declared in the package manifest' and asserts Apache 2.0, but the source rm_description/package.xml actually declares BSD. The repository-wide README explicitly grants Apache 2.0, so the heading misidentifies the declaration's location.",
+    "where": "package-LICENSE.txt, lines 17–20",
+    "fix_hint": "Rename the heading to identify the repository-wide README declaration and explicitly distinguish it from the BSD package.xml metadata."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "refs/01-maker.jpg",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM65",
+   "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM65/rm_65.urdf",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE",
+   "https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml",
+   "https://develop.realman-robotics.com/en/robot/ros/description",
+   "https://develop.realman-robotics.com/en/robot/robotParameter/RM65OntologyParameters/",
+   "https://globalrobotindex.com/en/robots/rm65 (fetch returned HTTP 429)"
+  ],
+  "summary": "The source matches the standard RM65 and has a usable repository-wide Apache grant, with a minor misleading heading in the shipped licence notice."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's pinned RM65 URDF names rm_65_description and has six revolute joints. Its 256, 210 and 144 mm link offsets match the maker's RM65-B parameters. The maker identifies RM65-B as the standard 5 kg, 610 mm version in its Gen 3 documentation.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's ROS documentation distinguishes ordinary RM65 from RM65_6F and RM65_6FB. The plain RM65 URDF uses the ordinary RM65 mesh paths; the maker specifies 6 axes, 5 kg and 610 mm for the standard version.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned README states that all rm_robot packages are licensed under Apache 2.0, and rm_description/package.xml describes the package as containing 3D models. The manifest separately says BSD; this inconsistency is disclosed in the visitor limitations.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 permits public display, derivative works and redistribution in source or converted object form, subject to its notice and other conditions. package-LICENSE.txt preserves the root copyright notice and supplies the full licence.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 611 mm shoulder-axis-to-geometry measurement is consistent with the maker's 610 mm working radius, although the definitions differ. The 98 × 110 mm base measurement is consistent within tolerance with the maker's 110 mm base diameter.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source URDF and converted-model measurements both show six moving revolute joints; the maker specifies six degrees of freedom.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The URDF contains a base and six moving links, consistent with the seven reported components and six joints. The explode note describes visual separation rather than disassembly, and the limitations exclude tools, force-sensor versions and internal equipment.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The shipped licence heading says 'licence declared in the package manifest' and asserts Apache 2.0, but the source rm_description/package.xml actually declares BSD. The repository-wide README explicitly grants Apache 2.0, so the heading misidentifies the declaration's location.\",\n      \"where\": \"package-LICENSE.txt, lines 17–20\",\n      \"fix_hint\": \"Rename the heading to identify the repository-wide README declaration and explicitly distinguish it from the BSD package.xml metadata.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"refs/01-maker.jpg\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM65\",\n    \"https://github.com/RealManRobot/rm_robot/tree/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM65/rm_65.urdf\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE\",\n    \"https://raw.githubusercontent.com/RealManRobot/rm_robot/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml\",\n    \"https://develop.realman-robotics.com/en/robot/ros/description\",\n    \"https://develop.realman-robotics.com/en/robot/robotParameter/RM65OntologyParameters/\",\n    \"https://globalrobotindex.com/en/robots/rm65 (fetch returned HTTP 429)\"\n  ],\n  \"summary\": \"The source matches the standard RM65 and has a usable repository-wide Apache grant, with a minor misleading heading in the shipped licence notice.\"\n}",
+ "sandbox": true,
+ "listing_sha": "b981f6a178d6",
+ "evidence_basis": "ccdba765a7ce"
+}
