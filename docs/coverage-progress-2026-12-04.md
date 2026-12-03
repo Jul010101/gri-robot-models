@@ -298,3 +298,10 @@ review and retries transient smoke-test transport errors; exhausted/unexpected
 failures trigger existing rollback handling. Parent verified 11 targeted tests;
 full suite passed 211 tests. The next bounded source audit covers Topstar,
 Borunte, Siasun, remaining Rokae variants and Neuromeka.
+
+Final RealMan publication checks passed: RML63 `a0206cff7c74` and ECO65
+`f7c2bb5e49ce` are live, including page/model/preview/front smoke verification.
+All five RealMan standard arms are now published. Live DB reconciliation:
+**205/2,134 listings with 3D**. Since the overnight baseline after A3 Ultra,
+19 additions are live (14 complete robots/platforms and five cameras);
+including A3 Ultra, 20 additions (15 complete robots/platforms and five cameras).
