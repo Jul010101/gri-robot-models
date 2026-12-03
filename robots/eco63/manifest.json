@@ -1,0 +1,472 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "eco63",
+ "robot": "eco63",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "ECO63 Standard — 6 axes, 3 kg payload, 900 mm reach; no 6F/6FB sensor",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 72928,
+  "bytes": 413156
+ },
+ "height_m": 1.1,
+ "size_m": [
+  0.172,
+  0.158,
+  1.1
+ ],
+ "faces": 72928,
+ "bytes": 413156,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0735,
+    0.0404,
+    -0.0221
+   ],
+   "faces": 33110
+  },
+  {
+   "node": "n1",
+   "name": "Link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    -0.0736,
+    0.1273,
+    -0.0035
+   ],
+   "c": [
+    -0.0001,
+    0.1678,
+    -0.0256
+   ],
+   "faces": 10428
+  },
+  {
+   "node": "n2",
+   "name": "Link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    -0.119,
+    0.3476,
+    0.059
+   ],
+   "c": [
+    -0.0456,
+    0.388,
+    0.0369
+   ],
+   "faces": 3278
+  },
+  {
+   "node": "n3",
+   "name": "Link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    -0.1191,
+    0.5923,
+    0.008
+   ],
+   "c": [
+    -0.0457,
+    0.7609,
+    -0.0408
+   ],
+   "faces": 3682
+  },
+  {
+   "node": "n4",
+   "name": "Link4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    -0.1171,
+    0.7883,
+    0.0885
+   ],
+   "c": [
+    -0.0437,
+    0.9569,
+    0.0397
+   ],
+   "faces": 9456
+  },
+  {
+   "node": "n5",
+   "name": "Link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    -0.1176,
+    0.8906,
+    0.1018
+   ],
+   "c": [
+    -0.0441,
+    1.0592,
+    0.053
+   ],
+   "faces": 9540
+  },
+  {
+   "node": "n6",
+   "name": "Link6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    -0.1077,
+    0.8951,
+    0.0149
+   ],
+   "c": [
+    -0.0342,
+    1.0637,
+    -0.0339
+   ],
+   "faces": 3434
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    0.0735,
+    0.0404,
+    -0.0221
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    -0.0456,
+    0.388,
+    0.0369
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    -0.0437,
+    0.9569,
+    0.0397
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    -0.0342,
+    1.0637,
+    -0.0339
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "revolute",
+   "origin": [
+    0.0424,
+    0.163,
+    -0.0243
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.106,
+    3.106
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    -0.0436,
+    0.163,
+    -0.0243
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.106,
+    2.356
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    -0.0436,
+    0.573,
+    -0.0243
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.932,
+    2.7576
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    -0.0436,
+    0.953,
+    0.0346
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.106,
+    3.106
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint5",
+   "type": "revolute",
+   "origin": [
+    -0.0436,
+    1.063,
+    0.0346
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.106,
+    3.106
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint6",
+   "type": "revolute",
+   "origin": [
+    -0.0436,
+    1.063,
+    -0.0449
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -6.28,
+    6.28
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "RealManRobot/rm_robot / ECO63",
+ "source_url": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/ECO63",
+ "license": "Apache-2.0: Copyright 2024 realman-robotics",
+ "provenance": {
+  "repository": "https://github.com/RealManRobot/rm_robot",
+  "commit": "62869d45c2c66b8a0ee6265612ebb812a0f2ad5f",
+  "file": "rm_description/urdf/ECO63/eco63.urdf",
+  "format": "urdf",
+  "author": "RealMan Robotics",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-03T23:34:06Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Copyright 2024 realman-robotics"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Shows the ECO63 Standard standalone arm only, excluding 6F/6FB force sensors, vision variants, end tools, external controller and installation geometry.",
+   "zh": "仅展示ECO63标准版独立机械臂，不包含6F/6FB力传感器、视觉版本、末端工具、外部控制器及安装环境几何。"
+  },
+  {
+   "en": "Source transforms and limits are retained as inputs; manifest limits are rounded to four decimal radians. Dimensions describe the zero pose, not the 900 mm working radius. Kinematics confirm the nominal axial span with lateral offsets; maximum tool workspace has not been independently validated. Root LICENSE/README grant Apache-2.0; package.xml inconsistently declares BSD with TODO metadata.",
+   "zh": "源变换及限位作为输入保持不变；清单限位以弧度保留四位小数。尺寸对应零位姿，并非900毫米工作半径。运动学确认标称轴向跨度并存在横向偏移；未独立验证最大工具工作空间。根目录LICENSE/README授予Apache-2.0许可，package.xml则不一致地标注BSD并保留TODO元数据。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "403 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.1 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

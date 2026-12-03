@@ -1,0 +1,519 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "rm75",
+ "robot": "rm75",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "RM75 Standard — 7 axes, 5 kg payload, 610 mm reach; no 6F/6FB sensor",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 56191,
+  "bytes": 346452
+ },
+ "height_m": 0.851,
+ "size_m": [
+  0.098,
+  0.123,
+  0.851
+ ],
+ "faces": 56191,
+ "bytes": 346452,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0396,
+    0.0437,
+    -0.0087
+   ],
+   "faces": 30289
+  },
+  {
+   "node": "n1",
+   "name": "Link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0333,
+    0.1597,
+    0.0247
+   ],
+   "c": [
+    -0.0063,
+    0.2034,
+    0.016
+   ],
+   "faces": 3792
+  },
+  {
+   "node": "n2",
+   "name": "Link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0343,
+    0.2315,
+    -0.0218
+   ],
+   "c": [
+    -0.0053,
+    0.2752,
+    -0.0305
+   ],
+   "faces": 3806
+  },
+  {
+   "node": "n3",
+   "name": "Link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0335,
+    0.4146,
+    0.0231
+   ],
+   "c": [
+    -0.006,
+    0.4583,
+    0.0144
+   ],
+   "faces": 3562
+  },
+  {
+   "node": "n4",
+   "name": "Link4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.0337,
+    0.4818,
+    -0.0211
+   ],
+   "c": [
+    -0.0059,
+    0.5255,
+    -0.0298
+   ],
+   "faces": 3714
+  },
+  {
+   "node": "n5",
+   "name": "Link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0337,
+    0.6316,
+    0.0185
+   ],
+   "c": [
+    -0.0059,
+    0.6753,
+    0.0098
+   ],
+   "faces": 3682
+  },
+  {
+   "node": "n6",
+   "name": "Link6",
+   "part": "wrist",
+   "parent": "n5",
+   "ex": [
+    0.0336,
+    0.6872,
+    -0.0177
+   ],
+   "c": [
+    -0.006,
+    0.7309,
+    -0.0265
+   ],
+   "faces": 3914
+  },
+  {
+   "node": "n7",
+   "name": "Link7",
+   "part": "flange",
+   "parent": "n6",
+   "ex": [
+    0.0433,
+    0.7959,
+    0.0029
+   ],
+   "c": [
+    0.0037,
+    0.8396,
+    -0.0058
+   ],
+   "faces": 3432
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0396,
+    0.0437,
+    -0.0087
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    -0.0053,
+    0.2752,
+    -0.0305
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    -0.006,
+    0.7309,
+    -0.0265
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    0.0037,
+    0.8396,
+    -0.0058
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint1",
+   "type": "revolute",
+   "origin": [
+    -0.0057,
+    0.2405,
+    -0.0065
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.106,
+    3.106
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint2",
+   "type": "revolute",
+   "origin": [
+    -0.0057,
+    0.2405,
+    -0.0065
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.2689,
+    2.2689
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint3",
+   "type": "revolute",
+   "origin": [
+    -0.0057,
+    0.4965,
+    -0.0065
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.106,
+    3.106
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint4",
+   "type": "revolute",
+   "origin": [
+    -0.0057,
+    0.4965,
+    -0.0065
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.356,
+    2.356
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint5",
+   "type": "revolute",
+   "origin": [
+    -0.0057,
+    0.7065,
+    -0.0065
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.106,
+    3.106
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint6",
+   "type": "revolute",
+   "origin": [
+    -0.0057,
+    0.7065,
+    -0.0065
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.234,
+    2.234
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "joint7",
+   "type": "revolute",
+   "origin": [
+    -0.0057,
+    0.8505,
+    -0.0065
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.28,
+    6.28
+   ],
+   "depth": 7,
+   "child": "n7",
+   "moves": [
+    "n7"
+   ]
+  }
+ ],
+ "source": "RealManRobot/rm_robot / RM75",
+ "source_url": "https://github.com/RealManRobot/rm_robot/tree/62869d45c2c6/rm_description/urdf/RM75",
+ "license": "Apache-2.0: Copyright 2024 realman-robotics",
+ "provenance": {
+  "repository": "https://github.com/RealManRobot/rm_robot",
+  "commit": "62869d45c2c66b8a0ee6265612ebb812a0f2ad5f",
+  "file": "rm_description/urdf/RM75/rm_75.urdf",
+  "format": "urdf",
+  "author": "RealMan Robotics",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-03T23:35:15Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Copyright 2024 realman-robotics"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Shows the RM75 Standard arm only. Excludes 6F/6FB force-sensor versions, vision variants, end tools, external controller and installation geometry. The flange group is the original terminal tool-interface mesh.",
+   "zh": "仅展示RM75标准版机械臂。不包含6F/6FB力传感器版本、视觉版本、末端工具、外部控制器及安装环境几何。法兰分组采用原始末端工具接口网格。"
+  },
+  {
+   "en": "Maker transforms and joint limits are unmodified inputs, including rounded rotations. The manifest rounds joint limits to four decimal places in radians. Displayed dimensions describe the zero pose, not the 610 mm working radius. Root LICENSE/README grant Apache-2.0; package.xml inconsistently says BSD and retains TODO author/maintainer fields.",
+   "zh": "制造商的变换及关节限位作为输入保持不变，包括取整的旋转值。清单中的关节限位以弧度保留四位小数。显示尺寸对应零位姿，并非610毫米工作半径。根目录LICENSE/README授予Apache-2.0许可；package.xml不一致地标注BSD，并保留TODO作者及维护者字段。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "338 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.851 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

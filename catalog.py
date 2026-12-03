@@ -60,6 +60,159 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    *[dict(gri=slug, cat='industrial-arm',
+           src='git:https://github.com/RealManRobot/rm_robot@'
+               '62869d45c2c66b8a0ee6265612ebb812a0f2ad5f:rm_description/urdf/' + path,
+           variant=f'{model} Standard — 6 axes, 3 kg payload, 900 mm reach; no 6F/6FB sensor',
+           author='RealMan Robotics', origin='maker', license='Apache-2.0', license_file='LICENSE',
+           declared_license=dict(spdx='Apache-2.0', holder='2024 realman-robotics', where=[
+               'https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md: '
+               '"All packages of rm_robot are licensed under the Apache 2.0 license."',
+               'https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE: '
+               '"Copyright 2024 realman-robotics" and "Licensed under the Apache License, Version 2.0".']),
+           opts=dict(parts={r'^base_link$': 'base', arm: 'arm', wrist: 'wrist',
+                            r'^[Ll]ink6$': 'flange'}),
+           ref_pages=[f'https://www.realman-robotics.cn/cn/products/{slug}.html',
+                      'https://develop.realman-robotics.com/en/robot/ros/description',
+                      'https://develop.realman-robotics.com/en/robot4th/download/model'],
+           ref_images=[dict(
+               url='https://www.realman-robotics.cn/prop/products-images/机械臂/' + image,
+               page=f'https://www.realman-robotics.cn/cn/products/{slug}.html',
+               note=f'Maker product-page image explicitly labelled {model} 标准版 (Standard).')],
+           claims=[
+               f'The live {slug} listing and its official product-page source identify the Standard '
+               '900 mm, 3 kg, six-axis arm; the same page separately specifies the 917 mm '
+               'six-axis force-sensor version. Official ROS documentation separates ordinary '
+               '63/eco63 selectors from _6f/_6fb variants. This entry uses the plain Standard URDF.',
+               ('ECO63 resolves seven visual DAEs and seven collision STLs. All DAEs contain geometry '
+                'without external image dependencies; all STLs have valid binary triangle-count lengths. '
+                'The Standard final joint offset is 79.5 mm, versus 96.5 mm and a different terminal '
+                'mesh in _6FB. Zero-pose forward kinematics gives an axial span of 900.0003 mm above '
+                'the 162.5 mm base offset (410 + 380 + 110 mm nominal), with lateral offsets.'
+                if slug == 'eco63' else
+                'RML63 resolves seven valid binary STLs shared by visual and collision references, '
+                'with no external textures. The Standard final joint offset is 115 mm, versus '
+                '132.3 mm in _6FB and 143.6 mm in _6F, with distinct terminal geometry. Zero-pose '
+                'forward kinematics gives an axial span of 899.9995 mm above the 172 mm base offset '
+                '(380 + 405 + 115 mm nominal), with lateral offsets. The maker calls it '
+                '"6 自由度长臂展仿人机械臂" (six-degree-of-freedom, long-reach anthropomorphic robotic arm); '
+                'catalog classification is industrial-arm, not a complete humanoid robot.'),
+               'The root LICENSE grants Apache-2.0, copyright 2024 realman-robotics. The pinned '
+               'README explicitly says "All packages of rm_robot are licensed under the Apache 2.0 '
+               'license." rm_description/package.xml instead says BSD and retains TODO author/'
+               'maintainer fields. This inconsistency is disclosed without changing source metadata. '
+               'The shipped LICENSE preserves the original root notice and adds the full standard '
+               'Apache-2.0 text with the pinned declaration evidence; it is not byte-identical to the root notice.',
+               'Source geometry, transforms and joint limits are unmodified inputs; the existing '
+               'manifest serializer rounds limits to four decimal radians. The original terminal '
+               'mesh is an approximately 68 x 73 x 29 mm tool interface, grouped as flange. '
+               'RML63 link4 is a long arm segment and remains in the arm group. No geometry is split '
+               'or invented. Package height is not reach; no scale correction is inferred from height.'],
+           limits=(
+               dict(en=f'Shows the {model} Standard standalone arm only, excluding 6F/6FB force sensors, '
+                       'vision variants, end tools, external controller and installation geometry.',
+                    zh=f'仅展示{model}标准版独立机械臂，不包含6F/6FB力传感器、视觉版本、'
+                       '末端工具、外部控制器及安装环境几何。'),
+               dict(en='Source transforms and limits are retained as inputs; manifest limits are rounded '
+                       'to four decimal radians. Dimensions describe the zero pose, not the 900 mm '
+                       'working radius. Kinematics confirm the nominal axial span with lateral offsets; '
+                       'maximum tool workspace has not been independently validated. Root LICENSE/README '
+                       'grant Apache-2.0; package.xml inconsistently declares BSD with TODO metadata.',
+                    zh='源变换及限位作为输入保持不变；清单限位以弧度保留四位小数。尺寸对应零位姿，'
+                       '并非900毫米工作半径。运动学确认标称轴向跨度并存在横向偏移；未独立验证最大'
+                       '工具工作空间。根目录LICENSE/README授予Apache-2.0许可，package.xml则'
+                       '不一致地标注BSD并保留TODO元数据。')))
+      for slug, model, path, arm, wrist, image in [
+          ('eco63', 'ECO63', 'ECO63/eco63.urdf', r'^Link[1-3]$', r'^Link[45]$',
+           'ECO系列/ECO63/ECO63-标准版/前视图-标准版.png'),
+          ('rml63', 'RML63', 'RML63/rml_63_description.urdf', r'^link[1-4]$', r'^link5$',
+           'RML系列/RML63/RML63-标准版/63.109.png')]],
+    *[dict(gri=slug, cat='industrial-arm',
+           src='git:https://github.com/RealManRobot/rm_robot@'
+               '62869d45c2c66b8a0ee6265612ebb812a0f2ad5f:rm_description/urdf/' + path,
+           variant=f'{model} Standard — {dof} axes, 5 kg payload, 610 mm reach; no 6F/6FB sensor',
+           author='RealMan Robotics', origin='maker', license='Apache-2.0',
+           license_file='LICENSE',
+           declared_license=dict(spdx='Apache-2.0', holder='2024 realman-robotics', where=[
+               'https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/README.md: '
+               '"All packages of rm_robot are licensed under the Apache 2.0 license."',
+               'https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE: '
+               '"Copyright 2024 realman-robotics" and "Licensed under the Apache License, Version 2.0".']),
+           opts=dict(parts={r'^base_?link$': 'base',
+                            arm: 'arm', wrist: 'wrist', rf'^Link{dof}$': 'flange'}),
+           ref_pages=[
+               f'https://www.realman-robotics.cn/cn/products/{slug}.html',
+               'https://develop.realman-robotics.com/en/robot/ros/description',
+               'https://develop.realman-robotics.com/en/robot4th/download/model']
+               + (['https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/']
+                  if slug == 'rm75' else []),
+           ref_images=[dict(
+               url='https://www.realman-robotics.cn/prop/products-images/机械臂/' + image,
+               page=f'https://www.realman-robotics.cn/cn/products/{slug}.html',
+               note=f'Official product-page image explicitly labelled {model} 标准版 (Standard). '
+                    + ('RM65 and RM75 hero files are byte-identical on the maker site; this reused '
+                       'image does not independently distinguish their axis counts.'
+                        if slug in ('rm65', 'rm75') else ''))]
+               + ([dict(
+                   url='https://develop.realman-robotics.com/realman/docs/images/multimedia/en/robot/'
+                       'robotParameter/RM75OntologyParameters/RM_75_image1.png',
+                   page='https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/',
+                   note='Official RM75-B dimensional drawing explicitly labels joints 1–7 and 850.5 mm '
+                        'zero-pose height. Page identifies B as Standard, d7=144 mm and 610 mm reach.')]
+                  if slug == 'rm75' else []),
+           claims=[
+               f'The live {slug} listing and its exact manufacturer source page identify {dof} axes, '
+               '5 kg payload and 610 mm reach. The manufacturer distinguishes Standard from the '
+               '627 mm six-axis force-sensor version. Official ROS documentation maps ordinary '
+               '65/75/eco65 model selectors separately from _6f/_6fb variants.',
+               f'The pinned plain URDF resolves {dof + 1} visual DAE meshes and {dof + 1} collision '
+               'STL meshes, including the base and every moving link. All STL byte lengths match '
+               'their binary triangle counts; DAEs contain geometry, declare metre units and have '
+               'no external image dependencies. No Xacro expansion is needed.',
+               'The root LICENSE grants Apache-2.0, copyright 2024 realman-robotics. The pinned '
+               'README explicitly says "All packages of rm_robot are licensed under the Apache 2.0 '
+               'license." rm_description/package.xml instead declares BSD and contains TODO author/'
+               'maintainer fields. This metadata inconsistency is disclosed, not rewritten; the '
+               'Apache-2.0 assessment relies on the explicit repository-wide grant. The shipped LICENSE '
+               'preserves the original root notice and adds the full standard Apache-2.0 text with '
+               'the pinned declaration evidence; it is not byte-identical to the root notice.',
+               'Source joint transforms, visual transforms and limits are unmodified inputs. The '
+               'existing manifest serializer rounds joint limits to four decimal places in radians '
+               '(visible for ECO65); no replacement physical limits are introduced. The '
+               'terminal link is a separate approximately 68 x 73 x 29 mm tool-interface mesh, '
+               'grouped as flange without splitting or inventing geometry. Zero-pose package '
+               'height is not the manufacturer working radius.',
+               ('Source zero-pose forward kinematics gives 610 mm from the shoulder joint to the '
+                'terminal joint for RM65/RM75 (256 + 210 + 144 mm), above a 240.5 mm base offset. '
+                'Their official hero image files are byte-identical and cannot independently prove '
+                'six versus seven axes; use the maker model documentation and source joint chains.'
+                if slug in ('rm65', 'rm75') else
+                'ECO65 source zero-pose kinematics has a 610.0002 mm axial shoulder-to-terminal span '
+                '(260 + 240 + 110 mm), with lateral offsets. First-to-last joint distance is '
+                '616.3777 mm, not an independently validated maximum tool working radius. '
+                'No scale correction is inferred from that difference.')],
+           limits=(
+               dict(en=f'Shows the {model} Standard arm only. Excludes 6F/6FB force-sensor versions, '
+                       'vision variants, end tools, external controller and installation geometry. '
+                       'The flange group is the original terminal tool-interface mesh.',
+                    zh=f'仅展示{model}标准版机械臂。不包含6F/6FB力传感器版本、视觉版本、末端工具、'
+                       '外部控制器及安装环境几何。法兰分组采用原始末端工具接口网格。'),
+               dict(en='Maker transforms and joint limits are unmodified inputs, including rounded rotations. '
+                       'The manifest rounds joint limits to four decimal places in radians. '
+                       'Displayed dimensions describe the zero pose, not the 610 mm working radius. '
+                       'Root LICENSE/README grant Apache-2.0; package.xml inconsistently says BSD '
+                       'and retains TODO author/maintainer fields.',
+                    zh='制造商的变换及关节限位作为输入保持不变，包括取整的旋转值。'
+                       '清单中的关节限位以弧度保留四位小数。显示尺寸对应零位姿，'
+                       '并非610毫米工作半径。根目录LICENSE/README授予Apache-2.0许可；'
+                       'package.xml不一致地标注BSD，并保留TODO作者及维护者字段。')))
+      for slug, model, dof, path, arm, wrist, image in [
+          ('rm65', 'RM65', 6, 'RM65/rm_65.urdf', r'^Link[1-3]$', r'^Link[45]$',
+           'RM系列/RM65/RM65-标准版/65-.209.png'),
+          ('rm75', 'RM75', 7, 'RM75/rm_75.urdf', r'^Link[1-4]$', r'^Link[56]$',
+           'RM系列/RM75/RM75-标准版/65-.209.png'),
+          ('eco65', 'ECO65', 6, 'ECO65/eco65.urdf', r'^Link[1-3]$', r'^Link[45]$',
+           'ECO系列/ECO65/ECO65-标准版/正视图-标准版.png')]],
     dict(gri='epson-gx8', cat='industrial-arm',
          src='git:https://github.com/Epson-Robots/epson-robot-ros2@'
              '7ead19a7189e052ab7fb49fdc6922f484f893cdd:'

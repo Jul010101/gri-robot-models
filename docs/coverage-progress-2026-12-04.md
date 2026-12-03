@@ -230,3 +230,47 @@ separate full smoke retry passed. Reconciled live count is now **200/2,134**.
 The queue records 1,860 pending source audits, seven partially audited source
 leads, 30 newly requested listings, 34 earlier requests, two variant holds and
 one geometry hold.
+
+### Next RealMan batch
+
+Official `RealManRobot/rm_robot@62869d45c2c66b8a0ee6265612ebb812a0f2ad5f`
+provides exact standard-model descriptions:
+`rm_description/urdf/RM65/rm_65.urdf`,
+`rm_description/urdf/RM75/rm_75.urdf`, and
+`rm_description/urdf/ECO65/eco65.urdf`, for published slugs `rm65`, `rm75`,
+`eco65`. Their 7/8/7 visual DAEs and matching collision STLs resolve; DAEs use
+metres and no external textures. Manufacturer ROS docs distinguish standard
+models from `_6f`/`_6fb` sensor variants; listing specs match standard
+610 mm reach, 5 kg, and 6/7/6 DoF.
+
+Pinned root LICENSE and explicit README “all packages” grant are Apache-2.0,
+Copyright 2024 realman-robotics. `rm_description/package.xml` instead says BSD
+with TODO template fields; preserve and disclose this inconsistency for
+independent licence review. Standard-model builds are underway, not yet
+approved or published.
+
+Bounded checks of Dr Robot's four inspected control repositories found no
+complete geometry; the Jaguar community description is not established maker
+source. NEURA's inspected public organization had MiPA, not the queued targets.
+No exact licensed complete descriptions were established for the inspected
+Agile or SEER variants. These are bounded audit findings, not proof of absence.
+
+RealMan expanded to five standard arms with `eco63` and `rml63`, both
+900 mm configurations excluding the longer force-sensor variants. All five
+builds pass automatic checks. First reviews identified a real distribution
+issue: upstream's LICENSE is only Apache boilerplate, not the full text.
+All five packages now preserve that notice and also ship the complete
+canonical Apache-2.0 licence through the existing declared-licence mechanism.
+Website notices updated and deployed: `b9445d3`,
+`dpl_CTXNL2pKeTuLTN68QJGtY49Xbj5E`.
+
+Initial RM75/ECO65 visual packets had only an RM65 screenshot after reference
+downloads failed. Exact official references were recovered with recorded
+hashes: RM75 manual's seven-joint `RM_75_image1.png`
+(`217ae729b19c7755a5327b65292cff192da88759fa13d355a7f53131975bf41f`)
+and ECO65 standard product image
+(`5a6da1cb5730a669c2a5e9fe54bdfe78b03fc9edff3ef4c159ca041f3c713a77`).
+Reference refresh preserved original URLs and labels; the reused RM65/RM75
+marketing hero is explicitly not independent identity evidence.
+Corrected five-model reviews are running. RML63's humanoid listing category
+is separately being checked against its manufacturer-described standalone arm.
