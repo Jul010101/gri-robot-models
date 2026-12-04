@@ -245,3 +245,25 @@ use_gazebo:=false` selects five included meshes under the description package's
 Apache grant, without restricted-V5 derivation or guessed asset substitution.
 That community-preserved maker V4 candidate is being converted and will be
 independently reviewed; it is not yet live.
+
+### Resumed after connection interruption
+
+- DENSO VSA's explicitly labelled VS060 representative passed both independent
+  reviews and publication smoke checks; live version `7c2f76b25146`. The licence
+  deployment `dpl_3GJoupyDWEHFX5Ud51zw8YrQWZqC` was confirmed Ready rather than
+  redeployed. Queue now records 211 live entries out of 2,142 listings.
+- Ghost V4 remains held after the physical comparison: its rigid frame is
+  980.57 mm long, exceeding the current maker's 950 mm overall specification;
+  body width and leg/foot details also differ. Pose cannot resolve a rigid-frame
+  length discrepancy. More current-variant evidence is required.
+- CR10A reach correction applied through normal curation: old row 10813 used
+  CR10AS's 1525 mm figure; current row 15589 gives CR10A's 1300 mm working radius
+  from maker source 7322. Persistent correction is in the pipeline's
+  `data/curated/dobot-cr10a.json`.
+- DexHand021 Mass Production's wrong S-model photo was independently rejected
+  by GPT-6.1 Terra and Claude Sonnet 5.5. Normal photo workflow removed it while
+  retaining the URL, reasons and both review records in image metadata. Its
+  active-DoF correction is already saved (12 active, 19 total). Fresh 3D reviews
+  are running against those corrected facts; no publication claimed yet.
+- New bounded source audit is running for remaining Efort, ROKAE and Comau
+  listings. Earlier family-level findings are not treated as exhaustive.

@@ -1,0 +1,352 @@
+{
+ "key": "denso-robotics-vsa-series",
+ "model_version": "7c2f76b25146",
+ "gri_listing": {
+  "slug": "denso-robotics-vsa-series",
+  "name": "VSA Series",
+  "maker": "Denso Robotics",
+  "maker_website": "https://www.densorobotics.com",
+  "family": null,
+  "category": "industrial-arm",
+  "page": "https://globalrobotindex.com/en/robots/denso-robotics-vsa-series",
+  "photo_source_page": null
+ },
+ "gri_specs": [
+  {
+   "field_key": "arm_type",
+   "value_text": "articulated",
+   "grade": "C"
+  },
+  {
+   "field_key": "dof",
+   "value_num": 6.0,
+   "unit": "axes",
+   "grade": "C"
+  },
+  {
+   "field_key": "ip_rating",
+   "value_text": "IP67",
+   "grade": "C"
+  }
+ ],
+ "asset": {
+  "variant_label": "VSA Series representative: VS060A3-AV6-NNN-NNN A (VS-060), 605 mm arm length",
+  "options_shown": [],
+  "source_repository": "https://github.com/DENSORobot/denso_robot_ros2",
+  "commit": "2805694999b0375861e632426b5abc484d9a9936",
+  "file_in_repository": "denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+  "format": "xacro",
+  "source_folder_url": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf",
+  "publisher_type": "maker",
+  "names_inside_file": {
+   "file": "denso_robot.urdf.xacro",
+   "name_attr": "vs060",
+   "links": [
+    "world",
+    "base_link",
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "joints": [
+    "joint_w (fixed)",
+    "joint_1 (revolute)",
+    "joint_2 (revolute)",
+    "joint_3 (revolute)",
+    "joint_4 (revolute)",
+    "joint_5 (revolute)",
+    "joint_6 (revolute)"
+   ],
+   "xacro_arguments_used": {
+    "model": "vs060"
+   },
+   "expanded_from": "names read from the URDF produced by expanding the xacro with these arguments"
+  },
+  "import_notes": [],
+  "claims_to_verify": [
+   "The published listing is VSA Series, not a reach-specific SKU. Its current specs identify six articulated axes and optional IP67 protection; no reach or payload is imposed by this model. The maker VSA page explicitly includes VS-060.",
+   "The pinned model macro identifies VS060A3-AV6-NNN-NNN A. Its 305 mm first arm and 300 mm second-arm joint-center span match the maker VS-060 specification of 605 mm. Package zero-pose height is not working reach.",
+   "The Xacro resolves five included macros and seven complete DAE meshes: base_link and J1 through J6. Each DAE identifies DENSO WAVE as author and has no external image dependencies. Mesh colours and source transforms are retained.",
+   "All seven DAEs use an empty <unit/>. COLLADA 1.4.1 specifies meter default=\"1.0\": https://www.khronos.org/files/collada_schema_1_4_1.xsd . The importer now respects that default without editing the source files. The earlier failed-loader diagnostic in sources/technical-checks.json is historical; sources/build-check.json records the successful seven-body, six-joint build.",
+   "denso_robot_descriptions/package.xml explicitly declares Apache2.0 for the description package, maintained and authored by DENSO WAVE INCORPORATED. The entire maker root LICENSE, containing MIT, Apache-2.0 and BSD texts, is shipped byte-for-byte; no separate mesh exception was found.",
+   "Source joint transforms, visual transforms and limits are unchanged. The existing manifest serializer rounds joint data to four decimals; no scale override, replacement joint limit, reconstructed part or non-maker geometry is used."
+  ]
+ },
+ "licence": {
+  "detected": {
+   "spdx": "Apache-2.0",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "This package contains the MIT, Apache2.0 and BSD licenses."
+  },
+  "licence_file_excerpt": "This package contains the MIT, Apache2.0 and BSD licenses.\n\n--------------------------------------------------------------------------------\nMIT License\n\nCopyright (c) 2015-2016 DENSO WAVE INCORPORATED\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n\n--------------------------------------------------------------------------------\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form"
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "base",
+    "components": 1
+   },
+   {
+    "part": "arm",
+    "components": 3
+   },
+   {
+    "part": "wrist",
+    "components": 2
+   },
+   {
+    "part": "flange",
+    "components": 1
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "Shows the VS-060 (VS060A3-AV6-NNN-NNN A), 605 mm representative of the VSA Series, not every reach or protection option. The bare arm has no end effector, external controller or installation cabling; optional equipment is not inferred."
+  ]
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.denso-wave.com/imageupd/21002/38393_contents4.JPG",
+   "page": "https://www.denso-wave.com/en/robot/product/five-six/vs050-060.html",
+   "note": "Official VS-050/060 family photograph; use the VS-060 dimensional drawing and the pinned VS060A3 model identifier to distinguish the 605 mm variant."
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.densorobotics.com/wp-content/uploads/2024/12/2003_VS060_main.png",
+   "page": "https://www.densorobotics.com/products/5-6-axis/vsa-series/",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/03-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.densorobotics.com/wp-content/uploads/2024/12/2003_VS060_main-480x548.png",
+   "page": "https://www.densorobotics.com/products/5-6-axis/vsa-series/",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  }
+ ],
+ "measured": {
+  "height_m": 1.02,
+  "overall_extent_m": [
+   0.278,
+   0.192
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 6,
+  "components": 7,
+  "joint_types": [
+   "revolute"
+  ],
+  "base_footprint_m": [
+   0.278,
+   0.173
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)",
+  "reach_from_joint2_m": 0.676,
+  "reach_note": "farthest geometry point from the 2nd joint axis in the shipped (zero) pose"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "45 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.02 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "46812 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "7 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "3 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.278 x 1.020 x 0.192 m vs manifest h 1.02"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "7311 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "7 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "7/7 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 0.99 m from centre (size 1.02 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "6 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 0.54 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "0.2 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 7311,
+   "verts": 3746,
+   "meshes": 7,
+   "bytes": 46812,
+   "size": [
+    0.277999609708786,
+    1.0200212001800537,
+    0.1922444999217987
+   ],
+   "minY": -0.056587373228023666,
+   "gpuMB": 0.2
+  }
+ }
+}

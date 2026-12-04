@@ -1,0 +1,209 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "7c2f76b25146",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc0f3b52effekY4qGd3J2BxrQm",
+ "started": "2026-12-04T03:14:59Z",
+ "seconds": 57,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "read",
+  "grep",
+  "grep",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.densorobotics.com/products/5-6-axis/vsa-series/",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.khronos.org/files/collada_schema_1_4_1.xsd",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/build-check.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/expanded-source.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/maker",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/vs060/urdf/denso_robot_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/maker/denso_robot_descriptions/robots/vs060",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "sources/expanded-source.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "/Users/julieng/.local/share/opencode/tool-output/tool_23f0cab23001cSv0VNkY5c8z3d",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/vs060/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/expanded-source.urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned VS060 macro identifies VS060A3-AV6-NNN-NNN A. Denso's VSA page explicitly lists the VS-060 as a 605 mm, 4 kg, six-axis model in the series."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The label identifies the VS-060 as a representative rather than the entire range. The pinned macro supplies the exact robot name, and the maker specifies its 605 mm overall arm length."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned denso_robot_descriptions package declares Apache2.0; the VS060 meshes are inside that package. The inspected mesh directory contains the seven DAE files and no separate mesh licence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The repository's Apache 2.0 terms grant public display, derivative works and distribution in source or object form, subject to licence and notice conditions. facts.json reports the repository licence is shipped with the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The expanded URDF has a 305 mm joint offset followed by 164.5 mm and 135.5 mm offsets, consistent with the maker's 305 mm plus 300 mm arm lengths. The measured 676 mm to the farthest geometry point is not the same definition as the maker's 605 mm point-P reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The reported six moving revolute joints match the maker's six-axis VS-060 specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported seven link meshes and six joints correspond to the source description. The rendered explode view separates external links, and the stated limitation excludes inferred optional equipment and internal hardware."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "sheet.png",
+   "sources/expanded-source.urdf",
+   "sources/build-check.json",
+   "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf",
+   "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions",
+   "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/vs060/meshes",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/vs060/urdf/denso_robot_macro.xacro",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/package.xml",
+   "https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/LICENSE",
+   "https://www.densorobotics.com/products/5-6-axis/vsa-series/",
+   "https://www.khronos.org/files/collada_schema_1_4_1.xsd"
+  ],
+  "summary": "The source describes a documented VS-060 representative of the VSA Series, with compatible dimensions, six axes and an applicable permissive licence."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned VS060 macro identifies VS060A3-AV6-NNN-NNN A. Denso's VSA page explicitly lists the VS-060 as a 605 mm, 4 kg, six-axis model in the series.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The label identifies the VS-060 as a representative rather than the entire range. The pinned macro supplies the exact robot name, and the maker specifies its 605 mm overall arm length.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned denso_robot_descriptions package declares Apache2.0; the VS060 meshes are inside that package. The inspected mesh directory contains the seven DAE files and no separate mesh licence.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The repository's Apache 2.0 terms grant public display, derivative works and distribution in source or object form, subject to licence and notice conditions. facts.json reports the repository licence is shipped with the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The expanded URDF has a 305 mm joint offset followed by 164.5 mm and 135.5 mm offsets, consistent with the maker's 305 mm plus 300 mm arm lengths. The measured 676 mm to the farthest geometry point is not the same definition as the maker's 605 mm point-P reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported six moving revolute joints match the maker's six-axis VS-060 specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported seven link meshes and six joints correspond to the source description. The rendered explode view separates external links, and the stated limitation excludes inferred optional equipment and internal hardware.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sheet.png\",\n    \"sources/expanded-source.urdf\",\n    \"sources/build-check.json\",\n    \"https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf\",\n    \"https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions\",\n    \"https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/vs060/meshes\",\n    \"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/urdf/denso_robot.urdf.xacro\",\n    \"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/robots/vs060/urdf/denso_robot_macro.xacro\",\n    \"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/package.xml\",\n    \"https://raw.githubusercontent.com/DENSORobot/denso_robot_ros2/2805694999b0375861e632426b5abc484d9a9936/LICENSE\",\n    \"https://www.densorobotics.com/products/5-6-axis/vsa-series/\",\n    \"https://www.khronos.org/files/collada_schema_1_4_1.xsd\"\n  ],\n  \"summary\": \"The source describes a documented VS-060 representative of the VSA Series, with compatible dimensions, six axes and an applicable permissive licence.\"\n}",
+ "sandbox": true,
+ "listing_sha": "ad704d5026ce",
+ "evidence_basis": "244819b1a0ef"
+}

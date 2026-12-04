@@ -1,37 +1,35 @@
-# DENSO VSA Series — VS-060 source preparation
+# DENSO VSA series — VS060 representative 3D model
 
-**Status: build blocked; no GLB or manifest produced.**
+**Model shown:** VSA Series representative: VS060A3-AV6-NNN-NNN A (VS-060), 605 mm arm length  
+Interactive 3D, specs and sources: [DENSO VSA series — VS060 representative on Global Robot Index](https://globalrobotindex.com/en/robots/denso-robotics-vsa-series#model3d).
 
-Representative: **VS060A3-AV6-NNN-NNN A (VS-060), 605 mm arm length**.
-This does not represent every VSA reach, protection option or accessory.
+## Original source (credit)
 
-## Source and rights
+| | |
+|---|---|
+| Geometry by | DENSO WAVE INCORPORATED |
+| Published as | the manufacturer's own model files |
+| Repository | [DENSORobot/denso_robot_ros2](https://github.com/DENSORobot/denso_robot_ros2) at commit [`2805694999b0`](https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936) |
+| File | [`denso_robot_descriptions/urdf/denso_robot.urdf.xacro`](https://github.com/DENSORobot/denso_robot_ros2/blob/2805694999b0375861e632426b5abc484d9a9936/denso_robot_descriptions/urdf/denso_robot.urdf.xacro) (Xacro) |
+| Licence | Apache-2.0: full text and every notice in [LICENSE](LICENSE) |
 
-- Maker: DENSO WAVE INCORPORATED.
-- Repository: [DENSORobot/denso_robot_ros2](https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0375861e632426b5abc484d9a9936).
-- Pin: `2805694999b0375861e632426b5abc484d9a9936`.
-- Entry: `denso_robot_descriptions/urdf/denso_robot.urdf.xacro`, `model:=vs060`.
-- The description package explicitly declares Apache-2.0. All seven DAE assets name DENSO WAVE as author.
-- [LICENSE](LICENSE) preserves the complete maker root file byte-for-byte, including its MIT, Apache-2.0 and BSD texts.
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
 
-## Build blocker
+## What Global Robot Index changed
 
-The original-environment `--no-render` build expands Xacro successfully, but
-`gri_models/importers/urdf.py::_load_collada` rejects all seven maker meshes:
-`ValueError: COLLADA unit must be finite and positive`.
-Each source has `<unit/>` with no `meter` attribute; the importer defaults that
-attribute to `nan`. The resulting build fails with `model has no visual geometry`.
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
 
-No importer, source mesh, scale, transform or joint limit was changed.
-Scratch-only diagnostics made the default metre unit explicit to measure the
-source geometry; those copies were not used to build a distributable package.
+**Known limitations:** Shows the VS-060 (VS060A3-AV6-NNN-NNN A), 605 mm representative of the VSA Series, not every reach or protection option. The bare arm has no end effector, external controller or installation cabling; optional equipment is not inferred.
 
-## Preparation
+## Package
 
-The catalog groups the base, arm (J1–J3), wrist (J4–J5) and flange (J6), preserving
-the source colours and all six revolute joints. It supplies official product,
-photo and dimensional-drawing references.
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/denso-robotics-vsa-series--7c2f76b25146.glb) (version `7c2f76b25146`), or rebuild it with `python -m gri_models.build =denso-robotics-vsa-series`.
+- Size: 1.02 m tall, 7311 triangles, 46 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/denso-robotics-vsa-series/`](../../review/denso-robotics-vsa-series/).
 
-Original evidence, hashes, read-only live listing snapshot and diagnostics:
-[`review/denso-robotics-vsa-series/sources/`](../../review/denso-robotics-vsa-series/sources/).
-No independent review or publication has been performed.
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).
