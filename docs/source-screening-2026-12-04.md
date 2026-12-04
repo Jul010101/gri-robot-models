@@ -453,3 +453,19 @@ Twenty-one other pending listings now record bounded incomplete source audits.
 The existing dual-arm YuMi geometry-rights hold remains unchanged.
 No matching entry in these branch/PR trees is not proof that no usable CAD
 exists elsewhere.
+
+### RoboMaster review outcome
+
+Both static builds passed technical checks; 290 toolkit tests passed. Explicit
+`explode=0` now removes the explode mode, and motion-filter notes no longer
+invent a mechanical reason for excluded animation. The manifests retain orbit
+and part identification only, with no animated joints.
+
+Independent evidence reviews held both packages because mesh authorship and
+coverage by the repository-root MIT grant remain unverified. This is an
+unresolved rights question, not proof of infringement. Measurement-pose
+differences remain disclosed. EP Core's collected references were unsuitable,
+so its visual comparison also remains incomplete. Neither model was published.
+After review, stale visitor text suggesting an enabled explode control was
+corrected and both packages rebuilt; saved review records describe the earlier
+text. No unchanged-evidence retry or additional outreach was made.

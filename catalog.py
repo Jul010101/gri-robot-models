@@ -1025,11 +1025,10 @@ CATALOG = [
                   'SHA256 1fdf9ead610849e6abe16174ac1d0d2fa95218fe20a8b1b24fe701eee804dfdf. '
                   'sources/rm-official-ep-page-6.png is the chosen full-page configuration diagram with '
                   'component legend (PDF zero-based page 5); manual p.57 supplies dimensions. '
-                  'sources/rm-official-ep-provenance.json records URL and hashes. This resolves the earlier '
-                  'inaccessible maker-document gap, not exact retail dimension or pose approval. '
-                  'Verified with pypdf: PDF page index 5 has zero embedded images. No explicit PDF image '
-                  'reference is supplied; the local full-page PNG needs controlled review-sheet injection, '
-                  'not first-embedded-image extraction.']
+                   'sources/rm-official-ep-provenance.json records URL and hashes. These are primary-document '
+                   'copies, not exact retail dimension or pose approval. '
+                   'PDF page index 5 has zero embedded images. The configured reference uses full-page '
+                   'rendering, not embedded-image extraction; verify successful collection before visual review.']
                  if model == 'ep' else []),
                dimensions],
            limits=(
@@ -1040,10 +1039,9 @@ CATALOG = [
                        '采用源文件默认姿态，不安装可选ToF传感器，不重建内部结构。'
                        '部件分组对应源文件中的实体，不代表经验证的维修组件。'),
                dict(en=motion_note + ' Joint animation is disabled; this is not a claim of zero physical DoF. '
-                       'Explode vectors are zero. The current multipart viewer may still offer an explode control, '
-                       'but it does not separate components.',
+                        'Exploded view is disabled; components remain assembled.',
                     zh=motion_zh + '已关闭关节动画，并非声称实体机器人没有自由度。'
-                       '爆炸位移向量为零；当前多部件查看器可能仍显示爆炸控制，但不会分离部件。'),
+                        '爆炸视图已关闭，部件保持组装状态。'),
                dict(en='Third-party community geometry under the repository root MIT grant, pending asset-rights '
                        'review. The package licence field is TODO; Blender metadata does not prove original '
                        'authorship. DJI product references identify the hardware, not approval of this model. '

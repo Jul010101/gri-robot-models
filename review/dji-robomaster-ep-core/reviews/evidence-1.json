@@ -1,0 +1,216 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "c11352005718",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc03a4045ffe2UIyaENMUgg70S",
+ "started": "2026-12-04T06:37:33Z",
+ "seconds": 77,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/jeguzzi/robomaster_ros/blob/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dji.com/support/product/robomaster-ep-core",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/jeguzzi/robomaster_ros/tree/a8cdf42b5a71/robomaster_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/jeguzzi/robomaster_ros/blob/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/docs/robomaster_description.rst",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/rm-official-ep.pdf",
+   "ok": false,
+   "note": "Media exceeds 20971520 byte ingestion limit: sources/rm-official-ep.pdf"
+  },
+  {
+   "tool": "read",
+   "target": "sources/rm-official-ep-page-6.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/urdf/robomaster_ep.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/rm-official-ep-provenance.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/rm-independent-bboxes.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/urdf/tof.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/jeguzzi/robomaster_ros/tree/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dji.com/robomaster-ep-core/specs",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://www.dji.com/cn/404?from=/cn/robomaster-ep-core/info)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned repository documentation identifies robomaster_ep.urdf.xacro as the assembled RoboMaster EP Core with arm, gripper and metallic extension. Its configuration matches the DJI EP Core diagram in sources/rm-official-ep-page-6.png and the reviewed render."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source assembles the arm, gripper, extension and arm-mounted camera. The ToF arguments default to false, consistent with the stated default exterior configuration without optional sensors."
+   },
+   "licence_covers_asset": {
+    "result": "uncertain",
+    "note": "The repository has a root MIT grant, but robomaster_description/package.xml says 'TODO: License declaration'. The evidence does not establish the mesh authorship or resolve whether the grant covers all geometry; the visitor limitation also identifies asset rights as pending review."
+   },
+   "licence_permits_use": {
+    "result": "uncertain",
+    "note": "The root MIT terms permit modification, publication, distribution and sale with the copyright and permission notice retained, and the supplied excerpt includes that notice. Permission for the converted asset remains uncertain until mesh coverage is established."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The listing provides no comparable dimensions. The reported 409 × 245 × 340 mm model bounds cannot be independently compared with the claimed manual dimensions: the local PDF exceeded the reader's ingestion limit, and the DJI product-specs URL returned 404."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No published DoF value is supplied in the listing. The source inventory includes wheel, arm and gripper joints, but the shipped model reports zero moving joints because animation is disabled."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source and reviewed render support the exterior body, wheels, arm, camera and gripper groups. Visitor limitations disclose that animation is disabled, coupling is unverified and the explode control does not separate parts."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "Mesh licence coverage and original authorship remain unresolved despite the root MIT grant; the description package has a TODO licence declaration.",
+    "where": "robomaster_description/package.xml and model_on_gri limitations",
+    "fix_hint": "Obtain an explicit rights and licensing confirmation for the meshes from the relevant rights holder, or replace them with geometry whose licence coverage is established."
+   },
+   {
+    "severity": "minor",
+    "issue": "The review sheet's two images labelled as maker references are not product references: one is a DJI service graphic and the other is a GitHub repository card.",
+    "where": "sheet.png and refs/01-maker.jpg, refs/02-maker.jpg",
+    "fix_hint": "Use the verified EP Core manual configuration diagram as the reference and label its source accurately."
+   },
+   {
+    "severity": "minor",
+    "issue": "The claimed maker dimensions and their conflicting alternative could not be verified from the opened primary sources.",
+    "where": "model_on_gri limitations and asset.claims_to_verify",
+    "fix_hint": "Provide an accessible extract of the relevant DJI specification pages with their measurement definitions and reconcile the conflicting figures."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "sheet.png",
+   "sources/rm-official-ep-page-6.png",
+   "sources/rm-official-ep-provenance.json",
+   "sources/rm-official-ep.pdf (open attempt exceeded ingestion limit)",
+   "sources/rm-independent-bboxes.json",
+   "https://github.com/jeguzzi/robomaster_ros/tree/a8cdf42b5a71/robomaster_description/urdf",
+   "https://github.com/jeguzzi/robomaster_ros/tree/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description",
+   "https://github.com/jeguzzi/robomaster_ros/blob/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/docs/robomaster_description.rst",
+   "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/urdf/robomaster_ep.urdf.xacro",
+   "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/urdf/tof.urdf.xacro",
+   "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/package.xml",
+   "https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/LICENSE",
+   "https://www.dji.com/support/product/robomaster-ep-core",
+   "https://www.dji.com/robomaster-ep-core/specs (404)"
+  ],
+  "summary": "The model matches the EP Core configuration, but publication remains uncertain because rights coverage for the meshes has not been established."
+ },
+ "raw": "e_permits_use\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The root MIT terms permit modification, publication, distribution and sale with the copyright and permission notice retained, and the supplied excerpt includes that notice. Permission for the converted asset remains uncertain until mesh coverage is established.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The listing provides no comparable dimensions. The reported 409 × 245 × 340 mm model bounds cannot be independently compared with the claimed manual dimensions: the local PDF exceeded the reader's ingestion limit, and the DJI product-specs URL returned 404.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"No published DoF value is supplied in the listing. The source inventory includes wheel, arm and gripper joints, but the shipped model reports zero moving joints because animation is disabled.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source and reviewed render support the exterior body, wheels, arm, camera and gripper groups. Visitor limitations disclose that animation is disabled, coupling is unverified and the explode control does not separate parts.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"Mesh licence coverage and original authorship remain unresolved despite the root MIT grant; the description package has a TODO licence declaration.\",\n      \"where\": \"robomaster_description/package.xml and model_on_gri limitations\",\n      \"fix_hint\": \"Obtain an explicit rights and licensing confirmation for the meshes from the relevant rights holder, or replace them with geometry whose licence coverage is established.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The review sheet's two images labelled as maker references are not product references: one is a DJI service graphic and the other is a GitHub repository card.\",\n      \"where\": \"sheet.png and refs/01-maker.jpg, refs/02-maker.jpg\",\n      \"fix_hint\": \"Use the verified EP Core manual configuration diagram as the reference and label its source accurately.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The claimed maker dimensions and their conflicting alternative could not be verified from the opened primary sources.\",\n      \"where\": \"model_on_gri limitations and asset.claims_to_verify\",\n      \"fix_hint\": \"Provide an accessible extract of the relevant DJI specification pages with their measurement definitions and reconcile the conflicting figures.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sheet.png\",\n    \"sources/rm-official-ep-page-6.png\",\n    \"sources/rm-official-ep-provenance.json\",\n    \"sources/rm-official-ep.pdf (open attempt exceeded ingestion limit)\",\n    \"sources/rm-independent-bboxes.json\",\n    \"https://github.com/jeguzzi/robomaster_ros/tree/a8cdf42b5a71/robomaster_description/urdf\",\n    \"https://github.com/jeguzzi/robomaster_ros/tree/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description\",\n    \"https://github.com/jeguzzi/robomaster_ros/blob/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/docs/robomaster_description.rst\",\n    \"https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/urdf/robomaster_ep.urdf.xacro\",\n    \"https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/urdf/tof.urdf.xacro\",\n    \"https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/robomaster_description/package.xml\",\n    \"https://raw.githubusercontent.com/jeguzzi/robomaster_ros/a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/LICENSE\",\n    \"https://www.dji.com/support/product/robomaster-ep-core\",\n    \"https://www.dji.com/robomaster-ep-core/specs (404)\"\n  ],\n  \"summary\": \"The model matches the EP Core configuration, but publication remains uncertain because rights coverage for the meshes has not been established.\"\n}",
+ "sandbox": true,
+ "listing_sha": "ab7bf624f95c",
+ "evidence_basis": "2900dff1beb4"
+}
