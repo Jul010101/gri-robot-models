@@ -1,0 +1,115 @@
+{
+ "role": "visual",
+ "protocol": 4,
+ "version": "af9c05cebf7c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc129b761ffe5iqr7QByYagH1k",
+ "started": "2026-12-04T02:16:00Z",
+ "seconds": 18,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The red shell, black face panel, four legs and two claw arms match the Jumper design in refs/02-maker.jpg."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Body, legs and claw arms have plausible relative proportions compared with refs/02-maker.jpg; their poses differ."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "front.png shows four legs and two gripper arms, with no visible duplicated limbs."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The visible body, face panel, legs, feet and both grippers are present. The blank display is disclosed."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "In front.png and perspective.png, the limbs and grippers appear connected at their joints; no clear severe intersection or floating component is visible."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe recurring holes, spikes or shredded surfaces are evident in the assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The red, black and grey scheme is consistent with the maker reference. The static black display is disclosed."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "parts.png sensibly maps the body, arms, grippers, legs and feet to the labelled colours."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "exploded-perspective.png separates recognisable body and limb pieces without sending them to unrelated locations."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The visible separated pieces look like link shells and joint features; no added boards, gears or other invented internals are apparent."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The face display is blank rather than showing the illuminated eyes in the maker image; the visitor limitations explicitly disclose that the screen remains static.",
+    "where": "renders/front.png; refs/02-maker.jpg",
+    "fix_hint": "Keep the static-screen limitation visible to visitors."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/02-maker.jpg"
+  ],
+  "summary": "The model visually matches the Jumper reference, with the blank display disclosed as a limitation."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The red shell, black face panel, four legs and two claw arms match the Jumper design in refs/02-maker.jpg.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"Body, legs and claw arms have plausible relative proportions compared with refs/02-maker.jpg; their poses differ.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"front.png shows four legs and two gripper arms, with no visible duplicated limbs.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The visible body, face panel, legs, feet and both grippers are present. The blank display is disclosed.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"In front.png and perspective.png, the limbs and grippers appear connected at their joints; no clear severe intersection or floating component is visible.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe recurring holes, spikes or shredded surfaces are evident in the assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The red, black and grey scheme is consistent with the maker reference. The static black display is disclosed.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"parts.png sensibly maps the body, arms, grippers, legs and feet to the labelled colours.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"exploded-perspective.png separates recognisable body and limb pieces without sending them to unrelated locations.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The visible separated pieces look like link shells and joint features; no added boards, gears or other invented internals are apparent.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The face display is blank rather than showing the illuminated eyes in the maker image; the visitor limitations explicitly disclose that the screen remains static.\",\"where\":\"renders/front.png; refs/02-maker.jpg\",\"fix_hint\":\"Keep the static-screen limitation visible to visitors.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/02-maker.jpg\"],\"summary\":\"The model visually matches the Jumper reference, with the blank display disclosed as a limitation.\"}",
+ "sandbox": true,
+ "listing_sha": "870e5d6d7d31",
+ "evidence_basis": "0477d46b4caf"
+}

@@ -1,0 +1,185 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "af9c05cebf7c",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1292b10ffe15iBaXX2JyGpce",
+ "started": "2026-12-04T02:16:36Z",
+ "seconds": 50,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://kingkong.tech/en/jumper",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/KingKongRobotics/jumper/tree/198686eac0d1/assets/jumper/urdf/jumper/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://shop.kingkong.tech/products/jumper/buy",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/assets/jumper/urdf/jumper/urdf/jumper.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/KingKongRobotics/jumper/git/trees/198686eac0d188815d0943e9fee50de415edc80a?recursive=1",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://api.github.com/repos/KingKongRobotics/jumper/git/trees/198686eac0d188815d0943e9fee50de415edc80a?recursive=1)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/docs/HARDWARE.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/NOTICE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/tasks/jumper/common/constants.py",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/kingkong-jumper",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/kingkong-jumper)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s Jumper page links directly to the source repository. The pinned URDF names the robot jumper; the repository and maker describe a 22-DoF crab robot of the listed size and payload class. The source is revision V1.6-1; the maker cautions that final production appearance may vary."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The URDF describes a red-shell Jumper with front grippers and no listed options. The maker’s preorder page identifies its imagery as an engineering prototype, and the label appropriately avoids claiming final production appearance."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned README licenses maintainer-owned project materials under Apache-2.0. Its NOTICE lists third-party exceptions outside the assets/jumper path used by the URDF; no asset-specific exclusion was identified."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. The package LICENSE contains the licence and repository NOTICE; redistribution must also meet section 4’s applicable notice and change-marking requirements."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 369 × 415 × 178 mm is within approximately 11% per axis of the maker’s 400 × 400 × 200 mm. The maker does not specify the measurement pose, so this is a consistency check, not exact validation."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The reported 22 moving joints match the listing and the maker’s published 22 tactile servos; the pinned source describes two 5-DoF front limbs and four 3-DoF legs."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The reported body, arm, gripper, leg and foot groups correspond to source links, and the explode note limits the view to visual link separation. The visitor-facing limitations acknowledge prototype appearance and unvalidated inertial mass."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The production claim that the front claw limbs are not walking legs is misleading: the pinned constants file says they walk on their rear jaw pads in FOOT mode.",
+    "where": "facts.json asset.claims_to_verify",
+    "fix_hint": "Describe them as articulated front claw limbs that can also serve as walking legs; avoid presenting the robot as limited to four walking contacts."
+   },
+   {
+    "severity": "major",
+    "issue": "The claimed maker HOME pose conflicts with limits in the selected URDF: HOME sets LM_J0 to 0.0012 and RF_J4 to 0.0, while the URDF gives lower limits of 0.75 and 0.1 respectively. The constants file describes a different RF_J4 range.",
+    "where": "Pinned jumper.urdf and tasks/jumper/common/constants.py; joint view",
+    "fix_hint": "Reconcile the URDF limits and HOME pose with the maker before relying on them for joint controls; disclose or correct any viewer range mismatch."
+   },
+   {
+    "severity": "minor",
+    "issue": "The maker’s shop describes a full-payment preorder with dispatch by March 27, 2027. The claimed live GRI commercial stage could not be verified because the listing returned HTTP 429.",
+    "where": "GRI listing product stage",
+    "fix_hint": "Verify the published stage and, if it implies current delivery, update it to reflect preorder availability."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "https://github.com/KingKongRobotics/jumper/tree/198686eac0d1/assets/jumper/urdf/jumper/urdf",
+   "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/README.md",
+   "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/NOTICE",
+   "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/assets/jumper/urdf/jumper/urdf/jumper.urdf",
+   "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/docs/HARDWARE.md",
+   "https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/tasks/jumper/common/constants.py",
+   "https://kingkong.tech/en/jumper",
+   "https://shop.kingkong.tech/products/jumper/buy"
+  ],
+  "summary": "The source matches Jumper and permits the intended use, but the walking-limb description and conflicting HOME pose and URDF limits need correction or clarification."
+ },
+ "raw": "{\n      \"result\": \"pass\",\n      \"note\": \"The pinned README licenses maintainer-owned project materials under Apache-2.0. Its NOTICE lists third-party exceptions outside the assets/jumper path used by the URDF; no asset-specific exclusion was identified.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivatives and distribution in source or object form, including commercial use. The package LICENSE contains the licence and repository NOTICE; redistribution must also meet section 4’s applicable notice and change-marking requirements.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured 369 × 415 × 178 mm is within approximately 11% per axis of the maker’s 400 × 400 × 200 mm. The maker does not specify the measurement pose, so this is a consistency check, not exact validation.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported 22 moving joints match the listing and the maker’s published 22 tactile servos; the pinned source describes two 5-DoF front limbs and four 3-DoF legs.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The reported body, arm, gripper, leg and foot groups correspond to source links, and the explode note limits the view to visual link separation. The visitor-facing limitations acknowledge prototype appearance and unvalidated inertial mass.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The production claim that the front claw limbs are not walking legs is misleading: the pinned constants file says they walk on their rear jaw pads in FOOT mode.\",\n      \"where\": \"facts.json asset.claims_to_verify\",\n      \"fix_hint\": \"Describe them as articulated front claw limbs that can also serve as walking legs; avoid presenting the robot as limited to four walking contacts.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The claimed maker HOME pose conflicts with limits in the selected URDF: HOME sets LM_J0 to 0.0012 and RF_J4 to 0.0, while the URDF gives lower limits of 0.75 and 0.1 respectively. The constants file describes a different RF_J4 range.\",\n      \"where\": \"Pinned jumper.urdf and tasks/jumper/common/constants.py; joint view\",\n      \"fix_hint\": \"Reconcile the URDF limits and HOME pose with the maker before relying on them for joint controls; disclose or correct any viewer range mismatch.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The maker’s shop describes a full-payment preorder with dispatch by March 27, 2027. The claimed live GRI commercial stage could not be verified because the listing returned HTTP 429.\",\n      \"where\": \"GRI listing product stage\",\n      \"fix_hint\": \"Verify the published stage and, if it implies current delivery, update it to reflect preorder availability.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"refs/01-maker.jpg\",\n    \"refs/02-maker.jpg\",\n    \"https://github.com/KingKongRobotics/jumper/tree/198686eac0d1/assets/jumper/urdf/jumper/urdf\",\n    \"https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/README.md\",\n    \"https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/NOTICE\",\n    \"https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/assets/jumper/urdf/jumper/urdf/jumper.urdf\",\n    \"https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/docs/HARDWARE.md\",\n    \"https://raw.githubusercontent.com/KingKongRobotics/jumper/198686eac0d188815d0943e9fee50de415edc80a/tasks/jumper/common/constants.py\",\n    \"https://kingkong.tech/en/jumper\",\n    \"https://shop.kingkong.tech/products/jumper/buy\"\n  ],\n  \"summary\": \"The source matches Jumper and permits the intended use, but the walking-limb description and conflicting HOME pose and URDF limits need correction or clarification.\"\n}",
+ "sandbox": true,
+ "listing_sha": "870e5d6d7d31",
+ "evidence_basis": "0477d46b4caf"
+}

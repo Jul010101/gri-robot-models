@@ -230,4 +230,18 @@ The next candidate is KingKong Jumper: the maker directly links its licensed
 41-mesh URDF, and its visible parts match current maker/preorder imagery. That
 imagery is explicitly an engineering prototype; the candidate will disclose
 unverified final-production appearance and pose-dependent dimensions rather
-than claim a final-production match. Conversion is underway.
+than claim a final-production match. Jumper is now published as `af9c05cebf7c`
+after independent visual/evidence passes and successful public-page, GLB,
+preview and front-image smoke checks. Its availability was corrected from
+commercial to pilot/preorder using maker retail source 7321, which states
+March 27, 2027 dispatch. The licence/NOTICE deployment is site commit `123cdc3`,
+deployment `dpl_5ZAZJJZxJfRfsh6f1Z77aY35xwzY`.
+Live reconciliation: **210 / 2,142 published listings**.
+
+The Ghost audit found an important source distinction: generated V5 has a
+file-specific proprietary prohibition and is excluded. Original
+`vision60.urdf.xacro` with `v4:=true decimated:=true box_viz:=false
+use_gazebo:=false` selects five included meshes under the description package's
+Apache grant, without restricted-V5 derivation or guessed asset substitution.
+That community-preserved maker V4 candidate is being converted and will be
+independently reviewed; it is not yet live.
