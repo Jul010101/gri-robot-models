@@ -422,7 +422,10 @@ Live `robotiq-hand-e` (`679857db-d5d5-4db8-9692-6fe302a94ae4`) already has model
 `robotiq-hand-e-gripper` (`09355843-6c24-4b8d-9101-bc1b7edc41b1`) has no model row.
 The latter's 30 kg claim comes from vacuum/palletizing sources, and its active
 DoF quote describes “2-Finger”, not two independent actuators. Narrow retirement
-of those unsupported facts is underway; replacement values are not guessed.
+of those unsupported facts is complete: rows 5366 (30 kg) and 5368 (2 active DoF)
+were retired through `curate.py` and verified live. Original history is retained;
+replacement values were not guessed. Persistent correction:
+`data/pipeline/data/curated/robotiq-hand-e-gripper.json`.
 
 These are probably duplicate product records, not evidence of two distinct
 Hand-E SKUs. Canonical-record reconciliation or reviewed-model reuse remains to
@@ -430,3 +433,21 @@ be decided after fixing contaminated facts. An absent revision name alone does
 not prove a mismatch. No merge, redirect, photo removal or model reassignment
 has been performed. The editorial ROS-release listing photo is not hardware
 revision evidence.
+
+Existing `data/pipeline/merge_dupes.py:merge_robot(keeper, duplicate)` archives
+the duplicate and creates a redirect, but is nontransactional and can copy the
+duplicate photo into a keeper without one. Its PATCH helper swallows failures
+and the dry run does not inspect transfers. It was not run for this pair:
+the known editorial photo must not be propagated, and a partially applied merge
+would damage record integrity. Reconciliation remains separate from conversions.
+
+### ABB branch and pull-request audit
+
+`registry/abb-source-audit-2026-12-04.json` retains the exact repository scope
+and 23 listing-level findings. The corrected IRB 2600 12/1.85 candidate passed
+independent visual and evidence reviews. Its licence notice is deployed
+(`dpl_Fs9TkmGf5kLextSYcW5DtpgzhEWW`); publication verification is running.
+Twenty-one other pending listings now record bounded incomplete source audits.
+The existing dual-arm YuMi geometry-rights hold remains unchanged.
+No matching entry in these branch/PR trees is not proof that no usable CAD
+exists elsewhere.
