@@ -267,3 +267,68 @@ independently reviewed; it is not yet live.
   are running against those corrected facts; no publication claimed yet.
 - New bounded source audit is running for remaining Efort, ROKAE and Comau
   listings. Earlier family-level findings are not treated as exhaustive.
+
+### Efort / ROKAE / Comau current-source follow-up
+
+Screened 109 Efort, 41 ROKAE and 33 Comau pending rows against current official
+repositories and CAD indexes; **zero newly eligible imports established**.
+This is an identity/source screen, not 183 complete geometry audits.
+
+- Efort's official download index
+  `https://www.efort.com.cn/en/index.php/service/downservice/162.html`
+  has exact labels for 105 of 112 queued Efort products (including existing
+  outreach rows). These are page matches, not usable-model counts. The exact
+  ER10-3-900 lead exposes `ER10-3-900 Robot Modeling V1.2.STEP` at
+  `https://download.efort.com.cn:20250/en/web/upload/2024/08/13/17235139495712jr7pz.step`.
+  Assembly completeness and redistribution rights remain unverified. The index
+  lacks ECR12-1400, ECR20-1800, ECR7-900, ER10-1600, ER6-1400, ER6-2000 and
+  GR3100-1400. Existing Efort requests were not resent or expanded.
+- ROKAE `rokae_ros2` main remains
+  `d6a508c38513d4c39b2f10f14275d0e26df7fb43`. Existing eligible models are already
+  covered; CR7's approximately 1.2 m source versus listed 988 mm and CR35's
+  contradictory header/geometry remain identity issues. Six-axis CR20 is not
+  evidence for five-axis variants. No NB/XB/ZR6 description surfaced. European
+  representative CAD page has unresolved shortcodes, not verified assemblies.
+- Comau's five current main branches exposed no additional exact pending
+  variant. Pins: COMAU-ROS-DRIVER `1efb11d32cf5beb63c2e2c6646636284a9371cb3`,
+  COMAU-ROS2-DRIVER `13af064b7a2b9fc1db3b24fb1d514850903e84cb`,
+  MyCo-ROS `ea03a1d459a8329c5a8e08fdd7d46e2f0b8adfae`,
+  MyCo-ROS2 `069d868d02f2e96db58206113fe7069661a048b1`,
+  Safe-MyCo-ROS2 `d570231428fd70c1359307343639a4e55e60679e`.
+  S-13's official CAD ZIP contains `CR82485700-LWA-00.STEP`, archive SHA-256
+  `884520984db0b7c28e68e0bce7b7ad8171b9825d9d1c2cdb1adeedf25cdbe88f`.
+  Website legal notes explicitly restrict copying, modification and commercial
+  derivative use without prior written consent; separately licensed GitHub
+  assets do not extend that permission to this CAD. Geometry not yet validated.
+
+Next bounded audit covers Geek+, Quicktron, ForwardX, Keenon, Pudu and SEER.
+
+### Mobile/service source screen: 79 further pending listings
+
+Geek+ 19, Quicktron 18, ForwardX 12, Keenon 12, Pudu 11 and SEER 7 were
+screened against public resources; zero complete eligible sources established.
+This does not establish worldwide source absence.
+
+- Geek+ official product-brochure/download resources and virtual warehouse
+  experience did not establish exact assembly geometry or redistribution rights.
+- Quicktron official M/C/F catalogue resources did not establish licensed
+  geometry. A commercial M60 depiction is not any of the selected queued SKUs.
+- ForwardX official Apex/Flex/Max resources include brochures and a login
+  support portal. Commercial Max 1500-L CAD was not inspected as a freely
+  redistributable source; Slim is a distinct variant.
+- Pudu official `pudu-robotics/skills` at
+  `ba5f3a3f4e3b2fd8049f8cf48c2865447ce5502c` has no robot geometry files in the
+  complete recursive tree. Its API functionality does not supply geometry.
+  Community BellaBot Sketchfab `5b2f342bbea3436bae3897592c5cb945` by
+  `ryosuke.kurnia` is explicitly CC BY 4.0 (3,382 faces), but original download
+  returned 401. Maker provenance, exact variant/dimensions and dependency
+  closure remain unverified; retain as a specific lead.
+- Keenon C40 Sketchfab `50be36c31f6943a2865db6451743c3d7` is CC BY 4.0 but
+  explicitly “Generated with AI”. That grants rights to a depiction, not proof
+  of authentic C40 geometry; it is not eligible as verified engineering data.
+- SEER's public inventory contained 24 repositories including SDKs, drivers,
+  maps and `wheelDog_RL`. No exact queued AMB/SBA/SJV/SLR assembly was established.
+  `wheelDog_RL` and TCP-demo tree fetches failed: their contents were not audited.
+
+Continuing separate audits of remaining education/small complete robots and
+licensed actuator/component geometry.
