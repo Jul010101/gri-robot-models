@@ -1,0 +1,178 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "4f6907de6097",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dbffbf10cffegg038WlW6CVM7t",
+ "started": "2026-12-04T07:45:37Z",
+ "seconds": 81,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.petoi.com/pages/3d-printed-robot-dog-robot-cat",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/PetoiCamp/ros_opencat/tree/85962928970e/petoi_ROS_model_docs/bittle_ros/bittle_description/urdf",
+   "ok": false,
+   "note": "Request timed out"
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/urdf/bittle.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.petoi.com/pages/bittle-x-robot-dog-with-arm-specifications",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/PetoiCamp/NonCodeFiles/1e9c260e547c1973a64b0dfab10032c93ff1393c/stl/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/PetoiCamp/ros_opencat/contents/petoi_ROS_model_docs/bittle_ros/bittle_description/urdf?ref=85962928970ee47f38d53cad56f8e304863a87f5",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "The pinned Xacro identifies the robot only as \"bittle\". Petoi says Bittle and Bittle X share a body, supporting a shared-body exterior, but that does not establish that this source represents the V2 hardware generation; the source does not identify its controller or servo generation."
+   },
+   "variant_label": {
+    "result": "uncertain",
+    "note": "The source contains head, jaw and neck links and no named arm in the supplied link list. However, the source geometry was not visually verified against the standard V2 head and folded-pose claim."
+   },
+   "licence_covers_asset": {
+    "result": "uncertain",
+    "note": "The pinned repository and description package contain MIT notices, but package.xml says <license>TODO</license>. Petoi also says its 3D models are non-commercial; its NonCodeFiles notice limits models in that folder while directing simulation users to ROS. The evidence does not resolve whether the ROS meshes have independent commercial rights or restricted common ancestry."
+   },
+   "licence_permits_use": {
+    "result": "uncertain",
+    "note": "MIT permits modification, publication and distribution with notice preservation, and both MIT notices ship in package-LICENSE.txt. Commercial use and redistribution cannot be established for the actual geometry until the scope of Petoi's non-commercial model restriction is resolved."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "Petoi specifies 190 × 153 × 107 mm standing; the converted model measures approximately 204 × 110 × 88 mm in a folded pose. Different poses prevent a reliable dimension-by-dimension comparison."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "Petoi specifies nine powered joints, and facts.json lists nine continuous source joints, but the converted model has zero moving joints because animation is disabled. The visitor limitation accurately discloses this static presentation."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The supplied presentation enables orbit only and explicitly says animation and explode are disabled and that electronics, gear material, wiring and BiBoard internals are unverified. The nine physical joints stated in the limitation agree with Petoi's product FAQ."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The source is identified as generic Bittle, not Bittle X V2; shared-body compatibility does not establish V2-specific hardware.",
+    "where": "bittle.xacro and listing identity",
+    "fix_hint": "Obtain maker confirmation that this exact geometry represents the V2 exterior, or use a verified V2-specific asset."
+   },
+   {
+    "severity": "major",
+    "issue": "Commercial rights in the ROS geometry are unresolved despite the MIT notices, because Petoi also describes its 3D models as non-commercial and the package licence declaration is unfinished.",
+    "where": "bittle_description/package.xml, repository licences and Petoi 3D-print page",
+    "fix_hint": "Obtain explicit permission or a rights-holder clarification covering commercial display, conversion and redistribution of these exact ROS meshes."
+   },
+   {
+    "severity": "major",
+    "issue": "The converted model has zero animatable joints versus the product's nine powered joints.",
+    "where": "converted model motion filter",
+    "fix_hint": "Restore and validate the nine source joints, or retain the explicit static-only limitation."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "refs/01-maker.jpg",
+   "https://api.github.com/repos/PetoiCamp/ros_opencat/contents/petoi_ROS_model_docs/bittle_ros/bittle_description/urdf?ref=85962928970ee47f38d53cad56f8e304863a87f5",
+   "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/urdf/bittle.xacro",
+   "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/LICENSE",
+   "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/LICENSE",
+   "https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/package.xml",
+   "https://raw.githubusercontent.com/PetoiCamp/NonCodeFiles/1e9c260e547c1973a64b0dfab10032c93ff1393c/stl/README.md",
+   "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled",
+   "https://www.petoi.com/pages/bittle-x-robot-dog-with-arm-specifications",
+   "https://www.petoi.com/pages/3d-printed-robot-dog-robot-cat"
+  ],
+  "summary": "Publication remains uncertain because the generic Bittle asset is not established as V2-specific and commercial rights for its geometry need clarification."
+ },
+ "raw": "es not resolve whether the ROS meshes have independent commercial rights or restricted common ancestry.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"uncertain\",\n      \"note\": \"MIT permits modification, publication and distribution with notice preservation, and both MIT notices ship in package-LICENSE.txt. Commercial use and redistribution cannot be established for the actual geometry until the scope of Petoi's non-commercial model restriction is resolved.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"Petoi specifies 190 × 153 × 107 mm standing; the converted model measures approximately 204 × 110 × 88 mm in a folded pose. Different poses prevent a reliable dimension-by-dimension comparison.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"Petoi specifies nine powered joints, and facts.json lists nine continuous source joints, but the converted model has zero moving joints because animation is disabled. The visitor limitation accurately discloses this static presentation.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The supplied presentation enables orbit only and explicitly says animation and explode are disabled and that electronics, gear material, wiring and BiBoard internals are unverified. The nine physical joints stated in the limitation agree with Petoi's product FAQ.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The source is identified as generic Bittle, not Bittle X V2; shared-body compatibility does not establish V2-specific hardware.\",\n      \"where\": \"bittle.xacro and listing identity\",\n      \"fix_hint\": \"Obtain maker confirmation that this exact geometry represents the V2 exterior, or use a verified V2-specific asset.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"issue\": \"Commercial rights in the ROS geometry are unresolved despite the MIT notices, because Petoi also describes its 3D models as non-commercial and the package licence declaration is unfinished.\",\n      \"where\": \"bittle_description/package.xml, repository licences and Petoi 3D-print page\",\n      \"fix_hint\": \"Obtain explicit permission or a rights-holder clarification covering commercial display, conversion and redistribution of these exact ROS meshes.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The converted model has zero animatable joints versus the product's nine powered joints.\",\n      \"where\": \"converted model motion filter\",\n      \"fix_hint\": \"Restore and validate the nine source joints, or retain the explicit static-only limitation.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"refs/01-maker.jpg\",\n    \"https://api.github.com/repos/PetoiCamp/ros_opencat/contents/petoi_ROS_model_docs/bittle_ros/bittle_description/urdf?ref=85962928970ee47f38d53cad56f8e304863a87f5\",\n    \"https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/urdf/bittle.xacro\",\n    \"https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/LICENSE\",\n    \"https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/LICENSE\",\n    \"https://raw.githubusercontent.com/PetoiCamp/ros_opencat/85962928970ee47f38d53cad56f8e304863a87f5/petoi_ROS_model_docs/bittle_ros/bittle_description/package.xml\",\n    \"https://raw.githubusercontent.com/PetoiCamp/NonCodeFiles/1e9c260e547c1973a64b0dfab10032c93ff1393c/stl/README.md\",\n    \"https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled\",\n    \"https://www.petoi.com/pages/bittle-x-robot-dog-with-arm-specifications\",\n    \"https://www.petoi.com/pages/3d-printed-robot-dog-robot-cat\"\n  ],\n  \"summary\": \"Publication remains uncertain because the generic Bittle asset is not established as V2-specific and commercial rights for its geometry need clarification.\"\n}",
+ "sandbox": true,
+ "listing_sha": "4db2c996031b",
+ "evidence_basis": "35dffa1bc8ad"
+}

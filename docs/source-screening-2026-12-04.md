@@ -469,3 +469,18 @@ so its visual comparison also remains incomplete. Neither model was published.
 After review, stale visitor text suggesting an enabled explode control was
 corrected and both packages rebuilt; saved review records describe the earlier
 text. No unchanged-evidence retry or additional outreach was made.
+
+### Bittle shared-body candidate — held
+
+All 87 source meshes converted and passed technical checks. Independent review
+did not resolve the scope of MIT permission for those exact meshes alongside
+Petoi's separate noncommercial geometry terms. Maker statements establish a
+shared Bittle/Bittle X body, but the reviewer also held exact V2 identity.
+Visual review requires replacing the inaccurate single `body` label covering
+the head and legs. No model was published.
+
+The reviewer additionally marked zero animation versus nine powered joints as
+a failure despite the explicit static-only limitation. Static exterior models
+are authorized; zero animated joints must not be interpreted as zero hardware
+DoF. This discrepancy does not resolve or bypass the independent rights and
+identity holds. No unchanged-evidence retry was launched.
