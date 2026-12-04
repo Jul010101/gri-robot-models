@@ -169,7 +169,7 @@ def test_source_changes_evidence_basis_and_conditional_prompt(bundle, tmp_path):
     for spdx in ('MIT', 'Apache-2.0', 'CC-BY-SA-4.0'):
         assert 'corresponding_source_complete' not in reviewers.evidence_prompt('robot', facts_for(spdx=spdx))
     assert 'corresponding_source_complete' not in reviewers.EVIDENCE_CRITERIA
-    assert reviewers.PROTOCOL == 4
+    assert reviewers.PROTOCOL >= 4  # source-geometry verification was introduced in protocol 4
 
 
 def test_version_changed_only_for_gpl_metadata(bundle, tmp_path, monkeypatch):
