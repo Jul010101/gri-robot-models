@@ -83,8 +83,8 @@ replies and establishes no new permission to publish.
   66 visual bodies, 23 moving joints and authentic 1.827 m height. Historical
   maker imagery supports lineage, but the independent reviewer did not approve
   association with the later industrial listing. Wheels incorrectly grouped
-  as feet were corrected in catalog overrides; rebuilt/re-reviewed approval
-  is still pending. No publication.
+  as feet were corrected in catalog overrides and the rebuilt manifest was
+  checked. Visual re-review remains pending while identity is held. No publication.
 - **Moby RP:** the older default configuration is not the listed V3.3.
   Current pinned `moby_rp_v3` does produce a 959.1 × 659.1 × 601.3 mm platform
   with Indy7 and 14 moving joints. Visual review passed. The original maker
@@ -98,3 +98,10 @@ replies and establishes no new permission to publish.
 These holds do not establish that the assets are unusable in all contexts.
 Neither will be retried against unchanged evidence merely to seek a passing
 verdict. The next audit covers additional published hand/end-effector models.
+
+The technical policy now recognizes the two exact combined permissive
+expressions `Apache-2.0 AND BSD-3-Clause` and `MIT AND Apache-2.0`, with both
+original notices required. Unknown, copyleft and restrictive expressions retain
+their existing treatment; no general expression parser or review-gate bypass
+was added. Both candidates now pass technical build checks but retain their
+independent identity holds. Full Python suite: **236 passed**.

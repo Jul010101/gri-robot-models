@@ -5,7 +5,7 @@
  "asset": false,
  "options": [],
  "category": "humanoid",
- "variant": "Historical EVE R3 — Halodi, qb hands (2019-era geometry; source revision May 2022)",
+ "variant": "Historical EVE R3 — Halodi, qb hands (source revision May 2022)",
  "model": {
   "file": "model.glb",
   "format": "glb",
@@ -125,7 +125,7 @@
   {
    "node": "n5",
    "name": "ankle_y_link",
-   "part": "foot",
+   "part": "base",
    "parent": "n4",
    "ex": [
     -0.031,
@@ -142,7 +142,7 @@
   {
    "node": "n6",
    "name": "base",
-   "part": "foot",
+   "part": "base",
    "parent": "n5",
    "ex": [
     0.0189,
@@ -159,7 +159,7 @@
   {
    "node": "n7",
    "name": "l_wheel",
-   "part": "foot",
+   "part": "wheel",
    "parent": "n6",
    "ex": [
     0.144,
@@ -176,7 +176,7 @@
   {
    "node": "n8",
    "name": "r_wheel",
-   "part": "foot",
+   "part": "wheel",
    "parent": "n6",
    "ex": [
     0.144,
@@ -1200,21 +1200,33 @@
    ]
   },
   {
-   "part": "foot",
+   "part": "base",
    "nodes": [
     "n5",
-    "n6",
+    "n6"
+   ],
+   "anchor": [
+    -0.0258,
+    0.1334,
+    -0.0014
+   ],
+   "fields": [
+    "locomotion",
+    "runtime_h"
+   ]
+  },
+  {
+   "part": "wheel",
+   "nodes": [
     "n7",
     "n8"
    ],
    "anchor": [
-    0.0079,
-    0.1343,
-    0.0
+    0.1641,
+    0.1524,
+    -0.2698
    ],
-   "fields": [
-    "locomotion"
-   ]
+   "fields": []
   },
   {
    "part": "arm",
@@ -2214,7 +2226,7 @@
   "origin": "community",
   "converted": {
    "tool": "gri-models 0.2.1",
-   "at": "2026-12-04T00:22:24Z"
+   "at": "2026-12-04T00:42:30Z"
   },
   "ai": {
    "used": false
@@ -2225,7 +2237,7 @@
  },
  "license_info": {
   "spdx": "Apache-2.0 AND BSD-3-Clause",
-  "status": "review",
+  "status": "allowed",
   "file": "LICENSE",
   "attribution": "Apache License"
  },
@@ -2253,7 +2265,7 @@
   }
  ],
  "verification": {
-  "status": "failed",
+  "status": "auto-checked",
   "checks": [
    {
     "id": "component-boundaries",
@@ -2265,7 +2277,7 @@
     "id": "parts",
     "ok": true,
     "level": "block",
-    "detail": "6 parts"
+    "detail": "7 parts"
    },
    {
     "id": "explode-finite",
@@ -2287,9 +2299,9 @@
    },
    {
     "id": "licence",
-    "ok": false,
+    "ok": true,
     "level": "block",
-    "detail": "Apache-2.0 AND BSD-3-Clause -> review"
+    "detail": "Apache-2.0 AND BSD-3-Clause -> allowed"
    },
    {
     "id": "meshes-complete",

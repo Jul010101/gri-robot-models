@@ -10,7 +10,9 @@ import re
 ALLOWED = {'Apache-2.0', 'MIT', 'BSD', 'BSD-2-Clause', 'BSD-3-Clause', 'BSD-3-Clause-Clear', 'Clear BSD',
            'CC-BY-4.0', 'CC0-1.0', 'Zlib', 'BSL-1.0', 'ISC', 'MPL-2.0',
            'MulanPSL-2.0',    # permissive; keep the licence text and the notices (section 4)
-           'OpenAtom-OHL-1.0'}  # no SPDX id; permissive: licence copy or URL, notices, modification notice (3.1)
+            'OpenAtom-OHL-1.0',  # no SPDX id; permissive: licence copy or URL, notices, modification notice (3.1)
+            # Retain both original licences/notices; asset coverage still needs independent review.
+            'Apache-2.0 AND BSD-3-Clause', 'MIT AND Apache-2.0'}
 SHARE_ALIKE = {'CC-BY-SA-4.0', 'CC-BY-SA-3.0'}          # ok, but our GLB is then shared under the same licence
 REVIEW = {'GPL-2.0', 'GPL-3.0', 'LGPL-2.1', 'LGPL-3.0', 'NASA-1.3',
           'Universal Robots Terms for Graphical Documentation'}  # needs a human reading of the terms
