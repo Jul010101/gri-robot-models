@@ -1,0 +1,182 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "90e713d9d8f2",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc173390effehzEJJAwwQsbnw0",
+ "started": "2026-12-04T00:55:43Z",
+ "seconds": 48,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/hesai-xt32",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/hesai-xt32)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.hesaitech.com",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description/urdf/hesai_lidar.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/b3b2bfe9a8b1/clearpath_sensors_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/clearpathrobotics/clearpath_common/tree/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf",
+   "ok": false,
+   "note": "Unsupported fetched file content type: application/pdf"
+  },
+  {
+   "tool": "read",
+   "target": "sources",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "view.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/xt32-brochure.pdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned Clearpath xacro references hesai_xt32.stl as its Hesai lidar visual. The rendered exterior resembles the Hesai XT32/16 brochure, and its dimensions match the brochure's XT32/16 size class. The source does not identify a hardware revision."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source identifies the mesh as XT32; the static-exterior label appropriately discloses that the hardware revision is unmarked. No options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The sensor package declares BSD in package.xml, and the repository has a BSD-3-Clause root licence. The inspected sensor and mesh directories show no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD-3-Clause licence permits redistribution and modification, including commercial use, subject to notice preservation and its non-endorsement condition. facts.json supplies the matching licence text said to ship in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The Hesai brochure, sources/xt32-brochure.pdf page 1, specifies 76 mm height and 100/103 mm top/bottom diameters. The reported model envelope is approximately 76 by 109 by 103 mm; the render shows a side connector, and the envelope is within the stated tolerance."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "No comparable published DoF is provided for this lidar. The model has zero moving joints and is explicitly presented as static."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The xacro uses one exterior mesh; view.json lists one sensor part, no joints and orbit mode only. The displayed limitations disclose the static, untextured exterior, unmarked revision and omitted trailing cable."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "view.json",
+   "sheet.png",
+   "refs/01-maker.jpg",
+   "refs/02-maker.jpg",
+   "sources/xt32-brochure.pdf",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/b3b2bfe9a8b1/clearpath_sensors_description/meshes",
+   "https://github.com/clearpathrobotics/clearpath_common/tree/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description/urdf/hesai_lidar.urdf.xacro",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description/package.xml",
+   "https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/LICENSE",
+   "https://www.hesaitech.com",
+   "https://globalrobotindex.com/en/robots/hesai-xt32",
+   "https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf"
+  ],
+  "summary": "The named XT32 exterior and its permissive licence are supported by the inspected sources; the static model has no comparable published DoF, and the maker homepage and live GRI page were inaccessible."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned Clearpath xacro references hesai_xt32.stl as its Hesai lidar visual. The rendered exterior resembles the Hesai XT32/16 brochure, and its dimensions match the brochure's XT32/16 size class. The source does not identify a hardware revision.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source identifies the mesh as XT32; the static-exterior label appropriately discloses that the hardware revision is unmarked. No options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The sensor package declares BSD in package.xml, and the repository has a BSD-3-Clause root licence. The inspected sensor and mesh directories show no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned BSD-3-Clause licence permits redistribution and modification, including commercial use, subject to notice preservation and its non-endorsement condition. facts.json supplies the matching licence text said to ship in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The Hesai brochure, sources/xt32-brochure.pdf page 1, specifies 76 mm height and 100/103 mm top/bottom diameters. The reported model envelope is approximately 76 by 109 by 103 mm; the render shows a side connector, and the envelope is within the stated tolerance.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"No comparable published DoF is provided for this lidar. The model has zero moving joints and is explicitly presented as static.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The xacro uses one exterior mesh; view.json lists one sensor part, no joints and orbit mode only. The displayed limitations disclose the static, untextured exterior, unmarked revision and omitted trailing cable.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"view.json\",\n    \"sheet.png\",\n    \"refs/01-maker.jpg\",\n    \"refs/02-maker.jpg\",\n    \"sources/xt32-brochure.pdf\",\n    \"https://github.com/clearpathrobotics/clearpath_common/tree/b3b2bfe9a8b1/clearpath_sensors_description/meshes\",\n    \"https://github.com/clearpathrobotics/clearpath_common/tree/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description/urdf/hesai_lidar.urdf.xacro\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/clearpath_sensors_description/package.xml\",\n    \"https://raw.githubusercontent.com/clearpathrobotics/clearpath_common/b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/LICENSE\",\n    \"https://www.hesaitech.com\",\n    \"https://globalrobotindex.com/en/robots/hesai-xt32\",\n    \"https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf\"\n  ],\n  \"summary\": \"The named XT32 exterior and its permissive licence are supported by the inspected sources; the static model has no comparable published DoF, and the maker homepage and live GRI page were inaccessible.\"\n}",
+ "sandbox": true,
+ "listing_sha": "47cf424ab021",
+ "evidence_basis": "713645c1492a"
+}

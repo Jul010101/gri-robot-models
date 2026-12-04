@@ -11,7 +11,22 @@ Hesai XT32 has a built static-exterior candidate from Clearpath's pinned
 The listing-linked maker brochure specifies 76 mm height and 100/103 mm
 top/base diameters; the mesh matches those dimensions. Its 108.753 mm full
 X envelope includes the connector projection. One body, no joints, orbit only;
-independent reviews and publication remain pending.
+Independent reviews passed. XT32 is published as `90e713d9d8f2`; public
+page, GLB, preview and front-image smoke checks passed after one site-health
+timeout delayed the initial publication attempt. The omitted trailing cable
+remains explicitly disclosed.
+
+ROBOTIS HX5-D20-MLT/MRT and XT32 licence notices deployed in site commit
+`ebb3c83`, Vercel deployment `dpl_7X1MnJwzidrLuZEsyG52b1UVwTeH` (READY,
+aliased to production). This deploy is notice preparation, not publication
+approval; independent model reviews remain required.
+
+Following XT32 publication, live DB reconciliation found **206 models among
+2,140 published listings**. Six newly published listings (five Deep Trekker
+underwater vehicles and WingtraRAY) were added to the unaudited queue; no
+existing published listings disappeared. ROBOTIS reviews initially lacked
+accessible SKU PDFs and, for the left hand, a real product reference image.
+Evidence recovery is in progress; these hands have not been published.
 
 Ouster OS1 remains an incomplete source audit: the Clearpath capless mesh
 matches Rev7-family dimensions, while the listing performance matches Rev8.
