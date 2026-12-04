@@ -125,7 +125,8 @@ def load_ir(res, opts):
     if res.fmt == 'urdf':
         if cfg == 'ros2_control':
             cfg = initial_pose(res.path)
-        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts))
+        return urdf.load(res.path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts),
+                         omit_visual_markers=opts.get('omit_visual_markers'))
     if res.fmt == 'xacro':
         from .importers import xacro
         args = {**(res.xacro_args or {}), **(opts.get('xacro_args') or {})}
@@ -139,10 +140,12 @@ def load_ir(res, opts):
         path = xacro.expand(res.path, res.repo_dir, args, out, found)
         pkgs = {**xacro.packages(res.repo_dir), **{k: Path(v) for k, v in found.items()}}
         if cfg != 'ros2_control':
-            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts), packages=pkgs)
+            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts), packages=pkgs,
+                           omit_visual_markers=opts.get('omit_visual_markers'))
         else:
             cfg = initial_pose(path)
-            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts), packages=pkgs)
+            ir = urdf.load(path, mesh_dir=res.mesh_dir, cfg=cfg, mesh_colours=bool(opts.get('mesh_colours')), renames=_renames(res, opts), packages=pkgs,
+                           omit_visual_markers=opts.get('omit_visual_markers'))
             ir.notes.append('pose: initial joint positions from the ros2_control block of the source files ' + ', '.join(f'{k}={v:g}' for k, v in cfg.items() if v))
         text = Path(path).read_text(errors='ignore')
         # packages whose files the expanded model really uses (meshes): their licences ship with the package

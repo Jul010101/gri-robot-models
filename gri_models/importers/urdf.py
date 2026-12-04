@@ -142,8 +142,65 @@ def _flatten_mimics(tree) -> list[str]:
     return ['mimic chains flattened to actuated leaders: ' + ', '.join(changed)] if changed else []
 
 
+def _visual_markers(tree, declarations) -> tuple[set[str], list[str]]:
+    """Validate explicitly reviewed nonphysical visuals against the source XML.
+
+    Each declaration has link, why, shape ('sphere' or 'box'), count, and radius
+    or size (three metres). All visuals must match; mesh geometry is never eligible.
+    Names are literal, dimensions compare exactly as parsed floats, and nothing in
+    the source tree (including collision/inertial data and joints) is changed.
+    """
+    if declarations is None:
+        return set(), []
+    if not isinstance(declarations, list):
+        raise ValueError('omit_visual_markers must be a list of declarations')
+    omitted, notes = set(), []
+    for d in declarations:
+        if not isinstance(d, dict):
+            raise ValueError('omit_visual_markers: each declaration must be a dict')
+        name, why, shape, count = (d.get(k) for k in ('link', 'why', 'shape', 'count'))
+        if not isinstance(name, str) or not name.strip() or any(c in name for c in '*?[](){}|^$\\+'):
+            raise ValueError('omit_visual_markers: link must be an exact name, without patterns')
+        if name in omitted:
+            raise ValueError(f'omit_visual_markers: duplicate link {name}')
+        if not isinstance(why, str) or not why.strip():
+            raise ValueError(f'omit_visual_markers: {name} requires a nonempty why')
+        if shape not in ('sphere', 'box'):
+            raise ValueError(f'omit_visual_markers: {name} shape must be sphere or box')
+        dimension = 'radius' if shape == 'sphere' else 'size'
+        if set(d) != {'link', 'why', 'shape', 'count', dimension}:
+            raise ValueError(f'omit_visual_markers: {name} requires only link, why, shape, count, {dimension}')
+        if type(count) is not int or count <= 0:
+            raise ValueError(f'omit_visual_markers: {name} count must be a positive integer')
+        value = d[dimension]
+        values = [value] if shape == 'sphere' else value
+        if (not isinstance(values, (list, tuple)) or len(values) != (1 if shape == 'sphere' else 3)
+                or any(type(x) not in (int, float) or not np.isfinite(x) or x <= 0 for x in values)):
+            raise ValueError(f'omit_visual_markers: {name} {dimension} must contain positive finite dimensions')
+        links = [link for link in tree.getroot().findall('link') if link.get('name') == name]
+        if len(links) != 1:
+            raise ValueError(f'omit_visual_markers: unknown or ambiguous link {name}')
+        visuals = links[0].findall('visual')
+        if len(visuals) != count:
+            raise ValueError(f'omit_visual_markers: {name} expected {count} visuals, found {len(visuals)}')
+        for visual in visuals:
+            geometries = visual.findall('geometry')
+            shapes = [child for g in geometries for child in g if isinstance(child.tag, str)]
+            if len(geometries) != 1 or len(shapes) != 1 or shapes[0].tag != shape:
+                raise ValueError(f'omit_visual_markers: {name} requires exclusively {shape} visuals; meshes forbidden')
+            actual = [float(x) for x in shapes[0].get(dimension, '').split()]
+            if actual != list(values):
+                raise ValueError(f'omit_visual_markers: {name} {shape} {dimension} mismatch')
+        omitted.add(name)
+        dims = ' '.join(f'{x:g}' for x in values)
+        notes.append(f'nonphysical visual marker omitted: {name}, {count} {shape} visual(s), '
+                     f'{dimension}={dims} m; {why.strip()} (link and joints retained)')
+    return omitted, notes
+
+
 def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None = None,
-         mesh_colours: bool = False, packages: dict | None = None, renames: dict | None = None) -> RobotIR:
+         mesh_colours: bool = False, packages: dict | None = None, renames: dict | None = None,
+         omit_visual_markers: list[dict] | None = None) -> RobotIR:
     """renames: mesh file name exactly as written in the file -> path to use instead (corrects a wrong path
     in the source, recorded as an import note)."""
     path = Path(path)
@@ -151,7 +208,8 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
     mesh_dir = Path(mesh_dir) if mesh_dir else None
     kw = dict(build_scene_graph=True, load_meshes=False, build_collision_scene_graph=False, load_collision_meshes=False)
     tree = etree.parse(str(path))
-    notes = _flatten_mimics(tree)
+    omitted, notes = _visual_markers(tree, omit_visual_markers)
+    notes += _flatten_mimics(tree)
     try:
         u = yourdfpy.URDF.load(BytesIO(etree.tostring(tree)), **kw)
     except ValueError as e:
@@ -171,7 +229,7 @@ def load(path: str | Path, mesh_dir: str | Path | None = None, cfg: dict | None 
     bodies = []
     for link in u.robot.links:
         pieces = []
-        for vis in link.visuals:
+        for vis in ([] if link.name in omitted else link.visuals):
             Tv = T[link.name] @ (vis.origin if vis.origin is not None else np.eye(4))
             col = None
             if vis.material is not None:

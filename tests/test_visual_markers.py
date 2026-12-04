@@ -1,0 +1,121 @@
+"""Reviewed primitive markers may lose visuals, never their kinematic graph."""
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from gri_models import build
+from gri_models.importers import urdf, xacro
+
+
+SPHERE = '<visual><geometry><sphere radius="0.002"/></geometry></visual>'
+BOX = '<visual><geometry><box size="0.012 0.001 0.006"/></geometry></visual>'
+RULE = dict(link='marker', why='Reviewed nonphysical policy target',
+            shape='sphere', count=1, radius=0.002)
+
+
+@pytest.fixture
+def source(tmp_path):
+    path = tmp_path / 'marker.urdf'
+    path.write_text(
+        f'<robot name="fixture"><link name="base"/><link name="marker">{SPHERE}</link>'
+        f'<link name="child">{BOX}</link>'
+        '<joint name="drive" type="revolute"><parent link="base"/><child link="marker"/>'
+        '<origin xyz="0 0 1"/><axis xyz="0 0 1"/>'
+        '<limit lower="-2" upper="2" effort="1" velocity="1"/></joint>'
+        '<joint name="descendant" type="fixed"><parent link="marker"/><child link="child"/>'
+        '<origin xyz="1 0 0"/></joint></robot>')
+    return path
+
+
+def test_omission_retains_graph_pose_and_source(source):
+    original = source.read_bytes()
+    ordinary = urdf.load(source, cfg={'drive': 0.5})
+    omitted = urdf.load(source, cfg={'drive': 0.5}, omit_visual_markers=[RULE])
+    assert [b.key for b in ordinary.bodies] == [b.key for b in omitted.bodies]
+    for before, after in zip(ordinary.bodies, omitted.bodies):
+        assert before.parent == after.parent
+        np.testing.assert_array_equal(before.origin, after.origin)
+        if before.key == 'marker':
+            assert len(before.pieces) == 1 and after.pieces == []
+        else:
+            assert len(before.pieces) == len(after.pieces)
+            for a, b in zip(before.pieces, after.pieces):
+                np.testing.assert_array_equal(a.v, b.v)
+                np.testing.assert_array_equal(a.f, b.f)
+    child = next(b for b in omitted.bodies if b.key == 'child')
+    assert child.origin == pytest.approx([np.cos(0.5), np.sin(0.5), 1])
+    assert len(ordinary.joints) == len(omitted.joints) == 2
+    for a, b in zip(ordinary.joints, omitted.joints):
+        assert (a.name, a.type, a.parent, a.child, a.limit, a.mimic) == (
+            b.name, b.type, b.parent, b.child, b.limit, b.mimic)
+        np.testing.assert_array_equal(a.origin, b.origin)
+        np.testing.assert_array_equal(a.axis, b.axis)
+    assert 'marker, 1 sphere' in omitted.notes[0]
+    assert RULE['why'] in omitted.notes[0]
+    assert 'radius=0.002 m' in omitted.notes[0]
+    assert ordinary.notes == []
+    assert source.read_bytes() == original
+
+
+def test_ordinary_loads_and_empty_opt_in(source):
+    for kwargs in ({}, {'omit_visual_markers': None}, {'omit_visual_markers': []}):
+        ir = urdf.load(source, **kwargs)
+        assert [len(b.pieces) for b in ir.bodies] == [0, 1, 1]
+        assert ir.notes == []
+
+
+def test_box_and_multiple_visuals(source):
+    source.write_text(source.read_text().replace(SPHERE, BOX + BOX))
+    rule = dict(link='marker', why='Reviewed target', shape='box',
+                count=2, size=[0.012, 0.001, 0.006])
+    ir = urdf.load(source, omit_visual_markers=[rule])
+    assert ir.bodies[1].pieces == []
+    assert '2 box' in ir.notes[0]
+
+
+@pytest.mark.parametrize('rules, message', [
+    ([{**RULE, 'link': 'missing'}], 'unknown'),
+    ([{**RULE, 'link': 'mark.*'}], 'exact name'),
+    ([{**RULE, 'why': ''}], 'nonempty'),
+    ([{**RULE, 'why': '  '}], 'nonempty'),
+    ([RULE, RULE], 'duplicate'),
+    ([{**RULE, 'count': 2}], 'expected 2'),
+    ([{**RULE, 'count': True}], 'positive integer'),
+    ([{**RULE, 'radius': 0.003}], 'mismatch'),
+    ([{**RULE, 'radius': float('nan')}], 'positive finite'),
+    ([{**RULE, 'radius': -1}], 'positive finite'),
+    ([{**RULE, 'shape': 'mesh'}], 'sphere or box'),
+    ([{**RULE, 'typo': True}], 'requires only'),
+    ([{k: v for k, v in RULE.items() if k != 'radius'}], 'requires only'),
+    ({'marker': RULE}, 'must be a list'),
+    ([None], 'must be a dict'),
+])
+def test_invalid_declarations(source, rules, message):
+    with pytest.raises(ValueError, match=message):
+        urdf.load(source, omit_visual_markers=rules)
+
+
+@pytest.mark.parametrize('visuals, count', [
+    ('', 1),
+    (BOX, 1),
+    (SPHERE + '<visual><geometry><mesh filename="physical.stl"/></geometry></visual>', 2),
+    ('<visual><geometry><sphere radius="0.002"/><mesh filename="physical.stl"/></geometry></visual>', 1),
+    ('<visual><geometry/></visual>', 1),
+])
+def test_rejects_missing_changed_or_mixed_mesh_visuals(source, visuals, count):
+    source.write_text(source.read_text().replace(SPHERE, visuals))
+    with pytest.raises(ValueError, match='omit_visual_markers'):
+        urdf.load(source, omit_visual_markers=[{**RULE, 'count': count}])
+
+
+@pytest.mark.parametrize('fmt, cfg', [('urdf', None), ('xacro', None), ('xacro', 'ros2_control')])
+def test_load_ir_plumbing(source, tmp_path, monkeypatch, fmt, cfg):
+    res = SimpleNamespace(path=source, fmt=fmt, mesh_dir=None, repo_dir=tmp_path,
+                          xacro_args={}, packages={})
+    monkeypatch.setattr(build, 'ROOT', tmp_path)
+    monkeypatch.setattr(xacro, 'expand', lambda *args: source)
+    monkeypatch.setattr(xacro, 'packages', lambda *args: {})
+    ir = build.load_ir(res, {'cfg': cfg, 'omit_visual_markers': [RULE]})
+    assert ir.bodies[1].pieces == []
+    assert len(ir.joints) == 2
