@@ -1,0 +1,468 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "denso-robotics-vsa-series",
+ "robot": "denso-robotics-vsa-series",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "VSA Series representative: VS060A3-AV6-NNN-NNN A (VS-060), 605 mm arm length",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 7311,
+  "bytes": 46812
+ },
+ "height_m": 1.02,
+ "size_m": [
+  0.278,
+  0.192,
+  1.02
+ ],
+ "faces": 7311,
+ "bytes": 46812,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0283,
+    0.0612,
+    -0.0038
+   ],
+   "faces": 1055
+  },
+  {
+   "node": "n1",
+   "name": "J1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.0839,
+    0.2234,
+    0.0041
+   ],
+   "c": [
+    0.0556,
+    0.2846,
+    0.0003
+   ],
+   "faces": 1474
+  },
+  {
+   "node": "n2",
+   "name": "J2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0677,
+    0.4603,
+    0.0019
+   ],
+   "c": [
+    0.0394,
+    0.5215,
+    -0.0019
+   ],
+   "faces": 2006
+  },
+  {
+   "node": "n3",
+   "name": "J3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0791,
+    0.6256,
+    0.0
+   ],
+   "c": [
+    0.0508,
+    0.6868,
+    -0.0038
+   ],
+   "faces": 462
+  },
+  {
+   "node": "n4",
+   "name": "J4",
+   "part": "wrist",
+   "parent": "n3",
+   "ex": [
+    0.0622,
+    0.8396,
+    -0.0014
+   ],
+   "c": [
+    0.0339,
+    0.9008,
+    -0.0051
+   ],
+   "faces": 1394
+  },
+  {
+   "node": "n5",
+   "name": "J5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.078,
+    0.9118,
+    0.0029
+   ],
+   "c": [
+    0.0497,
+    0.973,
+    -0.0009
+   ],
+   "faces": 734
+  },
+  {
+   "node": "n6",
+   "name": "J6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.0684,
+    0.9607,
+    -0.0006
+   ],
+   "c": [
+    0.0415,
+    1.0147,
+    -0.0039
+   ],
+   "faces": 186
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0283,
+    0.0612,
+    -0.0038
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    0.0394,
+    0.5215,
+    -0.0019
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    0.0339,
+    0.9008,
+    -0.0051
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    0.0415,
+    1.0147,
+    -0.0039
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    0.0515,
+    0.1815,
+    -0.0026
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -2.9671,
+    2.9671
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    0.0515,
+    0.345,
+    -0.0026
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    0.0515,
+    0.65,
+    -0.0026
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.1817,
+    2.7053
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    0.0415,
+    0.8145,
+    -0.0026
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -4.7124,
+    4.7124
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.0415,
+    0.95,
+    -0.0026
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.0415,
+    1.02,
+    -0.0026
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -6.2832,
+    6.2832
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "DENSORobot/denso_robot_ros2 / denso_robot",
+ "source_url": "https://github.com/DENSORobot/denso_robot_ros2/tree/2805694999b0/denso_robot_descriptions/urdf",
+ "license": "Apache-2.0: This package contains the MIT, Apache2.0 and BSD licenses.",
+ "provenance": {
+  "repository": "https://github.com/DENSORobot/denso_robot_ros2",
+  "commit": "2805694999b0375861e632426b5abc484d9a9936",
+  "file": "denso_robot_descriptions/urdf/denso_robot.urdf.xacro",
+  "format": "xacro",
+  "author": "DENSO WAVE INCORPORATED",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-04T02:29:39Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "This package contains the MIT, Apache2.0 and BSD licenses."
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Shows the VS-060 (VS060A3-AV6-NNN-NNN A), 605 mm representative of the VSA Series, not every reach or protection option. The bare arm has no end effector, external controller or installation cabling; optional equipment is not inferred.",
+   "zh": "展示VSA系列中605毫米臂长的VS-060（VS060A3-AV6-NNN-NNN A）代表型号，并非所有臂长或防护版本。裸臂不含末端工具、外置控制器或安装线缆，不推定任何选配设备。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "45 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.02 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

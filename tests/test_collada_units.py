@@ -80,6 +80,27 @@ def test_file_units_scene_translation_and_urdf_transforms(tmp_path, unit, scale)
     assert not any('unreadable mesh' in note for note in result.notes)
 
 
+@pytest.mark.parametrize('declaration', [b'<unit/>', b'<unit name="Millimeters"/>'])
+@pytest.mark.parametrize('scale', [(1., 1., 1.), (-2., 3., .5)])
+def test_omitted_meter_defaults_to_metres_with_transforms(tmp_path, declaration, scale):
+    path, mesh = robot(tmp_path, None, scale)
+    original = mesh.read_bytes().replace(b'<asset>', b'<asset>' + declaration)
+    mesh.write_bytes(original)
+    result = urdf.load(path)
+    body = result.body('part')
+    assert len(body.pieces) == 2
+    # No conversion: both vertices and scene translation are already in metres.
+    # The descriptive unit name must not override the absent meter default.
+    local = (VERTICES @ RZ.T + [100., 200., 300.]) * scale
+    for piece, offset in zip(body.pieces, ([.4, .5, .6], [.4, .5, 1.6])):
+        expected = (local @ RX.T + offset) @ RZ.T + [1., 2., 3.]
+        np.testing.assert_allclose(sorted_rows(piece.v), sorted_rows(expected), atol=1e-10)
+        assert len(piece.f) == 1
+    np.testing.assert_allclose(body.origin, [1., 2., 3.])
+    assert mesh.read_bytes() == original
+    assert not any('unreadable mesh' in note for note in result.notes)
+
+
 def test_loader_that_honors_units_cannot_double_convert(tmp_path, monkeypatch):
     path, _ = robot(tmp_path, '.001', (1., 1., 1.))
     original_load = trimesh.load
@@ -102,7 +123,7 @@ def test_loader_that_honors_units_cannot_double_convert(tmp_path, monkeypatch):
     np.testing.assert_allclose(sorted_rows(result.body('part').pieces[0].v), sorted_rows(expected), atol=1e-10)
 
 
-@pytest.mark.parametrize('unit', ['0', '-1', 'nan', 'inf', '-inf', '1e999', 'not-a-number'])
+@pytest.mark.parametrize('unit', ['', ' ', '0', '-1', 'nan', 'inf', '-inf', '1e999', 'not-a-number'])
 def test_invalid_declared_units_rejected_before_loader(tmp_path, monkeypatch, unit):
     _, mesh = robot(tmp_path, unit, (1., 1., 1.))
     monkeypatch.setattr(urdf.trimesh, 'load', lambda *a, **kw: pytest.fail('unsafe metadata reached loader'))
@@ -110,7 +131,7 @@ def test_invalid_declared_units_rejected_before_loader(tmp_path, monkeypatch, un
         urdf._load_collada(mesh)
 
 
-@pytest.mark.parametrize('change', ['doctype', 'entity', 'duplicate', 'missing-meter'])
+@pytest.mark.parametrize('change', ['doctype', 'entity', 'duplicate'])
 def test_unsafe_or_ambiguous_xml(tmp_path, monkeypatch, change):
     data = dae('.001')
     if change in ('doctype', 'entity'):
@@ -121,8 +142,6 @@ def test_unsafe_or_ambiguous_xml(tmp_path, monkeypatch, change):
             data = data.replace(b'meter=".001"', b'meter="&unit;"')
     elif change == 'duplicate':
         data = data.replace(b'<up_axis>', b'<unit meter="1"/><up_axis>')
-    else:
-        data = data.replace(b' meter=".001"', b'')
     mesh = tmp_path / 'unsafe.dae'
     mesh.write_bytes(data)
     monkeypatch.setattr(urdf.trimesh, 'load', lambda *a, **kw: pytest.fail('unsafe XML reached loader'))

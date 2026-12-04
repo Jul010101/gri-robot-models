@@ -61,6 +61,83 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
 
 CATALOG = [
     dict(
+        gri='ghost-robotics-vision-60', cat='quadruped',
+        src='git:https://github.com/SafeRoboticsLab/GhostSDK@'
+            'b67ae68ca1b2b1eab65b6e34e59a1631f6260a24:ghost_description/urdf/vision60.urdf.xacro',
+        variant='Vision 60 V4 base-platform description (decimated maker meshes; source zero pose)',
+        author='Ghost Robotics (ghost_description), preserved by SafeRoboticsLab',
+        origin='community', license='Apache-2.0',
+        license_file='ghost_description/LICENSE', fidelity=3,
+        opts=dict(
+            xacro_args=dict(v4='true', decimated='true', box_viz='false', use_gazebo='false'),
+            parts={r'^body$': 'body', r'^(hip|upper|lower)[0-3]$': 'leg'},
+            omit_visual_markers=[
+                dict(link=f'toe{i}', shape='sphere', radius=.001, count=1,
+                     why='Source toe link uses a 1-mm visual sphere at its contact frame; '
+                         'the physical foot is already included in the lower-leg STL, '
+                         'and the separate collision sphere has radius 32.5 mm. '
+                         'Omit only the contact-frame visualization, retaining link and joints.')
+                for i in range(4)
+            ],
+        ),
+        ref_images=[
+            dict(url='https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/'
+                     'b67ae68ca1b2b1eab65b6e34e59a1631f6260a24/ghost_description/img/Vision60_V4.png',
+                 page='https://github.com/SafeRoboticsLab/GhostSDK/blob/'
+                      'b67ae68ca1b2b1eab65b6e34e59a1631f6260a24/ghost_description/README.md',
+                 note='Preserved maker-package V4 simulation reference, not an independent retail photograph.'),
+        ],
+        ref_pages=[
+            'https://www.ghostrobotics.io/vision-60',
+            'https://github.com/chvmp/robots/issues/3',
+            'https://github.com/SafeRoboticsLab/GhostSDK/blob/'
+            'b67ae68ca1b2b1eab65b6e34e59a1631f6260a24/ghost_description/package.xml',
+        ],
+        claims=[
+            'Community preservation, not a current manufacturer-hosted repository. README says it includes '
+            'official GhostSDK_0.18.7.zip assets and custom Spirit application files. ghost_description was '
+            'imported by Nguyen Phuong Duy in a1ed5b11e62e5e1e5b829eceeffb42308490a680 on 2023-02-17 '
+            'and is unchanged through the pin. Original archive checksum is not independently authenticated.',
+            'ghost_description/package.xml explicitly describes URDF and STLs for Ghost quadruped platforms, '
+            'declares Apache 2.0 and identifies adarsh@ghostrobotics.io as maintainer. Package LICENSE contains '
+            'full Apache-2.0 terms and maker attribution. Historical maker announcement in chvmp/robots issue 3 '
+            'independently identifies the official ghost_description GitLab source as Apache-2.0.',
+            'Only vision60.urdf.xacro and its unrestricted V4/include chain are expanded. The separate generated '
+            'vision60_v5.urdf and sibling SDK files carry proprietary restrictions and are NOT source inputs. '
+            'No restricted V5 content is used to construct or modify this model.',
+            'The maker-supported v4=true, decimated=true, box_viz=false path explicitly chooses all five included '
+            'V4 decimated STLs, including V4_frame_transformed_decimated.stl. No missing-frame substitution. '
+            'Selected mesh Git blobs and source byte hashes are recorded in the local evidence packet.',
+            'The preserved maker V4 image and retail Vision 60 photo support rail-frame body, hip pods and '
+            'four articulated legs/feet identity. Sensor-head details, antennas and top equipment differ; '
+            'the unversioned live listing does not establish an exact V4 retail revision.',
+            'Zero joint angles are retained from the source; this folded configuration is not an operational '
+            'standing pose. Model inertia, effort, velocity and limits are source simulation parameters, '
+            'not verification of retail payload, speed, endurance or IP rating.',
+            'Source inertial masses sum to 39.6 kg, versus 51 kg tare on the current maker page. '
+            'Current maker dimensions are 950 x 570 x 685 mm standing; the source zero-pose envelope is '
+            '1205.650 x 546.800 x 265.248 mm and is not a standing-dimension comparison. '
+            'These differences are disclosed, not resolved by rescaling or changing masses.',
+        ],
+        limits=(
+            dict(en='Maker V4 base-platform geometry preserved in a community archive. Sensor-head details, '
+                    'antennas and mounted equipment differ from retail photographs; exact delivered configuration '
+                    'is not asserted. No claim that the unversioned listing is specifically a V4 revision.',
+                 zh='采用社区归档保存的厂家V4基础平台几何。传感器头细节、天线及上装与零售照片有差异；'
+                    '不代表确切交付配置，也不声称未标版本的产品页面特指V4。'),
+            dict(en='Source zero-angle folded pose is retained, not a standing-height specification. Four 1-mm '
+                    'contact-frame visual spheres are omitted; physical feet remain in the four lower-leg meshes. '
+                    'Feet are not separate removable parts. Internal hardware and sensor performance are not modeled.',
+                 zh='保留源文件零关节角折叠姿态，不代表站立高度。移除四个1毫米接触坐标可视化球体；'
+                    '实物足部保留在四个小腿网格中，不是独立可拆卸零件。不模拟内部硬件或传感器性能。'),
+            dict(en='Source inertial masses total 39.6 kg, versus the current maker specification of 51 kg tare. '
+                    'Masses and joint parameters are simulation data, not guarantees of 10-kg payload, '
+                    '2.5-m/s speed, endurance or IP67 protection. Colors are source visualization materials.',
+                 zh='源惯性质量合计39.6公斤，当前厂家标称整机空重51公斤。质量与关节参数为仿真数据，'
+                    '不保证10公斤负载、2.5米/秒速度、续航或IP67防护。颜色采用源可视化材质。'),
+        ),
+    ),
+    dict(
         gri='kingkong-jumper', cat='quadruped',
         src='git:https://github.com/KingKongRobotics/jumper@'
             '198686eac0d188815d0943e9fee50de415edc80a:assets/jumper/urdf/jumper/urdf/jumper.urdf',
@@ -1826,6 +1903,52 @@ CATALOG += [
          limits=(dict(en='DENSO builds the HSR in 480, 550 and 650 mm reach versions; this model shows the 650 mm HSR065A1-N32.',
                       zh='电装HSR有480、550和650毫米三种臂展版本；此模型展示的是650毫米的HSR065A1-N32。'),),
          ref_pages=['https://www.densorobotics.com/products/hsr-series/']),
+    dict(gri='denso-robotics-vsa-series', cat='industrial-arm',
+         src=DENSO + 'denso_robot_descriptions/urdf/denso_robot.urdf.xacro',
+         variant='VSA Series representative: VS060A3-AV6-NNN-NNN A (VS-060), 605 mm arm length',
+         author='DENSO WAVE INCORPORATED', origin='maker', license='Apache-2.0',
+         license_file='LICENSE',
+         opts=dict(xacro_args={'model': 'vs060'}, mesh_colours=True,
+                   parts={r'^base_link$': 'base', r'^J[123]$': 'arm',
+                          r'^J[45]$': 'wrist', r'^J6$': 'flange'}),
+         ref_pages=[
+             'https://www.densorobotics.com/products/5-6-axis/vsa-series/',
+             'https://www.denso-wave.com/en/robot/product/five-six/vs050-060.html',
+             'https://www.denso-wave.com/fsys/en/robot/product/five-six/vs050-060/en_VS-060.pdf'],
+         ref_images=[dict(
+             url='https://www.denso-wave.com/imageupd/21002/38393_contents4.JPG',
+             page='https://www.denso-wave.com/en/robot/product/five-six/vs050-060.html',
+             note='Official VS-050/060 family photograph; use the VS-060 dimensional drawing '
+                  'and the pinned VS060A3 model identifier to distinguish the 605 mm variant.')],
+         claims=[
+             'The published listing is VSA Series, not a reach-specific SKU. Its current specs '
+             'identify six articulated axes and optional IP67 protection; no reach or payload '
+             'is imposed by this model. The maker VSA page explicitly includes VS-060.',
+             'The pinned model macro identifies VS060A3-AV6-NNN-NNN A. Its 305 mm first arm '
+             'and 300 mm second-arm joint-center span match the maker VS-060 specification '
+             'of 605 mm. Package zero-pose height is not working reach.',
+             'The Xacro resolves five included macros and seven complete DAE meshes: base_link '
+             'and J1 through J6. Each DAE identifies DENSO WAVE as author and has no external '
+             'image dependencies. Mesh colours and source transforms are retained.',
+              'All seven DAEs use an empty <unit/>. COLLADA 1.4.1 specifies meter default="1.0": '
+              'https://www.khronos.org/files/collada_schema_1_4_1.xsd . The importer now respects '
+              'that default without editing the source files. The earlier failed-loader diagnostic '
+              'in sources/technical-checks.json is historical; sources/build-check.json records '
+              'the successful seven-body, six-joint build.',
+             'denso_robot_descriptions/package.xml explicitly declares Apache2.0 for the '
+             'description package, maintained and authored by DENSO WAVE INCORPORATED. '
+             'The entire maker root LICENSE, containing MIT, Apache-2.0 and BSD texts, '
+             'is shipped byte-for-byte; no separate mesh exception was found.',
+             'Source joint transforms, visual transforms and limits are unchanged. The existing '
+             'manifest serializer rounds joint data to four decimals; no scale override, '
+             'replacement joint limit, reconstructed part or non-maker geometry is used.'],
+         limits=(dict(
+             en='Shows the VS-060 (VS060A3-AV6-NNN-NNN A), 605 mm representative of the VSA '
+                'Series, not every reach or protection option. The bare arm has no end effector, '
+                'external controller or installation cabling; optional equipment is not inferred.',
+             zh='展示VSA系列中605毫米臂长的VS-060（VS060A3-AV6-NNN-NNN A）代表型号，'
+                '并非所有臂长或防护版本。裸臂不含末端工具、外置控制器或安装线缆，'
+                '不推定任何选配设备。'),)),
     dict(gri='denso-robotics-cobotta', cat='cobot', src=DENSO + 'denso_robot_descriptions/urdf/denso_robot.urdf.xacro',
          variant='COBOTTA (DENSO model files "cobotta")', author='DENSO WAVE (denso_robot_ros2)',
          origin='maker', license='Apache-2.0', opts=dict(xacro_args={'model': 'cobotta'}),

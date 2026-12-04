@@ -40,7 +40,10 @@ def _load_collada(path: Path):
     units = assets[0].findall(tag('unit')) if assets else []
     if len(assets) > 1 or len(units) > 1:
         raise ValueError('ambiguous COLLADA units')
-    unit = float(units[0].get('meter', 'nan')) if units else 1.0
+    # COLLADA 1.4.1 asset/unit/@meter has schema default="1.0":
+    # https://www.khronos.org/files/collada_schema_1_4_1.xsd
+    # Only an absent attribute defaults; explicit empty/invalid values still fail.
+    unit = float(units[0].get('meter', '1.0')) if units else 1.0
     if not np.isfinite(unit) or unit <= 0:
         raise ValueError('COLLADA unit must be finite and positive')
     if units:

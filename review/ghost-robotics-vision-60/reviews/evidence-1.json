@@ -1,0 +1,212 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "db001476ef4f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc11e8991ffefa93W3fMgutbON",
+ "started": "2026-12-04T02:28:12Z",
+ "seconds": 49,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.ghostrobotics.io/vision-60",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60_macro.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/V4/vision60v4.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/chvmp/robots/issues/3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60_leg_macro.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/meshes/Vision60_V4/decimated",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "The source README identifies the asset as Vision 60 V4, and the maker identifies the listing as Vision 60. However, the current maker page does not identify its hardware generation, so an exact generation match cannot be established. The source simulation mass and current maker tare also differ, though that alone does not prove a different generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The xacro's v4 and decimated flags select V4 meshes, and the source folder contains the five decimated V4 files. The label identifies the V4 base description and zero pose; no optional payload is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned ghost_description package describes its contents as 'URDF and STLs for the Ghost Quadruped Platforms' and declares Apache 2.0. Its README includes Vision 60 V4 meshes; the selected V4 mesh directory shows no separate licence notice."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The source package LICENSE grants public display, derivative works and distribution in source or object form under Apache 2.0, subject to its notice and redistribution conditions. The facts identify this licence as the copy shipped with the GRI package."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The maker specifies 950 × 570 × 685 mm standing; the measured 1206 × 547 × 265 mm model is in a folded zero pose. The standing envelope is therefore not directly comparable, and scale consistency is not established by this comparison."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The measured model has 12 moving joints; the maker specifies three degrees of freedom per leg and a 12-motor drivetrain."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source defines four legs with three revolute joints each and fixed toe markers. The displayed body and leg groups, joint mode and link-separation explode note are consistent with that description; the stated limitations disclose the folded pose and omitted marker spheres."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing's exact hardware generation is not established, so the V4 asset cannot be confirmed as the same generation as the unversioned retail listing.",
+    "where": "GRI listing and Vision 60 V4 model",
+    "fix_hint": "Obtain maker documentation tying the listed configuration to V4, or use a source model verified against the listed generation."
+   },
+   {
+    "severity": "minor",
+    "issue": "The folded-pose measurements do not verify the maker's standing dimensions.",
+    "where": "Model dimensions",
+    "fix_hint": "Compare the model in a documented standing pose with generation-matched maker dimensions."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "sheet.png",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/urdf",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60.urdf.xacro",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60_macro.urdf.xacro",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60_leg_macro.urdf.xacro",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/V4/vision60v4.xacro",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/package.xml",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/LICENSE",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/README.md",
+   "https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/README.md",
+   "https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/meshes",
+   "https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/meshes/Vision60_V4/decimated",
+   "https://github.com/chvmp/robots/issues/3",
+   "https://www.ghostrobotics.io/vision-60"
+  ],
+  "summary": "The asset is a licensed Vision 60 V4 description, but an exact hardware-generation match to the unversioned listing remains unverified."
+ },
+ "raw": "cro's v4 and decimated flags select V4 meshes, and the source folder contains the five decimated V4 files. The label identifies the V4 base description and zero pose; no optional payload is claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned ghost_description package describes its contents as 'URDF and STLs for the Ghost Quadruped Platforms' and declares Apache 2.0. Its README includes Vision 60 V4 meshes; the selected V4 mesh directory shows no separate licence notice.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The source package LICENSE grants public display, derivative works and distribution in source or object form under Apache 2.0, subject to its notice and redistribution conditions. The facts identify this licence as the copy shipped with the GRI package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The maker specifies 950 × 570 × 685 mm standing; the measured 1206 × 547 × 265 mm model is in a folded zero pose. The standing envelope is therefore not directly comparable, and scale consistency is not established by this comparison.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured model has 12 moving joints; the maker specifies three degrees of freedom per leg and a 12-motor drivetrain.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source defines four legs with three revolute joints each and fixed toe markers. The displayed body and leg groups, joint mode and link-separation explode note are consistent with that description; the stated limitations disclose the folded pose and omitted marker spheres.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The listing's exact hardware generation is not established, so the V4 asset cannot be confirmed as the same generation as the unversioned retail listing.\",\n      \"where\": \"GRI listing and Vision 60 V4 model\",\n      \"fix_hint\": \"Obtain maker documentation tying the listed configuration to V4, or use a source model verified against the listed generation.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The folded-pose measurements do not verify the maker's standing dimensions.\",\n      \"where\": \"Model dimensions\",\n      \"fix_hint\": \"Compare the model in a documented standing pose with generation-matched maker dimensions.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sheet.png\",\n    \"refs/02-maker.jpg\",\n    \"refs/03-maker.jpg\",\n    \"https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/urdf\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60.urdf.xacro\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60_macro.urdf.xacro\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/vision60_leg_macro.urdf.xacro\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/urdf/V4/vision60v4.xacro\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/package.xml\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/LICENSE\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/ghost_description/README.md\",\n    \"https://raw.githubusercontent.com/SafeRoboticsLab/GhostSDK/b67ae68ca1b2/README.md\",\n    \"https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/meshes\",\n    \"https://github.com/SafeRoboticsLab/GhostSDK/tree/b67ae68ca1b2/ghost_description/meshes/Vision60_V4/decimated\",\n    \"https://github.com/chvmp/robots/issues/3\",\n    \"https://www.ghostrobotics.io/vision-60\"\n  ],\n  \"summary\": \"The asset is a licensed Vision 60 V4 description, but an exact hardware-generation match to the unversioned listing remains unverified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "540a4a42c1dc",
+ "evidence_basis": "692fe904009e"
+}
