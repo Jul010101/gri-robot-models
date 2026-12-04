@@ -19,11 +19,13 @@ import html
 import http.cookiejar
 import io
 import json
+import math
 import re
 import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
+from contextlib import closing
 from pathlib import Path
 
 import numpy as np
@@ -34,14 +36,21 @@ from ..sources.gri_db import rest
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) GRI-review/1'
 SKIP = re.compile(r'logo|icon|login-menu|favicon|sprite|avatar|flag|qrcode|qr-code|wechat|weixin|badge|placeholder|pixel|/collect|fmt=gif|\.svg|\.gif', re.I)
 MAX_SIDE = 1000
+MAX_PDF_BYTES = 50 * 1024 * 1024
+MAX_PDF_PAGES = 2000
+MAX_PDF_PAGE_POINTS = 14400
 # Some maker sites (ESTUN) set a cookie and redirect to the same address; without a cookie jar
 # urllib follows that redirect until it gives up.
 _OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 
-def _get(url: str, timeout: int = 20) -> bytes:
+def _get(url: str, timeout: int = 20, max_bytes: int | None = None) -> bytes:
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en,zh;q=0.8'})
-    return _OPENER.open(req, timeout=timeout).read()
+    with _OPENER.open(req, timeout=timeout) as response:
+        data = response.read(max_bytes + 1) if max_bytes is not None else response.read()
+    if max_bytes is not None and len(data) > max_bytes:
+        raise ValueError('PDF exceeds download limit')
+    return data
 
 
 def _image(data: bytes) -> Image.Image | None:
@@ -70,14 +79,54 @@ def _ok(im: Image.Image | None) -> bool:
     return bool(im) and min(im.size) >= 280 and 0.3 <= im.width / im.height <= 3.5 and not two_tone(im)
 
 
-def pdf_image(url: str, page: int = 0, index: int = 0) -> tuple[Image.Image | None, str]:
-    """An image embedded in a maker's PDF datasheet (for makers whose product pages draw their
-    pictures with scripts, e.g. Kinova). Returns the image and an address naming page and image."""
+def _pdf_url(url: str, page: int, index: int = 0, full_page: bool = False) -> str:
+    return f'{url}#page={page + 1}' + ('' if full_page else f'&image={index + 1}')
+
+
+def _reference_ok(im: Image.Image | None, full_page: bool = False) -> bool:
+    # Explicit full pages include monochrome vector diagrams and their legends.
+    if full_page:
+        return bool(im) and min(im.size) >= 280 and max(im.size) <= MAX_SIDE
+    return _ok(im)
+
+
+def pdf_image(url: str, page: int = 0, index: int = 0, *,
+              full_page: bool = False) -> tuple[Image.Image | None, str]:
+    """Extract an embedded image by default, or explicitly rasterize the complete page.
+
+    Page/image indices are zero-based; provenance fragments are one-based. Full-page
+    rendering preserves vector diagrams and legends, bounded to MAX_SIDE pixels.
+    """
+    if type(page) is not int or page < 0:
+        raise ValueError('PDF page must be a nonnegative zero-based integer')
+    data = _get(url, 120, max_bytes=MAX_PDF_BYTES)
+    if len(data) > MAX_PDF_BYTES:
+        raise ValueError('PDF exceeds download limit')
+    src = _pdf_url(url, page, index, full_page)
+    if full_page:
+        import pypdfium2 as pdfium
+        with pdfium.PdfDocument(data) as doc:
+            if not 0 < len(doc) <= MAX_PDF_PAGES or page >= len(doc):
+                raise ValueError('PDF page out of bounds')
+            with closing(doc[page]) as pdf_page:
+                width, height = pdf_page.get_size()
+                if not all(math.isfinite(n) and 0 < n <= MAX_PDF_PAGE_POINTS for n in (width, height)):
+                    raise ValueError('PDF page dimensions out of bounds')
+                scale = MAX_SIDE / max(width, height)
+                with closing(pdf_page.render(scale=scale)) as bitmap:
+                    # Detach from PDFium's buffer before closing page/document/bitmap.
+                    im = bitmap.to_pil().convert('RGB').copy()
+                if max(im.size) > MAX_SIDE or im.width * im.height > MAX_SIDE ** 2:
+                    raise ValueError('PDF raster exceeds image limit')
+                return im, src
     from pypdf import PdfReader
-    pic = PdfReader(io.BytesIO(_get(url, 120))).pages[page].images[index]
+    reader = PdfReader(io.BytesIO(data))
+    if not 0 < len(reader.pages) <= MAX_PDF_PAGES or page >= len(reader.pages):
+        raise ValueError('PDF page out of bounds')
+    pic = reader.pages[page].images[index]
     buf = io.BytesIO()
     pic.image.save(buf, format='PNG')
-    return _image(buf.getvalue()), f'{url}#page={page + 1}&image={index + 1}'
+    return _image(buf.getvalue()), src
 
 
 def tokens(name: str) -> list[str]:
@@ -251,10 +300,10 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
     # explicit reference (including its provenance) can reuse this model's prior image.
     explicit = {}
     for x in entry.get('ref_images') or []:
-        src = (f"{x['pdf']}#page={x.get('pdf_page', 0) + 1}&image={x.get('pdf_image', 0) + 1}"
+        src = (_pdf_url(x['pdf'], x.get('pdf_page', 0), x.get('pdf_image', 0), x.get('pdf_full_page') is True)
                if x.get('pdf') else x['url'])
         key = (src, x.get('page', ''), x.get('note', 'official image named by the production agent'))
-        explicit[key] = None
+        explicit[key] = bool(x.get('pdf')) and x.get('pdf_full_page') is True
     try:
         previous = json.loads((out / 'refs.json').read_text())
     except (OSError, ValueError):
@@ -271,7 +320,7 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
             if f.parent != d.resolve():
                 continue
             im = _image(f.read_bytes())
-            if _ok(im):
+            if _reference_ok(im, explicit[key]):
                 cached[key] = im
         except (OSError, KeyError, TypeError, ValueError):
             continue
@@ -301,16 +350,17 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
         except Exception:
             pass
     for x in entry.get('ref_images') or []:  # official images named in the catalog entry (with their page)
-        src = (f"{x['pdf']}#page={x.get('pdf_page', 0) + 1}&image={x.get('pdf_image', 0) + 1}"
+        src = (_pdf_url(x['pdf'], x.get('pdf_page', 0), x.get('pdf_image', 0), x.get('pdf_full_page') is True)
                if x.get('pdf') else x['url'])
         page = x.get('page', '')
         note = x.get('note', 'official image named by the production agent')
         try:
             if x.get('pdf'):
-                im, src = pdf_image(x['pdf'], x.get('pdf_page', 0), x.get('pdf_image', 0))
+                im, src = pdf_image(x['pdf'], x.get('pdf_page', 0), x.get('pdf_image', 0),
+                                    full_page=x.get('pdf_full_page') is True)
             else:
                 im, src = _image(_get(x['url'], 60)), x['url']
-            if _ok(im):
+            if _reference_ok(im, bool(x.get('pdf')) and x.get('pdf_full_page') is True):
                 keep(im, 'maker', src, page, note)
         except (urllib.error.URLError, TimeoutError, ConnectionError, ssl.SSLError) as exc:
             transient = (not isinstance(exc, urllib.error.HTTPError)
