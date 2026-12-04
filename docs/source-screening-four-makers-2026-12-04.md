@@ -38,5 +38,16 @@ independent publication review remain.
   checked routes did not establish exact eligible sources.
 
 The queue retains precise per-group findings as `source_audit_incomplete`.
-No outreach was sent. Coverage remains 212 published models; a conversion
-candidate is not a publication.
+No outreach was sent.
+
+## Publication follow-through
+
+Diana 7 passed independent visual/evidence reviews and all publication gates.
+Version `b3d6314168ba` is published; public page, GLB and release-image smoke
+checks passed. Coverage is now 213 published models in the tracked 2,142-listing
+scope. Reach endpoint clarification is in `docs/diana7-reach-check.md`; mass
+and source velocity conflicts remain disclosed without changing manufacturer
+geometry or guessing a specification revision.
+
+Full upstream notices deployed in website commit `71242c1`,
+Vercel deployment `dpl_6ghVUyymSU18FRGRE48FPVu7PP1r` (READY).
