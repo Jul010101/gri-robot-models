@@ -29,7 +29,21 @@ def expand(path: Path, repo_dir: Path, args: dict | None = None, out: Path | Non
     sa._eval_find = find
     sa._eval_dict['find'] = find
     sa._find.__globals__['_eval_find'] = find
-    doc = xacro.process_file(str(path), mappings={k: str(v) for k, v in (args or {}).items()})
+    # Older maker Xacros test this optional include with str.__len__(); modern
+    # Xacro rejects dunder access. Translate only this known expression, without
+    # editing source/includes or relaxing safe_eval for any other expression.
+    safe_eval = xacro.safe_eval
+
+    def legacy_extra_include(expr, *a, **kw):
+        if isinstance(expr, str) and expr.strip() == 'extra_xacro.__len__() > 0':
+            expr = 'len(extra_xacro) > 0'
+        return safe_eval(expr, *a, **kw)
+
+    xacro.safe_eval = legacy_extra_include
+    try:
+        doc = xacro.process_file(str(path), mappings={k: str(v) for k, v in (args or {}).items()})
+    finally:
+        xacro.safe_eval = safe_eval
     out = out or Path(path).with_suffix('').with_suffix('.gri.urdf')
     out.write_text(doc.toprettyxml(indent=' '))
     return out
