@@ -1377,6 +1377,103 @@ CATALOG = [
                        zh='此模型展示配备傅利叶灵巧手的GR1T1版本，不代表其他手部选项或GR-1 Pro版本。'),
                   dict(en='Upstream naming inconsistency: Fourier places this file in its GR1T1 directory, but the URDF robot tag says gr1t2.',
                        zh='上游命名存在不一致：傅利叶将此文件置于GR1T1目录中，但URDF的robot标签写为gr1t2。'))),
+    # Official Orbbec source candidates; technical holds are recorded, not corrected by guessing.
+    *[dict(
+        gri=slug, cat=category,
+        src='git:https://github.com/orbbec/OrbbecSDK_ROS2@'
+            'ffba347cadc96d0457a91af59fc06cdf86052728:'
+            f'orbbec_description/urdf/test_{model}.urdf.xacro',
+        variant=f'{name} — static source exterior; geometry audit hold',
+        author='Orbbec 3D Technology, Inc. (2023); SolidWorks URDF exporter metadata retained',
+        origin='maker', license='Apache-2.0',
+        license_file=['LICENSE', 'NOTICE', 'orbbec_description/package.xml',
+                      f'orbbec_description/urdf/test_{model}.urdf.xacro',
+                      f'orbbec_description/urdf/{shared}.urdf.xacro'],
+        opts=dict(mesh_colours=True, motion=r'(?!)', explode=0, internals=False,
+                  parts={r'.*': 'body'}),
+        ref_pages=[page,
+                   'https://github.com/orbbec/OrbbecSDK_ROS2/tree/'
+                   'ffba347cadc96d0457a91af59fc06cdf86052728/orbbec_description'],
+        claims=[
+            f'Exact published DB slug {slug} and queue identity checked read-only. '
+            f'Maker {name} page specifies W x H x D = {dimensions} mm. '
+            f'DB snapshot, maker-page capture, mesh SHA-256s, transforms/materials and dimension '
+            f'comparison are retained in review/{slug}/sources/.',
+            f'The maker test_{model} wrapper explicitly includes {shared}.urdf.xacro. '
+            'Shared 335/336 and 335L/336L descriptions are upstream mappings, not a claim '
+            'that distinct retail variants have identical exterior details or optics.',
+            'Root Apache-2.0 and the orbbec_description package Apache-2.0 declaration cover '
+            'the official description/meshes; no asset carve-out found. Root NOTICE and both '
+            'Xacro files are reproduced in LICENSE, retaining the original SolidWorks exporter '
+            'metadata, including Stephen Brawner where present, without asserting CAD authorship.',
+            'Source STL coordinates are imported in metres with original Xacro transforms and '
+            'RGBA materials. No dimension-fitting scale, mesh deletion, transform correction or '
+            'invented internal geometry. Frame-named meshes include real-looking optical/housing '
+            'geometry and sometimes additional open planar fragments; names are not removal proof.',
+            audit,
+        ],
+        limits=(
+            dict(en='Static source exterior candidate only. Joint animation, exploded view and '
+                    'internals are disabled. Zero animated joints does not mean zero physical '
+                    'optics, sensors or electronics. Source CAD colours are not verified retail finishes.',
+                 zh='仅为源文件静态外观候选模型。禁用关节动画、爆炸视图和内部结构。'
+                    '零动画关节不表示没有真实光学器件、传感器或电子元件；CAD颜色未经实物验证。'),
+            dict(en=audit,
+                 zh='源几何仍有技术待核实项：保留原始网格、材质和坐标变换，未通过缩放、删除或猜测修正。'
+                    '详细尺寸差异及待核实项见来源审计。'),
+        ),
+    ) for slug, category, name, model, shared, page, dimensions, audit in (
+        ('orbbec-gemini-2', 'lidar', 'Gemini 2', 'gemini_2', 'gemini_2',
+         'https://www.orbbec.com/products/stereo-vision-camera/gemini-2/',
+         '90 x 25 x 30',
+         'Hold: source W/H/D envelope is 89.4268/25.0247/30.1547 mm. Optical-frame meshes '
+         'include duplicate lens-like bodies and separate four-triangle open fragments; RGB frame '
+         'and optical-frame orientation differs. These require geometric interpretation before release.'),
+        ('orbbec-gemini-2-l', 'lidar', 'Gemini 2 L', 'gemini_2_L', 'gemini_2_L',
+         'https://www.orbbec.com/products/stereo-vision-camera/gemini-2l/',
+         '124 x 29 x 26 (plus/minus 0.5)',
+         'Hold: source W/H/D envelope is 124.0000/31.4900/27.6779 mm, exceeding the maker '
+         'height/depth despite a 124/29/26 mm housing mesh. Optical meshes include open fragments '
+         'and heavily disconnected faces; the IMU mesh mixes a cuboid with open planes. No mesh omitted.'),
+        ('orbbec-gemini-335', 'other-component', 'Gemini 335', 'gemini_335', 'gemini_335_336',
+         'https://www.orbbec.com/products/stereo-vision-camera/gemini-335/',
+         '90 x 25 x 30',
+         'Hold: upstream camera_left_ir_frame visual origin is -25 0 0 metres, producing '
+         '25010.6000 mm assembly depth. Housing alone is about 89.4598/25.0247/30.0000 mm W/H/D. '
+         'Do not infer a millimetre correction or remove the physical-looking IR lens mesh.'),
+        ('orbbec-gemini-336', 'lidar', 'Gemini 336', 'gemini_336', 'gemini_335_336',
+         'https://www.orbbec.com/products/stereo-vision-camera/gemini-336/',
+         '90 x 25 x 30.7',
+         'Hold: shared source camera_left_ir_frame visual origin is -25 0 0 metres, producing '
+         '25010.6000 mm assembly depth. Shared housing depth is 30.0000 mm versus this variant '
+         '30.7 mm maker specification. No transform or variant correction inferred.'),
+        ('orbbec-gemini-335l', 'other-component', 'Gemini 335L', 'gemini_335_L', 'gemini_335_L_336_L',
+         'https://www.orbbec.com/products/stereo-vision-camera/gemini-335l/',
+         '124 x 29 x 27',
+         'Hold: source W/H/D envelope is 124.0223/29.0312/32.4400 mm, while housing depth is '
+         '27.0000 mm. Lens/IMU meshes contain separate four-triangle open fragments that extend '
+         'the envelope. Mixed physical and possible annotation geometry cannot be deleted by link name.'),
+        ('orbbec-gemini-336l', 'lidar', 'Gemini 336L', 'gemini_336_L', 'gemini_335_L_336_L',
+         'https://www.orbbec.com/products/stereo-vision-camera/gemini-336l/',
+         '124 x 29 x 27.7',
+         'Hold: source W/H/D envelope is 124.0223/29.0312/32.4400 mm and includes open planar '
+         'fragments mixed with lens/IMU meshes. Shared housing depth is 27.0000 mm versus this '
+         'variant 27.7 mm maker specification. No geometry deletion or rescaling inferred.'),
+        ('orbbec-gemini-335le', 'other-component', 'Gemini 335Le', 'gemini_335_Le', 'gemini_335_Le',
+         'https://www.orbbec.com/gemini-335le/',
+         '124 x 29 x 50',
+         'Hold: source W/H/D envelope 124.0221/29.0349/50.0002 mm agrees closely with maker '
+         'dimensions, but optical meshes mix lens solids with zero-thickness two-triangle planes. '
+         'The IMU-named mesh contains a full-width housing section; do not remove it as a marker. '
+         'Overlapping housing/frame geometry needs interpretation before release.'),
+        ('orbbec-gemini-335lg', 'other-component', 'Gemini 335Lg', 'gemini_335_Lg', 'gemini_335_Lg',
+         'https://www.orbbec.com/gemini-335lg/',
+         '124 x 29 x 36',
+         'Hold: source W/H/D envelope 124.0223/29.0289/36.0001 mm agrees closely with maker '
+         'dimensions. Source retains duplicated optical-frame lens geometry and an IMU mesh mixing '
+         'a cuboid, four open triangles and a small disconnected fragment; no whole frame is safe '
+         'to omit based on its name. CAD materials are not verified physical finishes.'),
+    )],
     *[dict(gri=f'intel-realsense-{model}', cat='other-component',
            src='git:https://github.com/realsenseai/realsense-ros@960306819f45006ca3f903aa046bed32c509679a:'
                f'realsense2_description/urdf/test_{model}_camera.urdf.xacro',
