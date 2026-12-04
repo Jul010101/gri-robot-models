@@ -20,6 +20,8 @@ import http.cookiejar
 import io
 import json
 import re
+import ssl
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -245,6 +247,34 @@ def media(robot_id: str, keep, seen: set, n_img: int = 2, n_vid: int = 2) -> Non
 def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dict]:
     d = out / 'refs'
     d.mkdir(parents=True, exist_ok=True)
+    # Capture decoded images before numbered files are deleted or reused. Only an exact
+    # explicit reference (including its provenance) can reuse this model's prior image.
+    explicit = {}
+    for x in entry.get('ref_images') or []:
+        src = (f"{x['pdf']}#page={x.get('pdf_page', 0) + 1}&image={x.get('pdf_image', 0) + 1}"
+               if x.get('pdf') else x['url'])
+        key = (src, x.get('page', ''), x.get('note', 'official image named by the production agent'))
+        explicit[key] = None
+    try:
+        previous = json.loads((out / 'refs.json').read_text())
+    except (OSError, ValueError):
+        previous = []
+    cached = {}
+    for r in previous if isinstance(previous, list) else []:
+        if not isinstance(r, dict) or r.get('kind') != 'maker':
+            continue
+        key = (r.get('image_url'), r.get('page'), r.get('note'))
+        if not all(isinstance(v, str) for v in key) or key not in explicit:
+            continue
+        try:
+            f = (out / r['file']).resolve()
+            if f.parent != d.resolve():
+                continue
+            im = _image(f.read_bytes())
+            if _ok(im):
+                cached[key] = im
+        except (OSError, KeyError, TypeError, ValueError):
+            continue
     for f in d.glob('*'):
         f.unlink()
     refs: list[dict] = []
@@ -271,13 +301,25 @@ def collect(entry: dict, robot: dict, out: Path, max_maker: int = 2) -> list[dic
         except Exception:
             pass
     for x in entry.get('ref_images') or []:  # official images named in the catalog entry (with their page)
+        src = (f"{x['pdf']}#page={x.get('pdf_page', 0) + 1}&image={x.get('pdf_image', 0) + 1}"
+               if x.get('pdf') else x['url'])
+        page = x.get('page', '')
+        note = x.get('note', 'official image named by the production agent')
         try:
             if x.get('pdf'):
                 im, src = pdf_image(x['pdf'], x.get('pdf_page', 0), x.get('pdf_image', 0))
             else:
                 im, src = _image(_get(x['url'], 60)), x['url']
             if _ok(im):
-                keep(im, 'maker', src, x.get('page', ''), x.get('note', 'official image named by the production agent'))
+                keep(im, 'maker', src, page, note)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ssl.SSLError) as exc:
+            transient = (not isinstance(exc, urllib.error.HTTPError)
+                         or exc.code in (408, 425, 429) or 500 <= exc.code <= 599)
+            im = cached.get((src, page, note))
+            if transient and im is not None:
+                keep(im, 'maker', src, page, note)
+                refs[-1]['cache_fallback'] = True
+                refs[-1]['cache_fallback_reason'] = f'{type(exc).__name__}: {exc}'
         except Exception:
             pass
     seen = {r['image_url'] for r in refs}

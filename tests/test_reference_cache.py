@@ -1,0 +1,106 @@
+import io
+import json
+import ssl
+from urllib.error import HTTPError, URLError
+
+import numpy as np
+import pytest
+from PIL import Image
+
+from gri_models.review import references as refs
+
+
+URL = 'https://maker.example/rm65.png'
+ENTRY = {'ref_images': [{'url': URL, 'page': 'https://maker.example/rm65',
+                         'note': 'Exact official RM65 image'}]}
+
+
+def image_bytes(seed):
+    data = np.random.default_rng(seed).integers(0, 256, (320, 320, 3), dtype=np.uint8)
+    buf = io.BytesIO()
+    Image.fromarray(data).save(buf, format='PNG')
+    return buf.getvalue()
+
+
+@pytest.fixture(autouse=True)
+def isolate(monkeypatch):
+    monkeypatch.setattr(refs, 'maker_pages', lambda *a: [])
+    monkeypatch.setattr(refs, 'commons', lambda *a: [])
+    monkeypatch.setattr(refs, 'upstream_renders', lambda *a: [])
+
+
+def fetch(monkeypatch, result):
+    def get(url, *args):
+        if isinstance(result, Exception):
+            raise result
+        return result
+    monkeypatch.setattr(refs, '_get', get)
+
+
+def prior(monkeypatch, tmp_path):
+    fetch(monkeypatch, image_bytes(1))
+    result = refs.collect(ENTRY, {}, tmp_path)
+    assert len(result) == 1
+    return result[0]
+
+
+@pytest.mark.parametrize('error', [
+    URLError('temporary failure'), ssl.SSLError('TLS interrupted'), TimeoutError(),
+    HTTPError(URL, 503, 'unavailable', {}, None),
+])
+def test_failure_after_valid_download_reuses_exact_provenance(monkeypatch, tmp_path, error):
+    original = prior(monkeypatch, tmp_path)
+    fetch(monkeypatch, error)
+    for _ in range(2):
+        result = refs.collect(ENTRY, {}, tmp_path)
+        assert len(result) == 1
+        for key in ('image_url', 'page', 'note'):
+            assert result[0][key] == original[key]
+        assert result[0]['cache_fallback'] is True
+        assert type(error).__name__ in result[0]['cache_fallback_reason']
+        assert refs._ok(refs._image((tmp_path / result[0]['file']).read_bytes()))
+        assert json.loads((tmp_path / 'refs.json').read_text()) == result
+
+
+def test_changed_url_same_filename_not_reused(monkeypatch, tmp_path):
+    prior(monkeypatch, tmp_path)
+    fetch(monkeypatch, URLError('temporary'))
+    changed = {'ref_images': [dict(ENTRY['ref_images'][0], url='https://other.example/rm65.png')]}
+    assert refs.collect(changed, {}, tmp_path) == []
+
+
+@pytest.mark.parametrize('data', [b'', b'corrupt'])
+def test_corrupt_cache_rejected(monkeypatch, tmp_path, data):
+    original = prior(monkeypatch, tmp_path)
+    (tmp_path / original['file']).write_bytes(data)
+    fetch(monkeypatch, URLError('temporary'))
+    assert refs.collect(ENTRY, {}, tmp_path) == []
+
+
+def test_fresh_download_wins(monkeypatch, tmp_path):
+    original = prior(monkeypatch, tmp_path)
+    old = (tmp_path / original['file']).read_bytes()
+    fresh = image_bytes(2)
+    fetch(monkeypatch, fresh)
+    result = refs.collect(ENTRY, {}, tmp_path)
+    assert 'cache_fallback' not in result[0]
+    actual = (tmp_path / result[0]['file']).read_bytes()
+    expected = io.BytesIO()
+    refs._image(fresh).save(expected, format='JPEG', quality=88)
+    assert actual == expected.getvalue()
+    assert actual != old
+
+
+@pytest.mark.parametrize('error', [
+    URLError('temporary'),
+    HTTPError(URL, 404, 'missing', {}, None),
+])
+def test_cache_miss_stays_missing(monkeypatch, tmp_path, error):
+    fetch(monkeypatch, error)
+    assert refs.collect(ENTRY, {}, tmp_path) == []
+
+
+def test_permanent_http_failure_does_not_reuse(monkeypatch, tmp_path):
+    prior(monkeypatch, tmp_path)
+    fetch(monkeypatch, HTTPError(URL, 404, 'missing', {}, None))
+    assert refs.collect(ENTRY, {}, tmp_path) == []
