@@ -332,3 +332,13 @@ This does not establish worldwide source absence.
 
 Continuing separate audits of remaining education/small complete robots and
 licensed actuator/component geometry.
+
+### DexHand021 Mass Production published
+
+After the active-DoF correction and independently confirmed wrong-photo removal,
+fresh visual and evidence reviews passed. Version `71c12556df6f` is published
+and passed public page, GLB, preview and front-image smoke checks. It is explicitly
+an exterior-only display: orbit enabled, articulation and explode disabled,
+because source joints do not represent the hardware's coupled actuation.
+Nonphysical target markers are omitted with exact checked declarations; physical
+meshes are preserved. Queue now records **212 live / 2,142 published listings**.

@@ -1,0 +1,136 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "71c12556df6f",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc0ec9ac3ffe40b8kieyeaSOOe",
+ "started": "2026-12-04T03:22:45Z",
+ "seconds": 53,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.dex-robot.com/en/productionDexhand",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DexRobot/dexrobot_urdf/eb5ecde3c71d5e88964d4bc37685bdaafea8e949/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DexRobot/dexrobot_urdf/eb5ecde3c71d5e88964d4bc37685bdaafea8e949/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/DexRobot/dexrobot_urdf/tree/eb5ecde3c71d/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/DexRobot/dexhand_sdk_cpp/9c59f7b7b52be9447289704d333cd0ec9a618f88/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/DexRobot/dexrobot_urdf/git/trees/eb5ecde3c71d5e88964d4bc37685bdaafea8e949?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/dexrobot-dexhand021-mass-production",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/dexrobot-dexhand021-mass-production)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/DexRobot/dexhand_sdk_cpp/contents/urdf-models/urdf-021/urdf/dexhand021_left.urdf?ref=9c59f7b7b52be9447289704d333cd0ec9a618f88",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/DexRobot/dexrobot_urdf/contents/urdf/dexhand021_left.urdf?ref=eb5ecde3c71d5e88964d4bc37685bdaafea8e949",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker's source is named dexhand021_left. Its URDF blob matches the URDF in the maker's SDK, whose README identifies DX021 as the five-finger DexHand-021M. The maker's Mass Production page describes a five-finger, 19-DoF hand, and the measured length matches its specification."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The maker's repository identifies the source as the left-hand full model. The label discloses that the GRI presentation is static and has articulation disabled; no options are claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root Apache-2.0 LICENSE, and its README describes the full model's meshes as part of the repository. The repository tree shows no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form, including conversions. Section 4 requires licence and applicable notice preservation and notices of changes; facts.json states that the repository LICENSE ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured model height is 292.615 mm, against the maker's 292.6 mm length. The other measured extents describe the whole posed hand and are not directly comparable to the maker's 113.2 × 56.5 mm dimensions."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source joint list contains 20 revolute entries versus the maker's 19 total DoF. The maker README says physical proximal/distal coupling is not encoded. The converted model has zero animated joints, explicitly disclosed as a viewer limitation rather than a hardware specification."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The presentation groups the hand as one part and enables only orbit; it discloses disabled articulation, explode and internals. The maker README identifies fingertip spheres and fingerpad boxes as visualization and policy markers rather than physical elements."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/DexRobot/dexrobot_urdf/tree/eb5ecde3c71d/urdf",
+   "https://raw.githubusercontent.com/DexRobot/dexrobot_urdf/eb5ecde3c71d5e88964d4bc37685bdaafea8e949/README.md",
+   "https://raw.githubusercontent.com/DexRobot/dexrobot_urdf/eb5ecde3c71d5e88964d4bc37685bdaafea8e949/LICENSE",
+   "https://api.github.com/repos/DexRobot/dexrobot_urdf/git/trees/eb5ecde3c71d5e88964d4bc37685bdaafea8e949?recursive=1",
+   "https://api.github.com/repos/DexRobot/dexrobot_urdf/contents/urdf/dexhand021_left.urdf?ref=eb5ecde3c71d5e88964d4bc37685bdaafea8e949",
+   "https://api.github.com/repos/DexRobot/dexhand_sdk_cpp/contents/urdf-models/urdf-021/urdf/dexhand021_left.urdf?ref=9c59f7b7b52be9447289704d333cd0ec9a618f88",
+   "https://raw.githubusercontent.com/DexRobot/dexhand_sdk_cpp/9c59f7b7b52be9447289704d333cd0ec9a618f88/README.md",
+   "https://www.dex-robot.com/en/productionDexhand",
+   "https://globalrobotindex.com/en/robots/dexrobot-dexhand021-mass-production (fetch returned HTTP 429)"
+  ],
+  "summary": "The maker's source and specifications support the static left-hand model, and the repository's Apache-2.0 licence permits the intended use; the live GRI listing could not be checked because it returned HTTP 429."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's source is named dexhand021_left. Its URDF blob matches the URDF in the maker's SDK, whose README identifies DX021 as the five-finger DexHand-021M. The maker's Mass Production page describes a five-finger, 19-DoF hand, and the measured length matches its specification.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker's repository identifies the source as the left-hand full model. The label discloses that the GRI presentation is static and has articulation disabled; no options are claimed.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root Apache-2.0 LICENSE, and its README describes the full model's meshes as part of the repository. The repository tree shows no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form, including conversions. Section 4 requires licence and applicable notice preservation and notices of changes; facts.json states that the repository LICENSE ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured model height is 292.615 mm, against the maker's 292.6 mm length. The other measured extents describe the whole posed hand and are not directly comparable to the maker's 113.2 × 56.5 mm dimensions.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source joint list contains 20 revolute entries versus the maker's 19 total DoF. The maker README says physical proximal/distal coupling is not encoded. The converted model has zero animated joints, explicitly disclosed as a viewer limitation rather than a hardware specification.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The presentation groups the hand as one part and enables only orbit; it discloses disabled articulation, explode and internals. The maker README identifies fingertip spheres and fingerpad boxes as visualization and policy markers rather than physical elements.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"https://github.com/DexRobot/dexrobot_urdf/tree/eb5ecde3c71d/urdf\",\n    \"https://raw.githubusercontent.com/DexRobot/dexrobot_urdf/eb5ecde3c71d5e88964d4bc37685bdaafea8e949/README.md\",\n    \"https://raw.githubusercontent.com/DexRobot/dexrobot_urdf/eb5ecde3c71d5e88964d4bc37685bdaafea8e949/LICENSE\",\n    \"https://api.github.com/repos/DexRobot/dexrobot_urdf/git/trees/eb5ecde3c71d5e88964d4bc37685bdaafea8e949?recursive=1\",\n    \"https://api.github.com/repos/DexRobot/dexrobot_urdf/contents/urdf/dexhand021_left.urdf?ref=eb5ecde3c71d5e88964d4bc37685bdaafea8e949\",\n    \"https://api.github.com/repos/DexRobot/dexhand_sdk_cpp/contents/urdf-models/urdf-021/urdf/dexhand021_left.urdf?ref=9c59f7b7b52be9447289704d333cd0ec9a618f88\",\n    \"https://raw.githubusercontent.com/DexRobot/dexhand_sdk_cpp/9c59f7b7b52be9447289704d333cd0ec9a618f88/README.md\",\n    \"https://www.dex-robot.com/en/productionDexhand\",\n    \"https://globalrobotindex.com/en/robots/dexrobot-dexhand021-mass-production (fetch returned HTTP 429)\"\n  ],\n  \"summary\": \"The maker's source and specifications support the static left-hand model, and the repository's Apache-2.0 licence permits the intended use; the live GRI listing could not be checked because it returned HTTP 429.\"\n}",
+ "sandbox": true,
+ "listing_sha": "9418b73a545d",
+ "evidence_basis": "02cd2f1a1e16"
+}
