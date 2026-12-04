@@ -414,3 +414,19 @@ establish equivalence to FT 300-S. Missing Hand-E-gripper versus live Hand-E is
 undergoing a live-record exact-identity check before any reuse or reconciliation.
 GitHub rate limiting curtailed further discovery; this is not an exhaustive
 manufacturer-wide result.
+
+#### Hand-E live-record reconciliation
+
+Live `robotiq-hand-e` (`679857db-d5d5-4db8-9692-6fe302a94ae4`) already has model
+`ec88d13b2fd2`, the explicitly labelled standard 50-mm maker description.
+`robotiq-hand-e-gripper` (`09355843-6c24-4b8d-9101-bc1b7edc41b1`) has no model row.
+The latter's 30 kg claim comes from vacuum/palletizing sources, and its active
+DoF quote describes “2-Finger”, not two independent actuators. Narrow retirement
+of those unsupported facts is underway; replacement values are not guessed.
+
+These are probably duplicate product records, not evidence of two distinct
+Hand-E SKUs. Canonical-record reconciliation or reviewed-model reuse remains to
+be decided after fixing contaminated facts. An absent revision name alone does
+not prove a mismatch. No merge, redirect, photo removal or model reassignment
+has been performed. The editorial ROS-release listing photo is not hardware
+revision evidence.
