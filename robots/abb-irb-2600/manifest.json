@@ -1,0 +1,476 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "abb-irb-2600",
+ "robot": "abb-irb-2600",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "IRB 2600-12/1.85 (12 kg, 1.85 m; explicit family representative)",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 7,
+  "faces": 58974,
+  "bytes": 311656
+ },
+ "height_m": 1.582,
+ "size_m": [
+  1.431,
+  0.538,
+  1.582
+ ],
+ "faces": 58974,
+ "bytes": 311656,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.5408,
+    0.0924,
+    -0.0104
+   ],
+   "faces": 15370
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.1787,
+    0.1748,
+    -0.0017
+   ],
+   "c": [
+    -0.26,
+    0.3669,
+    -0.013
+   ],
+   "faces": 9325
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.2244,
+    0.4016,
+    0.093
+   ],
+   "c": [
+    -0.1596,
+    0.8664,
+    0.1954
+   ],
+   "faces": 5734
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.2592,
+    0.6344,
+    0.0086
+   ],
+   "c": [
+    -0.0815,
+    1.3878,
+    0.0064
+   ],
+   "faces": 9568
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.5073,
+    0.6647,
+    0.0042
+   ],
+   "c": [
+    0.5049,
+    1.4595,
+    -0.0042
+   ],
+   "faces": 10848
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.6406,
+    0.6746,
+    0.0199
+   ],
+   "c": [
+    0.6382,
+    1.4693,
+    0.0115
+   ],
+   "faces": 3719
+  },
+  {
+   "node": "n6",
+   "name": "link_6",
+   "part": "flange",
+   "parent": "n5",
+   "ex": [
+    0.7055,
+    0.6675,
+    0.0221
+   ],
+   "c": [
+    0.7031,
+    1.4623,
+    0.0137
+   ],
+   "faces": 4410
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.5408,
+    0.0924,
+    -0.0104
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    -0.1596,
+    0.8664,
+    0.1954
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5"
+   ],
+   "anchor": [
+    0.6382,
+    1.4693,
+    0.0115
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n6"
+   ],
+   "anchor": [
+    0.7031,
+    1.4623,
+    0.0137
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "joint_1",
+   "type": "revolute",
+   "origin": [
+    -0.3145,
+    0.445,
+    0.0118
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limit": [
+    -3.1416,
+    3.1416
+   ],
+   "depth": 1,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_2",
+   "type": "revolute",
+   "origin": [
+    -0.1645,
+    0.445,
+    0.0118
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.6581,
+    2.7053
+   ],
+   "depth": 2,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_3",
+   "type": "revolute",
+   "origin": [
+    -0.1645,
+    1.345,
+    0.0118
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -3.1416,
+    1.309
+   ],
+   "depth": 3,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_4",
+   "type": "revolute",
+   "origin": [
+    -0.1645,
+    1.46,
+    0.0118
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limit": [
+    -6.9813,
+    6.9813
+   ],
+   "depth": 4,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_5",
+   "type": "revolute",
+   "origin": [
+    0.6305,
+    1.46,
+    0.0118
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -2.0944,
+    2.0944
+   ],
+   "depth": 5,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6"
+   ]
+  },
+  {
+   "name": "joint_6",
+   "type": "revolute",
+   "origin": [
+    0.7155,
+    1.46,
+    0.0118
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limit": [
+    -6.9813,
+    6.9813
+   ],
+   "depth": 6,
+   "child": "n6",
+   "moves": [
+    "n6"
+   ]
+  }
+ ],
+ "source": "gonzalocasas/abb / irb2600_12_185",
+ "source_url": "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/urdf",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/gonzalocasas/abb",
+  "commit": "157c1bd0e678017814e4929538450fd6be5535ad",
+  "file": "abb_irb2600_support/urdf/irb2600_12_185.xacro",
+  "format": "xacro",
+  "author": "ROS-Industrial community; Gonzalo Casas (PR229 flange-scale correction)",
+  "origin": "community",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-04T04:39:59Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "This family listing combines maxima from different variants. This model specifically shows the standard IRB 2600-12/1.85: 12 kg payload and 1.85 m reach, not a 20 kg / 1.85 m robot, Type C, IRB 2600ID or FoundryPlus2.",
+   "zh": "此系列页面汇总不同型号的最大参数。本模型仅展示标准IRB 2600-12/1.85：负载12公斤、臂展1.85米，并非20公斤/1.85米型号，也不是Type C、IRB 2600ID或FoundryPlus2版本。"
+  },
+  {
+   "en": "Community description from an unmerged ROS-Industrial contribution, not an ABB-approved model. The corrected tool flange is 63 mm in diameter. Exterior link geometry only; no controller, tooling or internal mechanisms.",
+   "zh": "模型来自尚未合并的ROS-Industrial社区贡献，不代表ABB认可。修正后的工具法兰直径为63毫米。仅包含连杆外形，不含控制器、工具或内部机构。"
+  },
+  {
+   "en": "Joint motion shows standard floor-mounted ranges only; wall/tilt mounting restrictions and extended multi-turn options are not modelled. Source effort values are placeholders, not torque ratings.",
+   "zh": "关节运动仅展示标准落地安装范围；未模拟壁挂/倾斜安装限制或扩展多圈选项。源文件力矩值是占位值，不代表额定扭矩。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "7 nodes in GLB, 7 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "304 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.582 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

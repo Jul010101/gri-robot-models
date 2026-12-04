@@ -1,0 +1,123 @@
+{
+ "role": "visual",
+ "protocol": 4,
+ "version": "d0de26498003",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc0a31801ffeOEAW4lrbILteQp",
+ "started": "2026-12-04T04:43:02Z",
+ "seconds": 22,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-video.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/04-video.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The base, long lower arm, boxy upper joint housing and slender wrist arm match the foreground robot in refs/03-video.jpg and the robot in refs/04-video.jpg, allowing for pose and accessories."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Link lengths and housing proportions are plausible against the video references despite the different poses."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "One articulated arm is present, with no visible duplicated links."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The base, arm housings, wrist and tool flange are present. External cabling and tooling seen in the video references are not represented; the listing discloses exterior link geometry only and no tooling."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "The links and flange appear connected at the expected joints in the assembled front and perspective views."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "No severe holes, spikes or shredded surfaces are apparent in the inspected assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The orange finish is consistent with the video references; the flange is distinguishable in grey."
+   },
+   "parts_labels": {
+    "result": "pass",
+    "note": "In parts.png, base, arm, wrist and flange colours correspond sensibly to their respective locations."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "Exploded-perspective.png separates recognizable links along their connections without sending pieces to unrelated locations."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "The exploded pieces appear to be exterior links and joint interfaces, not added internal mechanisms."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "External cabling visible on the foreground robot in the video reference is absent from the simplified model; the listing discloses that it shows exterior link geometry only.",
+    "where": "renders/perspective.png; refs/03-video.jpg",
+    "fix_hint": "Retain the exterior-geometry limitation, or add correctly sourced cabling if greater visual fidelity is desired."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/exploded-perspective.png",
+   "refs/03-video.jpg",
+   "refs/04-video.jpg"
+  ],
+  "summary": "The model is visually consistent with the referenced IRB 2600-style arm, with simplified external detail disclosed to visitors."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The base, long lower arm, boxy upper joint housing and slender wrist arm match the foreground robot in refs/03-video.jpg and the robot in refs/04-video.jpg, allowing for pose and accessories.\"},\"proportions\":{\"result\":\"pass\",\"note\":\"Link lengths and housing proportions are plausible against the video references despite the different poses.\"},\"limb_count\":{\"result\":\"pass\",\"note\":\"One articulated arm is present, with no visible duplicated links.\"},\"completeness\":{\"result\":\"pass\",\"note\":\"The base, arm housings, wrist and tool flange are present. External cabling and tooling seen in the video references are not represented; the listing discloses exterior link geometry only and no tooling.\"},\"attachment\":{\"result\":\"pass\",\"note\":\"The links and flange appear connected at the expected joints in the assembled front and perspective views.\"},\"mesh_quality\":{\"result\":\"pass\",\"note\":\"No severe holes, spikes or shredded surfaces are apparent in the inspected assembled views.\"},\"materials\":{\"result\":\"pass\",\"note\":\"The orange finish is consistent with the video references; the flange is distinguishable in grey.\"},\"parts_labels\":{\"result\":\"pass\",\"note\":\"In parts.png, base, arm, wrist and flange colours correspond sensibly to their respective locations.\"},\"exploded_view\":{\"result\":\"pass\",\"note\":\"Exploded-perspective.png separates recognizable links along their connections without sending pieces to unrelated locations.\"},\"no_invented_internals\":{\"result\":\"pass\",\"note\":\"The exploded pieces appear to be exterior links and joint interfaces, not added internal mechanisms.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"External cabling visible on the foreground robot in the video reference is absent from the simplified model; the listing discloses that it shows exterior link geometry only.\",\"where\":\"renders/perspective.png; refs/03-video.jpg\",\"fix_hint\":\"Retain the exterior-geometry limitation, or add correctly sourced cabling if greater visual fidelity is desired.\"}],\"sources_checked\":[\"renders/front.png\",\"renders/perspective.png\",\"renders/parts.png\",\"renders/exploded-perspective.png\",\"refs/03-video.jpg\",\"refs/04-video.jpg\"],\"summary\":\"The model is visually consistent with the referenced IRB 2600-style arm, with simplified external detail disclosed to visitors.\"}",
+ "sandbox": true,
+ "listing_sha": "a9d6ae743ad7",
+ "evidence_basis": "a9ba92452512"
+}

@@ -1,0 +1,244 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "d0de26498003",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc0a2c1c7ffebdErV10DUcZ0Kr",
+ "started": "2026-12-04T04:43:25Z",
+ "seconds": 86,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "grep",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://new.abb.com/products/robotics",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/urdf/irb2600_12_185.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/urdf/irb2600_12_185_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://new.abb.com/products/robotics/industrial-robots/irb-2600",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/SOURCE-CHECK.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/live-listing.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "grep",
+   "target": "sources/maker-specification.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/live-spec-sources.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/flange-comparison.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes/irb2600_12_185/visual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes/irb2600_12_165/visual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/maker-selected-pages.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/maker-specification.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/package.xml",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The listing describes an IRB 2600 family; the pinned xacro names abb_irb2600_12_185, and ABB identifies the 12/1.85 as an IRB 2600 variant. ABB confirms that 20 kg and 1.85 m are maxima of different variants."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source names the 12/1.85 variant, and ABB specifies its payload as 12 kg and reach as 1.85 m. The label explicitly presents it as a family representative."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned package manifest states that it contains the 3D models and declares Apache-2.0. The macro references meshes within that package; the inspected mesh directories show no separate licence. The package LICENSE includes the support and shared-resource licences and manifests."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form; section 4 requires licence and applicable notice preservation and notices of changes. The combined package LICENSE includes the licence texts and author manifests."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "ABB's Rev AG drawing p17 specifies 1,582 mm height in the illustrated pose, matching the measured 1.582 m; its shared base dimensions are consistent with the measured 0.676 × 0.515 m footprint. The 1.367 m zero-pose measurement is not directly comparable to maximum reach; ABB specifies 1.85 m nominal reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro has six revolute joints, matching the six axes in ABB's Rev AG p64 and the listing description."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The displayed groups and six joint controls correspond to the source links and joints. The limitations distinguish the family maxima, exclude tooling and internal mechanisms, and disclose that only default ranges are represented; the source limits match ABB's standard ranges on p64."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The listing photo is a generic ABB category image and visibly differs from the IRB 2600 depicted in ABB's dimensional drawing; it should not be presented as an exact product photo.",
+    "where": "GRI listing photo; refs/01-photo.jpg",
+    "fix_hint": "Replace it with an attributable, verified IRB 2600 family or 12/1.85 image, or clearly label it as illustrative."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "sources/live-listing.json",
+   "sources/live-spec-sources.json",
+   "sources/maker-specification.txt",
+   "sources/maker-selected-pages.pdf",
+   "sources/flange-comparison.json",
+   "sources/SOURCE-CHECK.md",
+   "refs/01-photo.jpg",
+   "sheet.png",
+   "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/urdf",
+   "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support",
+   "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes",
+   "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes/irb2600_12_165/visual",
+   "https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes/irb2600_12_185/visual",
+   "https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/urdf/irb2600_12_185.xacro",
+   "https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/urdf/irb2600_12_185_macro.xacro",
+   "https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/package.xml",
+   "https://new.abb.com/products/robotics",
+   "https://new.abb.com/products/robotics/industrial-robots/irb-2600"
+  ],
+  "summary": "The model is a correctly disclosed, Apache-licensed IRB 2600-12/1.85 family representative, but the listing's generic photo should be replaced or labelled illustrative."
+ },
+ "raw": "names abb_irb2600_12_185, and ABB identifies the 12/1.85 as an IRB 2600 variant. ABB confirms that 20 kg and 1.85 m are maxima of different variants.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source names the 12/1.85 variant, and ABB specifies its payload as 12 kg and reach as 1.85 m. The label explicitly presents it as a family representative.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned package manifest states that it contains the 3D models and declares Apache-2.0. The macro references meshes within that package; the inspected mesh directories show no separate licence. The package LICENSE includes the support and shared-resource licences and manifests.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form; section 4 requires licence and applicable notice preservation and notices of changes. The combined package LICENSE includes the licence texts and author manifests.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"ABB's Rev AG drawing p17 specifies 1,582 mm height in the illustrated pose, matching the measured 1.582 m; its shared base dimensions are consistent with the measured 0.676 × 0.515 m footprint. The 1.367 m zero-pose measurement is not directly comparable to maximum reach; ABB specifies 1.85 m nominal reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro has six revolute joints, matching the six axes in ABB's Rev AG p64 and the listing description.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The displayed groups and six joint controls correspond to the source links and joints. The limitations distinguish the family maxima, exclude tooling and internal mechanisms, and disclose that only default ranges are represented; the source limits match ABB's standard ranges on p64.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The listing photo is a generic ABB category image and visibly differs from the IRB 2600 depicted in ABB's dimensional drawing; it should not be presented as an exact product photo.\",\n      \"where\": \"GRI listing photo; refs/01-photo.jpg\",\n      \"fix_hint\": \"Replace it with an attributable, verified IRB 2600 family or 12/1.85 image, or clearly label it as illustrative.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"sources/live-listing.json\",\n    \"sources/live-spec-sources.json\",\n    \"sources/maker-specification.txt\",\n    \"sources/maker-selected-pages.pdf\",\n    \"sources/flange-comparison.json\",\n    \"sources/SOURCE-CHECK.md\",\n    \"refs/01-photo.jpg\",\n    \"sheet.png\",\n    \"https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/urdf\",\n    \"https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support\",\n    \"https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes\",\n    \"https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes/irb2600_12_165/visual\",\n    \"https://github.com/gonzalocasas/abb/tree/157c1bd0e678/abb_irb2600_support/meshes/irb2600_12_185/visual\",\n    \"https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/urdf/irb2600_12_185.xacro\",\n    \"https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/urdf/irb2600_12_185_macro.xacro\",\n    \"https://raw.githubusercontent.com/gonzalocasas/abb/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/package.xml\",\n    \"https://new.abb.com/products/robotics\",\n    \"https://new.abb.com/products/robotics/industrial-robots/irb-2600\"\n  ],\n  \"summary\": \"The model is a correctly disclosed, Apache-licensed IRB 2600-12/1.85 family representative, but the listing's generic photo should be replaced or labelled illustrative.\"\n}",
+ "sandbox": true,
+ "listing_sha": "a9d6ae743ad7",
+ "evidence_basis": "a9ba92452512"
+}

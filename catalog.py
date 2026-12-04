@@ -2062,6 +2062,27 @@ CATALOG += [
       # files) is a 0.63 m disk, not the tool flange (independent visual review, 30 Nov 2026; see upstream-proposals.md).
       for g, fam, f, v in (('abb-irb-4600', 'IRB 4600', 'irb4600_60_205', 'IRB 4600-60/2.05'),
                            ('abb-irb-6700', 'IRB 6700', 'irb6700_235_265', 'IRB 6700-235/2.65'))],
+    # IRB 2600 family representative: live listing explicitly combines family maxima (20 kg / 1.85 m).
+    # Unmerged ROS-Industrial PR229 corrects link_6 by 0.1; ABB 3HAC035959-001 Rev AG p61 specifies Ø63 mm.
+    dict(gri='abb-irb-2600', cat='industrial-arm',
+         src='git:https://github.com/gonzalocasas/abb@157c1bd0e678017814e4929538450fd6be5535ad:abb_irb2600_support/urdf/irb2600_12_185.xacro',
+         variant='IRB 2600-12/1.85 (12 kg, 1.85 m; explicit family representative)',
+         author='ROS-Industrial community; Gonzalo Casas (PR229 flange-scale correction)', origin='community',
+         license='Apache-2.0',
+         license_file=['abb_irb2600_support/LICENSE', 'abb_resources/LICENSE',
+                       'abb_irb2600_support/package.xml', 'abb_resources/package.xml'],
+         limits=(
+             dict(en='This family listing combines maxima from different variants. This model specifically shows the standard IRB 2600-12/1.85: 12 kg payload and 1.85 m reach, not a 20 kg / 1.85 m robot, Type C, IRB 2600ID or FoundryPlus2.',
+                  zh='此系列页面汇总不同型号的最大参数。本模型仅展示标准IRB 2600-12/1.85：负载12公斤、臂展1.85米，并非20公斤/1.85米型号，也不是Type C、IRB 2600ID或FoundryPlus2版本。'),
+             dict(en='Community description from an unmerged ROS-Industrial contribution, not an ABB-approved model. The corrected tool flange is 63 mm in diameter. Exterior link geometry only; no controller, tooling or internal mechanisms.',
+                  zh='模型来自尚未合并的ROS-Industrial社区贡献，不代表ABB认可。修正后的工具法兰直径为63毫米。仅包含连杆外形，不含控制器、工具或内部机构。'),
+             dict(en='Joint motion shows standard floor-mounted ranges only; wall/tilt mounting restrictions and extended multi-turn options are not modelled. Source effort values are placeholders, not torque ratings.',
+                  zh='关节运动仅展示标准落地安装范围；未模拟壁挂/倾斜安装限制或扩展多圈选项。源文件力矩值是占位值，不代表额定扭矩。')),
+         ref_pages=['https://www.abb.com/global/en/areas/robotics/products/robots/articulated-robots/medium-robots/irb-2600',
+                    'https://github.com/ros-industrial/abb/pull/229'],
+         pdf='https://search.abb.com/library/Download.aspx?DocumentID=3HAC035959-001',
+         claims=['ABB 3HAC035959-001 Rev AG: p17 identifies IRB2600-12/1.85 dimensions (900 mm lower arm, 1582 mm zero-pose top height); p16 shared dimensions 445/150/115/795/85 mm; p61 tool flange diameter 63 mm; p64 standard joint ranges; p65 working-envelope radius 1853 mm (nominal reach 1.85 m).',
+                 'Live DB listing and source3343 explicitly identify a family with 20 kg and 1850 mm maxima. The generic ABB articulated-robots header photo is not exact-model identity evidence. Local original PDF, listing snapshot and source closure are in review/abb-irb-2600/sources/.']),
     # GoFa: the listing's figures (5 kg, 950 mm) are those of the CRB 15000-5/0.95; the support package carries
     # its own Apache-2.0 LICENSE.
     dict(gri='abb-robotics-gofa-crb-15000', cat='cobot', src=ABB + 'abb_crb15000_support/urdf/crb15000_5_95.xacro',
