@@ -1,0 +1,236 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "b3d6314168ba",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc0c31519ffeFI6nlK1KQykD5u",
+ "started": "2026-12-04T04:08:06Z",
+ "seconds": 55,
+ "tools_used": [
+  "read",
+  "read",
+  "glob",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "glob",
+   "target": "**/*",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.agile-robots.cn/product/3",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa7/robots/diana7",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgileRobots-APAC/diana_description/blob/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/NOTICE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/Diana_7_Tech-Data-Sheet.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/measurements-and-closure.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/conversion-evidence.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/live-db.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/Diana_7_Tech-Data-Sheet-page2.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/NOTICE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/robots/diana7/diana7.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/README.md",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/README.md)"
+  },
+  {
+   "tool": "read",
+   "target": "sources/pinned/robots/diana7/kinematics.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/pinned/robots/diana7/joint_limits.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/Diana_7_Tech-Data-Sheet.pdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/meshes/robots/diana7",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned xacro explicitly selects diana7; the repository NOTICE distinguishes Diana7 from Diana7G2. The maker's Diana 7 page specifies 7 kg and seven axes, consistent with the listing and source. The rendered arm resembles the maker image."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The xacro selects diana7 with hand=false, and the rendered model shows a bare arm without a tool or control box. The supplied measurements report seven moving joints."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository contains the Diana 7 descriptions and mesh folders under its root licence. Its NOTICE identifies the Franka-derived material and a separate head accessory; no mesh exclusion was found in the checked sources. The package includes the Agile and Franka NOTICE."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form, including conversions. The package contains the licence and upstream NOTICE; redistribution remains subject to its notice and modification requirements."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The reported 190 mm base matches the maker's 190 mm diameter, and source kinematic spans approximately match the maker drawing's 285, 458 and 455 mm labels. However, the reported 1.038 m farthest-geometry measurement is not directly comparable to the maker's 923 mm workspace radius; exact reach agreement is unresolved."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The supplied expanded-model measurements report seven moving revolute joints; the maker's Diana 7 page specifies seven degrees of freedom."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The displayed groups and exploded render represent the eight source visual bodies, not claimed internal hardware. The label excludes the tool and control box, and the explode note says separation is not a disassembly procedure."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The viewer shows no limitation explaining that the source model's workspace and motion characteristics have not been validated against the physical robot. The source joint-speed limits also differ from the maker's published values.",
+    "where": "model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "Add a visitor-facing limitation that the model is a visual/kinematic representation, not a validated workspace or motion simulation; resolve the reach definition before claiming exact reach."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "sources/live-db.json",
+   "sources/measurements-and-closure.json",
+   "sources/conversion-evidence.md",
+   "sources/pinned/robots/diana7/kinematics.yaml",
+   "sources/pinned/robots/diana7/joint_limits.yaml",
+   "sources/Diana_7_Tech-Data-Sheet.txt",
+   "sources/Diana_7_Tech-Data-Sheet.pdf",
+   "sources/Diana_7_Tech-Data-Sheet-page2.png",
+   "refs/02-maker.jpg",
+   "renders/perspective.png",
+   "renders/exploded-perspective.png",
+   "https://www.agile-robots.cn/product/3",
+   "https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa7/robots/diana7",
+   "https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6",
+   "https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/meshes/robots/diana7",
+   "https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/robots/diana7/diana7.urdf.xacro",
+   "https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/NOTICE"
+  ],
+  "summary": "Identity and licensing pass, but exact workspace agreement remains unverified and should be disclosed to viewers."
+ },
+ "raw": "result\": \"pass\",\n      \"note\": \"The pinned xacro explicitly selects diana7; the repository NOTICE distinguishes Diana7 from Diana7G2. The maker's Diana 7 page specifies 7 kg and seven axes, consistent with the listing and source. The rendered arm resembles the maker image.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The xacro selects diana7 with hand=false, and the rendered model shows a bare arm without a tool or control box. The supplied measurements report seven moving joints.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository contains the Diana 7 descriptions and mesh folders under its root licence. Its NOTICE identifies the Franka-derived material and a separate head accessory; no mesh exclusion was found in the checked sources. The package includes the Agile and Franka NOTICE.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 section 2 permits public display, derivative works and distribution in source or object form, including conversions. The package contains the licence and upstream NOTICE; redistribution remains subject to its notice and modification requirements.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The reported 190 mm base matches the maker's 190 mm diameter, and source kinematic spans approximately match the maker drawing's 285, 458 and 455 mm labels. However, the reported 1.038 m farthest-geometry measurement is not directly comparable to the maker's 923 mm workspace radius; exact reach agreement is unresolved.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The supplied expanded-model measurements report seven moving revolute joints; the maker's Diana 7 page specifies seven degrees of freedom.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The displayed groups and exploded render represent the eight source visual bodies, not claimed internal hardware. The label excludes the tool and control box, and the explode note says separation is not a disassembly procedure.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The viewer shows no limitation explaining that the source model's workspace and motion characteristics have not been validated against the physical robot. The source joint-speed limits also differ from the maker's published values.\",\n      \"where\": \"model_on_gri.limitations_shown_to_visitors\",\n      \"fix_hint\": \"Add a visitor-facing limitation that the model is a visual/kinematic representation, not a validated workspace or motion simulation; resolve the reach definition before claiming exact reach.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"sources/live-db.json\",\n    \"sources/measurements-and-closure.json\",\n    \"sources/conversion-evidence.md\",\n    \"sources/pinned/robots/diana7/kinematics.yaml\",\n    \"sources/pinned/robots/diana7/joint_limits.yaml\",\n    \"sources/Diana_7_Tech-Data-Sheet.txt\",\n    \"sources/Diana_7_Tech-Data-Sheet.pdf\",\n    \"sources/Diana_7_Tech-Data-Sheet-page2.png\",\n    \"refs/02-maker.jpg\",\n    \"renders/perspective.png\",\n    \"renders/exploded-perspective.png\",\n    \"https://www.agile-robots.cn/product/3\",\n    \"https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa7/robots/diana7\",\n    \"https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6\",\n    \"https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/meshes/robots/diana7\",\n    \"https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/robots/diana7/diana7.urdf.xacro\",\n    \"https://raw.githubusercontent.com/AgileRobots-APAC/diana_description/b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/NOTICE\"\n  ],\n  \"summary\": \"Identity and licensing pass, but exact workspace agreement remains unverified and should be disclosed to viewers.\"\n}",
+ "sandbox": true,
+ "listing_sha": "f21578e8f07f",
+ "evidence_basis": "60d2e298eee0"
+}

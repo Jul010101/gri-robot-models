@@ -1,0 +1,510 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "agile-robots-diana-7",
+ "robot": "agile-robots-diana-7",
+ "asset": false,
+ "options": [],
+ "category": "cobot",
+ "variant": "Diana 7 — bare seven-axis arm, no tool or control box",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 8,
+  "faces": 171998,
+  "bytes": 890664
+ },
+ "height_m": 1.317,
+ "size_m": [
+  0.268,
+  0.208,
+  1.317
+ ],
+ "faces": 171998,
+ "bytes": 890664,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit",
+  "explode",
+  "parts",
+  "joints"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "diana7_link0",
+   "part": "base",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0019,
+    0.0096,
+    0.0074
+   ],
+   "faces": 15862
+  },
+  {
+   "node": "n1",
+   "name": "diana7_link1",
+   "part": "arm",
+   "parent": "n0",
+   "ex": [
+    0.006,
+    0.2272,
+    -0.0296
+   ],
+   "c": [
+    0.0041,
+    0.2368,
+    -0.0222
+   ],
+   "faces": 15566
+  },
+  {
+   "node": "n2",
+   "name": "diana7_link2",
+   "part": "arm",
+   "parent": "n1",
+   "ex": [
+    0.0082,
+    0.3057,
+    0.044
+   ],
+   "c": [
+    0.0063,
+    0.3153,
+    0.0514
+   ],
+   "faces": 8372
+  },
+  {
+   "node": "n3",
+   "name": "diana7_link3",
+   "part": "arm",
+   "parent": "n2",
+   "ex": [
+    0.0319,
+    0.547,
+    -0.0168
+   ],
+   "c": [
+    0.0343,
+    0.6,
+    -0.0203
+   ],
+   "faces": 28102
+  },
+  {
+   "node": "n4",
+   "name": "diana7_link4",
+   "part": "arm",
+   "parent": "n3",
+   "ex": [
+    0.0479,
+    0.7155,
+    0.0468
+   ],
+   "c": [
+    0.0503,
+    0.7685,
+    0.0433
+   ],
+   "faces": 11518
+  },
+  {
+   "node": "n5",
+   "name": "diana7_link5",
+   "part": "wrist",
+   "parent": "n4",
+   "ex": [
+    0.0176,
+    0.9637,
+    0.0484
+   ],
+   "c": [
+    0.0172,
+    1.0397,
+    0.045
+   ],
+   "faces": 35260
+  },
+  {
+   "node": "n6",
+   "name": "diana7_link6",
+   "part": "wrist",
+   "parent": "n5",
+   "ex": [
+    -0.058,
+    1.1212,
+    -0.0051
+   ],
+   "c": [
+    -0.0585,
+    1.1972,
+    -0.0085
+   ],
+   "faces": 46646
+  },
+  {
+   "node": "n7",
+   "name": "diana7_link7",
+   "part": "flange",
+   "parent": "n6",
+   "ex": [
+    -0.0822,
+    1.2279,
+    0.0033
+   ],
+   "c": [
+    -0.0826,
+    1.3039,
+    -0.0001
+   ],
+   "faces": 10672
+  }
+ ],
+ "parts": [
+  {
+   "part": "base",
+   "nodes": [
+    "n0"
+   ],
+   "anchor": [
+    -0.0019,
+    0.0096,
+    0.0074
+   ],
+   "fields": [
+    "mounting",
+    "controller"
+   ]
+  },
+  {
+   "part": "arm",
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "anchor": [
+    0.0343,
+    0.6,
+    -0.0203
+   ],
+   "fields": [
+    "joint_speed_dps",
+    "dof",
+    "force_sensing"
+   ]
+  },
+  {
+   "part": "wrist",
+   "nodes": [
+    "n5",
+    "n6"
+   ],
+   "anchor": [
+    0.0172,
+    1.0397,
+    0.045
+   ],
+   "fields": [
+    "repeatability_mm",
+    "max_tcp_speed_ms"
+   ]
+  },
+  {
+   "part": "flange",
+   "nodes": [
+    "n7"
+   ],
+   "anchor": [
+    -0.0826,
+    1.3039,
+    -0.0001
+   ],
+   "fields": [
+    "payload_kg",
+    "reach_mm"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "diana7_joint1",
+   "type": "revolute",
+   "origin": [
+    0.0071,
+    0.2856,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.1241,
+    3.1241
+   ],
+   "depth": 2,
+   "child": "n1",
+   "moves": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "diana7_joint2",
+   "type": "revolute",
+   "origin": [
+    0.0071,
+    0.2856,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    -1.5708,
+    1.5708
+   ],
+   "depth": 3,
+   "child": "n2",
+   "moves": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "diana7_joint3",
+   "type": "revolute",
+   "origin": [
+    0.0071,
+    0.7442,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.1241,
+    3.1241
+   ],
+   "depth": 4,
+   "child": "n3",
+   "moves": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "diana7_joint4",
+   "type": "revolute",
+   "origin": [
+    0.0721,
+    0.7442,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limit": [
+    0.0,
+    3.0543
+   ],
+   "depth": 5,
+   "child": "n4",
+   "moves": [
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "diana7_joint5",
+   "type": "revolute",
+   "origin": [
+    0.0193,
+    1.1996,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.1241,
+    3.1241
+   ],
+   "depth": 6,
+   "child": "n5",
+   "moves": [
+    "n5",
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "diana7_joint6",
+   "type": "revolute",
+   "origin": [
+    0.0071,
+    1.1996,
+    -0.0
+   ],
+   "axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "limit": [
+    -3.1241,
+    3.1241
+   ],
+   "depth": 7,
+   "child": "n6",
+   "moves": [
+    "n6",
+    "n7"
+   ]
+  },
+  {
+   "name": "diana7_joint7",
+   "type": "revolute",
+   "origin": [
+    -0.0799,
+    1.3165,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "limit": [
+    -3.1241,
+    3.1241
+   ],
+   "depth": 8,
+   "child": "n7",
+   "moves": [
+    "n7"
+   ]
+  }
+ ],
+ "source": "AgileRobots-APAC/diana_description / diana7",
+ "source_url": "https://github.com/AgileRobots-APAC/diana_description/tree/b7c51d45ffa7/robots/diana7",
+ "license": "Apache-2.0: Apache License",
+ "provenance": {
+  "repository": "https://github.com/AgileRobots-APAC/diana_description",
+  "commit": "b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6",
+  "file": "robots/diana7/diana7.urdf.xacro",
+  "format": "xacro",
+  "author": "Agile Robots SE; Franka Robotics GmbH (description framework)",
+  "origin": "maker",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-04T04:06:03Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": []
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache License"
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "8 nodes in GLB, 8 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "4 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "869 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.317 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

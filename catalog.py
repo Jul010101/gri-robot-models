@@ -61,6 +61,67 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
 
 CATALOG = [
     dict(
+        gri='agile-robots-diana-7', cat='cobot',
+        src='git:https://github.com/AgileRobots-APAC/diana_description@'
+            'b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6:robots/diana7/diana7.urdf.xacro',
+        variant='Diana 7 — bare seven-axis arm, no tool or control box',
+        author='Agile Robots SE; Franka Robotics GmbH (description framework)',
+        origin='maker', fidelity=3, license='Apache-2.0',
+        license_file=['LICENSE', 'NOTICE'],
+        opts=dict(
+            xacro_args=dict(hand='false', gazebo='false', with_sc='false'),
+            parts={r'^diana7_link0$': 'base', r'^diana7_link[1-4]$': 'arm',
+                   r'^diana7_link[56]$': 'wrist', r'^diana7_link7$': 'flange'},
+        ),
+        ref_pages=[
+            'https://www.agile-robots.cn/product/3',
+            'https://agile-robots.com/en/products/diana-7',
+            'https://agile-robots.com/media/files/products/diana-7/'
+            'Agile-Robots_Diana_7_Tech-Data-Sheet.pdf#page=2',
+            'https://github.com/AgileRobots-APAC/diana_description/tree/'
+            'b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6/robots/diana7',
+        ],
+        ref_images=[dict(
+            url='https://resource.agile-robots.cn/slgw/images/'
+                '%E9%A6%96%E9%A1%B5-%E4%BA%A7%E5%93%81%E6%A5%BC%E5%B1%82-Diana%207'
+                '%EF%BC%88%E9%85%8D%E5%9B%BE%EF%BC%89%E4%B8%A4%E5%80%8D300.jpg',
+            page='https://www.agile-robots.cn/product/3',
+            note='Exact Diana 7 maker photograph retained as the live listing image source; not G2.',
+        )],
+        claims=[
+            'Conversion candidate only, not independently reviewed or approved for publication. '
+            'Live DB robot c89128c1-0cfb-4324-adbd-3fabdc196fc0 is published Diana 7 by Agile Robots; '
+            'source 329 is https://www.agile-robots.cn/product/3. Current specs: 7 axes, '
+            '7 kg payload, 923 mm reach, 28 kg body mass and 0.05 mm repeatability.',
+            'Exact source selector is diana7, not diana7g2 or Diana 7 Med. '
+            'Maker NOTICE explicitly names the three distinct supported Diana models.',
+            'Unaltered maker drawing and extracted full-page evidence are retained under '
+            'review/agile-robots-diana-7/sources. Technical data sheet SHA256 '
+            '00910d99117ed4c03c16fc8b424caf6dce09bdc4fd80009f5999030347277ecd. '
+            'The sheet states 26 kg, differing from the live listing 28 kg; '
+            'source velocity limits also differ from the sheet. Do not overwrite source limits '
+            'or treat the simulation as verified dynamics.',
+            'At source zero pose the unscaled visual bounds are 267.711 x 208.008 x 1316.500 mm. '
+            'Major vertical kinematic spans 285.6, 458.6 and 455.4 mm correspond closely to '
+            'the maker drawing labels 285, 458 and 455 mm. All seven position limits match '
+            'the drawing. The drawing 1208/1448 mm labels describe the workspace envelope, '
+            'not this zero-pose exterior height. Its wrist is posed differently. '
+            'Zero-pose shoulder-to-flange distance is about 1034.6 mm versus the nominal '
+            '923 mm workspace radius; reach-definition/kinematic agreement remains unresolved. '
+            'Do not scale the mesh to force agreement or infer exact reach validation.',
+            'Eight source visual meshes and eight collision meshes close locally; DAE files '
+            'have no external image dependencies. Preserve full Apache-2.0 LICENSE and original '
+            'Agile/Franka NOTICE. Optional Franka-derived head and end effectors are not selected.',
+        ],
+        limitations=[dict(
+            en='Maker description of the bare Diana 7 arm. No tool, control box or reconstructed '
+               'internals. Source joint speeds differ from the product sheet; simulated motion '
+               'is not validated hardware performance.',
+            zh='制造商发布的Diana 7裸臂模型，不含工具、控制箱或重建的内部结构。'
+               '源文件关节速度与产品资料不同；模拟运动不代表已验证的硬件性能。',
+        )],
+    ),
+    dict(
         gri='ghost-robotics-vision-60', cat='quadruped',
         src='git:https://github.com/SafeRoboticsLab/GhostSDK@'
             'b67ae68ca1b2b1eab65b6e34e59a1631f6260a24:ghost_description/urdf/vision60.urdf.xacro',
@@ -912,6 +973,123 @@ CATALOG = [
       for version, section, package in (
           ('m5', '1', 'new_mycobot_320'),
           ('pi', '2', 'new_mycobot_320_pi'))],
+    *[dict(gri=f'dji-robomaster-{slug}', cat='education',
+           src='git:https://github.com/jeguzzi/robomaster_ros@'
+               'a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3:'
+               f'robomaster_description/urdf/robomaster_{model}.urdf.xacro',
+           variant=f'RoboMaster {name} — community 2021 description, default exterior configuration',
+           author='Jérôme Guzzi / jeguzzi/robomaster_ros', origin='community',
+           license='MIT', license_file='LICENSE',
+           opts=dict(motion=r'(?!)', explode=0, internals=False,
+                     parts={r'wheel_link$': 'wheel',
+                            r'camera|hit_sensor': 'sensor',
+                            r'gripper': 'gripper',
+                            r'^(arm_|rod_|triangle_|endpoint_bracket)': 'arm',
+                            r'.*': 'body'}),
+           ref_pages=[
+               f'https://www.dji.com/support/product/robomaster-{slug}',
+               f'https://www.dji.com/robomaster-{slug}/specs',
+               manual,
+               'https://github.com/jeguzzi/robomaster_ros/blob/'
+               'a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/docs/robomaster_description.rst',
+               'https://github.com/jeguzzi/robomaster_ros/blob/'
+               'a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3/docs/introduction.rst'],
+           ref_images=([dict(
+               url='https://se-cdn.djiits.com/tpc/uploads/spu/cover/'
+                   '58d2ea1c-f1ef-420c-8ba1-d65fa3aa40f7@ultra.png',
+               page='https://store.dji.com/product/robomaster-s1',
+               note='DJI store product image recorded as the published S1 listing source image.')]
+                 if model == 's1' else [dict(
+                     pdf=manual, pdf_page=5, pdf_full_page=True,
+                     page=manual + '#page=6',
+                     note='DJI EP Core manual page 6, rendered in full: vector product diagram and numbered component legend. Measurement pose is not specified.')]),
+           claims=[
+               f'Live database GET on 2026-12-04 confirms the published education listing RoboMaster {name}. '
+               'The pinned description documentation explicitly identifies S1 gimbal/blaster and EP Core '
+               'arm/gripper/metal-extension configurations. Filename robomaster_ep is documented as EP Core, '
+               'not a claim that the complete EP kit and EP Core electronics are interchangeable.',
+               f'Default Xacro expansion resolves {all_refs} unique visual/collision mesh paths, including '
+               f'{visual_refs} unique visual meshes, with no missing mesh files. Source mesh textures are present. '
+               'No optional ToF sensors are enabled, no accessories are added, and source transforms and scale '
+               'are retained. Source inventory and remaining identity gaps are recorded in SOURCE-AUDIT.md.',
+               'Community repository root MIT grant, Copyright (c) 2021 Jérôme Guzzi, retained in full. '
+               'Meshes were added by Jerome Guzzi in 98defe48905c473f16f0a41e126b3561e7cd381c '
+               '(2021-03-22, Added meshes. Added S1). DAE contributor metadata says Blender User, not DJI. '
+               'No maker approval or independently established original mesh authorship is claimed. '
+               'Package.xml retains TODO: License declaration; geometry coverage of the root grant needs review.',
+               'Independent PyCollada diagnosis reproduced both default-pose bounds and confirmed source '
+               'transforms. sources/rm-independent-bboxes.json, rm-link-bboxes-mm.csv and rm-source-sha256.json '
+               'retain the measurements and source hashes. This validates conversion transforms, not retail '
+               'dimensional equivalence; qualified independent review is still required. No rescaling.',
+               *(['LOCAL PRIMARY EVIDENCE: sources/rm-official-ep.pdf is the original DJI EP Core manual, '
+                  'SHA256 1fdf9ead610849e6abe16174ac1d0d2fa95218fe20a8b1b24fe701eee804dfdf. '
+                  'sources/rm-official-ep-page-6.png is the chosen full-page configuration diagram with '
+                  'component legend (PDF zero-based page 5); manual p.57 supplies dimensions. '
+                  'sources/rm-official-ep-provenance.json records URL and hashes. This resolves the earlier '
+                  'inaccessible maker-document gap, not exact retail dimension or pose approval. '
+                  'Verified with pypdf: PDF page index 5 has zero embedded images. No explicit PDF image '
+                  'reference is supplied; the local full-page PNG needs controlled review-sheet injection, '
+                  'not first-embedded-image extraction.']
+                 if model == 'ep' else []),
+               dimensions],
+           limits=(
+               dict(en=f'Shows the community description of RoboMaster {name}: {configuration}. '
+                       'Default source pose, no optional ToF sensors, no reconstructed internals. '
+                       'Part groups identify physical source components, not verified service assemblies.',
+                    zh=f'展示社区描述文件中的RoboMaster {name}：{configuration_zh}。'
+                       '采用源文件默认姿态，不安装可选ToF传感器，不重建内部结构。'
+                       '部件分组对应源文件中的实体，不代表经验证的维修组件。'),
+               dict(en=motion_note + ' Joint animation is disabled; this is not a claim of zero physical DoF. '
+                       'Explode vectors are zero. The current multipart viewer may still offer an explode control, '
+                       'but it does not separate components.',
+                    zh=motion_zh + '已关闭关节动画，并非声称实体机器人没有自由度。'
+                       '爆炸位移向量为零；当前多部件查看器可能仍显示爆炸控制，但不会分离部件。'),
+               dict(en='Third-party community geometry under the repository root MIT grant, pending asset-rights '
+                       'review. The package licence field is TODO; Blender metadata does not prove original '
+                       'authorship. DJI product references identify the hardware, not approval of this model. '
+                       'Source material appearance may be simplified during conversion.',
+                    zh='第三方社区几何采用仓库根目录MIT授权，具体资产权利仍待审核。'
+                       '包内许可字段为TODO，Blender元数据不能证明原始作者身份。'
+                       '大疆产品资料仅用于识别硬件，不表示大疆认可此模型。转换可能简化源材质外观。'),
+               dict(en=dimensions, zh=dimensions_zh)))
+      for slug, model, name, all_refs, visual_refs, manual, configuration, configuration_zh, motion_note, motion_zh, dimensions, dimensions_zh in [
+          ('s1', 's1', 'S1', 48, 41,
+           'https://dl.djicdn.com/downloads/robomaster-s1/20220429UM/RoboMaster_S1_User_Manual_v1.8_EN.pdf',
+           'four Mecanum wheels, gimbal/blaster, gimbal-mounted camera and intelligent controller',
+           '四个麦克纳姆轮、云台及发射器、安装在云台上的相机及智能中控',
+           'The source has four wheel joints and two gimbal joints. Its pitch limits (-0.5236 to 0.4363 rad) '
+           'are not reconciled to DJI controllable pitch -20 to +35 degrees, so full joint behaviour is unvalidated.',
+           '源文件包含四个车轮关节及两个云台关节。源俯仰限位（-0.5236至0.4363弧度）'
+           '尚未与大疆公布的可控俯仰范围（-20至+35度）对应，因此完整运动行为未获验证。',
+           'DJI S1 specifications give 320 x 240 x 270 mm (length x width x height). '
+           'Independent PyCollada reproduces unscaled source bounds 333.770426 x 245.068141 x 342.222640 mm. '
+           'Upright antennas determine maximum height, but housing without antennas still reaches 277.373 mm, '
+           'above DJI 270 mm; antennas do not explain the entire discrepancy. Source transforms are correct. '
+           'Qualified independent identity review remains required; no rescaling or exact dimensional approval.',
+           '大疆S1规格为320×240×270毫米（长×宽×高）。未缩放的源默认姿态为'
+           '333.770426×245.068141×342.222640毫米，独立PyCollada计算已复现。'
+           '竖直天线决定最大高度，但排除天线后外壳仍高277.373毫米，超过大疆270毫米；'
+           '天线不能解释全部差异。源变换正确，仍须独立身份审核，不缩放或声称零售尺寸已获认可。'),
+          ('ep-core', 'ep', 'EP Core', 64, 43,
+           'https://dl.djicdn.com/downloads/ROBOMASTER_EP_CORE/20200727/RoboMaster_EP_Core_User_Manual_v1.0_EN.pdf',
+           'four Mecanum wheels, parallel arm, gripper, metal extension and arm-mounted camera',
+           '四个麦克纳姆轮、平行机构机械臂、夹爪、金属扩展平台及臂上相机',
+           'The arm has partial mimic relationships, while gripper linkage joints are independent continuous '
+           'joints without complete coupling. Coupled mechanics and physical end stops are not verified.',
+           '机械臂仅包含部分随动关系，夹爪连杆关节为缺少完整耦合关系的独立连续关节。'
+           '耦合机构运动及实体限位尚未验证。',
+           'DJI EP Core manual/FAQ gives 390 x 245 x 330 mm and about 3.3 kg; its indexed support spec table '
+           'also gives a conflicting 320 x 240 x 270 mm. The manual value is the identity reference, not a '
+           'rescaling target. Independent PyCollada reproduces unscaled source bounds '
+           '409.263974 x 245.068141 x 340.153908 mm: camera determines height, gripper finger the front extent. '
+           'Source transforms are correct; DJI measuring pose is undefined. Original manual page 6 supplies '
+           'the exact product configuration diagram, but not dimensional equivalence approval. '
+           'Live listing has no accepted photo; qualified independent review remains required.',
+           '大疆EP Core手册及常见问题给出390×245×330毫米、约3.3千克；'
+           '索引中的支持规格表另列320×240×270毫米，与前者矛盾。手册尺寸用于身份参考，'
+           '不是重新缩放的目标。独立PyCollada复现未缩放源尺寸409.263974×245.068141×340.153908毫米：'
+           '相机决定高度，夹爪指端决定前缘。源变换正确，大疆测量姿态未明确。原始手册第6页提供'
+           '准确产品配置图，但不代表尺寸等同性已获认可。线上条目无已接受照片，仍须独立审核。')]],
     dict(gri='clearpath-robotics-dingo', cat='amr',
          src='git:https://github.com/global-robot-index/robot-models@7b618453db74dffd9503a78519327660e073b530:'
              'gri_models/sources/wrappers/clearpath_do100.urdf.xacro',
