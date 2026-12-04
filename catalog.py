@@ -60,6 +60,89 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    # Unmerged community contributions, not maker publication approval. Original source bytes
+    # remain unchanged. PR47's missing /pl80/ path segment is resolved with existing mesh_paths.
+    *[dict(
+        gri=f'yaskawa-motoman-{m}', cat='industrial-arm',
+        src=f'git:https://github.com/Yaskawa-Global/motoman_ros2_support_packages@{pin}:'
+            f'motoman_{m}_support/urdf/{m}.xacro',
+        variant=f'{m.upper()} {code} — static exterior; articulation disabled',
+        author='Jimmy McElwain (model-package contribution); Yaskawa-Global repository contributors',
+        origin='community', fidelity=3,
+        declared_license=dict(spdx='Apache-2.0', where=[
+            f'https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/{pin}/'
+            f'motoman_{m}_support/package.xml declares <license>Apache 2.0</license>; its '
+            'description explicitly includes configuration data, 3D models and launch files. '
+            'Original author: Jimmy McElwain. Maintainers recorded in the original package.xml '
+            'are Eric Marcil and G.A. vd. Hoorn; the latter requested removal in PR review, '
+            'so this retained historical notice is not a claim of endorsement or contribution.',
+            f'https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/{pin}/README.md '
+            'links the Apache-2.0 and BSD-3-Clause badges; this exact package selects Apache 2.0.',
+            'Original COLLADA contributor metadata: author "Blender User"; authoring tool '
+            '"Blender 4.5.4 LTS commit date:2025-10-27, commit time:12:46, hash:b3efe983cc58". '
+            'This exporter label is retained as metadata, not identified CAD authorship.',
+            'Changes by GRI: source geometry converted to GLB, grounded and grouped as one static '
+            'exterior; articulation/explode/internals disabled. '
+            + ('Only URI resolution changed: meshes/{visual,collision}/ maps to the existing '
+               'meshes/pl80/{visual,collision}/ files, as confirmed in PR47 review.'
+               if m == 'pl80' else 'No source mesh or transform replacement.'),
+        ]),
+        opts=dict(mesh_colours=True, motion=r'(?!)', explode=0, internals=False,
+                  parts={r'.*': 'body'},
+                  **({'mesh_paths': {
+                      f'package://motoman_pl80_support/meshes/{kind}/{link}.{ext}':
+                      f'motoman_pl80_support/meshes/pl80/{kind}/{link}.{ext}'
+                      for kind, ext in (('visual', 'dae'), ('collision', 'stl'))
+                      for link in ('base_link', 'link_1', 'link_2', 'link_3', 'link_4', 'link_5')
+                  }} if m == 'pl80' else {})),
+        ref_pages=[page, f'https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/{pr}'],
+        ref_images=[dict(pdf=pdf, pdf_page=1, page=page,
+                         note=f'Maker {m.upper()} brochure; page 2 identifies exact {code}.')],
+        claims=[
+            f'Exact live published slug yaskawa-motoman-{m} checked read-only on 2026-12-04. '
+            f'Maker brochure identifies {code}; matches listing {payload} kg payload, '
+            f'{reach} mm reach and {axes} controlled axes. Original DB response, brochure, '
+            'page images, source SHA-256s and PR history are retained in '
+            f'review/yaskawa-motoman-{m}/sources/.',
+            'The package author deliberately declares Apache 2.0 for a package explicitly '
+            'containing 3D models; no conflicting asset licence or copyright header found. '
+            'Canonical Apache-2.0 terms and original attribution are retained through '
+            'declared_license; no copyright holder/year invented. Unmerged community origin.',
+            ('PR47 documents U-axis limits from ALL.PRM/MotoSim differing from the guide, '
+             'and automatic B-axis orientation coupling not represented faithfully by ordinary '
+             'joint limits. No articulation claim: static source-zero exterior only. '
+             'Live repeatability 0.07 mm conflicts with brochure 0.03 mm; listing IP67 is '
+             'wrist-only in brochure (body IP54). Neither DB field changed.'
+             if m == 'pl80' else
+             'Draft PR46 omits collision meshes; all four visual meshes resolve. Shaft has '
+             'two joints but one physical mesh intentionally. Review questions the base-frame '
+             'offset below base_link; no frame correction guessed. Static source-zero exterior '
+             'avoids claiming verified motion; preserve the source prismatic/rotational chain.'),
+        ],
+        limits=(
+            dict(en='Static exterior only: joint animation, exploded view and internals are disabled. '
+                    f'The physical robot has {axes} controlled axes. Derived from an unmerged '
+                    'community contribution; not manufacturer approval.',
+                 zh=f'仅展示静态外观：禁用关节动画、爆炸视图和内部结构。真实机器人有{axes}个控制轴。'
+                    '模型源自尚未合并的社区贡献，不代表制造商批准。'),
+            dict(en=('Source motion limits and automatic flange-orientation coupling remain unresolved; '
+                     'this is not a verified kinematic simulation.'
+                     if m == 'pl80' else
+                     'Draft source has visual geometry only, without collision meshes; the base-frame '
+                     'placement is under upstream review. This is not a verified kinematic simulation.'),
+                 zh='源文件的运动或坐标系仍有待核实；本模型不作为经过验证的运动学仿真。'),
+        ),
+    ) for m, pin, code, pr, payload, reach, axes, page, pdf in (
+        ('pl80', 'd0c9667fec4f03ff2c8b64312366e051f2a4ebbf', 'YR-1-05VX80-A00', 47, 80, 2061, 5,
+         'https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/pl-series/pl80',
+         'https://yaskawa.co.il/wp-content/uploads/2020/08/Flyer_Robot_PL80_E_10.2021.pdf'),
+        ('sg400', '3d8bb4d5f57bf966b516e4253ff9d68ff1e18019', 'YR-1-04SX400-A00', 46, 3, 400, 4,
+         'https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg400',
+         'https://www.yaskawa.de/Global%20Assets/Downloads/Brochures_Catalogues/Robotics/MOTOMAN_Robots/SG400/Flyer_Robot_Scara_SG400_E_05.2022.pdf'),
+        ('sg650', '3d8bb4d5f57bf966b516e4253ff9d68ff1e18019', 'YR-1-04SX650-A00', 46, 6, 650, 4,
+         'https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg650',
+         'https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Robotics/MOTOMAN_Robots/SG650/Flyer_Robot_Scara_SG650_E_05.2022.pdf'),
+    )],
     dict(
         gri='petoi-bittle-x-v2-robot-dog', cat='quadruped',
         src='git:https://github.com/PetoiCamp/ros_opencat@'

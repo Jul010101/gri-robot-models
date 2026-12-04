@@ -1,0 +1,217 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "yaskawa-motoman-sg650",
+ "robot": "yaskawa-motoman-sg650",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "SG650 YR-1-04SX650-A00 — static exterior; articulation disabled",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 4,
+  "faces": 16448,
+  "bytes": 93444
+ },
+ "height_m": 0.654,
+ "size_m": [
+  0.923,
+  0.18,
+  0.654
+ ],
+ "faces": 16448,
+ "bytes": 93444,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "body",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.3565,
+    0.1188,
+    -0.0019
+   ],
+   "faces": 5974
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "body",
+   "parent": "n0",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0115,
+    0.2241,
+    0.0026
+   ],
+   "faces": 3369
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "body",
+   "parent": "n1",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.2171,
+    0.3565,
+    0.0004
+   ],
+   "faces": 6193
+  },
+  {
+   "node": "n3",
+   "name": "link_4",
+   "part": "body",
+   "parent": "n2",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.4168,
+    0.341,
+    -0.003
+   ],
+   "faces": 912
+  }
+ ],
+ "parts": [
+  {
+   "part": "body",
+   "nodes": [
+    "n0",
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "anchor": [
+    -0.0115,
+    0.2241,
+    0.0026
+   ],
+   "fields": []
+  }
+ ],
+ "joints": [],
+ "source": "Yaskawa-Global/motoman_ros2_support_packages / sg650",
+ "source_url": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg650_support/urdf",
+ "license": "Apache-2.0: Apache-2.0, as declared by the repository owner in the sources quoted below; the repository has no separate licence file.",
+ "provenance": {
+  "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+  "commit": "3d8bb4d5f57bf966b516e4253ff9d68ff1e18019",
+  "file": "motoman_sg650_support/urdf/sg650.xacro",
+  "format": "xacro",
+  "author": "Jimmy McElwain (model-package contribution); Yaskawa-Global repository contributors",
+  "origin": "community",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-04T07:57:00Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "motion: 4 joints are excluded from animation by the package motion filter, which animates only the joints it matches (joint_1, joint_2, joint_3, joint_4)"
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache-2.0, as declared by the repository owner in the sources quoted below; the repository has no separate licence file."
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Static exterior only: joint animation, exploded view and internals are disabled. The physical robot has 4 controlled axes. Derived from an unmerged community contribution; not manufacturer approval.",
+   "zh": "仅展示静态外观：禁用关节动画、爆炸视图和内部结构。真实机器人有4个控制轴。模型源自尚未合并的社区贡献，不代表制造商批准。"
+  },
+  {
+   "en": "Draft source has visual geometry only, without collision meshes; the base-frame placement is under upstream review. This is not a verified kinematic simulation.",
+   "zh": "源文件的运动或坐标系仍有待核实；本模型不作为经过验证的运动学仿真。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "4 nodes in GLB, 4 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "1 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "91 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "motion: 4 joints are excluded from animation by the package motion filter, which animates only the joints it matches (joint_1, joint_2, joint_3, joint_4)"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.654 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}

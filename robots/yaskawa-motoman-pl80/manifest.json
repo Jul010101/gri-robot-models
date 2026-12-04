@@ -1,0 +1,259 @@
+{
+ "schema": "gri-robot-package/1",
+ "slug": "yaskawa-motoman-pl80",
+ "robot": "yaskawa-motoman-pl80",
+ "asset": false,
+ "options": [],
+ "category": "industrial-arm",
+ "variant": "PL80 YR-1-05VX80-A00 — static exterior; articulation disabled",
+ "model": {
+  "file": "model.glb",
+  "format": "glb",
+  "compression": "EXT_meshopt_compression",
+  "units": "m",
+  "up": "+y",
+  "ground": "y=0",
+  "nodes": 6,
+  "faces": 38358,
+  "bytes": 221772
+ },
+ "height_m": 1.811,
+ "size_m": [
+  1.677,
+  0.604,
+  1.811
+ ],
+ "faces": 38358,
+ "bytes": 221772,
+ "fidelity": {
+  "level": 3,
+  "key": "engineering-description",
+  "label": "Engineering description"
+ },
+ "modes": [
+  "orbit"
+ ],
+ "bodies": [
+  {
+   "node": "n0",
+   "name": "base_link",
+   "part": "body",
+   "parent": null,
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.5843,
+    0.1464,
+    -0.0423
+   ],
+   "faces": 4570
+  },
+  {
+   "node": "n1",
+   "name": "link_1",
+   "part": "body",
+   "parent": "n0",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.4157,
+    0.4278,
+    -0.0678
+   ],
+   "faces": 12032
+  },
+  {
+   "node": "n2",
+   "name": "link_2",
+   "part": "body",
+   "parent": "n1",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.2802,
+    0.8632,
+    0.1581
+   ],
+   "faces": 3452
+  },
+  {
+   "node": "n3",
+   "name": "link_3",
+   "part": "body",
+   "parent": "n2",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    -0.0643,
+    1.5873,
+    -0.0417
+   ],
+   "faces": 14058
+  },
+  {
+   "node": "n4",
+   "name": "link_4",
+   "part": "body",
+   "parent": "n3",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.7517,
+    1.5483,
+    -0.0526
+   ],
+   "faces": 3242
+  },
+  {
+   "node": "n5",
+   "name": "link_5",
+   "part": "body",
+   "parent": "n4",
+   "ex": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.7463,
+    1.4522,
+    -0.0503
+   ],
+   "faces": 1004
+  }
+ ],
+ "parts": [
+  {
+   "part": "body",
+   "nodes": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+   ],
+   "anchor": [
+    -0.2802,
+    0.8632,
+    0.1581
+   ],
+   "fields": []
+  }
+ ],
+ "joints": [],
+ "source": "Yaskawa-Global/motoman_ros2_support_packages / pl80",
+ "source_url": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/d0c9667fec4f/motoman_pl80_support/urdf",
+ "license": "Apache-2.0: Apache-2.0, as declared by the repository owner in the sources quoted below; the repository has no separate licence file.",
+ "provenance": {
+  "repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+  "commit": "d0c9667fec4f03ff2c8b64312366e051f2a4ebbf",
+  "file": "motoman_pl80_support/urdf/pl80.xacro",
+  "format": "xacro",
+  "author": "Jimmy McElwain (model-package contribution); Yaskawa-Global repository contributors",
+  "origin": "community",
+  "converted": {
+   "tool": "gri-models 0.2.1",
+   "at": "2026-12-04T07:58:42Z"
+  },
+  "ai": {
+   "used": false
+  },
+  "import_notes": [
+   "mesh path corrected: package://motoman_pl80_support/meshes/visual/base_link.dae -> base_link.dae",
+   "mesh path corrected: package://motoman_pl80_support/meshes/visual/link_1.dae -> link_1.dae",
+   "mesh path corrected: package://motoman_pl80_support/meshes/visual/link_2.dae -> link_2.dae",
+   "mesh path corrected: package://motoman_pl80_support/meshes/visual/link_3.dae -> link_3.dae",
+   "mesh path corrected: package://motoman_pl80_support/meshes/visual/link_4.dae -> link_4.dae",
+   "mesh path corrected: package://motoman_pl80_support/meshes/visual/link_5.dae -> link_5.dae",
+   "motion: 5 joints are excluded from animation by the package motion filter, which animates only the joints it matches (joint_1, joint_2, joint_3, joint_4, joint_5)"
+  ]
+ },
+ "license_info": {
+  "spdx": "Apache-2.0",
+  "status": "allowed",
+  "file": "LICENSE",
+  "attribution": "Apache-2.0, as declared by the repository owner in the sources quoted below; the repository has no separate licence file."
+ },
+ "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+ "limitations": [
+  {
+   "en": "Static exterior only: joint animation, exploded view and internals are disabled. The physical robot has 5 controlled axes. Derived from an unmerged community contribution; not manufacturer approval.",
+   "zh": "仅展示静态外观：禁用关节动画、爆炸视图和内部结构。真实机器人有5个控制轴。模型源自尚未合并的社区贡献，不代表制造商批准。"
+  },
+  {
+   "en": "Source motion limits and automatic flange-orientation coupling remain unresolved; this is not a verified kinematic simulation.",
+   "zh": "源文件的运动或坐标系仍有待核实；本模型不作为经过验证的运动学仿真。"
+  }
+ ],
+ "verification": {
+  "status": "auto-checked",
+  "checks": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "6 nodes in GLB, 6 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "1 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "216 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "mesh path corrected: package://motoman_pl80_support/meshes/visual/base_link.dae -> base_link.dae; mesh path corrected: package://motoman_pl80_support/meshes/visual/link_1.dae -> link_1.dae; mesh path corrected: package://motoman_pl80_support/meshes/visual/link_2.dae -> link_2.dae"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.811 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "reviewed_by": null,
+  "reviewed_at": null
+ }
+}
