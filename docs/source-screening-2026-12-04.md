@@ -394,3 +394,23 @@ U/T change horn/bearing suppression, not proven communication variants.
 Official drawing 147 yielded a valid 447,204-byte MX-106R STEP, but its
 redistribution rights remain unverified. CC BY-SA policy implementation is not
 the current blocker; identity, imported-body provenance and conversion are.
+
+### Remaining gripper audit
+
+Official `DH-Robotics/dh_gripper_ros@f59f9c2f4bc8eb116448b1d798791424bf64e337`
+contains complete validated STL payloads for DH-3 (13), AG145 (5) and AG95 (5).
+Packages declare generic BSD but no accompanying licence/copyright file was
+found; explicit geometry terms remain unresolved. AG145→AG-105-145 and
+AG95→AG-160-95 exact retail mapping also remains unverified. For AG145 the valid
+entry is `dh_robotics_ag145_gripper.urdf.xacro`; the sibling plain URDF references
+a different unresolved package. All three have coupled mimic joints; do not
+expose each as an independent actuator.
+
+No published queue rows matched Schunk, Zimmer or Weiss. Schunk's GPLv3
+`schunk_mechatronic_gripper_assets@3d03e379c1041c6310f0f11ec5c75cc442c48f37`
+is a future lead, not an existing listing import. Legacy Robotiq FT300 geometry
+at `ros-industrial/robotiq@45196f6558fe8ba9d89bc8a105396c68c3e7e892` does not
+establish equivalence to FT 300-S. Missing Hand-E-gripper versus live Hand-E is
+undergoing a live-record exact-identity check before any reuse or reconciliation.
+GitHub rate limiting curtailed further discovery; this is not an exhaustive
+manufacturer-wide result.
