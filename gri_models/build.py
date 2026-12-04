@@ -272,10 +272,11 @@ def build(entry: dict, render: bool = True) -> dict:
             d += 1; p = parent[p]
         depth[k] = d
     joints = []
-    motion = opts.get('motion')  # regex: only these joints are animated (closed linkages would come apart)
+    motion = opts.get('motion')  # regex: only these joints are animated
     if motion:
         held = [j['name'] for j in n['joints'] if not re.fullmatch(motion, j['name'])]
-        ir.notes.append(f'motion: {len(held)} joints of closed linkages are not animated ({", ".join(held[:6])}'
+        ir.notes.append(f'motion: {len(held)} joints are excluded from animation by the package motion filter, '
+                        f'which animates only the joints it matches ({", ".join(held[:6])}'
                         f'{", ..." if len(held) > 6 else ""})')
     # joint ranges the maker publishes, for files that leave a joint unlimited (continuous): {name: (lo, hi)}
     lims = opts.get('joint_limits') or {}
@@ -363,7 +364,9 @@ def build(entry: dict, render: bool = True) -> dict:
         'height_m': round(h, 3), 'size_m': [round(w, 3), round(d, 3), round(h, 3)],
         'faces': faces, 'bytes': glb.stat().st_size,
         'fidelity': {'level': fid, 'key': FIDELITY[fid][0], 'label': FIDELITY[fid][1]},
-        'modes': modes(fid, len(parts), len(joints), opts.get('internals', False)),
+        # explode=0: the explode vectors are all zero, so the exploded view would separate nothing
+        'modes': (modes(fid, len(parts), len(joints), opts.get('internals', False)) if opts.get('explode', 1.0) != 0 else
+                  [x for x in modes(fid, len(parts), len(joints), opts.get('internals', False)) if x != 'explode']),
         'bodies': bodies, 'parts': parts, 'joints': joints,
         'source': f'{src_name} / {folder}', 'source_url': res.page_url, 'license': f'{spdx or "unknown"}: {attribution}',
         'provenance': {'repository': res.repo_url, 'commit': res.commit, 'file': str(res.path.relative_to(res.repo_dir)) if res.repo_dir in res.path.parents else res.path.name,
