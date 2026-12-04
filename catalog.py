@@ -131,6 +131,85 @@ CATALOG = [
           ('mrt', 'right', 2239, '905-0058-000',
            'https://dl.dropboxusercontent.com/scl/fi/acnphlm73408uh1xbchzk/'
            'HX5-D20-MRT.pdf?rlkey=1yobbj7zbxswjy2muk0u7dqq5&dl=1'))],
+    dict(
+        gri='hesai-xt32',
+        cat='lidar',
+        src='git:https://github.com/clearpathrobotics/clearpath_common@'
+            'b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee:'
+            'clearpath_sensors_description/meshes/hesai_xt32.stl',
+        variant='XT32 — static exterior; hardware revision unmarked in source',
+        author='Clearpath Robotics (XT32 sensor-description geometry)',
+        origin='lab',
+        license='BSD-3-Clause',
+        fidelity=3,
+        opts=dict(up='z', unit_scale=1.0, parts={r'.*': 'sensor'}),
+        ref_images=[
+            dict(
+                pdf='https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf',
+                pdf_page=0, pdf_image=7,
+                page='https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf#page=1',
+                note='Hesai-authored XT32/16 brochure, listing source 4363, page 1; '
+                     'pypdf image index 7 (Im0.jpg), complete sensor exterior. '
+                     'The photo is family-labelled XT32/16; exact XT32 identity additionally '
+                     'comes from the live listing and upstream XT32 mesh name.',
+            ),
+            dict(
+                pdf='https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf',
+                pdf_page=1, pdf_image=4,
+                page='https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf#page=2',
+                note='Hesai brochure page 2; pypdf image index 4 (Im22.jpg), base-side '
+                     'connector and attached cable detail. The source mesh includes the '
+                     'connector projection but omits the trailing cable.',
+            ),
+        ],
+        ref_pages=[
+            'https://www.hesaitech.com/from-180-stereo-cameras-to-12-lidar-sensors-rethinking-people-flow-analytics-in-retail/',
+            'https://www.dtc-solutions.de/fileadmin/user_upload/Bilder_Download/C0-XT32_16_Brochure_202211.pdf',
+            'https://www.hesaitech.com/compare',
+            'https://www.hesaitech.com/product/xt32',
+            'https://github.com/clearpathrobotics/clearpath_common/blob/'
+            'b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee/'
+            'clearpath_sensors_description/urdf/hesai_lidar.urdf.xacro',
+        ],
+        claims=[
+            'Live GRI row 784309f3-e14e-4760-8753-63e582b87f0a names Hesai XT32, '
+            'family XT; there is no listing photo or marked hardware revision. Its '
+            'source 4363 is the Hesai-authored XT32/16 brochure mirrored by DTC Solutions. '
+            'The listing has 32 channels, 0.8 kg, 120 m range, and 31-degree vertical FOV.',
+            'The brochure page 1 explicitly gives height 76.00 mm and top/bottom diameters '
+            '100.0/103.0 mm. Its photo shows a flat lid, cylindrical window and metal base; '
+            'page 2 shows the base-side cable connector. The unchanged source mesh has '
+            'those exterior forms. The 108.753 x 102.839 x 75.982 mm full envelope includes '
+            'the connector projection: vertices beyond x=-52 mm occupy x=-57.244..-52.331, '
+            'y=-5.910..5.910, z=3.090..14.910 mm. This is not a 108.75-mm body diameter.',
+            'The source lid at z>=73 mm spans x=-49.906..49.900 mm; body/base Y span is '
+            '102.839 mm. Together with 75.982-mm height these match the nominal '
+            '100/103-mm diameters and 76-mm height to the mesh approximation. No rescaling '
+            'or geometry changes are proposed. The connector, not a mounting plate, explains '
+            'the extra X envelope. No trailing cable is present in the mesh.',
+            'The live maker product-page search extract labels XT32 dimensions as diameter '
+            '76 x height 103.2 mm, inconsistent with the explicitly labelled maker brochure '
+            'and the maker compare-page search extract (top 100, bottom 103, height 76). '
+            'Do not silently use the transposed web dimensions or claim a new revision; '
+            'the listing-linked brochure is the primary dimensional reference here.',
+            'Full visual closure is one binary STL, 3516 triangles, no textures. The pinned '
+            'hesai_lidar.urdf.xacro references this mesh at unit scale with XT32 material naming; '
+            'ROS dimensions are metres. Root LICENSE grants BSD-3-Clause; package.xml '
+            'declares BSD; no mesh exclusions were found. Preserve the root copyright notice.',
+            'Direct mesh import creates no joints and no simulation internals. Hardware '
+            'revision remains unmarked; eligibility is for this named XT32 exterior, not '
+            'XT32M, XT16, or all models in the separate XT32M/32/16 family listing.',
+        ],
+        limits=(
+            dict(
+                en='Static XT32 exterior from Clearpath’s sensor description; no articulation '
+                   'or internal components. Hardware revision is not marked in the source. '
+                   'The model omits the trailing cable and uses an untextured, approximate exterior.',
+                zh='来自Clearpath传感器描述的XT32静态外观；不包含可动关节或内部组件。'
+                   '源文件未标注硬件修订版。模型不含外接线缆，外观为无贴图近似模型。',
+            ),
+        ),
+    ),
     dict(gri='neuromeka-moby-rp', cat='amr',
          src='git:https://github.com/neuromeka-robotics/moby-ros2@'
              '8bd5c2a52d155e883e329f294fb87a6930f2aaaa:moby_description/urdf/moby.urdf.xacro',
