@@ -497,3 +497,19 @@ Publication gates were not bypassed; earlier-protocol reviews do not count for
 new publication decisions. All three candidates are being independently
 reviewed again. SG650's caveat was also corrected: the upstream reviewer
 questioned SG400's base-frame offset, not SG650's.
+
+### Yaskawa static exteriors published
+
+All three passed fresh protocol-5 visual/evidence reviews, all publication
+gates, and public-page/GLB/preview/front-image smoke checks:
+
+- PL80: `e9c03e14cf60`
+- SG400: `afe8366902e7`
+- SG650: `c5d1c6f85a0b`
+
+The first publication attempt deferred on site latency; one bounded retry
+succeeded without relaxing the health guard. Full Apache notices deployed as
+site commit `22a5898`, deployment `dpl_CTsSedRRPqD2yPxQb4GSMdkie7rn`.
+All 290 tests pass. Tracked coverage is now **217 live / 2,142 listings**;
+this is an update within the tracked scope, not a new whole-database census.
+Each model is explicitly static, with physical axis count retained separately.
