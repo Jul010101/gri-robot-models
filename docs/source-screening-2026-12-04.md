@@ -200,7 +200,9 @@ The base `l1` candidate now builds from the official BSD-licensed
 archive. It has 17 visual bodies and 12 moving joints; unscaled dimensions are
 626.760 × 376.306 × 414.056 mm, compared with nominal 630 × 360 × 415 mm.
 The width discrepancy and source effort/velocity metadata are disclosed.
-Independent reviews are running; this is not yet a publication.
+Independent visual and evidence reviews passed. L1 is published as
+`e2edfd8aa7f1`; public-page, GLB, preview and front-image smoke checks passed.
+Live reconciliation now reports **209 models / 2,142 published listings**.
 Its original BSD notice is deployed in site commit `eafa046`,
 deployment `dpl_CLaArEMCuU7MyHp9GZyxGh3NdNxY`.
 
@@ -211,6 +213,15 @@ L1 Maker, SP1 and NE01 have no exact licensed asset established by the inspected
 maker repositories; Robbyant's download page labels R2 URDF “Coming soon.”
 These findings do not imply that no other source exists.
 
-L1-W is being compared separately: different file hashes alone do not establish
-a hardware mismatch. DexHand's active-DoF correction is saved, but its photo
+L1-W's comparison established actual geometry differences: 140.786 × 48 mm
+wheels versus approximately 159.861 × 58 mm in the maker's retail archive,
+plus different exposed lower-leg surfaces and hub covers. It is held for
+identity evidence; different hashes alone were not used to reach that decision.
+DexHand's active-DoF correction is saved, but its photo
 still awaits the required independent second-family opinion before removal.
+
+The next candidate is KingKong Jumper: the maker directly links its licensed
+41-mesh URDF, and its visible parts match current maker/preorder imagery. That
+imagery is explicitly an engineering prototype; the candidate will disclose
+unverified final-production appearance and pose-dependent dimensions rather
+than claim a final-production match. Conversion is underway.

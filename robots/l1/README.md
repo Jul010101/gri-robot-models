@@ -1,41 +1,35 @@
-# GENISOM base L1
+# Genisom L1 3D model
 
-Candidate engineering-description conversion of the base point-foot 钢镚 L1,
-not L1 Maker, L1 EDU or L1-W. Independent reviews and publication are pending.
+**Model shown:** GENISOM base L1 (point feet; illustrative standing pose)  
+Interactive 3D, specs and sources: [Genisom L1 on Global Robot Index](https://globalrobotindex.com/en/robots/l1#model3d).
 
-- Maker source: [`zsibot/genisom_model`](https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5)
-- Commit: `e6aa98e22d38ae3fdf4d448f79820295e78e83a5`
-- Entry: `zsl-1/urdf/ZSL-1.urdf`
-- Geometry licence: **BSD-3-Clause**, copyright ZsiBot; original notice in `LICENSE`.
-- Product: https://www.genisomai.com/product-robot/L1
+## Original source (credit)
 
-## Identity evidence
+| | |
+|---|---|
+| Geometry by | GENISOM AI / ZsiBot (genisom_model) |
+| Published as | the manufacturer's own model files |
+| Repository | [zsibot/genisom_model](https://github.com/zsibot/genisom_model) at commit [`e6aa98e22d38`](https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5) |
+| File | [`zsl-1/urdf/ZSL-1.urdf`](https://github.com/zsibot/genisom_model/blob/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/zsl-1/urdf/ZSL-1.urdf) (URDF) |
+| Licence | BSD-3-Clause: full text and every notice in [LICENSE](LICENSE) |
 
-[Maker documentation at b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92](https://github.com/zsibot/genisom_docs/blob/b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/03-system-architecture.md)
-labels `l1/assets/downloads/zsl-1-urdf.rar` as the base L1 URDF.
-Archive SHA-256: `2694e81610852b114cf623c71d8c2b4d4fd3a8db5a237aa9b5ee6be1f84aaa5a`.
-All 17 imported meshes byte-match that archive. Link definitions, joint
-transforms and angular limits match after normalizing model/package names.
-The licensed source changes joint effort/velocity from the archive's zero
-placeholders to 28. These values are retained, not performance guarantees.
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
 
-## Candidate geometry
+## What Global Robot Index changed
 
-Build with `python -m gri_models.build '=l1' --no-render`.
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 3 component groups (body, leg, foot) for the 3D viewer; 12 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
 
-- 17 visual bodies: one body, four three-link legs, four fixed feet.
-- 12 revolute joints, with original source angular limits.
-- Illustrative pose: hips 0.8 rad, knees -1.6 rad; other joints zero.
-- Unscaled source bounds in that pose: **626.760 × 376.306 × 414.056 mm**
-  (length × width × height). All four foot minima lie on the ground.
-- Maker nominal standing dimensions: approximately **630 × 360 × 415 mm**;
-  the width is not forced to match. Pose and geometric envelope differ.
-- 220,000 output triangles, 1,097,280-byte meshopt GLB.
-- GLB SHA-256: `4e80e7d8feca2c82adf4f1cfce0488d7267bbfbd5193a885d970d1cfcdaa473a`.
+**Known limitations:** Base point-foot L1 only; excludes L1 Maker, EDU sensor/computer equipment and L1-W wheels. Standing pose is illustrative, not a manufacturer-certified operating posture. Source joint effort and velocity values (28) replace zero placeholders in the maker documentation archive; they are preserved from the licensed URDF and are not performance guarantees.
 
-Live listing `l1` has no photo or height field. Original maker product photo,
-dimension drawing, documents, archive, live DB snapshot, URL/hash provenance
-and independent structural checks are preserved locally in ignored
-`review/l1/sources/`. The drawing depicts another stance (382.8 mm height);
-it is not a target for rescaling this pose. No performance simulation or
-visual-review approval is implied by the automatic checks.
+## Package
+
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/l1--e2edfd8aa7f1.glb) (version `e2edfd8aa7f1`), or rebuild it with `python -m gri_models.build =l1`.
+- Size: 0.414 m tall, 220000 triangles, 1072 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/l1/`](../../review/l1/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).

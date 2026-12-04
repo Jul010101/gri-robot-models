@@ -1,0 +1,143 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "e2edfd8aa7f1",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1342e67ffev0u6vSfiT7EJPN",
+ "started": "2026-12-04T02:04:34Z",
+ "seconds": 37,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.genisomai.com/opensource",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/zsibot/genisom_model/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.genisomai.com/product-robot/L1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/zsibot/genisom_docs/b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/01-product-specifications.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/zsibot/genisom_model/tree/e6aa98e22d38/zsl-1/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/zsibot/genisom_model/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/zsl-1/urdf/ZSL-1.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/zsibot/genisom_docs/b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/03-system-architecture.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/l1",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/l1)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/zsl-1/meshes",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s L1 product page identifies ZSL-1 as the L1 model line, and the pinned URDF names the robot ZSL-1. The maker distinguishes L1 from L1-W and EDU; the source has four fixed feet and 12 moving joints, consistent with base L1. The claimed byte-for-byte match to the separate documentation archive was not independently verified."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source contains four fixed foot links rather than wheel joints, and the maker’s specifications describe base L1 as point-foot. The label identifies the standing pose as illustrative."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository README describes both URDF and mesh resources under its BSD-3-Clause licence; the mesh directory shows no separate licence or exclusion. The maker’s open-source page links this repository as its URDF and mesh resource."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice retention and non-endorsement conditions. The licence excerpt in facts.json matches the repository licence and is described as the copy shipped in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The maker’s L1 specification gives approximate standing dimensions of 630 × 360 × 415 mm. The reported converted extent is 627 × 376 × 414 mm, within 5% on each dimension."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The pinned URDF has 12 revolute joints and four fixed foot joints; both the listing and maker’s base L1 specification give 12 DoF."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The stated body, 12 leg links and four feet correspond to the URDF links; the explode note limits the view to visual separation, and the model excludes EDU equipment and wheels. The URDF confirms effort and velocity values of 28, but the comparison with zero placeholders in the separate archive could not be independently checked."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "https://github.com/zsibot/genisom_model/tree/e6aa98e22d38/zsl-1/urdf",
+   "https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5",
+   "https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/zsl-1/meshes",
+   "https://raw.githubusercontent.com/zsibot/genisom_model/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/zsl-1/urdf/ZSL-1.urdf",
+   "https://raw.githubusercontent.com/zsibot/genisom_model/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/LICENSE",
+   "https://www.genisomai.com/product-robot/L1",
+   "https://www.genisomai.com/opensource",
+   "https://raw.githubusercontent.com/zsibot/genisom_docs/b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/01-product-specifications.md",
+   "https://raw.githubusercontent.com/zsibot/genisom_docs/b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/03-system-architecture.md"
+  ],
+  "summary": "The pinned maker model is consistent with the base L1 listing and its dimensions and joints, and its BSD-3-Clause licence permits the intended use."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker’s L1 product page identifies ZSL-1 as the L1 model line, and the pinned URDF names the robot ZSL-1. The maker distinguishes L1 from L1-W and EDU; the source has four fixed feet and 12 moving joints, consistent with base L1. The claimed byte-for-byte match to the separate documentation archive was not independently verified.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains four fixed foot links rather than wheel joints, and the maker’s specifications describe base L1 as point-foot. The label identifies the standing pose as illustrative.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository README describes both URDF and mesh resources under its BSD-3-Clause licence; the mesh directory shows no separate licence or exclusion. The maker’s open-source page links this repository as its URDF and mesh resource.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned BSD-3-Clause licence permits redistribution and use with or without modification, subject to notice retention and non-endorsement conditions. The licence excerpt in facts.json matches the repository licence and is described as the copy shipped in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker’s L1 specification gives approximate standing dimensions of 630 × 360 × 415 mm. The reported converted extent is 627 × 376 × 414 mm, within 5% on each dimension.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned URDF has 12 revolute joints and four fixed foot joints; both the listing and maker’s base L1 specification give 12 DoF.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The stated body, 12 leg links and four feet correspond to the URDF links; the explode note limits the view to visual separation, and the model excludes EDU equipment and wheels. The URDF confirms effort and velocity values of 28, but the comparison with zero placeholders in the separate archive could not be independently checked.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"https://github.com/zsibot/genisom_model/tree/e6aa98e22d38/zsl-1/urdf\",\n    \"https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5\",\n    \"https://github.com/zsibot/genisom_model/tree/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/zsl-1/meshes\",\n    \"https://raw.githubusercontent.com/zsibot/genisom_model/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/zsl-1/urdf/ZSL-1.urdf\",\n    \"https://raw.githubusercontent.com/zsibot/genisom_model/e6aa98e22d38ae3fdf4d448f79820295e78e83a5/LICENSE\",\n    \"https://www.genisomai.com/product-robot/L1\",\n    \"https://www.genisomai.com/opensource\",\n    \"https://raw.githubusercontent.com/zsibot/genisom_docs/b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/01-product-specifications.md\",\n    \"https://raw.githubusercontent.com/zsibot/genisom_docs/b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/03-system-architecture.md\"\n  ],\n  \"summary\": \"The pinned maker model is consistent with the base L1 listing and its dimensions and joints, and its BSD-3-Clause licence permits the intended use.\"\n}",
+ "sandbox": true,
+ "listing_sha": "7056e9e6652a",
+ "evidence_basis": "b16e29a60426"
+}
