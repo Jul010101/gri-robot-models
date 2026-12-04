@@ -1,0 +1,174 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "e7fc40b7ba2d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dbfe77414ffeGEiHXPm9ClZgBd",
+ "started": "2026-12-04T08:08:00Z",
+ "seconds": 64,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/urdf/sg650.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg650",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg650_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "./refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/urdf/sg650_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/meshes/sg650/visual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/46",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The source names motoman_sg650, and its package identifies SG650 YR-1-04SX650-A00. The maker describes the SG650 as a 6 kg, 650 mm, four-axis SCARA, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source package identifies YR-1-04SX650-A00 as the standard specification. The GRI label accurately says the converted model is static with articulation disabled."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned package.xml declares Apache 2.0 and expressly describes the package as containing 3D models. The visual meshes are inside that package; no separate mesh licence is shown in the visual directory."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 sections 2 and 4 permit public display, conversion and redistribution, including commercial use, subject to licence and notice requirements. The facts report that the shipped LICENSE contains the terms, attribution and conversion notice."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The maker diagram shows 654 mm height and an 883 mm overall length; the converted model measures 654 mm and 923 mm respectively. The source joint offsets total 350 + 300 = 650 mm, matching the stated reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro has four moving joints, matching the maker's four controlled axes. The converted model has zero animated joints, explicitly disclosed as a static exterior."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains four visual meshes and four moving joints; GRI groups four components as the body and enables only orbit. Its static, no-internals limitations are consistent with that source. The upstream-review wording should nevertheless be corrected: the review comment specifically concerned SG400."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The visitor limitation implies that this SG650 model's base-frame placement is under upstream review, but the cited PR reviewer explicitly said they had only looked at SG400 and questioned the SG400 base-frame offset.",
+    "where": "model_on_gri.limitations_shown_to_visitors; upstream PR 46",
+    "fix_hint": "State that a similar SG400 base-frame offset was questioned upstream, and separately disclose that the SG650 placement has not been verified."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "./refs/02-maker.jpg",
+   "./sheet.png",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg650_support/urdf",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/meshes/sg650/visual",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/urdf/sg650.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/urdf/sg650_macro.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/README.md",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/46",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg650",
+   "https://www.apache.org/licenses/LICENSE-2.0.txt"
+  ],
+  "summary": "The static model matches the SG650 and its declared Apache-2.0 source, but the upstream base-frame review limitation should distinguish SG400 from SG650."
+ },
+ "raw": "The source names motoman_sg650, and its package identifies SG650 YR-1-04SX650-A00. The maker describes the SG650 as a 6 kg, 650 mm, four-axis SCARA, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source package identifies YR-1-04SX650-A00 as the standard specification. The GRI label accurately says the converted model is static with articulation disabled.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned package.xml declares Apache 2.0 and expressly describes the package as containing 3D models. The visual meshes are inside that package; no separate mesh licence is shown in the visual directory.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache-2.0 sections 2 and 4 permit public display, conversion and redistribution, including commercial use, subject to licence and notice requirements. The facts report that the shipped LICENSE contains the terms, attribution and conversion notice.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker diagram shows 654 mm height and an 883 mm overall length; the converted model measures 654 mm and 923 mm respectively. The source joint offsets total 350 + 300 = 650 mm, matching the stated reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro has four moving joints, matching the maker's four controlled axes. The converted model has zero animated joints, explicitly disclosed as a static exterior.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains four visual meshes and four moving joints; GRI groups four components as the body and enables only orbit. Its static, no-internals limitations are consistent with that source. The upstream-review wording should nevertheless be corrected: the review comment specifically concerned SG400.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The visitor limitation implies that this SG650 model's base-frame placement is under upstream review, but the cited PR reviewer explicitly said they had only looked at SG400 and questioned the SG400 base-frame offset.\",\n      \"where\": \"model_on_gri.limitations_shown_to_visitors; upstream PR 46\",\n      \"fix_hint\": \"State that a similar SG400 base-frame offset was questioned upstream, and separately disclose that the SG650 placement has not been verified.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"./facts.json\",\n    \"./refs/02-maker.jpg\",\n    \"./sheet.png\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg650_support/urdf\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/meshes/sg650/visual\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/urdf/sg650.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/urdf/sg650_macro.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/README.md\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/46\",\n    \"https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg650\",\n    \"https://www.apache.org/licenses/LICENSE-2.0.txt\"\n  ],\n  \"summary\": \"The static model matches the SG650 and its declared Apache-2.0 source, but the upstream base-frame review limitation should distinguish SG400 from SG650.\"\n}",
+ "sandbox": true,
+ "listing_sha": "1f87e0397a6f",
+ "evidence_basis": "8ea623a1851a"
+}

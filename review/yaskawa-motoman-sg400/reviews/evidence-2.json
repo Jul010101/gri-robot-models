@@ -1,0 +1,181 @@
+{
+ "role": "evidence",
+ "protocol": 5,
+ "version": "afe8366902e7",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dbfdf0373ffeQNvw5nmNqTmahm",
+ "started": "2026-12-04T08:17:13Z",
+ "seconds": 50,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/urdf/sg400.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg400",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg400_support/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.apache.org/licenses/LICENSE-2.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/urdf/sg400_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/meshes/sg400/visual",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/46",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned source names motoman_sg400; package.xml identifies SG400 YR-1-04SX400-A00. Yaskawa identifies SG400 as a 3 kg, 400 mm reach, four-axis SCARA, consistent with the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The package identifies the standard YR-1-04SX400-A00; the label also discloses that the converted exterior is static. No optional equipment is claimed."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned SG400 package declares Apache 2.0 and explicitly says it contains 3D models; its macro references the four meshes in its visual directory. No separate restrictive mesh licence is shown in the inspected package and mesh directories."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 sections 2 and 4 permit public display, modification and redistribution, including commercially, subject to licence and notice conditions. facts.json reports that the package LICENSE retains the licence, attribution and change notice."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The maker diagram in refs/02-maker.jpg gives 645 mm height, matching the measured 645 mm. The source macro has two 200 mm arm offsets, consistent with the 400 mm reach; overall model extent is not itself reach."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The source macro has three revolute joints and one prismatic joint, matching the maker's four controlled axes. The zero animated joints are consistent with the disclosed static-only presentation; the source frame offset remains unverified."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The macro references four visual meshes, matching the four-component body group; only orbit is enabled and internals and animation are disclosed as disabled. PR 46 confirms the shared shaft mesh and missing collision meshes."
+   }
+  },
+  "defects": [
+   {
+    "severity": "minor",
+    "issue": "The SG400 visitor limitation unnecessarily refers to SG650 placement, which may confuse readers about the model under review.",
+    "where": "model_on_gri.limitations_shown_to_visitors",
+    "fix_hint": "Remove the SG650 sentence or replace it with a statement specifically about the unverified SG400 frame placement."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "sheet.png",
+   "refs/02-maker.jpg",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg400_support/urdf",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/meshes/sg400/visual",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/urdf/sg400.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/urdf/sg400_macro.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/README.md",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/46",
+   "https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg400",
+   "https://www.apache.org/licenses/LICENSE-2.0"
+  ],
+  "summary": "The static SG400 model matches the identified source and maker specifications and is covered by the declared Apache 2.0 licence, with a minor unrelated-model reference to correct."
+ },
+ "raw": "{\"verdict\":\"pass\",\"criteria\":{\"identity\":{\"result\":\"pass\",\"note\":\"The pinned source names motoman_sg400; package.xml identifies SG400 YR-1-04SX400-A00. Yaskawa identifies SG400 as a 3 kg, 400 mm reach, four-axis SCARA, consistent with the listing.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The package identifies the standard YR-1-04SX400-A00; the label also discloses that the converted exterior is static. No optional equipment is claimed.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned SG400 package declares Apache 2.0 and explicitly says it contains 3D models; its macro references the four meshes in its visual directory. No separate restrictive mesh licence is shown in the inspected package and mesh directories.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache 2.0 sections 2 and 4 permit public display, modification and redistribution, including commercially, subject to licence and notice conditions. facts.json reports that the package LICENSE retains the licence, attribution and change notice.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The maker diagram in refs/02-maker.jpg gives 645 mm height, matching the measured 645 mm. The source macro has two 200 mm arm offsets, consistent with the 400 mm reach; overall model extent is not itself reach.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The source macro has three revolute joints and one prismatic joint, matching the maker's four controlled axes. The zero animated joints are consistent with the disclosed static-only presentation; the source frame offset remains unverified.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The macro references four visual meshes, matching the four-component body group; only orbit is enabled and internals and animation are disclosed as disabled. PR 46 confirms the shared shaft mesh and missing collision meshes.\"}},\"defects\":[{\"severity\":\"minor\",\"issue\":\"The SG400 visitor limitation unnecessarily refers to SG650 placement, which may confuse readers about the model under review.\",\"where\":\"model_on_gri.limitations_shown_to_visitors\",\"fix_hint\":\"Remove the SG650 sentence or replace it with a statement specifically about the unverified SG400 frame placement.\"}],\"sources_checked\":[\"facts.json\",\"sheet.png\",\"refs/02-maker.jpg\",\"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg400_support/urdf\",\"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support\",\"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/meshes/sg400/visual\",\"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/package.xml\",\"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/urdf/sg400.xacro\",\"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg400_support/urdf/sg400_macro.xacro\",\"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/README.md\",\"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/46\",\"https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg400\",\"https://www.apache.org/licenses/LICENSE-2.0\"],\"summary\":\"The static SG400 model matches the identified source and maker specifications and is covered by the declared Apache 2.0 licence, with a minor unrelated-model reference to correct.\"}",
+ "sandbox": true,
+ "listing_sha": "d4fe0907a5a4",
+ "evidence_basis": "be461c84c9ff"
+}

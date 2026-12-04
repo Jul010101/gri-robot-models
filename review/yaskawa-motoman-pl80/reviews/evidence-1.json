@@ -1,0 +1,165 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "e9c03e14cf60",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dbfe962b9ffe7tj6mpDc5ZkUaL",
+ "started": "2026-12-04T08:05:53Z",
+ "seconds": 51,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/urdf/pl80.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/pl-series/pl80",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/d0c9667fec4f/motoman_pl80_support/urdf",
+   "ok": false,
+   "note": "Transport error (GET https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/d0c9667fec4f/motoman_pl80_support/urdf)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/47",
+   "ok": false,
+   "note": "Transport error (GET https://github.com/Yaskawa-Global/motoman_ros2_support_packages/pull/47)"
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/urdf/pl80_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.apache.org/licenses/LICENSE-2.0",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/pulls/47",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/git/trees/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The pinned package identifies the model as Motoman PL80 YR-1-05VX80-A00. Yaskawa describes the PL80 as an 80 kg, five-axis palletizing robot with 2061 mm horizontal reach, matching the listing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source package names YR-1-05VX80-A00 as its standard specification. The shipped model is explicitly labelled static, with articulation disabled."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned package.xml declares Apache 2.0 for a package explicitly containing PL80 3D models and configuration files; no separate restrictive mesh licence was identified in the repository tree."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 sections 2 and 4 permit public display, derivative works and redistribution, subject to licence and notice preservation. The supplied licence excerpt states that the package includes the terms, attribution and change notice."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured base footprint of 645 × 455 mm is consistent within 15% with the maker diagram's approximately 608 × 455 mm base dimensions. The 1.677 m posed extent is not directly comparable to the 2.061 m maximum reach."
+   },
+   "dof_vs_specs": {
+    "result": "fail",
+    "note": "The source macro has five revolute joints, matching the maker's five controlled axes, but the shipped model has zero moving joints. This is explicitly disclosed as a static model."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "Only orbit is enabled; the six exterior components correspond to the source's six visual links. The visitor limitations disclose disabled articulation and internals, and unresolved kinematics. PR 47 confirms the coupling and joint-limit concerns."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The shipped model has no moving joints despite the physical robot having five controlled axes; the static limitation is clearly disclosed.",
+    "where": "model_on_gri; measured.moving_joints",
+    "fix_hint": "Keep the static limitation prominent, or add validated articulation only after resolving the source's coupling and joint-limit issues."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "refs/02-maker.jpg",
+   "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/d0c9667fec4f/motoman_pl80_support/urdf (fetch failed)",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/package.xml",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/urdf/pl80.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/urdf/pl80_macro.xacro",
+   "https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/README.md",
+   "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/git/trees/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf?recursive=1",
+   "https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/pulls/47",
+   "https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/pl-series/pl80",
+   "https://www.apache.org/licenses/LICENSE-2.0"
+  ],
+  "summary": "The asset matches the PL80 and has a permissive package licence, but its disclosed static presentation has no moving joints despite the robot's five axes."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned package identifies the model as Motoman PL80 YR-1-05VX80-A00. Yaskawa describes the PL80 as an 80 kg, five-axis palletizing robot with 2061 mm horizontal reach, matching the listing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source package names YR-1-05VX80-A00 as its standard specification. The shipped model is explicitly labelled static, with articulation disabled.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned package.xml declares Apache 2.0 for a package explicitly containing PL80 3D models and configuration files; no separate restrictive mesh licence was identified in the repository tree.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 sections 2 and 4 permit public display, derivative works and redistribution, subject to licence and notice preservation. The supplied licence excerpt states that the package includes the terms, attribution and change notice.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The measured base footprint of 645 × 455 mm is consistent within 15% with the maker diagram's approximately 608 × 455 mm base dimensions. The 1.677 m posed extent is not directly comparable to the 2.061 m maximum reach.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"fail\",\n      \"note\": \"The source macro has five revolute joints, matching the maker's five controlled axes, but the shipped model has zero moving joints. This is explicitly disclosed as a static model.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"Only orbit is enabled; the six exterior components correspond to the source's six visual links. The visitor limitations disclose disabled articulation and internals, and unresolved kinematics. PR 47 confirms the coupling and joint-limit concerns.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The shipped model has no moving joints despite the physical robot having five controlled axes; the static limitation is clearly disclosed.\",\n      \"where\": \"model_on_gri; measured.moving_joints\",\n      \"fix_hint\": \"Keep the static limitation prominent, or add validated articulation only after resolving the source's coupling and joint-limit issues.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"refs/02-maker.jpg\",\n    \"https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/d0c9667fec4f/motoman_pl80_support/urdf (fetch failed)\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/package.xml\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/urdf/pl80.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/motoman_pl80_support/urdf/pl80_macro.xacro\",\n    \"https://raw.githubusercontent.com/Yaskawa-Global/motoman_ros2_support_packages/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf/README.md\",\n    \"https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/git/trees/d0c9667fec4f03ff2c8b64312366e051f2a4ebbf?recursive=1\",\n    \"https://api.github.com/repos/Yaskawa-Global/motoman_ros2_support_packages/pulls/47\",\n    \"https://www.motoman.com/en-us/products/robots/industrial-robots/packaging-palletizing/pl-series/pl80\",\n    \"https://www.apache.org/licenses/LICENSE-2.0\"\n  ],\n  \"summary\": \"The asset matches the PL80 and has a permissive package licence, but its disclosed static presentation has no moving joints despite the robot's five axes.\"\n}",
+ "sandbox": true,
+ "listing_sha": "d20b53f44e8e",
+ "evidence_basis": "0ab51a6b84ee"
+}

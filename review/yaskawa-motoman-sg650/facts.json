@@ -1,0 +1,337 @@
+{
+ "key": "yaskawa-motoman-sg650",
+ "model_version": "c5d1c6f85a0b",
+ "gri_listing": {
+  "slug": "yaskawa-motoman-sg650",
+  "name": "SG650",
+  "maker": "Yaskawa Motoman",
+  "maker_website": "https://www.motoman.com",
+  "family": "SG",
+  "category": "industrial-arm",
+  "page": "https://globalrobotindex.com/en/robots/yaskawa-motoman-sg650",
+  "photo_source_page": null
+ },
+ "gri_specs": [
+  {
+   "field_key": "payload_kg",
+   "value_num": 6.0,
+   "unit": "kg",
+   "grade": "C"
+  },
+  {
+   "field_key": "arm_type",
+   "value_text": "SCARA",
+   "grade": "B"
+  },
+  {
+   "field_key": "dof",
+   "value_num": 4.0,
+   "unit": "axes",
+   "grade": "B"
+  },
+  {
+   "field_key": "controller",
+   "value_text": "YRC1000micro",
+   "grade": "B"
+  },
+  {
+   "field_key": "repeatability_mm",
+   "value_num": 0.01,
+   "unit": "mm",
+   "grade": "D"
+  },
+  {
+   "field_key": "weight_kg",
+   "value_num": 19.0,
+   "unit": "kg",
+   "grade": "D"
+  },
+  {
+   "field_key": "mounting",
+   "value_text": "Floor",
+   "grade": "D"
+  },
+  {
+   "field_key": "reach_mm",
+   "value_num": 650,
+   "unit": "mm",
+   "grade": "C"
+  }
+ ],
+ "asset": {
+  "variant_label": "SG650 YR-1-04SX650-A00 — static exterior; articulation disabled",
+  "options_shown": [],
+  "source_repository": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages",
+  "commit": "3d8bb4d5f57bf966b516e4253ff9d68ff1e18019",
+  "file_in_repository": "motoman_sg650_support/urdf/sg650.xacro",
+  "format": "xacro",
+  "source_folder_url": "https://github.com/Yaskawa-Global/motoman_ros2_support_packages/tree/3d8bb4d5f57b/motoman_sg650_support/urdf",
+  "publisher_type": "community",
+  "names_inside_file": {
+   "file": "sg650.xacro",
+   "name_attr": "motoman_sg650",
+   "links": [
+    "base_link",
+    "link_1",
+    "link_2",
+    "link_3",
+    "link_4",
+    "base",
+    "flange",
+    "tool0"
+   ],
+   "joints": [
+    "joint_1 (revolute)",
+    "joint_2 (revolute)",
+    "joint_3 (prismatic)",
+    "joint_4 (revolute)",
+    "base_link-base (fixed)",
+    "joint_4-flange (fixed)",
+    "flange-tool0 (fixed)"
+   ],
+   "xacro_arguments_used": {},
+   "expanded_from": "names read from the URDF produced by expanding the xacro with these arguments"
+  },
+  "import_notes": [
+   "motion: 4 joints are excluded from animation by the package motion filter, which animates only the joints it matches (joint_1, joint_2, joint_3, joint_4)"
+  ],
+  "claims_to_verify": [
+   "Exact live published slug yaskawa-motoman-sg650 checked read-only on 2026-12-04. Maker brochure identifies YR-1-04SX650-A00; matches listing 6 kg payload, 650 mm reach and 4 controlled axes. Original DB response, brochure, page images, source SHA-256s and PR history are retained in review/yaskawa-motoman-sg650/sources/.",
+   "The package author deliberately declares Apache 2.0 for a package explicitly containing 3D models; no conflicting asset licence or copyright header found. Canonical Apache-2.0 terms and original attribution are retained through declared_license; no copyright holder/year invented. Unmerged community origin.",
+   "Draft PR46 omits collision meshes; all four visual meshes resolve. Shaft has two joints but one physical mesh intentionally. The PR reviewer explicitly inspected SG400 and questioned its base-frame offset; that comment does not establish an SG650 defect. Neither placement is independently validated here; no frame correction guessed. Static source-zero exterior avoids claiming verified motion; preserve the source prismatic/rotational chain."
+  ]
+ },
+ "licence": {
+  "detected": {
+   "spdx": "Apache-2.0",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "Apache-2.0, as declared by the repository owner in the sources quoted below; the repository has no separate licence file."
+  },
+  "licence_file_excerpt": "Apache-2.0, as declared by the repository owner in the sources quoted below; the repository has no separate licence file.\n- https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/motoman_sg650_support/package.xml declares <license>Apache 2.0</license>; its description explicitly includes configuration data, 3D models and launch files. Original author: Jimmy McElwain. Maintainers recorded in the original package.xml are Eric Marcil and G.A. vd. Hoorn; the latter requested removal in PR review, so this retained historical notice is not a claim of endorsement or contribution.\n- https://github.com/Yaskawa-Global/motoman_ros2_support_packages/blob/3d8bb4d5f57bf966b516e4253ff9d68ff1e18019/README.md links the Apache-2.0 and BSD-3-Clause badges; this exact package selects Apache 2.0.\n- Original COLLADA contributor metadata: author \"Blender User\"; authoring tool \"Blender 4.5.4 LTS commit date:2025-10-27, commit time:12:46, hash:b3efe983cc58\". This exporter label is retained as metadata, not identified CAD authorship.\n- Changes by GRI: source geometry converted to GLB, grounded and grouped as one static exterior; articulation/explode/internals disabled. No source mesh or transform replacement.\nCopyright notice: none is given in the repository.\n\nApache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n    "
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit"
+  ],
+  "component_groups": [
+   {
+    "part": "body",
+    "components": 4
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "Static exterior only: joint animation, exploded view and internals are disabled. The physical robot has 4 controlled axes. Derived from an unmerged community contribution; not manufacturer approval.",
+   "Draft source has visual geometry only, without collision meshes. A reviewer questioned the SG400 base-frame offset; SG650 placement has not been independently verified here. This is not a verified kinematic simulation."
+  ]
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.motoman.com/getmedia/5f031e60-f76d-4bc3-b3ea-35e9e82b29f4/SG650_700.jpg.aspx",
+   "page": "https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg650",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://www.motoman.com/getmedia/cd3d31a6-ecb5-4d29-8ab3-e65b171d75f4/SG650_specs.jpg.aspx",
+   "page": "https://www.motoman.com/en-us/products/robots/industrial/assembly/sg-series/sg650",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/03-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/f4aDM02M1uY/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=f4aDM02M1uY",
+   "note": "thumbnail of the video 'High-Speed Pick & Place mit Scara-Roboter MOTOMAN SG650  von Yaskawa' (YASKAWA Europe GmbH, official channel); may show other robots, people or a mock-up"
+  },
+  {
+   "file": "refs/04-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/ycJH7uUwvWs/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=ycJH7uUwvWs",
+   "note": "thumbnail of the video 'SG650 Scara Robot ve YRC1000micro Kontrolör (Yaskawa Motoman)' (Yaskawa Turkey, official channel); may show other robots, people or a mock-up"
+  }
+ ],
+ "measured": {
+  "height_m": 0.654,
+  "overall_extent_m": [
+   0.923,
+   0.18
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 0,
+  "components": 4,
+  "joint_types": [],
+  "base_footprint_m": [
+   0.299,
+   0.18
+  ],
+  "base_footprint_note": "width x depth of the root link only (base_link)"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "4 nodes in GLB, 4 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "1 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "91 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": "motion: 4 joints are excluded from animation by the package motion filter, which animates only the joints it matches (joint_1, joint_2, joint_3, joint_4)"
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.654 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "93444 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "4 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.923 x 0.654 x 0.180 m vs manifest h 0.654"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "16448 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "4 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "0.5 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 16448,
+   "verts": 8545,
+   "meshes": 4,
+   "bytes": 93444,
+   "size": [
+    0.9233500957489014,
+    0.6539000272750854,
+    0.1799999326467514
+   ],
+   "minY": -0.12099769569258673,
+   "gpuMB": 0.5
+  }
+ }
+}
