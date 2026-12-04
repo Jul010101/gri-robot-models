@@ -446,7 +446,9 @@ would damage record integrity. Reconciliation remains separate from conversions.
 `registry/abb-source-audit-2026-12-04.json` retains the exact repository scope
 and 23 listing-level findings. The corrected IRB 2600 12/1.85 candidate passed
 independent visual and evidence reviews. Its licence notice is deployed
-(`dpl_Fs9TkmGf5kLextSYcW5DtpgzhEWW`); publication verification is running.
+(`dpl_Fs9TkmGf5kLextSYcW5DtpgzhEWW`); version `d0de26498003` is published
+and passed the public-page, GLB and release-image smoke checks. Coverage is
+now 214 live models within the 2,142 tracked published listings.
 Twenty-one other pending listings now record bounded incomplete source audits.
 The existing dual-arm YuMi geometry-rights hold remains unchanged.
 No matching entry in these branch/PR trees is not proof that no usable CAD

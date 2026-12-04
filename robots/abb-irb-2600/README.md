@@ -1,42 +1,35 @@
-# ABB IRB 2600 — IRB 2600-12/1.85 family representative
+# ABB IRB 2600 3D model
 
-This package shows the standard **12 kg / 1.85 m** variant. The published GRI
-listing describes the IRB 2600 family and combines maxima from different variants:
-20 kg and 1.85 m are not the specifications of one robot.
+**Model shown:** IRB 2600-12/1.85 (12 kg, 1.85 m; explicit family representative)  
+Interactive 3D, specs and sources: [ABB IRB 2600 on Global Robot Index](https://globalrobotindex.com/en/robots/abb-irb-2600#model3d).
 
-## Source and licence
+## Original source (credit)
 
-- Community source: [gonzalocasas/abb](https://github.com/gonzalocasas/abb/tree/157c1bd0e678017814e4929538450fd6be5535ad),
-  commit `157c1bd0e678017814e4929538450fd6be5535ad`.
-- Entry: `abb_irb2600_support/urdf/irb2600_12_185.xacro`.
-- [ROS-Industrial PR229](https://github.com/ros-industrial/abb/pull/229) corrects
-  the original flange mesh's tenfold scale error. This is an **unmerged community
-  contribution, not maker approval**.
-- `LICENSE` retains both complete original Apache-2.0 package licence files and
-  the original support/resources package manifests, including author attribution.
-- Conversion: GRI glTF export and mesh compression; no locally reconstructed
-  geometry or locally corrected source meshes.
+| | |
+|---|---|
+| Geometry by | ROS-Industrial community; Gonzalo Casas (PR229 flange-scale correction) |
+| Published as | a community model |
+| Repository | [gonzalocasas/abb](https://github.com/gonzalocasas/abb) at commit [`157c1bd0e678`](https://github.com/gonzalocasas/abb/tree/157c1bd0e678017814e4929538450fd6be5535ad) |
+| File | [`abb_irb2600_support/urdf/irb2600_12_185.xacro`](https://github.com/gonzalocasas/abb/blob/157c1bd0e678017814e4929538450fd6be5535ad/abb_irb2600_support/urdf/irb2600_12_185.xacro) (Xacro) |
+| Licence | Apache-2.0: full text and every notice in [LICENSE](LICENSE) |
 
-## Identity and dimensions
+All credit for the geometry goes to the authors above. If you reuse this model, keep the [LICENSE](LICENSE) file with it.
 
-ABB's **3HAC035959-001, revision AG**, identifies this variant and its dimensions
-on pp. 16–17, specifies the **63 mm** flange on p. 61, and lists motion limits on
-p. 64 and velocities on p. 68. The 900 mm lower-arm joint offset and 1.582 m
-zero-pose top height match the drawing. The nominal 1.85 m reach is a working
-envelope, not the zero-pose bounding-box width.
+## What Global Robot Index changed
 
-The original listing photograph comes from ABB's generic articulated-robots
-header and is not evidence of this model/variant. Use the exact maker drawings
-for identity checks.
+- Converted to one compressed glTF file (GLB): meshes simplified and compressed, colours taken from the source materials.
+- Links grouped into 4 component groups (base, arm, wrist, flange) for the 3D viewer; 6 documented joints kept.
+- Exploded view: Visual separation of the documented links; not a disassembly procedure.
 
-## Scope and status
+**Known limitations:** This family listing combines maxima from different variants. This model specifically shows the standard IRB 2600-12/1.85: 12 kg payload and 1.85 m reach, not a 20 kg / 1.85 m robot, Type C, IRB 2600ID or FoundryPlus2. Community description from an unmerged ROS-Industrial contribution, not an ABB-approved model. The corrected tool flange is 63 mm in diameter. Exterior link geometry only; no controller, tooling or internal mechanisms. Joint motion shows standard floor-mounted ranges only; wall/tilt mounting restrictions and extended multi-turn options are not modelled. Source effort values are placeholders, not torque ratings.
 
-Seven exterior bodies, six revolute joints. No controller, end tool or internal
-mechanisms. Not Type C, IRB 2600ID or a claim of FoundryPlus2 configuration.
-Motion uses standard floor-mounted limits; installation-dependent restrictions
-and extended multi-turn options are excluded. Effort values are placeholders.
+## Package
 
-Built with `--no-render`; automatic checks passed. **No independent review or
-publication performed.** Local primary references, hashes, all 14 source mesh
-records, live DB snapshots and build result are retained in
-`review/abb-irb-2600/sources/`.
+- [`manifest.json`](manifest.json): parts, joints, explode directions, source, licence and checks.
+- `model.glb` (not stored in git): [download the live file](https://globalrobotindex.com/models/abb-irb-2600--d0de26498003.glb) (version `d0de26498003`), or rebuild it with `python -m gri_models.build =abb-irb-2600`.
+- Size: 1.582 m tall, 58974 triangles, 304 KB.
+- Fidelity: level 3, engineering description.
+- Independent review records: [`review/abb-irb-2600/`](../../review/abb-irb-2600/).
+
+---
+Part of [GRI robot-models](../../README.md), the open-source 3D library behind [Global Robot Index](https://globalrobotindex.com).
