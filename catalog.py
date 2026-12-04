@@ -61,6 +61,91 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
 
 CATALOG = [
     dict(
+        gri='petoi-bittle-x-v2-robot-dog', cat='quadruped',
+        src='git:https://github.com/PetoiCamp/ros_opencat@'
+            '85962928970ee47f38d53cad56f8e304863a87f5:'
+            'petoi_ROS_model_docs/bittle_ros/bittle_description/urdf/bittle.xacro',
+        variant='Bittle shared-body exterior — standard head, no arm; source folded pose',
+        author='Aman Jiwani (ROS simulation contribution); PetoiCamp maintainers; '
+               'cc (repository MIT notice); Toshinori Kitamura (exporter notice)',
+        origin='community', fidelity=3, license='MIT',
+        license_file=['LICENSE', 'petoi_ROS_model_docs/bittle_ros/bittle_description/LICENSE'],
+        opts=dict(
+            packages={'bittle_description': 'git:https://github.com/PetoiCamp/ros_opencat@'
+                      '85962928970ee47f38d53cad56f8e304863a87f5:'
+                      'petoi_ROS_model_docs/bittle_ros/bittle_description'},
+            motion=r'(?!)', explode=0, internals=False, parts={r'.*': 'body'},
+        ),
+        ref_pages=[
+            'https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled',
+            'https://www.petoi.com/pages/3d-printed-robot-dog-robot-cat',
+            'https://www.petoi.com/products/quadruped-robot-dog-bittle-plastic-servo-set',
+            'https://www.petoi.com/pages/bittle-x-robot-dog-with-arm-specifications',
+            'https://guide.petoi.com/product/bittle-x-v2/quick-start-guide/assembling',
+            'https://www.petoi.com/pages/quadruped-physical-ai',
+            'https://github.com/PetoiCamp/ros_opencat/pull/8',
+            'https://github.com/PetoiCamp/NonCodeFiles/blob/'
+            '1e9c260e547c1973a64b0dfab10032c93ff1393c/stl/README.md',
+        ],
+        ref_images=[dict(
+            url='https://www.petoi.com/cdn/shop/files/BittleBlackYellowcleanbg_1445x.jpg?v=1782525667',
+            page='https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled',
+            note='Exact current V2 product-page standard-head photograph, without arm; evidence only.',
+        )],
+        claims=[
+            'Conversion candidate only; independent evidence and visual review required. Live listing '
+            '9dafb81c-14e2-448c-b0a8-796a459da833 is Petoi Bittle X V2 Robot Dog, quadruped. '
+            'Read-only DB check on 2026-12-04: price USD 238.99, runtime 1 h, coding robot, '
+            'Scratch-like blocks/C++/Python; no current dimensions, servo specs or listing image. '
+            'Original DB response is in review/petoi-bittle-x-v2-robot-dog/sources/live-listing.json.',
+            'Maker V2 FAQ says: "Bittle and Bittle X share the same body, so the Bittle files fit." '
+            'Maker lite-servo FAQ explicitly includes Bittle X V2 among compatible robots. '
+            'Current specs list nine powered joints, P1L lite or P1S alloy servos with plastic walls, '
+            'BiBoard, and 190 x 153 x 107 mm standing dimensions. The source has nine moving joints; '
+            'feedback electronics and gear material cannot be inferred from these exterior meshes.',
+            'Pinned upstream assembly screenshot and current maker photograph agree in paired ears, '
+            'eye openings, jaw/neck, covered back, curved tail, side frame, spring leg assemblies '
+            'and exposed servo-box arrangement. No identified BiBoard mesh. The source is in a '
+            'folded pose; source-zero transformed bounds are 204.351 x 110.061 x 88.242 mm, '
+            'not standing dimensions. No scaling to force a match. Source URDF uses uniform silver; '
+            'the colored Gazebo screenshot is not proof of URDF material colors.',
+            '87 unique STL payloads retrieved and binary triangle-count lengths validated; all '
+            'three Xacro includes retrieved. No STL texture dependencies. Physical meshes retained. '
+            'Static display disables animation and explode without implying zero physical DoF.',
+            'Aman Jiwani contributed simulation files in commits '
+            'fc70e1b8a9884d6ee29f7cfddf7f0852b7112c9b and '
+            '32d4b1f9cd2cb392ed9804f3a3e40c96237a37e0; PR8 merged by TomCC7. '
+            'Petoi founder Rongzhong Li merged follow-up PR9 and retained/renamed the tree at '
+            '3ad09b368ad7291c2b15319b8d95f4ceb28813eb. Do not claim independently reconstructed '
+            'CAD or original CAD authorship from commit authorship alone.',
+            'MIT assessment uses maker-hosted root MIT (cc 2022), package MIT (Toshinori Kitamura '
+            '2018), deliberate model-package history and maker links to ROS models/meshes. Both '
+            'full notices must survive. Package MIT matches the fusion2urdf exporter notice; '
+            'package.xml TODO is an unfilled declaration, not an affirmative geometry grant. '
+            'All STL headers identify STLB ATF 12.9.0.99 COLOR, with no authorship/restriction field.',
+            'Contrary-looking evidence is retained: maker 3D-print page says "free to download for '
+            'non-commercial use", linking NonCodeFiles. At NonCodeFiles pin '
+            '1e9c260e547c1973a64b0dfab10032c93ff1393c, stl/README.md restricts Petoi models '
+            '"in this folder" to noncommercial use, while explicitly directing complete simulation '
+            'users to ros_opencat. None of the 87 ROS STL Git-blob hashes matches any blob in that '
+            'complete NonCodeFiles tree. This excludes byte-identical copies at those pins only, '
+            'not possible common CAD ancestry. No NC asset is imported or replaced. Distinct '
+            'distributions and affirmative ROS MIT evidence support independent review, not an '
+            'automatic conclusion that different bytes erase upstream restrictions. Full evidence '
+            'and limitations are saved in the source packet.',
+        ],
+        limits=[dict(
+            en='Shared Bittle body in the supplied folded pose, standard head and no arm. '
+               'Uniform source-gray materials differ from retail colors. Exterior reference only: '
+               'servo feedback, gear material, wiring and BiBoard internals are not verified. '
+               'Joint animation and exploded view are disabled; the real robot has nine powered joints.',
+            zh='采用Bittle共用机身的源文件折叠姿态，配标准头部、不含机械臂。'
+               '源文件为统一灰色，与零售配色不同。仅供外观参考，'
+               '未验证舵机反馈、齿轮材料、布线和BiBoard内部结构。'
+               '禁用关节动画和爆炸图；实体机器人具有九个驱动关节。',
+        )],
+    ),
+    dict(
         gri='agile-robots-diana-7', cat='cobot',
         src='git:https://github.com/AgileRobots-APAC/diana_description@'
             'b7c51d45ffa77602676b8536c0a0e7cbd0ffb3e6:robots/diana7/diana7.urdf.xacro',
