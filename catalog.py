@@ -61,6 +61,67 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
 
 CATALOG = [
     dict(
+        gri='l1', cat='quadruped',
+        src='git:https://github.com/zsibot/genisom_model@'
+            'e6aa98e22d38ae3fdf4d448f79820295e78e83a5:zsl-1/urdf/ZSL-1.urdf',
+        variant='GENISOM base L1 (point feet; illustrative standing pose)',
+        author='GENISOM AI / ZsiBot (genisom_model)', origin='maker',
+        license='BSD-3-Clause', license_file='LICENSE', fidelity=3,
+        opts=dict(
+            cfg={f'{leg}_{joint}_JOINT': value for leg in ('FL', 'FR', 'RL', 'RR')
+                 for joint, value in (('HIP', 0.8), ('KNEE', -1.6))},
+            parts={r'^BASE_LINK$': 'body', r'_FOOT_LINK$': 'foot',
+                   r'_(ABAD|HIP|KNEE)_LINK$': 'leg'},
+        ),
+        ref_images=[
+            dict(url='https://raw.githubusercontent.com/zsibot/genisom_docs/'
+                     'b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/assets/images/products/l1.jpeg',
+                 page='https://github.com/zsibot/genisom_docs/blob/'
+                      'b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/01-product-specifications.md',
+                 note='Maker labels this image L1 point-foot robot, separately from L1 EDU and L1-W.'),
+            dict(url='https://raw.githubusercontent.com/zsibot/genisom_docs/'
+                     'b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/assets/images/dimensions/zsl-1-dimensions.png',
+                 page='https://github.com/zsibot/genisom_docs/blob/'
+                      'b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/03-system-architecture.md',
+                 note='Maker L1 body dimensions and mounting drawing, in millimetres.'),
+        ],
+        ref_pages=[
+            'https://www.genisomai.com/product-robot/L1',
+            'https://www.genisomai.com/opensource',
+            'https://github.com/zsibot/genisom_docs/blob/'
+            'b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92/l1/md/03-system-architecture.md',
+        ],
+        claims=[
+            'Live GRI l1 row bbdd071f-10fc-47bf-8827-c2e4418f6003 names base steel-coin L1 '
+            '(钢镚 L1), source https://www.genisomai.com/product-robot/L1; 12 DoF, '
+            '8 kg payload and IP54. It has no listing photo or height specification.',
+            'Manufacturer genisomai.com/opensource links zsibot/genisom_model as official '
+            'URDF and mesh resources. Its root BSD-3-Clause LICENSE covers this package.',
+            'Manufacturer docs b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92 explicitly label '
+            'l1/assets/downloads/zsl-1-urdf.rar as the base L1 URDF model. Archive SHA-256 '
+            '2694e81610852b114cf623c71d8c2b4d4fd3a8db5a237aa9b5ee6be1f84aaa5a. '
+            'All 17 mesh files byte-match this licensed source; normalized link definitions, '
+            'joint transforms and angular limits match. This proof does not cover EDU, Maker or L1-W.',
+            'All 17 referenced STL payloads validated. No missing meshes, LFS pointers, textures '
+            'or external includes. The 17 visual links comprise one body and four three-link legs '
+            'with four fixed feet; 12 revolute joints.',
+            'The licensed URDF retains effort/velocity 28 on its 12 moving joints, whereas the '
+            'documentation archive has zero placeholders. These source values are not retail '
+            'performance guarantees. Original angular limits are retained unchanged.',
+            'Maker nominal standing dimensions are approximately 630 x 360 x 415 mm; EDU is '
+            '525 mm high and not represented. Display pose uses hips 0.8 rad and knees -1.6 rad '
+            'within source limits, for illustration only, with no geometry scaling.',
+        ],
+        limits=(
+            dict(en='Base point-foot L1 only; excludes L1 Maker, EDU sensor/computer equipment and L1-W wheels. '
+                    'Standing pose is illustrative, not a manufacturer-certified operating posture.',
+                 zh='仅展示基础点足L1，不代表L1 Maker、EDU传感器/计算设备或L1-W轮足版本。站姿仅为示意，非厂家认证工作姿态。'),
+            dict(en='Source joint effort and velocity values (28) replace zero placeholders in the maker documentation '
+                    'archive; they are preserved from the licensed URDF and are not performance guarantees.',
+                 zh='所用许可URDF的关节力矩/速度值为28，而厂家文档压缩包中为零占位值；保留源值，不作为性能保证。'),
+        ),
+    ),
+    dict(
         gri='dexrobot-dexhand021-mass-production',
         cat='dexterous-hand',
         src='git:https://github.com/DexRobot/dexrobot_urdf@'

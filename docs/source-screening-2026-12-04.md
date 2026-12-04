@@ -18,6 +18,15 @@ geometry and source kinematic relationships are preserved. Independent review
 is running. Marker support passed 262 full-suite tests and a separate 26-test
 targeted run. No hardware DoF is inferred from the viewer's disabled animation.
 
+DexHand's first evidence review identified a listing error: 19 active DoF
+confused the maker's 19 total DoF with the SDK's 12 active DoF. Standard
+curation retired row 2277 and created active-DoF row 15585 with pinned SDK
+source 7319; total-DoF row 2276 remains 19. All other specs, photo and status
+were preserved. The persistent correction is
+`data/pipeline/data/curated/dexrobot-dexhand021-mass-production.json`.
+Facts were refreshed; a separate photo-identity check is still pending before
+rerunning evidence review.
+
 Kepler K2's 53-mesh candidate is complete but lacks a verified geometry licence
 and exact V20A retail mapping. ROBOTO_ORIGIN's 24-mesh description is explicitly
 CERN-OHL-W-2.0, not its training module's BSD licence; compliance and the separate
@@ -182,3 +191,26 @@ original notices required. Unknown, copyleft and restrictive expressions retain
 their existing treatment; no general expression parser or review-gate bypass
 was added. Both candidates now pass technical build checks but retain their
 independent identity holds. Full Python suite: **236 passed**.
+
+## Genisom L1 conversion and next bounded source audit
+
+The base `l1` candidate now builds from the official BSD-licensed
+`zsibot/genisom_model` commit `e6aa98e22d38ae3fdf4d448f79820295e78e83a5`,
+`zsl-1/urdf/ZSL-1.urdf`. All 17 meshes match the maker's labelled base-L1
+archive. It has 17 visual bodies and 12 moving joints; unscaled dimensions are
+626.760 × 376.306 × 414.056 mm, compared with nominal 630 × 360 × 415 mm.
+The width discrepancy and source effort/velocity metadata are disclosed.
+Independent reviews are running; this is not yet a publication.
+Its original BSD notice is deployed in site commit `eafa046`,
+deployment `dpl_CLaArEMCuU7MyHp9GZyxGh3NdNxY`.
+
+Six further queue entries now record bounded findings: M1 has a complete
+29-mesh maker archive but no established geometry licence; L2 has an exterior
+STEP whose geometry completeness and redistribution rights remain unverified;
+L1 Maker, SP1 and NE01 have no exact licensed asset established by the inspected
+maker repositories; Robbyant's download page labels R2 URDF “Coming soon.”
+These findings do not imply that no other source exists.
+
+L1-W is being compared separately: different file hashes alone do not establish
+a hardware mismatch. DexHand's active-DoF correction is saved, but its photo
+still awaits the required independent second-family opinion before removal.
