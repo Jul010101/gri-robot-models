@@ -217,6 +217,12 @@ L1-W's comparison established actual geometry differences: 140.786 × 48 mm
 wheels versus approximately 159.861 × 58 mm in the maker's retail archive,
 plus different exposed lower-leg surfaces and hub covers. It is held for
 identity evidence; different hashes alone were not used to reach that decision.
+The listing's total DoF was corrected through standard curation from 12 to 16:
+maker specifications distinguish 12 leg-joint modules and four wheel motors.
+Row 13099 was retired; row 15588 cites source 7320. Other specs and listing
+fields were preserved. The source comparison is recorded in
+`review/l1-w/source-identity-audit.json`; the correction does not resolve the
+geometry hold.
 DexHand's active-DoF correction is saved, but its photo
 still awaits the required independent second-family opinion before removal.
 

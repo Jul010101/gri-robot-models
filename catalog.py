@@ -61,6 +61,93 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
 
 CATALOG = [
     dict(
+        gri='kingkong-jumper', cat='quadruped',
+        src='git:https://github.com/KingKongRobotics/jumper@'
+            '198686eac0d188815d0943e9fee50de415edc80a:assets/jumper/urdf/jumper/urdf/jumper.urdf',
+        variant='Jumper engineering-prototype/reference exterior shown in current maker pre-order imagery',
+        author='KingKong Robotics', origin='maker',
+        license='Apache-2.0', license_file=['LICENSE', 'NOTICE'], fidelity=3,
+        opts=dict(
+            cfg={
+                'LF_J0_joint': -0.5507, 'LF_J1_joint': -1.0658,
+                'LF_J2_joint': -0.4408, 'LF_J3_joint': -1.374, 'LF_J4_joint': 0.0,
+                'RF_J0_joint': 0.5524, 'RF_J1_joint': -1.066,
+                'RF_J2_joint': 0.4414, 'RF_J3_joint': 1.4173, 'RF_J4_joint': 0.0,
+                'LM_J0_joint': 0.0012, 'LM_J1_joint': 0.5356, 'LM_J2_joint': -1.8271,
+                'RM_J0_joint': -0.0012, 'RM_J1_joint': -0.5376, 'RM_J2_joint': 1.8313,
+                'LR_J0_joint': 0.6313, 'LR_J1_joint': 0.5534, 'LR_J2_joint': -1.8648,
+                'RR_J0_joint': -0.6326, 'RR_J1_joint': -0.5548, 'RR_J2_joint': 1.8678,
+            },
+            parts={
+                r'^(LF|RF)_(shoulder|upper_arm|forearm)_link$': 'arm',
+                r'^(LF|RF)_': 'gripper',
+                r'^(LM|RM|LR|RR)_foot_tip_link$': 'foot',
+                r'^(LM|RM|LR|RR)_': 'leg',
+                r'^(base|upper_shell|display_module|tof_sensor|camera)_link$': 'body',
+            },
+        ),
+        ref_pages=[
+            'https://kingkong.tech/en/jumper',
+            'https://shop.kingkong.tech/products/jumper/buy',
+            'https://github.com/KingKongRobotics/jumper/blob/'
+            '198686eac0d188815d0943e9fee50de415edc80a/docs/HARDWARE.md',
+            'https://github.com/KingKongRobotics/jumper/blob/'
+            '198686eac0d188815d0943e9fee50de415edc80a/README.md',
+            'https://github.com/KingKongRobotics/jumper/blob/'
+            '198686eac0d188815d0943e9fee50de415edc80a/NOTICE',
+        ],
+        ref_images=[
+            dict(url='https://kingkong.tech/assets/products/robot/0929/specs.webp',
+                 page='https://kingkong.tech/en/jumper',
+                 note='Maker physical Jumper: red shell, dark display/lower body, four walking legs and two front claws.'),
+            dict(url='https://cdn.shopify.com/s/files/1/0770/6935/3056/files/'
+                     'kk-dtc__18d7ef3c44bb__jumper-buy-hero.png?v=1796131333',
+                 page='https://shop.kingkong.tech/products/jumper/buy',
+                 note='Current pre-order imagery explicitly labelled engineering prototype; final appearance may vary.'),
+        ],
+        claims=[
+            'Live published Jumper ecd6795a-c63b-4a4f-bdf3-07e73cff17ec has no image, 22 DoF and 1.8 kg. '
+            'Its unversioned name and crab-robot description match the directly linked maker repository. '
+            'Four walking legs plus two articulated front claw limbs are represented, not six walking legs.',
+            'Official product page links KingKongRobotics/jumper; pinned README links back to the product. '
+            'Red shell, dark body/display, four walking legs, two front claws and grey pads match current '
+            'maker imagery. This establishes advertised reference configuration, not final production appearance.',
+            'All 41 original visual STL payloads are present and binary-length validated; 41 links, '
+            '40 joints (22 revolute and 18 fixed), no texture dependencies, unit mesh scales. '
+            'Original URDF transforms retained; MJCF geometry is not used. HOME joint values are from '
+            'tasks/jumper/common/constants.py at the source pin, without resizing.',
+            'README explicitly licenses maintainer-owned materials Apache-2.0. All NOTICE exceptions '
+            'are under rl/ or deploy/fsm/vendor/rknpu2/, outside assets/jumper; no nested asset licence '
+            'overrides. Original tracked STL headers identify Jumper robot meshes. LICENSE and NOTICE '
+            'are both retained; generated skins are not used.',
+            'Original URDF at maker HOME measures X/Y/Z 368.536/415.265/178.371 mm versus advertised '
+            '400/400/200 mm, whose measurement pose is unspecified. Differences are -7.87/+3.82/-10.81 '
+            'percent, not exact dimensional validation. Upper shell measures 205.53/181.45/47.90 mm; '
+            'no independent calibrated component drawing was found.',
+            'HARDWARE.md gives 1.8 kg (engineering prototype: 2.8 kg). URDF_CONVENTIONS.md calls '
+            '2.5429618067892991 kg the model baseline, not a retail specification. Inertial mass alone '
+            'does not establish a different exterior; its physical accuracy is unverified.',
+            'Retail page labels photographs engineering prototype and lists full-payment pre-order with '
+            'dispatch March 27, 2027; live GRI stage is commercial. This discrepancy is reported for '
+            'parent curation, not resolved by changing the database or claiming current delivery.',
+        ],
+        limits=(
+            dict(en='Engineering-prototype/reference exterior shown in current maker pre-order imagery. '
+                    'Final production appearance is unverified; shipped color, finish and structural details may vary.',
+                 zh='展示厂家当前预售图片中的工程样机/参考外观。最终量产外观未经验证；'
+                    '交付产品的颜色、表面处理和结构细节可能不同。'),
+            dict(en='Source model mass is 2.543 kg versus advertised 1.8 kg and documented 2.8 kg engineering '
+                    'prototype. Source inertial values are retained, not validated product weight. '
+                    'The screen remains static, without invented display graphics.',
+                 zh='源模型质量为2.543千克，宣传质量为1.8千克，文档工程样机为2.8千克。'
+                    '保留源惯性参数，不作为已验证的产品重量。屏幕保持静态，不添加虚构显示图案。'),
+            dict(en='Maker HOME pose measures approximately 369 × 415 × 178 mm; advertised dimensions are '
+                    '400 × 400 × 200 mm with no specified pose. Geometry is not resized to match nominal dimensions.',
+                 zh='厂家HOME姿态约为369×415×178毫米；宣传尺寸为400×400×200毫米，未注明姿态。'
+                    '未为匹配标称尺寸而缩放几何。'),
+        ),
+    ),
+    dict(
         gri='l1', cat='quadruped',
         src='git:https://github.com/zsibot/genisom_model@'
             'e6aa98e22d38ae3fdf4d448f79820295e78e83a5:zsl-1/urdf/ZSL-1.urdf',

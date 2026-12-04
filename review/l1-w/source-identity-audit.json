@@ -1,0 +1,85 @@
+{
+  "slug": "l1-w",
+  "audit_type": "bounded_read_only_source_identity_audit",
+  "conclusion": "hold_exact_retail_geometry",
+  "reason": "Official L1-W naming and shared body establish family identity, but wheel and lower-leg geometry differs materially from the manufacturer's commercial L1-W reference. Differences are geometric, not merely headers, triangulation or colors.",
+  "sources": {
+    "bsd_model": {
+      "repository": "https://github.com/zsibot/genisom_model",
+      "commit": "e6aa98e22d38ae3fdf4d448f79820295e78e83a5",
+      "urdf": "zsl-1w/urdf/ZSL-1W.urdf"
+    },
+    "manufacturer_documentation": {
+      "repository": "https://github.com/zsibot/genisom_docs",
+      "commit": "b74dc07f946a4cf3f43a67311d8cd7c3c3eaab92",
+      "archive": "l1/assets/downloads/l1-w-urdf.rar",
+      "extracted_urdf": "xg_wheel_su/urdf/xg_wheel_su.urdf",
+      "image": "l1/assets/images/products/l1-w.jpeg",
+      "specifications": "l1/md/01-product-specifications.md"
+    },
+    "retail_page": "https://www.genisomai.com/product-robot/L1-W",
+    "listing_photo_at_audit": null
+  },
+  "rights": {
+    "model_license": "BSD-3-Clause",
+    "copyright": "Copyright (c) 2025, ZsiBot",
+    "status": "permitted_with_license_conditions",
+    "conditions": "Retain copyright, conditions and disclaimer; reproduce notices with binary distributions; no endorsement.",
+    "archive_rights": "Not established by the separate model repository license."
+  },
+  "mesh_comparison": {
+    "referenced_meshes": 17,
+    "excluded_unused_mesh": "BASE_LINK_ori.STL",
+    "prefix_mapping": {"FL": "FBL", "FR": "FAR", "RL": "RBL", "RR": "RAR"},
+    "byte_identical": ["BASE_LINK", "four HIP meshes"],
+    "geometrically_different": ["four ABAD meshes", "four KNEE meshes", "four FOOT wheel meshes"],
+    "body_extent_mm": [555.490, 222.769, 137.361],
+    "wheel_extent_mm": {
+      "bsd": [140.786, 48.001, 140.786],
+      "archive": [159.861, 58.000, 159.856]
+    },
+    "abad_extent_mm": {
+      "bsd": [116.489, 76.964, 76.979],
+      "archive": [98.990, 74.361, 74.988]
+    },
+    "representative_knee_extent_mm": {
+      "bsd": [72.774, 44.900, 291.032],
+      "archive": [72.101, 32.535, 284.071]
+    }
+  },
+  "kinematics": {
+    "moving_joint_count_each": 16,
+    "joint_names_and_axes_match": true,
+    "wheel_joint_z_offset_mm": {"bsd": -213.660, "archive": -218.999},
+    "other_joint_position_differences_max_mm": 0.062
+  },
+  "assembled_bounds": {
+    "units": "mm",
+    "axes": "source XYZ",
+    "pose": "All joint angles zero, visual origins and mesh scales applied; not the manufacturer's standing pose.",
+    "bsd": {
+      "min": [-273.303, -230.899, -484.053],
+      "max": [282.187, 230.912, 90.352],
+      "extent": [555.490, 461.811, 574.405]
+    },
+    "archive": {
+      "min": [-273.303, -222.400, -498.927],
+      "max": [282.187, 222.412, 90.352],
+      "extent": [555.490, 444.812, 589.279]
+    }
+  },
+  "appearance_findings": [
+    "Maker image and documentation archive show smooth covered lower legs, treaded tires and large outward wheel-cover discs.",
+    "BSD source has ribbed/open lower-leg surfaces, smaller differently shaped wheels and different exposed hub/cover arrangements.",
+    "Shared body, front bumper/camera and upper legs support family identity but do not resolve lower-leg and wheel contradictions.",
+    "Six-inch nominal tire specification is supporting context, not decisive proof from nominal diameter alone."
+  ],
+  "resolution_needed": "Retail imagery supporting the BSD wheel/lower-leg configuration, or evidence that these differences are accepted simulation simplifications. An explicit revision identifier is not required.",
+  "scope": {
+    "method": "URDF transform and referenced STL measurement; scratch CPU comparison renders; visual inspection of manufacturer reference.",
+    "package_built": false,
+    "source_geometry_edited": false,
+    "formal_review_retried": false,
+    "published": false
+  }
+}
