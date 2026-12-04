@@ -1,0 +1,129 @@
+{
+ "role": "visual",
+ "protocol": 4,
+ "version": "73e25c3cff0d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc1900c8cffe67ze7S1RQ0VhoD",
+ "started": "2026-12-04T00:24:13Z",
+ "seconds": 26,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "renders/perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/front.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/parts.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/exploded-perspective.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "renders/closeup-hand.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "fail",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The head, separate shoulder shells, torso, single lower-body column and two-wheel base match the exposed-shell EVE shown in refs/02-maker.jpg. The fabric-covered listing configuration is a different, disclosed configuration."
+   },
+   "proportions": {
+    "result": "pass",
+    "note": "Head, torso, arms, lower-body column and wheel-base proportions are plausible compared with refs/02-maker.jpg, allowing for pose."
+   },
+   "limb_count": {
+    "result": "pass",
+    "note": "Two arms, two hands, one lower-body column and two main wheels are visible. The hands have four fingers and a thumb each."
+   },
+   "completeness": {
+    "result": "pass",
+    "note": "The major visible components of the exposed-shell reference are present, including the head, hands and wheeled base."
+   },
+   "attachment": {
+    "result": "pass",
+    "note": "In the assembled front and perspective views the major components appear connected and appropriately placed."
+   },
+   "mesh_quality": {
+    "result": "pass",
+    "note": "The shells are visibly faceted, but no severe, corroborated mesh damage is apparent in the assembled views."
+   },
+   "materials": {
+    "result": "pass",
+    "note": "The mostly grey engineering display is acceptable; the missing dark face appearance and graphics are disclosed."
+   },
+   "parts_labels": {
+    "result": "fail",
+    "note": "In renders/parts.png, the wheels and their supporting base are coloured orange and labelled 'foot', although this is a wheeled robot with no foot there."
+   },
+   "exploded_view": {
+    "result": "pass",
+    "note": "In renders/exploded-perspective.png the separated shells, hands and wheels remain recognisably arranged around the robot."
+   },
+   "no_invented_internals": {
+    "result": "pass",
+    "note": "No clearly invented internal hardware or decorative detail is apparent in the renders."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The parts map labels the wheeled base and wheels as 'foot', misidentifying a distinctive part of the robot.",
+    "where": "renders/parts.png",
+    "fix_hint": "Label the orange group 'wheeled base' or separate it into base and wheel groups."
+   },
+   {
+    "severity": "minor",
+    "issue": "The face lacks the dark visor appearance and facial graphics visible in the exposed-shell maker reference; the simplified materials and graphics are disclosed.",
+    "where": "renders/front.png; refs/02-maker.jpg",
+    "fix_hint": "Retain the disclosure or improve the face appearance if suitable source materials become available."
+   }
+  ],
+  "sources_checked": [
+   "renders/front.png",
+   "renders/perspective.png",
+   "renders/parts.png",
+   "renders/closeup-hand.png",
+   "renders/exploded-perspective.png",
+   "refs/02-maker.jpg"
+  ],
+  "summary": "The model recognisably depicts the disclosed exposed-shell EVE configuration, but its parts map misleadingly labels the wheeled base as a foot."
+ },
+ "raw": "{\n  \"verdict\": \"fail\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The head, separate shoulder shells, torso, single lower-body column and two-wheel base match the exposed-shell EVE shown in refs/02-maker.jpg. The fabric-covered listing configuration is a different, disclosed configuration.\"\n    },\n    \"proportions\": {\n      \"result\": \"pass\",\n      \"note\": \"Head, torso, arms, lower-body column and wheel-base proportions are plausible compared with refs/02-maker.jpg, allowing for pose.\"\n    },\n    \"limb_count\": {\n      \"result\": \"pass\",\n      \"note\": \"Two arms, two hands, one lower-body column and two main wheels are visible. The hands have four fingers and a thumb each.\"\n    },\n    \"completeness\": {\n      \"result\": \"pass\",\n      \"note\": \"The major visible components of the exposed-shell reference are present, including the head, hands and wheeled base.\"\n    },\n    \"attachment\": {\n      \"result\": \"pass\",\n      \"note\": \"In the assembled front and perspective views the major components appear connected and appropriately placed.\"\n    },\n    \"mesh_quality\": {\n      \"result\": \"pass\",\n      \"note\": \"The shells are visibly faceted, but no severe, corroborated mesh damage is apparent in the assembled views.\"\n    },\n    \"materials\": {\n      \"result\": \"pass\",\n      \"note\": \"The mostly grey engineering display is acceptable; the missing dark face appearance and graphics are disclosed.\"\n    },\n    \"parts_labels\": {\n      \"result\": \"fail\",\n      \"note\": \"In renders/parts.png, the wheels and their supporting base are coloured orange and labelled 'foot', although this is a wheeled robot with no foot there.\"\n    },\n    \"exploded_view\": {\n      \"result\": \"pass\",\n      \"note\": \"In renders/exploded-perspective.png the separated shells, hands and wheels remain recognisably arranged around the robot.\"\n    },\n    \"no_invented_internals\": {\n      \"result\": \"pass\",\n      \"note\": \"No clearly invented internal hardware or decorative detail is apparent in the renders.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The parts map labels the wheeled base and wheels as 'foot', misidentifying a distinctive part of the robot.\",\n      \"where\": \"renders/parts.png\",\n      \"fix_hint\": \"Label the orange group 'wheeled base' or separate it into base and wheel groups.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The face lacks the dark visor appearance and facial graphics visible in the exposed-shell maker reference; the simplified materials and graphics are disclosed.\",\n      \"where\": \"renders/front.png; refs/02-maker.jpg\",\n      \"fix_hint\": \"Retain the disclosure or improve the face appearance if suitable source materials become available.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"renders/front.png\",\n    \"renders/perspective.png\",\n    \"renders/parts.png\",\n    \"renders/closeup-hand.png\",\n    \"renders/exploded-perspective.png\",\n    \"refs/02-maker.jpg\"\n  ],\n  \"summary\": \"The model recognisably depicts the disclosed exposed-shell EVE configuration, but its parts map misleadingly labels the wheeled base as a foot.\"\n}",
+ "sandbox": true,
+ "listing_sha": "30f840b4560f",
+ "evidence_basis": "481d165be3e3"
+}

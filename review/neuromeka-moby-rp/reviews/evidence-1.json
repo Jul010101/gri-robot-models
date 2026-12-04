@@ -1,0 +1,179 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "cd35d0d07876",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc18fa635ffew4aN67l24mw40Z",
+ "started": "2026-12-04T00:24:40Z",
+ "seconds": 46,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": ".",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d15/moby_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/moby.urdf.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/LICENSE.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://zh.neuromeka.com/amr",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sheet.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/config/moby_rp_v3/visual_parameters.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://globalrobotindex.com/en/robots/neuuromeka-moby-rp",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://globalrobotindex.com/en/robots/neuuromeka-moby-rp)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/moby_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/README.md",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "The maker's repository identifies moby_rp_v3 as a Moby-RP configuration, and the maker's AMR page describes Moby-RP as an Indy-equipped mobile platform. However, the claimed identification of the listing as V3.3 and its exact correspondence to upstream V3 could not be verified from the cited PDF; the photograph alone does not establish the generation."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The pinned README lists moby_rp_v3; its visual configuration names Indy7 meshes. The macro instantiates front and rear D435 cameras and front and rear TiM771S LiDARs."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root MIT licence with no stated mesh exclusion. The description package also declares BSD-3-Clause, and the D435 description carries an Intel Apache-2.0 header. The package LICENSE retains these notices. The sensor mesh ownership chains remain unverified, but no separate restrictive mesh licence was established."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The root MIT licence permits modification, publication, distribution and sale with notice preservation; the bundled Apache-2.0 terms expressly permit public display and distribution of derivatives. The package contains the MIT notice and Apache terms."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The reported footprint is 0.959 × 0.659 m. The claimed 960 × 660 × 600 mm V3.3 platform specification is in a PDF that was not available as a cited local source, so it could not be independently confirmed. The 1.736 m measured height includes the arm and is not comparable to a platform-only height."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The macro contains four steering and four traction joints plus six arm joints, matching the reported 14 moving joints. The maker's AMR page confirms four two-degree-of-freedom wheel modules, but no comparable published total DoF for this assembly was verified."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source macro supports the displayed arm, four wheel modules and four sensors. The model ends at the flange, and the visitor limitations distinguish the reference photo's gripper and describe joint and explode modes as illustrative rather than validated operation or disassembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The asserted V3.3 listing generation and the equivalence of upstream moby_rp_v3 to that exact generation are not established by the accessible evidence.",
+    "where": "facts.json: asset.claims_to_verify; identity gate",
+    "fix_hint": "Provide an accessible maker specification and evidence explicitly linking the pinned V3 configuration to the listing's V3.3 generation."
+   },
+   {
+    "severity": "minor",
+    "issue": "The claimed platform dimensions cannot be checked against the cited PDF from the available evidence.",
+    "where": "facts.json: asset.claims_to_verify; dimensions gate",
+    "fix_hint": "Provide the maker's relevant specification page in an accessible form and document the platform-only measurement."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "refs/01-maker.jpg",
+   "sheet.png",
+   "https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d15/moby_description/urdf",
+   "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/moby.urdf.xacro",
+   "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/moby_macro.xacro",
+   "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/config/moby_rp_v3/visual_parameters.yaml",
+   "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/README.md",
+   "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/LICENSE.md",
+   "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/package.xml",
+   "https://zh.neuromeka.com/amr"
+  ],
+  "summary": "The source and permissive notices support the depicted Moby-RP configuration, but exact generation identity and the claimed dimensional comparison remain unverified."
+ },
+ "raw": "ntiates front and rear D435 cameras and front and rear TiM771S LiDARs.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned repository has a root MIT licence with no stated mesh exclusion. The description package also declares BSD-3-Clause, and the D435 description carries an Intel Apache-2.0 header. The package LICENSE retains these notices. The sensor mesh ownership chains remain unverified, but no separate restrictive mesh licence was established.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"The root MIT licence permits modification, publication, distribution and sale with notice preservation; the bundled Apache-2.0 terms expressly permit public display and distribution of derivatives. The package contains the MIT notice and Apache terms.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The reported footprint is 0.959 × 0.659 m. The claimed 960 × 660 × 600 mm V3.3 platform specification is in a PDF that was not available as a cited local source, so it could not be independently confirmed. The 1.736 m measured height includes the arm and is not comparable to a platform-only height.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"uncertain\",\n      \"note\": \"The macro contains four steering and four traction joints plus six arm joints, matching the reported 14 moving joints. The maker's AMR page confirms four two-degree-of-freedom wheel modules, but no comparable published total DoF for this assembly was verified.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source macro supports the displayed arm, four wheel modules and four sensors. The model ends at the flange, and the visitor limitations distinguish the reference photo's gripper and describe joint and explode modes as illustrative rather than validated operation or disassembly.\"\n    }\n  },\n  \"defects\": [\n    {\n      \"severity\": \"major\",\n      \"issue\": \"The asserted V3.3 listing generation and the equivalence of upstream moby_rp_v3 to that exact generation are not established by the accessible evidence.\",\n      \"where\": \"facts.json: asset.claims_to_verify; identity gate\",\n      \"fix_hint\": \"Provide an accessible maker specification and evidence explicitly linking the pinned V3 configuration to the listing's V3.3 generation.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"issue\": \"The claimed platform dimensions cannot be checked against the cited PDF from the available evidence.\",\n      \"where\": \"facts.json: asset.claims_to_verify; dimensions gate\",\n      \"fix_hint\": \"Provide the maker's relevant specification page in an accessible form and document the platform-only measurement.\"\n    }\n  ],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"package-LICENSE.txt\",\n    \"refs/01-maker.jpg\",\n    \"sheet.png\",\n    \"https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d15/moby_description/urdf\",\n    \"https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/moby.urdf.xacro\",\n    \"https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/moby_macro.xacro\",\n    \"https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/urdf/config/moby_rp_v3/visual_parameters.yaml\",\n    \"https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/README.md\",\n    \"https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/LICENSE.md\",\n    \"https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description/package.xml\",\n    \"https://zh.neuromeka.com/amr\"\n  ],\n  \"summary\": \"The source and permissive notices support the depicted Moby-RP configuration, but exact generation identity and the claimed dimensional comparison remain unverified.\"\n}",
+ "sandbox": true,
+ "listing_sha": "425a7f3c4d30",
+ "evidence_basis": "3fd743914f9f"
+}

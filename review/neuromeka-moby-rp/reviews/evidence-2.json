@@ -1,0 +1,157 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "cd35d0d07876",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc18bf0e4ffeVMweZiFGE9TYCn",
+ "started": "2026-12-04T00:28:43Z",
+ "seconds": 32,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/moby-ros2-moby_macro.xacro",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/Neuromeka_Company_Profile_v250731_ENG-page23.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/moby-ros2-moby_config.yaml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/moby-ros2-README.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/moby-ros2-moby_display.launch.py",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/Neuromeka_Company_Profile_v250731_ENG-page23.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/LICENSE.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://zh.neuromeka.com/amr",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d15/moby_description/urdf",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "The maker's repository identifies the selection as moby_rp_v3, and its dimensions and sensor configuration are consistent with the maker's Moby-RP V3.3 profile. However, the sources do not explicitly equate the repository's V3 selector with the listing's claimed V3.3 revision, so exact hardware-generation identity is not established."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The selected moby_rp_v3 assembly contains front and rear D435 cameras, front and rear LiDARs, and an arm; the maker profile identifies Indy7 compatibility. The label calls it V3 rather than asserting V3.3 equivalence."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root MIT licence with no mesh exclusion. The D435 description carries an Intel Apache-2.0 header, and the package preserves that notice and licence. The exact provenance of the camera and LiDAR meshes remains unverified; no separate restriction is established in the evidence reviewed."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "The root MIT licence permits use, modification, publication and distribution with notice preservation. Apache-2.0 also permits public display and distribution of derivative works subject to its conditions. Both texts are in package-LICENSE.txt; the package metadata separately declares BSD-3-Clause."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The measured 959.1 × 659.1 mm footprint agrees with the maker's V3.3 platform specification of 960 × 660 mm. The reported 601.3 mm chassis height is close to the specified 600 mm; the 1.736 m complete assembly height includes the arm and is not comparable to platform height."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The source describes four steering and four traction joints plus six arm joints, matching the reported 14 moving joints. The maker's AMR page describes four two-degree-of-freedom steering modules, but the reviewed listing and profile do not publish a comparable total arm-and-platform DoF count."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source macro defines the displayed arm, wheels, two cameras and two LiDARs. The visitor limitations distinguish the flange-only model from the gripper-equipped reference photograph and describe joint motion and explode mode as illustrative, not as validated operation or disassembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The source selector moby_rp_v3 has not been explicitly mapped by the maker to the V3.3 revision cited for the listing; matching dimensions and configuration corroborate but do not prove equivalence.",
+    "where": "Identity gate; sources/moby-ros2-README.md and sources/Neuromeka_Company_Profile_v250731_ENG-page23.txt",
+    "fix_hint": "Obtain a maker statement mapping the pinned selector to V3.3, or use a source explicitly identified as that revision."
+   },
+   {
+    "severity": "minor",
+    "issue": "The derivation and ownership of the included RealSense and SICK sensor meshes are not independently established. The repository's root licence has no stated mesh exclusion, but the Intel source header alone does not establish ownership of both meshes.",
+    "where": "moby_description/meshes/other_meshes; package-LICENSE.txt",
+    "fix_hint": "Ask Neuromeka to confirm the mesh provenance and applicable notices, and retain any additional required attribution."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "sources/Neuromeka_Company_Profile_v250731_ENG-page23.txt",
+   "sources/Neuromeka_Company_Profile_v250731_ENG-page23.png",
+   "sources/moby-ros2-moby_macro.xacro",
+   "sources/moby-ros2-moby_config.yaml",
+   "sources/moby-ros2-README.md",
+   "sources/moby-ros2-moby_display.launch.py",
+   "https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d15/moby_description/urdf",
+   "https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/LICENSE.md",
+   "https://zh.neuromeka.com/amr"
+  ],
+  "summary": "The asset and licence evidence are broadly consistent, but exact correspondence between the source's V3 selector and the listing's claimed V3.3 revision remains unconfirmed."
+ },
+ "raw": "entifies the selection as moby_rp_v3, and its dimensions and sensor configuration are consistent with the maker's Moby-RP V3.3 profile. However, the sources do not explicitly equate the repository's V3 selector with the listing's claimed V3.3 revision, so exact hardware-generation identity is not established.\"},\"variant_label\":{\"result\":\"pass\",\"note\":\"The selected moby_rp_v3 assembly contains front and rear D435 cameras, front and rear LiDARs, and an arm; the maker profile identifies Indy7 compatibility. The label calls it V3 rather than asserting V3.3 equivalence.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository has a root MIT licence with no mesh exclusion. The D435 description carries an Intel Apache-2.0 header, and the package preserves that notice and licence. The exact provenance of the camera and LiDAR meshes remains unverified; no separate restriction is established in the evidence reviewed.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"The root MIT licence permits use, modification, publication and distribution with notice preservation. Apache-2.0 also permits public display and distribution of derivative works subject to its conditions. Both texts are in package-LICENSE.txt; the package metadata separately declares BSD-3-Clause.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The measured 959.1 × 659.1 mm footprint agrees with the maker's V3.3 platform specification of 960 × 660 mm. The reported 601.3 mm chassis height is close to the specified 600 mm; the 1.736 m complete assembly height includes the arm and is not comparable to platform height.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The source describes four steering and four traction joints plus six arm joints, matching the reported 14 moving joints. The maker's AMR page describes four two-degree-of-freedom steering modules, but the reviewed listing and profile do not publish a comparable total arm-and-platform DoF count.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source macro defines the displayed arm, wheels, two cameras and two LiDARs. The visitor limitations distinguish the flange-only model from the gripper-equipped reference photograph and describe joint motion and explode mode as illustrative, not as validated operation or disassembly.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The source selector moby_rp_v3 has not been explicitly mapped by the maker to the V3.3 revision cited for the listing; matching dimensions and configuration corroborate but do not prove equivalence.\",\"where\":\"Identity gate; sources/moby-ros2-README.md and sources/Neuromeka_Company_Profile_v250731_ENG-page23.txt\",\"fix_hint\":\"Obtain a maker statement mapping the pinned selector to V3.3, or use a source explicitly identified as that revision.\"},{\"severity\":\"minor\",\"issue\":\"The derivation and ownership of the included RealSense and SICK sensor meshes are not independently established. The repository's root licence has no stated mesh exclusion, but the Intel source header alone does not establish ownership of both meshes.\",\"where\":\"moby_description/meshes/other_meshes; package-LICENSE.txt\",\"fix_hint\":\"Ask Neuromeka to confirm the mesh provenance and applicable notices, and retain any additional required attribution.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"sources/Neuromeka_Company_Profile_v250731_ENG-page23.txt\",\"sources/Neuromeka_Company_Profile_v250731_ENG-page23.png\",\"sources/moby-ros2-moby_macro.xacro\",\"sources/moby-ros2-moby_config.yaml\",\"sources/moby-ros2-README.md\",\"sources/moby-ros2-moby_display.launch.py\",\"https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d15/moby_description/urdf\",\"https://raw.githubusercontent.com/neuromeka-robotics/moby-ros2/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/LICENSE.md\",\"https://zh.neuromeka.com/amr\"],\"summary\":\"The asset and licence evidence are broadly consistent, but exact correspondence between the source's V3 selector and the listing's claimed V3.3 revision remains unconfirmed.\"}",
+ "sandbox": true,
+ "listing_sha": "425a7f3c4d30",
+ "evidence_basis": "03b10aa42ab2"
+}

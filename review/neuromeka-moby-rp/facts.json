@@ -1,0 +1,430 @@
+{
+ "key": "neuromeka-moby-rp",
+ "model_version": "cd35d0d07876",
+ "gri_listing": {
+  "slug": "neuromeka-moby-rp",
+  "name": "Moby-RP",
+  "maker": "Neuromeka",
+  "maker_website": "https://zh.neuromeka.com/",
+  "family": "Moby",
+  "category": "amr",
+  "page": "https://globalrobotindex.com/en/robots/neuromeka-moby-rp",
+  "photo_source_page": null
+ },
+ "gri_specs": [
+  {
+   "field_key": "navigation",
+   "value_text": "LiDAR and 3D sensor",
+   "grade": "C"
+  },
+  {
+   "field_key": "payload_kg",
+   "value_num": 40.0,
+   "unit": "kg",
+   "grade": "D"
+  },
+  {
+   "field_key": "max_speed_ms",
+   "value_num": 1.0,
+   "unit": "m/s",
+   "grade": "D"
+  },
+  {
+   "field_key": "weight_kg",
+   "value_num": 180.0,
+   "unit": "kg",
+   "grade": "D"
+  }
+ ],
+ "asset": {
+  "variant_label": "Moby-RP V3 with Indy7 — upstream moby_rp_v3; two depth cameras and two LiDARs",
+  "options_shown": [],
+  "source_repository": "https://github.com/neuromeka-robotics/moby-ros2",
+  "commit": "8bd5c2a52d155e883e329f294fb87a6930f2aaaa",
+  "file_in_repository": "moby_description/urdf/moby.urdf.xacro",
+  "format": "xacro",
+  "source_folder_url": "https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d15/moby_description/urdf",
+  "publisher_type": "maker",
+  "names_inside_file": {
+   "file": "moby.urdf.xacro",
+   "name_attr": "moby",
+   "links": [
+    "base_footprint",
+    "base_link",
+    "imu_link",
+    "top_frame",
+    "bottom_frame",
+    "fl_rot_link",
+    "fl_tract_link",
+    "fr_rot_link",
+    "fr_tract_link",
+    "rl_rot_link",
+    "rl_tract_link",
+    "rr_rot_link",
+    "rr_tract_link",
+    "link0",
+    "link1",
+    "link2",
+    "link3",
+    "link4",
+    "link5",
+    "link6",
+    "tcp",
+    "front_camera_bottom_screw_frame",
+    "front_camera_link",
+    "rear_camera_bottom_screw_frame",
+    "rear_camera_link",
+    "front_lidar_mount",
+    "front_lidar_link",
+    "rear_lidar_mount",
+    "rear_lidar_link"
+   ],
+   "joints": [
+    "footprint_joint (fixed)",
+    "base_joint (fixed)",
+    "frame_joint (fixed)",
+    "imu_joint (fixed)",
+    "fl_rot_joint (revolute)",
+    "fl_tract_joint (continuous)",
+    "fr_rot_joint (revolute)",
+    "fr_tract_joint (continuous)",
+    "rl_rot_joint (revolute)",
+    "rl_tract_joint (continuous)",
+    "rr_rot_joint (revolute)",
+    "rr_tract_joint (continuous)",
+    "front_camera_joint (fixed)",
+    "front_camera_link_joint (fixed)",
+    "rear_camera_joint (fixed)",
+    "rear_camera_link_joint (fixed)",
+    "front_lidar_joint (fixed)",
+    "front_lidar_link_joint (fixed)",
+    "rear_lidar_joint (fixed)",
+    "rear_lidar_link_joint (fixed)",
+    "base_arm (fixed)",
+    "joint0 (revolute)",
+    "joint1 (revolute)",
+    "joint2 (revolute)",
+    "joint3 (revolute)",
+    "joint4 (revolute)",
+    "joint5 (revolute)",
+    "joint_tcp (fixed)"
+   ],
+   "xacro_arguments_used": {
+    "name": "moby",
+    "moby_type": "moby_rp_v3",
+    "sim_gazebo": "false"
+   },
+   "expanded_from": "names read from the URDF produced by expanding the xacro with these arguments"
+  },
+  "import_notes": [],
+  "claims_to_verify": [
+   "Independent-review candidate, not publication approval. Live GRI source 5409 identifies Moby-RP V3.3; official Neuromeka Company Profile v.250731 ENG, PDF page 23, explicitly labels Moby-RP (V3.3): W660 x L960 x H600 mm, 180 kg, 210 kg with Indy, 40 kg platform payload and Indy7 compatibility.",
+   "Local primary evidence in this review packet: sources/Neuromeka_Company_Profile_v250731_ENG.pdf (unaltered official download; SHA256 30289278c6252dc36403b0d5ff35ad87e9198e887e497cb28522729dc3287729). Read PDF page 23, or sources/Neuromeka_Company_Profile_v250731_ENG-page23.txt for raw extracted text and sources/Neuromeka_Company_Profile_v250731_ENG-page23.png for the complete page including table and photograph. Original URL is retained in ref_pages.",
+   "V3-to-V3.3 correspondence is corroborated, not an explicit upstream version equivalence: pinned README.md line 128 names moby_rp_v3 as a selectable robot; moby_bringup/param/moby_config.yaml line 1 sets moby_type: moby_rp_v3 for real bringup; moby_display.launch.py explicitly offers that selector. Local unchanged copies are sources/moby-ros2-README.md, sources/moby-ros2-moby_config.yaml and sources/moby-ros2-moby_display.launch.py; sources/pinned-repo-sources.json records their pinned URLs and hashes. sources/moby-ros2-moby_macro.xacro shows the V3 Indy7/two-camera/two-LiDAR assembly. Official PDF page 23 supplies the explicitly V3.3-labelled dimensions, Indy7 compatibility and photograph. Matching geometry and configuration corroborate the mapping, but no explicit maker statement equating the repository selector moby_rp_v3 with marketing revision V3.3 was found.",
+   "Use explicit moby_rp_v3, not the different moby_rp default. The full maker configuration includes Indy7, two RealSense D435 cameras and two SICK TiM771S LiDAR meshes. No sensors, arm, brackets or source geometry are removed or invented.",
+   "Source chassis/steering/wheels at zero pose measure L959.100 x W659.100 x H601.313 mm with chassis-top Z601.500 mm above the source footprint. This is an upstream approximation of the nominal 960 x 660 x 600 mm platform. Complete assembled bounds include Indy7 and must not be compared to the platform-only 600 mm height. No scale override.",
+   "Keep all source joint types, axes, limits and mimic relations if present. Four steering and four traction joints plus the six arm joints describe kinematics, not autonomous navigation, safety certification or a validated mobile dynamics controller.",
+   "Root LICENSE.md is MIT, copyright 2023 Neuromeka Co., Ltd., with no mesh exclusions. package.xml declares BSD-3-Clause; retain this published metadata, but do not call it a proven placeholder, an exclusive grant, or formal dual licensing. Intel source files retain Apache-2.0 headers and the complete Apache licence is bundled.",
+   "INDEPENDENT REVIEW REQUIRED: Realsense_d435.stl and Sick_Tim771S.stl entered in f43744273229621629cb7eb5ff16f8506868612a without upstream attribution. Their exact derivation and ownership chains remain unverified. No contradictory third-party restriction was found; absence of per-file notices is not a restriction. Reviewer must assess root MIT coverage and these provenance gaps before any publication.",
+   "Exact maker reference: the exhibition photograph embedded as Image169, image index 0, on official Neuromeka Company Profile v.250731 ENG PDF page 23 (page index 22), beside the explicit Moby-RP (V3.3) specification. It shows a platform-mounted Indy with a gripper; this source model stops at the arm flange and has no gripper. The photo is reference evidence only, not a redistributable model asset. No unversioned maker gallery is substituted."
+  ]
+ },
+ "licence": {
+  "detected": {
+   "spdx": "MIT AND Apache-2.0",
+   "status": "review",
+   "file": "LICENSE",
+   "attribution": "MIT License"
+  },
+  "licence_file_excerpt": "== LICENSE.md ==\n\nMIT License\n\nCopyright (c) 2023 Neuromeka Co., Ltd.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n\n[...]\n== moby_description/package.xml ==\n\n<?xml version=\"1.0\"?>\n<?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n<package format=\"3\">\n  <name>moby_description</name>\n  <version>1.0.0</version>\n  <description>Neuromeka Moby Description</description>\n  <maintainer email=\"nguyen.pham@neuromeka.com\">ubuntu</maintainer>\n  <license>BSD-3-Clause</license>\n\n  <buildtool_depend>ament_cmake</buildtool_depend>\n\n  <exec_depend>launch</exec_depend>\n  <exec_depend>launch_ros</exec_depend>\n\n  <exec_depend>joint_state_publisher</exec_depend>\n  <exec_depend>joint_state_publisher_gui</exec_depend>\n  <exec_depend>robot_state_publisher</exec_depend>\n  \n  <exec_depend>rviz2</exec_depend>\n  <exec_depend>xacro</exec_depend>\n  <exec_depend>urdf</exec_depend>\n\n  <test_depend>ament_lint_auto</test_depend>\n  <test_depend>ament_lint_common</test_depend>\n\n  <export>\n    <build_type>ament_cmake</build_type>\n  </export>\n</package>\n\n\n[...]\n== moby_description/urdf/realsense_d415.urdf.xacro ==\n\n<?xml version=\"1.0\"?>\n<!--\n# Copyright 2023 Intel Corporation. All Rights Reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n-->\n\n<!--\nThis is the URDF model for the Intel RealSense 415 camera, in its\naluminum peripherial evaluation case.\n-->\n\n<robot name=\"sensor_d415\" xmlns:xacro=\"http://ros.org/wiki/xacro\">\n\n  <xacro:macro name=\"sensor_d415\" params=\"parent *origin  name:=camera  use_nominal_extrinsics:=false add_plug:=false use_mesh:=true sim_gazebo:=false\">\n    <xacro:property name=\"M_PI\" value=\"3.1415926535897931\" />\n\n    <!-- The following values are approximate, and the camera node\n     publishing TF values with actual calibrated camera extrinsic values -->\n    <xacro:property name=\"d415_cam_depth_to_infra1_offset\" value=\"0.0\"/>\n    <xacro:property name=\"d415_cam_depth_to_infra2_offset\" value=\"-0.055\"/>\n    <xacro:property name=\"d415_cam_depth_to_color_offset\" value=\"0.015\"/>\n\n    <!-- The following values model the aluminum peripherial case for the\n  \td415 camera, with the camera joint represented by the actual\n  \tperipherial camera tripod mount -->\n    <xacro:property name=\"d415_cam_width\" value=\"0.099\"/>\n    <xacro:property name=\"d415_cam_height\" value=\"0.023\"/>\n    <xacro:property name=\"d415_cam_depth\" value=\"0.02005\"/>\n    <xacro:property name=\"d415_cam_mount_from_center_offset\" value=\"0.00987\"/>\n\n    <!-- The following offset is relative the the physical d415 camera peripherial\n  \tcamera tripod mount -->\n    <xacro:property name=\"d415_cam_depth_px\" value=\"${d415_cam_mount_from_center_offset}\"/>\n    <xacro:property name=\"d415_cam_depth_py\" value=\"0.020\"/>\n    <xacro:property name=\"d415_cam_depth_pz\" value=\"${d415_cam_height/2}\"/>\n\n    <!-- camera body, with origin at bottom screw mount -->\n    <joint name=\"${name}_joint\" type=\"fixed\">\n      <xacro:insert_block name=\"origin\" />\n      <parent link=\"${parent}\"/>\n      <child link=\"${name}_bottom_screw_frame\" />\n    </joint>\n\n    <link name=\"${name}_\n[...]\n== moby_description/urdf/realsense_d435.urdf.xacro ==\n\n<?xml version=\"1.0\"?>\n\n<!--\n# Copyright 2023 Intel Corporation. All Rights Reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n-->\n\n<!--\nThis is the URDF model for the Intel RealSense 430 camera, in its\naluminum peripherial evaluation case.\n-->\n\n<robot name=\"sensor_d435\" xmlns:xacro=\"http://ros.org/wiki/xacro\">\n\n  <xacro:macro name=\"sensor_d435\" params=\"parent *origin name:=camera use_nominal_extrinsics:=false add_plug:=false use_mesh:=true is_sim:=false\">\n    <xacro:property name=\"M_PI\" value=\"3.1415926535897931\" />\n\n    <!-- The following values are approximate, and the camera node\n     publishing TF values with actual calibrated camera extrinsic values -->\n    <xacro:property name=\"d435_cam_depth_to_infra1_offset\" value=\"0.0\"/>\n    <xacro:property name=\"d435_cam_depth_to_infra2_offset\" value=\"-0.050\"/>\n    <xacro:property name=\"d435_cam_depth_to_color_offset\" value=\"0.015\"/>\n\n    <!-- The following values model the aluminum peripherial case for the\n  \tD435 camera, with the camera joint represented by the actual\n  \tperipherial camera tripod mount -->\n    <xacro:property name=\"d435_cam_width\" value=\"0.090\"/>\n    <xacro:property name=\"d435_cam_height\" value=\"0.025\"/>\n    <xacro:property name=\"d435_cam_depth\" value=\"0.02505\"/>\n    <xacro:property name=\"d435_cam_mount_from_center_offset\" value=\"0.0149\"/>\n    <!-- glass cover is 0.1 mm inwards from front aluminium plate -->\n    <xacro:property name=\"d435_glass_to_front\" value=\"0.1e-3\"/>\n    <!-- see datasheet Revision 007, Fig. 4-4 page 65 -->\n    <xacro:property name=\"d435_zero_depth_to_glass\" value=\"4.2e-3\"/>\n    <!-- convenience precomputation to avoid clutter-->\n    <xacro:property name=\"d435_mesh_x_offset\" value=\"${d435_cam_mount_from_center_offset-d435_glass_to_front-d435_zero_depth_to_glass}\"/>\n\n    <!-- The following offset is relative the the physical D435 camera peripherial\n  \tcamera tripod mount -->\n    <xacro:property name=\"d435_cam_depth_px\" value=\n[...]\n== additional licence declaration ==\n\nApache-2.0, as declared by the repository owner in the sources quoted below.\n- At pin 8bd5c2a52d155e883e329f294fb87a6930f2aaaa, moby_description/urdf/realsense_d435.urdf.xacro explicitly carries \"Copyright 2023 Intel Corporation. All Rights Reserved.\" and \"Licensed under the Apache License, Version 2.0\". The original included RealSense source headers are retained in the combined notice.\nCopyright notice: 2023 Intel Corporation. All Rights Reserved.\n\nApache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, ",
+  "package_licence_file": "package-LICENSE.txt"
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "base",
+    "components": 3
+   },
+   {
+    "part": "wheel",
+    "components": 8
+   },
+   {
+    "part": "arm",
+    "components": 3
+   },
+   {
+    "part": "wrist",
+    "components": 2
+   },
+   {
+    "part": "flange",
+    "components": 1
+   },
+   {
+    "part": "sensor",
+    "components": 4
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "The arm ends at its flange; no gripper or workpiece is included. The maker reference photograph shows an equipped demonstration with a gripper.",
+   "Maker moby_rp_v3 configuration with Indy7, two depth cameras and two LiDARs; the 40 kg figure is platform payload, not arm payload. Nominal 960 × 660 × 600 mm dimensions describe the platform, not the complete assembly with its arm.",
+   "Upstream chassis and wheel geometry approximates the nominal dimensions (959.10 × 659.10 × 601.31 mm at zero pose); retained without rescaling. Joint motion illustrates the description only, not autonomous navigation or safety performance."
+  ]
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://s3.ap-northeast-2.amazonaws.com/landing.neuromeka.com/upload/CompanyProfile/Neuromeka_Company+Profile+v.250731_ENG(youtube).pdf#page=23&image=1",
+   "page": "https://s3.ap-northeast-2.amazonaws.com/landing.neuromeka.com/upload/CompanyProfile/Neuromeka_Company+Profile+v.250731_ENG(youtube).pdf#page=23",
+   "note": "Official Neuromeka company profile v.250731 ENG, page 23, image 0 (Image169): Moby-RP (V3.3) specification and photograph of the Indy-equipped demonstration. The photographed gripper is not included in the source model."
+  },
+  {
+   "file": "refs/02-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://opengraph.githubassets.com/aa1c07060244a2525cad973b20fc4691be726ac78ee438acb269507536ecd507/neuromeka-robotics/moby-ros2",
+   "page": "https://github.com/neuromeka-robotics/moby-ros2/tree/8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/03-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://static.wixstatic.com/media/a83c47_c8ed95f7a7d9413a9ed7fa9c9bc340f8~mv2.jpg/v1/fill/w_2500,h_1558,al_c/a83c47_c8ed95f7a7d9413a9ed7fa9c9bc340f8~mv2.jpg",
+   "page": "https://zh.neuromeka.com/amr",
+   "note": "image published on the maker's page (product shot, may be a variant or an accessory)"
+  },
+  {
+   "file": "refs/04-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/NnTQ_H4Gi8U/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=NnTQ_H4Gi8U",
+   "note": "thumbnail of the video 'Autonomous Mobile Robot Moby @SIMTOS2020' (뉴로메카 neuromeka official, official channel); may show other robots, people or a mock-up"
+  },
+  {
+   "file": "refs/05-video.jpg",
+   "kind": "video",
+   "image_url": "https://i.ytimg.com/vi/1gzQR60hnBA/maxresdefault.jpg",
+   "page": "https://www.youtube.com/watch?v=1gzQR60hnBA",
+   "note": "thumbnail of the video '자율이동로봇 '모비(Moby)' 방역 자동화 1' (뉴로메카 neuromeka official, official channel); may show other robots, people or a mock-up"
+  }
+ ],
+ "measured": {
+  "height_m": 1.736,
+  "overall_extent_m": [
+   0.959,
+   0.659
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 14,
+  "components": 21,
+  "joint_types": [
+   "continuous",
+   "revolute"
+  ],
+  "base_footprint_m": [
+   0.959,
+   0.659
+  ],
+  "base_footprint_note": "width x depth of the root link only (bottom_frame, fl_rot_link, fr_rot_link, rl_rot_link, rr_rot_link, link0, front_camera_link, rear_camera_link, front_lida)"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "21 nodes in GLB, 21 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "6 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1018 KB"
+   },
+   {
+    "id": "licence",
+    "ok": false,
+    "level": "block",
+    "detail": "MIT AND Apache-2.0 -> review"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "1.736 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "1042952 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "21 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.959 x 1.736 x 0.659 m vs manifest h 1.736"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "219828 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "21 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "21/21 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 1.99 m from centre (size 1.74 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "14 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 1.08 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "6.1 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 219828,
+   "verts": 106862,
+   "meshes": 21,
+   "bytes": 1042952,
+   "size": [
+    0.9591000080108643,
+    1.7362793907523155,
+    0.6590999960899353
+   ],
+   "minY": -0.37256442756539776,
+   "gpuMB": 6.1
+  }
+ }
+}

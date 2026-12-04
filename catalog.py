@@ -60,6 +60,102 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    dict(gri='neuromeka-moby-rp', cat='amr',
+         src='git:https://github.com/neuromeka-robotics/moby-ros2@'
+             '8bd5c2a52d155e883e329f294fb87a6930f2aaaa:moby_description/urdf/moby.urdf.xacro',
+         variant='Moby-RP V3 with Indy7 — upstream moby_rp_v3; two depth cameras and two LiDARs',
+         author='Neuromeka Co., Ltd.; Intel Corporation (included RealSense description)',
+         origin='maker', fidelity=3, license='MIT AND Apache-2.0',
+         license_file=['LICENSE.md', 'moby_description/package.xml',
+                       'moby_description/urdf/realsense_d415.urdf.xacro',
+                       'moby_description/urdf/realsense_d435.urdf.xacro'],
+         declared_license=dict(spdx='Apache-2.0', holder='2023 Intel Corporation. All Rights Reserved.',
+                               where=[
+             'At pin 8bd5c2a52d155e883e329f294fb87a6930f2aaaa, '
+             'moby_description/urdf/realsense_d435.urdf.xacro explicitly carries '
+             '"Copyright 2023 Intel Corporation. All Rights Reserved." and '
+             '"Licensed under the Apache License, Version 2.0". '
+             'The original included RealSense source headers are retained in the combined notice.']),
+         opts=dict(xacro_args=dict(name='moby', moby_type='moby_rp_v3', sim_gazebo='false'),
+                   parts={r'^(top_frame|bottom_frame|link0)$': 'base',
+                          r'^(fl|fr|rl|rr)_(rot|tract)_link$': 'wheel',
+                          r'^link[1-3]$': 'arm', r'^link[45]$': 'wrist', r'^link6$': 'flange',
+                          r'^(front|rear)_(camera|lidar).*': 'sensor'}),
+         ref_pages=[
+             'https://s3.ap-northeast-2.amazonaws.com/landing.neuromeka.com/upload/CompanyProfile/'
+             'Neuromeka_Company+Profile+v.250731_ENG(youtube).pdf#page=23',
+             'https://github.com/neuromeka-robotics/moby-ros2/tree/'
+             '8bd5c2a52d155e883e329f294fb87a6930f2aaaa/moby_description'],
+         ref_images=[dict(
+             pdf='https://s3.ap-northeast-2.amazonaws.com/landing.neuromeka.com/upload/CompanyProfile/'
+                 'Neuromeka_Company+Profile+v.250731_ENG(youtube).pdf',
+             pdf_page=22, pdf_image=0,
+             page='https://s3.ap-northeast-2.amazonaws.com/landing.neuromeka.com/upload/CompanyProfile/'
+                  'Neuromeka_Company+Profile+v.250731_ENG(youtube).pdf#page=23',
+             note='Official Neuromeka company profile v.250731 ENG, page 23, image 0 (Image169): '
+                  'Moby-RP (V3.3) specification and photograph of the Indy-equipped demonstration. '
+                  'The photographed gripper is not included in the source model.')],
+         claims=[
+             'Independent-review candidate, not publication approval. Live GRI source 5409 identifies '
+             'Moby-RP V3.3; official Neuromeka Company Profile v.250731 ENG, PDF page 23, '
+             'explicitly labels Moby-RP (V3.3): W660 x L960 x H600 mm, 180 kg, '
+             '210 kg with Indy, 40 kg platform payload and Indy7 compatibility.',
+             'Local primary evidence in this review packet: sources/Neuromeka_Company_Profile_v250731_ENG.pdf '
+             '(unaltered official download; SHA256 '
+             '30289278c6252dc36403b0d5ff35ad87e9198e887e497cb28522729dc3287729). '
+             'Read PDF page 23, or sources/Neuromeka_Company_Profile_v250731_ENG-page23.txt '
+             'for raw extracted text and sources/Neuromeka_Company_Profile_v250731_ENG-page23.png '
+             'for the complete page including table and photograph. Original URL is retained in ref_pages.',
+             'V3-to-V3.3 correspondence is corroborated, not an explicit upstream version equivalence: '
+             'pinned README.md line 128 names moby_rp_v3 as a selectable robot; '
+             'moby_bringup/param/moby_config.yaml line 1 sets moby_type: moby_rp_v3 for real bringup; '
+             'moby_display.launch.py explicitly offers that selector. Local unchanged copies are '
+             'sources/moby-ros2-README.md, sources/moby-ros2-moby_config.yaml and '
+             'sources/moby-ros2-moby_display.launch.py; sources/pinned-repo-sources.json records '
+             'their pinned URLs and hashes. sources/moby-ros2-moby_macro.xacro shows the V3 '
+             'Indy7/two-camera/two-LiDAR assembly. Official PDF page 23 supplies the explicitly '
+             'V3.3-labelled dimensions, Indy7 compatibility and photograph. Matching geometry and '
+             'configuration corroborate the mapping, but no explicit maker statement equating '
+             'the repository selector moby_rp_v3 with marketing revision V3.3 was found.',
+             'Use explicit moby_rp_v3, not the different moby_rp default. The full maker configuration '
+             'includes Indy7, two RealSense D435 cameras and two SICK TiM771S LiDAR meshes. '
+             'No sensors, arm, brackets or source geometry are removed or invented.',
+             'Source chassis/steering/wheels at zero pose measure L959.100 x W659.100 x H601.313 mm '
+             'with chassis-top Z601.500 mm above the source footprint. This is an upstream approximation '
+             'of the nominal 960 x 660 x 600 mm platform. Complete assembled bounds include Indy7 '
+             'and must not be compared to the platform-only 600 mm height. No scale override.',
+             'Keep all source joint types, axes, limits and mimic relations if present. Four steering '
+             'and four traction joints plus the six arm joints describe kinematics, not autonomous '
+             'navigation, safety certification or a validated mobile dynamics controller.',
+             'Root LICENSE.md is MIT, copyright 2023 Neuromeka Co., Ltd., with no mesh exclusions. '
+             'package.xml declares BSD-3-Clause; retain this published metadata, but do not call it '
+             'a proven placeholder, an exclusive grant, or formal dual licensing. Intel source files '
+             'retain Apache-2.0 headers and the complete Apache licence is bundled.',
+             'INDEPENDENT REVIEW REQUIRED: Realsense_d435.stl and Sick_Tim771S.stl entered in '
+             'f43744273229621629cb7eb5ff16f8506868612a without upstream attribution. Their exact '
+             'derivation and ownership chains remain unverified. No contradictory third-party '
+             'restriction was found; absence of per-file notices is not a restriction. Reviewer must '
+             'assess root MIT coverage and these provenance gaps before any publication.',
+             'Exact maker reference: the exhibition photograph embedded as Image169, image index 0, '
+             'on official Neuromeka Company Profile v.250731 ENG PDF page 23 (page index 22), '
+             'beside the explicit Moby-RP (V3.3) specification. It shows a platform-mounted Indy '
+             'with a gripper; this source model stops at the arm flange and has no gripper. '
+             'The photo is reference evidence only, not a redistributable model asset. '
+             'No unversioned maker gallery is substituted.'],
+         limits=[
+             dict(en='The arm ends at its flange; no gripper or workpiece is included. '
+                     'The maker reference photograph shows an equipped demonstration with a gripper.',
+                  zh='机械臂模型止于法兰，不包含夹爪或工件。厂商参考照片展示了安装夹爪的演示配置。'),
+             dict(en='Maker moby_rp_v3 configuration with Indy7, two depth cameras and two LiDARs; '
+                     'the 40 kg figure is platform payload, not arm payload. Nominal 960 × 660 × 600 mm '
+                     'dimensions describe the platform, not the complete assembly with its arm.',
+                  zh='采用厂商 moby_rp_v3 配置，含 Indy7、两个深度相机和两个激光雷达；40 kg 为平台载荷，'
+                     '并非机械臂载荷。标称 960 × 660 × 600 mm 为平台尺寸，不是含机械臂的整机尺寸。'),
+             dict(en='Upstream chassis and wheel geometry approximates the nominal dimensions '
+                     '(959.10 × 659.10 × 601.31 mm at zero pose); retained without rescaling. '
+                     'Joint motion illustrates the description only, not autonomous navigation or safety performance.',
+                  zh='上游底盘和车轮几何为标称尺寸的近似值（零位姿 959.10 × 659.10 × 601.31 mm），'
+                     '保留原始比例。关节运动仅展示源描述，不代表自主导航或安全性能。')]),
     *[dict(gri=slug, cat='industrial-arm',
            src='git:https://github.com/RealManRobot/rm_robot@'
                '62869d45c2c66b8a0ee6265612ebb812a0f2ad5f:rm_description/urdf/' + path,
@@ -457,6 +553,73 @@ CATALOG = [
          claims=['Menagerie realsense_d435i/README.md identifies the D435i and describes derivation from IntelRealSense/realsense-ros. '
                  'The package LICENSE is Apache-2.0 with Copyright 2023 Intel Corporation. '
                  'The MJCF contains one camera body with visual meshes and no joints.']),
+    # Review-only candidate: historical/current EVE association requires independent judgment.
+    # community denotes the preservation repository, not the original geometry authors.
+    dict(gri='1x-eve', cat='humanoid',
+         src='git:https://github.com/robot-descriptions/halodi-robot-models@5d1d5eb3c15c9979f94b9611142158b9d80127ba:'
+             'eve_r3_description/urdf/eve_r3.urdf',
+          variant='Historical EVE R3 — Halodi, qb hands (source revision May 2022)',
+         author='Halodi Robotics AS / Jesper Smith; qbrobotics hands; preserved by robot-descriptions',
+         origin='community', license='Apache-2.0 AND BSD-3-Clause',
+         license_file=['License.md', 'eve_r3_description/License.md',
+                       'eve_r3_description/urdf.in/eve_r3.in.urdf', 'qb_hand_description/License.md'],
+          opts=dict(mesh_colours=True, parts={r'^(base|ankle_y_link)$': 'base',
+                                             r'^[lr]_wheel$': 'wheel'}),
+         ref_pages=['https://web.archive.org/web/20221123152855/https://www.halodi.com/eve',
+                    'https://web.archive.org/web/20240918041240/https://www.1x.tech/androids/eve'],
+         ref_images=[
+             dict(url='https://images.squarespace-cdn.com/content/v1/63567d738cbd8e3dbc0321da/'
+                      'dd568985-b4f8-486b-a8e6-25c977e827d6/eve3.png',
+                  page='https://web.archive.org/web/20221123152855/https://www.halodi.com/eve',
+                  note='Historical reference: maker evolution page labels this image "Eve (2019)". '
+                       'Exposed shells and anthropomorphic hands; the geometry-era attribution is a visual inference.'),
+             dict(url='https://images.squarespace-cdn.com/content/v1/63567d738cbd8e3dbc0321da/'
+                      '9d38e204-cd7d-453d-ba9d-d52e7742810b/Eve2-21.png',
+                  page='https://web.archive.org/web/20221123152855/https://www.halodi.com/eve',
+                  note='Later comparison, NOT this model: maker labels this image "Eve (2022)". '
+                       'Fabric covers and two-finger Robotiq grippers resemble the current listing photograph.'),
+             dict(url='https://ajwvkxclddofaxvanhmj.supabase.co/storage/v1/object/public/media/robots/1x-eve.png?v=1795996464',
+                  page='https://www.1x.tech/press',
+                  note='Current listing photo from the 1X press kit, EVE-Industrial_Full.jpeg. '
+                       'Later covered industrial configuration; NOT an exact appearance reference for this historical model.')],
+         limits=(
+              dict(en='Historical configuration: exposed-shell EVE R3 with qb anthropomorphic hands, NOT the later '
+                      'fabric-covered industrial EVE with two-finger grippers pictured in this listing.',
+                   zh='历史配置：采用外露分段外壳和qb仿人手的EVE R3，并非本页照片中采用织物覆盖和双指夹爪的后期工业版EVE。'),
+             dict(en='The source geometry is 182.7 cm tall at zero pose, versus the listing specification of 188 cm; '
+                     'no forced scaling was applied. The URDF inertial mass sum (80.61 kg) is simulation data, '
+                     'not a hardware weight specification or a payload claim.',
+                  zh='源几何模型零位姿高度为182.7厘米，本页规格为188厘米；未强制缩放。URDF惯性质量总和80.61千克仅为仿真数据，'
+                     '不代表实机重量规格，也不构成负载能力声明。'),
+             dict(en='The source contains 21 revolute, two continuous and 72 fixed joints. All 66 finger mimic '
+                     'declarations and both synergy drivers are on fixed joints: fingers remain static; no extra '
+                     'finger articulation or hand capability has been invented.',
+                  zh='源文件包含21个旋转关节、2个连续关节和72个固定关节。66个手指联动声明及两个协同驱动均属于固定关节；'
+                     '手指保持静态，未添加额外手指运动或虚构手部能力。'),
+             dict(en='Halodi-authored files are preserved in the community robot-descriptions archive, not a currently '
+                     'maintained maker repository. "2019-era" is inferred from the maker image labeled Eve (2019); '
+                     'the pinned source commit is dated 18 May 2022, not a claim that the geometry was released in 2022.',
+                  zh='Halodi编写的文件由社区robot-descriptions存档保存，并非厂商当前维护的仓库。“2019年时期”根据厂商标注Eve (2019)'
+                     '的图片推断；固定源提交日期为2022年5月18日，并不表示该几何模型于2022年发布。'),
+             dict(en='Source mesh materials are reduced to display colors; face graphics and texture detail are not '
+                     'reproduced faithfully. Halodi geometry retains Apache-2.0 and qb hand assets retain BSD-3-Clause.',
+                  zh='源网格材质简化为显示颜色，面部图案和纹理细节无法忠实再现。Halodi几何保留Apache-2.0许可，qb手部资产保留BSD-3-Clause许可。')),
+         claims=[
+             'Pinned repository Readme.md: "Available models" / "Eve R3" and "The Halodi Robot Models are licensed '
+             'under the Apache License, Version 2.0." eve_r3_description/urdf.in/eve_r3.in.urdf preserves '
+             '"Copyright 2019 Halodi Robotics AS" and author Jesper Smith. qb_hand_description/License.md is the '
+             'full BSD 3-Clause text with "Copyright (c) 2016-2018, qbrobotics®". Both full licenses ship unchanged.',
+             'https://web.archive.org/web/20221123152855/https://www.halodi.com/eve labels its timeline '
+             '"The evolution of eve", including "Eve (2019)" and "Eve (2022)"; specifications quote "Height: 182cm", '
+             '"Weight: 86kg", "23 Degrees of Freedom (DoF)" and "Lifts 8kg per arm". This establishes maker '
+             'lineage, not exact equivalence to the current industrial configuration.',
+             'https://web.archive.org/web/20240918041240/https://www.1x.tech/androids/eve quotes '
+             '"6 foot 2 inches", "192 pounds" and "33 pound carry capacity"; these are the current listing sources. '
+             'Per-arm historical payload and total carry capacity are not equivalent measures.',
+             'Parsed source: 96 links, 95 joints (21 revolute, 2 continuous, 72 fixed); 66 mimic elements all on '
+             'fixed joints and both qbhand_*_synergy_joint drivers fixed. 108 mesh references resolve to 25 OBJ '
+             '(16 Halodi, 9 qb), 25 MTL and 32 PNG files with no missing dependency. Zero-pose raw XYZ extents '
+             'are 0.632411 x 0.609636 x 1.827187 m. Independent reviewers must decide listing association.']),
     # --- MuJoCo Menagerie (the original 20) ---
     dict(gri='unitree-g1', cat='humanoid', src='menagerie:unitree_g1/g1_with_hands.xml', variant='G1 29-DoF with 3-finger hands', author=MJ, origin='lab',
          options=['dex3-1', 'waist-3dof', 'wrist-2dof'], limits=G1_VISOR),  # robot_options keys this geometry shows

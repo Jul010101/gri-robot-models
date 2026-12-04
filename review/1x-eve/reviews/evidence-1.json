@@ -1,0 +1,173 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "73e25c3cff0d",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc18ef3c7ffePYYjsx0SqqcVhl",
+ "started": "2026-12-04T00:25:25Z",
+ "seconds": 42,
+ "tools_used": [
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "package-LICENSE.txt",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.1x.tech/press",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/Readme.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/eve_r3_description/urdf.in/eve_r3.in.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/qb_hand_description/License.md",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/robot-descriptions/halodi-robot-models/tree/5d1d5eb3c15c/eve_r3_description/urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://web.archive.org/web/20221123152855/https://www.halodi.com/eve",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/02-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/01-photo.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "refs/03-maker.jpg",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/eve_r3_description/urdf/eve_r3.urdf",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/robot-descriptions/halodi-robot-models/git/trees/5d1d5eb3c15c9979f94b9611142158b9d80127ba?recursive=1",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://api.github.com/repos/robot-descriptions/halodi-robot-models/git/trees/5d1d5eb3c15c9979f94b9611142158b9d80127ba?recursive=1)"
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "The pinned URDF identifies eve_r3, and the repository calls it Halodi Eve R3. Halodi's archived page documents an EVE evolution from 2019 to 2022, while the listing photo shows the later covered configuration. The evidence does not establish that the historical R3 geometry and the listed industrial EVE have the same hardware generation; the different hand and cover configurations alone do not prove they do not."
+   },
+   "variant_label": {
+    "result": "uncertain",
+    "note": "The URDF names eve_r3 and references qb hand meshes. However, the label's 2019-era geometry attribution is a visual inference from the historical maker image, not an exact release or generation identification confirmed by the source."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository README states that the Halodi robot models are Apache-2.0; the URDF references both eve_r3_description and qb_hand_description meshes. The latter directory's licence is BSD-3-Clause. Both notices are included in package-LICENSE.txt; no separate mesh exclusion was identified in the opened evidence."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 permits public display, derivative works and distribution in source or object form; BSD-3-Clause permits redistribution and modification with notice preservation. Both texts and the Halodi copyright notice are in package-LICENSE.txt. Preserve applicable notices and identify modifications when distributing."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The reported 1.827 m measured height is approximately 2.8% below the listing's 1.88 m, within tolerance. Halodi's archived EVE page also gives 182 cm. No comparable footprint or reach specification was supplied."
+   },
+   "dof_vs_specs": {
+    "result": "uncertain",
+    "note": "The reported 23 moving joints numerically match the 23 DoF on Halodi's historical EVE page, but the listing provides no DoF specification, and equivalence of the historical count and the model's 21 revolute plus two wheel joints is not established."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source URDF includes the body and qb hand links, including fixed finger joints. The stated viewer limitations disclose static fingers, historical configuration and simplified materials; the explode note describes link separation rather than an internal disassembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "Exact hardware-generation equivalence between the historical EVE R3 asset and the later industrial EVE represented by the listing is not established.",
+    "where": "GRI listing / model association",
+    "fix_hint": "Obtain maker documentation linking R3 to the listed industrial hardware generation, or use a verified model of the listed configuration or a separate historical listing."
+   },
+   {
+    "severity": "minor",
+    "issue": "The variant label states 2019-era geometry more definitively than the available source identification supports.",
+    "where": "Variant label",
+    "fix_hint": "Mark the era as visually inferred, or provide a primary source identifying the R3 geometry's generation and date."
+   }
+  ],
+  "sources_checked": [
+   "facts.json",
+   "package-LICENSE.txt",
+   "refs/01-photo.jpg",
+   "refs/02-maker.jpg",
+   "refs/03-maker.jpg",
+   "https://github.com/robot-descriptions/halodi-robot-models/tree/5d1d5eb3c15c/eve_r3_description/urdf",
+   "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/Readme.md",
+   "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/eve_r3_description/urdf/eve_r3.urdf",
+   "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/eve_r3_description/urdf.in/eve_r3.in.urdf",
+   "https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/qb_hand_description/License.md",
+   "https://web.archive.org/web/20221123152855/https://www.halodi.com/eve",
+   "https://web.archive.org/web/20240918041240/https://www.1x.tech/androids/eve",
+   "https://www.1x.tech/press"
+  ],
+  "summary": "The asset and licences are documented, but publication identity remains uncertain because exact hardware-generation equivalence to the listed industrial EVE is unverified."
+ },
+ "raw": "er covered configuration. The evidence does not establish that the historical R3 geometry and the listed industrial EVE have the same hardware generation; the different hand and cover configurations alone do not prove they do not.\"},\"variant_label\":{\"result\":\"uncertain\",\"note\":\"The URDF names eve_r3 and references qb hand meshes. However, the label's 2019-era geometry attribution is a visual inference from the historical maker image, not an exact release or generation identification confirmed by the source.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository README states that the Halodi robot models are Apache-2.0; the URDF references both eve_r3_description and qb_hand_description meshes. The latter directory's licence is BSD-3-Clause. Both notices are included in package-LICENSE.txt; no separate mesh exclusion was identified in the opened evidence.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 permits public display, derivative works and distribution in source or object form; BSD-3-Clause permits redistribution and modification with notice preservation. Both texts and the Halodi copyright notice are in package-LICENSE.txt. Preserve applicable notices and identify modifications when distributing.\"},\"dimensions_vs_specs\":{\"result\":\"pass\",\"note\":\"The reported 1.827 m measured height is approximately 2.8% below the listing's 1.88 m, within tolerance. Halodi's archived EVE page also gives 182 cm. No comparable footprint or reach specification was supplied.\"},\"dof_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The reported 23 moving joints numerically match the 23 DoF on Halodi's historical EVE page, but the listing provides no DoF specification, and equivalence of the historical count and the model's 21 revolute plus two wheel joints is not established.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The source URDF includes the body and qb hand links, including fixed finger joints. The stated viewer limitations disclose static fingers, historical configuration and simplified materials; the explode note describes link separation rather than an internal disassembly.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"Exact hardware-generation equivalence between the historical EVE R3 asset and the later industrial EVE represented by the listing is not established.\",\"where\":\"GRI listing / model association\",\"fix_hint\":\"Obtain maker documentation linking R3 to the listed industrial hardware generation, or use a verified model of the listed configuration or a separate historical listing.\"},{\"severity\":\"minor\",\"issue\":\"The variant label states 2019-era geometry more definitively than the available source identification supports.\",\"where\":\"Variant label\",\"fix_hint\":\"Mark the era as visually inferred, or provide a primary source identifying the R3 geometry's generation and date.\"}],\"sources_checked\":[\"facts.json\",\"package-LICENSE.txt\",\"refs/01-photo.jpg\",\"refs/02-maker.jpg\",\"refs/03-maker.jpg\",\"https://github.com/robot-descriptions/halodi-robot-models/tree/5d1d5eb3c15c/eve_r3_description/urdf\",\"https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/Readme.md\",\"https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/eve_r3_description/urdf/eve_r3.urdf\",\"https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/eve_r3_description/urdf.in/eve_r3.in.urdf\",\"https://raw.githubusercontent.com/robot-descriptions/halodi-robot-models/5d1d5eb3c15c9979f94b9611142158b9d80127ba/qb_hand_description/License.md\",\"https://web.archive.org/web/20221123152855/https://www.halodi.com/eve\",\"https://web.archive.org/web/20240918041240/https://www.1x.tech/androids/eve\",\"https://www.1x.tech/press\"],\"summary\":\"The asset and licences are documented, but publication identity remains uncertain because exact hardware-generation equivalence to the listed industrial EVE is unverified.\"}",
+ "sandbox": true,
+ "listing_sha": "30f840b4560f",
+ "evidence_basis": "481d165be3e3"
+}

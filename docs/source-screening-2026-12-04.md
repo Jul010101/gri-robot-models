@@ -74,3 +74,27 @@ JAKA, AUBO, EngineAI, Galaxea, FAIRINO, Fourier, Kawasaki, LinkerBot, ROKAE
 and Reachy Mini. All remain open with zero replies from other accounts.
 No comments or duplicate requests were sent. This check does not cover email
 replies and establishes no new permission to publish.
+
+## EVE and Moby candidates — independent review outcomes
+
+- **EVE:** complete source closure established at
+  `robot-descriptions/halodi-robot-models@5d1d5eb3c15c9979f94b9611142158b9d80127ba`,
+  with Apache-2.0 Halodi and BSD-3-Clause qb notices retained. Candidate has
+  66 visual bodies, 23 moving joints and authentic 1.827 m height. Historical
+  maker imagery supports lineage, but the independent reviewer did not approve
+  association with the later industrial listing. Wheels incorrectly grouped
+  as feet were corrected in catalog overrides; rebuilt/re-reviewed approval
+  is still pending. No publication.
+- **Moby RP:** the older default configuration is not the listed V3.3.
+  Current pinned `moby_rp_v3` does produce a 959.1 × 659.1 × 601.3 mm platform
+  with Indy7 and 14 moving joints. Visual review passed. The original maker
+  company-profile PDF, page 23, was supplied locally with SHA-256
+  `30289278c6252dc36403b0d5ff35ad87e9198e887e497cb28522729dc3287729`.
+  It confirms V3.3's 960 × 660 × 600 mm platform and equipment. The independent
+  reviewer still held identity because no explicit maker mapping from the
+  repository's V3 selector to V3.3 was found. Matching dimensions alone were
+  not treated as approval. No publication.
+
+These holds do not establish that the assets are unusable in all contexts.
+Neither will be retried against unchanged evidence merely to seek a passing
+verdict. The next audit covers additional published hand/end-effector models.
