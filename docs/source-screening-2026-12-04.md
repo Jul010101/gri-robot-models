@@ -377,3 +377,20 @@ points to external USD assets at
 no asset licence or complete layer closure established. Ozobot's official CAD
 library offers accessories rather than a verified complete Evo robot. ELECFREAKS
 32-in-1 has no established exact configuration with complete licensed geometry.
+
+#### MX-106 focused follow-up: not ready
+
+Poppy's actual LFS assembly and all five named part dependencies were retrieved:
+motor body, HN05-i101, HN05-T101, MF128ZZ and RX64-CAP. Named dependency closure
+is established, but full SolidWorks resolution/conversion is not. There is no
+STEP/IGES in the pinned Poppy tree. Motor history includes `Imported1` plus
+`Cut-Extrude1`; the source of imported geometry is not established. This proves
+neither original authorship nor an unlicensed rehost.
+
+The embedded preview does not expose the three-pin TTL versus four-pin RS485
+connector needed to identify MX-106R. Cached body bounds differ from the nominal
+maker dimensions and are not substituted for measured geometry. Configurations
+U/T change horn/bearing suppression, not proven communication variants.
+Official drawing 147 yielded a valid 447,204-byte MX-106R STEP, but its
+redistribution rights remain unverified. CC BY-SA policy implementation is not
+the current blocker; identity, imported-body provenance and conversion are.
