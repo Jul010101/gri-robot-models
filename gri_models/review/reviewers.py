@@ -36,7 +36,7 @@ MODELS = {
 }
 
 # Bump when prompts or criteria change: reviews made under an older protocol no longer count.
-PROTOCOL = 4  # 4: lossless geometry projections and trusted sandbox recomputation
+PROTOCOL = 5  # 5: distinguish disclosed static presentation from physical degrees of freedom
 
 VISUAL_CRITERIA = {
     'identity': ('The model shows this robot family and hardware generation as seen in the references that really show it '
@@ -63,7 +63,12 @@ EVIDENCE_CRITERIA = {
     'licence_covers_asset': 'Gate B. The licence in the repository applies to the mesh/description files used (no separate restrictive mesh licence, no notice that meshes are excluded).',
     'licence_permits_use': 'Gate B. The licence allows public display on a commercial website, conversion to another format, and redistribution of the converted file, with attribution.',
     'dimensions_vs_specs': 'Gate E. Measured height / reach / footprint are consistent with the GRI specs (allow ~15% for pose and measurement definition; "uncertain" if no comparable spec).',
-    'dof_vs_specs': 'Gate E. Number of moving joints is consistent with the published degrees of freedom (hands may add finger joints; mimic joints may add more).',
+    'dof_vs_specs': ('Gate E. Compare the source robot joints and coupling with published physical degrees of freedom '
+                     '(hands and mimic joints may add joint entries). Separately assess the displayed animation. '
+                     'An intentionally static exterior with animation disabled is allowed when prominently disclosed: '
+                     'zero animated joints does not mean zero physical DoF and is not by itself a defect or failure. '
+                     'Verify that it does not advertise articulation or misstate hardware DoF. Actual source/spec '
+                     'contradictions or misleading animation claims still fail; unresolved evidence remains uncertain.'),
     'no_fabrication': 'Gate E. What GRI shows with this model (variant label, component groups, enabled modes, explode note, '
                       'limitations in model_on_gri) does not present internal hardware, optional equipment or joints that the source '
                       'files do not contain. Performance figures in the listing (payload, repeatability, speed, protection rating) come '

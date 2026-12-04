@@ -484,3 +484,16 @@ a failure despite the explicit static-only limitation. Static exterior models
 are authorized; zero animated joints must not be interpreted as zero hardware
 DoF. This discrepancy does not resolve or bypass the independent rights and
 identity holds. No unchanged-evidence retry was launched.
+
+### Static-model review criterion correction
+
+The first PL80/SG400 evidence reviews treated zero animated joints as a failure
+despite explicitly disclosed static presentation and correct physical-axis
+counts. SG650's reviewer correctly distinguished the two. Review protocol 5
+now requires checking source/hardware DoF separately from displayed animation,
+matching the owner's approved static-exterior scope. Misstated hardware DoF,
+source contradictions and falsely advertised articulation still fail.
+Publication gates were not bypassed; earlier-protocol reviews do not count for
+new publication decisions. All three candidates are being independently
+reviewed again. SG650's caveat was also corrected: the upstream reviewer
+questioned SG400's base-frame offset, not SG650's.

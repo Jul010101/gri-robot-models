@@ -115,8 +115,9 @@ CATALOG = [
              'wrist-only in brochure (body IP54). Neither DB field changed.'
              if m == 'pl80' else
              'Draft PR46 omits collision meshes; all four visual meshes resolve. Shaft has '
-             'two joints but one physical mesh intentionally. Review questions the base-frame '
-             'offset below base_link; no frame correction guessed. Static source-zero exterior '
+              'two joints but one physical mesh intentionally. The PR reviewer explicitly inspected SG400 '
+              'and questioned its base-frame offset; that comment does not establish an SG650 defect. '
+              'Neither placement is independently validated here; no frame correction guessed. Static source-zero exterior '
              'avoids claiming verified motion; preserve the source prismatic/rotational chain.'),
         ],
         limits=(
@@ -128,8 +129,9 @@ CATALOG = [
             dict(en=('Source motion limits and automatic flange-orientation coupling remain unresolved; '
                      'this is not a verified kinematic simulation.'
                      if m == 'pl80' else
-                     'Draft source has visual geometry only, without collision meshes; the base-frame '
-                     'placement is under upstream review. This is not a verified kinematic simulation.'),
+                      'Draft source has visual geometry only, without collision meshes. '
+                      'A reviewer questioned the SG400 base-frame offset; SG650 placement has not been independently '
+                      'verified here. This is not a verified kinematic simulation.'),
                  zh='源文件的运动或坐标系仍有待核实；本模型不作为经过验证的运动学仿真。'),
         ),
     ) for m, pin, code, pr, payload, reach, axes, page, pdf in (
