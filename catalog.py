@@ -60,6 +60,77 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    # Current maker HX5 descriptions, matched to the SKU-specific 2025-11-20 drawings.
+    # "rev2" is the upstream geometry revision, not a claimed retail generation name.
+    *[dict(gri=f'robotis-hx5-d20-{suffix}', cat='dexterous-hand',
+           src='git:https://github.com/ROBOTIS-GIT/robotis_hand@'
+               '7730b76bbac51786b122023a7ab2afc17afc7d12:'
+               f'robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_{side}.xml',
+           variant=f'HX5-D20-{suffix.upper()} ({side}, XM335, tactile fingertips; maker geometry hx5_d20_rev2)',
+           author='ROBOTIS CO., LTD. (robotis_hand)', origin='maker', fidelity=3,
+           license='Apache-2.0', license_file='LICENSE',
+           opts=dict(yaw_deg=-90, parts={r'^hx5_d20_.*_base$': 'palm',
+                                       r'^finger_[lr]_link[1-4]$': 'thumb',
+                                       r'^finger_[lr]_link([5-9]|1[0-9]|20)$': 'fingers'}),
+           ref_pages=[
+               f'https://robotis.us/products/hx5-d20-{suffix}-{side}-hand',
+               f'https://en.robotis.com/service/download.php?no={drawing}',
+               pdf_url,
+               'https://github.com/ROBOTIS-GIT/docs/blob/'
+               'd9eac762787b10f3bfe00309be1704bb24a814f5/'
+               'docusaurus/docs/systems/hx5_d20/specifications/hardware.mdx',
+               'https://github.com/ROBOTIS-GIT/docs/blob/'
+               'd9eac762787b10f3bfe00309be1704bb24a814f5/'
+               'docusaurus/docs/systems/hx5_d20/resources/open_source.mdx'],
+           claims=[
+               f'Live GRI row robotis-hx5-d20-{suffix} is published, commercial, {side}, '
+               '20 DoF, XM335 and tactile sensing (robot_specs source 6610). '
+               f'The maker product page identifies SKU {sku}.',
+               'Maker hardware documentation and its hx5_d20_lineup_R.png explicitly decode '
+               'HX=hand, 5=five fingers, D20=20 DoF, M=XM335, R=right, L=left, T=tactile. '
+               'The same hardware document shows hx5_d20_rev2.png and names XM335-T323-T. '
+               'The maker open-source resource page explicitly links the rev2 MJCF directory '
+               'alongside the separately named HX5-D20-MLT and HX5-D20-MRT drawings.',
+               f'The SKU-specific drawing from maker download {drawing} is titled '
+               f'HX5-D20-{suffix.upper()} and dated 2025/11/20. Its 243 mm height and '
+               '65.4 mm depth match the source visual bounds (243.03 and about 65.43 mm). '
+               'Source finger inter-joint spacings are 35.5 mm; index/ring/little PIP joint '
+               'heights are 161.75/163.75/144.75 mm, matching the drawing; middle is '
+               '169.53 versus the drawing 169.5 mm. Palm, thumb arrangement and handedness '
+               'match the drawing in a CPU-rendered orthographic check.',
+               'rev1 and rev2 have different thumb origins and kinematics, so rev2 is not assumed '
+               'to be merely an export iteration. No maker statement establishing a separately '
+               'marketed retail generation was found. This entry identifies the current maker '
+               'rev2 geometry matched to the named commercial SKU drawing, not every historical unit.',
+               'At the source pin, both individual MJCFs compile with 20 hinge joints, 20 position '
+               'actuators and no equality/mimic constraints: five independently articulated '
+               'four-joint fingers. All 11 referenced STL assets per side were downloaded and '
+               'compiled, including two palm collision meshes; no missing assets or LFS pointers. '
+               'Root LICENSE is Apache-2.0 and robotis_hand_description/package.xml also declares '
+               'Apache 2.0; the repository tree contains no nested license/NOTICE override.'],
+           limits=(
+               dict(en='Uses the maker’s hx5_d20_rev2 geometry. The source also contains an older rev1 '
+                       'with different thumb geometry; the files do not establish a separately named retail generation.',
+                    zh='采用制造商的hx5_d20_rev2几何模型。源仓库另含拇指几何不同的rev1，文件未说明其对应独立命名的零售代际。'),
+               dict(en='The source has 20 independent hinge joints and no mimic coupling. Joint limits are rounded '
+                       'in radians (for example 0.6 rad rather than exactly 35 degrees). Tactile sensing, force '
+                       'performance and control electronics are not simulated by this viewer.',
+                    zh='源模型包含20个独立旋转关节，无联动约束。关节限位以弧度近似表示（如0.6弧度而非精确35度）。'
+                       '本查看器不模拟触觉传感、力性能或控制电子设备。'),
+               dict(en='Geometry is for visualization, not manufacturing: spread width is about 208.5 mm versus '
+                       '209.5 mm in the maker drawing; height/depth are about 243.03/65.43 mm versus 243/65.4 mm. '
+                       'Source inertial mass is about 0.920 kg, not the shop’s 0.970 kg or manual’s 1.000 kg. '
+                       'The separately supplied wrist-frame set, cables and accessories are not included.',
+                    zh='几何模型仅供可视化，不用于制造：展开宽度约208.5毫米，制造商图纸为209.5毫米；'
+                       '高度/厚度约243.03/65.43毫米，图纸为243/65.4毫米。源惯性质量约0.920千克，'
+                       '不同于商店标称0.970千克或手册1.000千克。不含单独供应的腕部支架、线缆及附件。')))
+      for suffix, side, drawing, sku, pdf_url in (
+          ('mlt', 'left', 2242, '905-0059-000',
+           'https://dl.dropboxusercontent.com/scl/fi/9ca4lvttaeypbpnowx45v/'
+           'HX5-D20-MLT.pdf?rlkey=1109pwzijgsnef1hrbj2ox32w&dl=1'),
+          ('mrt', 'right', 2239, '905-0058-000',
+           'https://dl.dropboxusercontent.com/scl/fi/acnphlm73408uh1xbchzk/'
+           'HX5-D20-MRT.pdf?rlkey=1yobbj7zbxswjy2muk0u7dqq5&dl=1'))],
     dict(gri='neuromeka-moby-rp', cat='amr',
          src='git:https://github.com/neuromeka-robotics/moby-ros2@'
              '8bd5c2a52d155e883e329f294fb87a6930f2aaaa:moby_description/urdf/moby.urdf.xacro',

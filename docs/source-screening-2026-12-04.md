@@ -4,6 +4,22 @@ These are bounded screening results, not a claim that all available robot
 models have been exhausted. Last reconciled coverage: 205 published 3D models
 among 2,134 published listings.
 
+## XT32 and OS1 follow-up
+
+Hesai XT32 has a built static-exterior candidate from Clearpath's pinned
+`b3b2bfe9a8b17a28b09428a156d9ec9fbaaab6ee` sensor description, BSD-3-Clause.
+The listing-linked maker brochure specifies 76 mm height and 100/103 mm
+top/base diameters; the mesh matches those dimensions. Its 108.753 mm full
+X envelope includes the connector projection. One body, no joints, orbit only;
+independent reviews and publication remain pending.
+
+Ouster OS1 remains an incomplete source audit: the Clearpath capless mesh
+matches Rev7-family dimensions, while the listing performance matches Rev8.
+Optional base/halo/fins cannot establish generation equivalence. The audit
+also flags the stored listing photo as OS1 Max on the current maker page
+(https://ouster.com/products/hardware/os1-lidar-sensor); this needs an
+independent photo check. No photo was deleted and no OS1 model was published.
+
 ## Cached maker repositories
 
 57 checkouts representing 55 repositories received filename/identity screening,
