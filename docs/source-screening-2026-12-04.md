@@ -342,3 +342,38 @@ an exterior-only display: orbit enabled, articulation and explode disabled,
 because source joints do not represent the hardware's coupled actuation.
 Nonphysical target markers are omitted with exact checked declarations; physical
 meshes are preserved. Queue now records **212 live / 2,142 published listings**.
+
+### Actuator and education follow-up
+
+Screened 12 missing ROBOTIS actuators and 33 CubeMars actuators (three already
+requested, not overwritten). Official ROBOTIS drawing leads include MX-106R
+download 147, XC430 1691, XD430 2081, XD540 2084, XH430/XM430 158, XW430 2051,
+XW540 1912. Family drawing labels alone do not resolve every suffix, and no
+public redistribution grant was established. Official accessory-repo inventories
+did not establish separate exact motor geometry rather than assembled links.
+
+Poppy's `Robotis-library@e70f0baa2c4868e37b6a8723b642a39979a56ca1` contains
+`MX-106.SLDASM` under CC BY-SA 4.0, credited to Matthieu Lapeyre and Alexandre
+Le Falher with Poppy attribution. A focused audit is checking assembly closure,
+CAD provenance and whether its connector/exterior really matches MX-106R.
+ShareAlike is authorized subject to compliance, not treated as an automatic ban.
+
+CubeMars has 20 distinct official 3D-drawing ZIP links. Inspected AK40-10 V3.0
+KV170 ZIP is 275,977 bytes and contains just the matching STEP, with no licence.
+Geometry availability is established; public redistribution and exact dimensions
+are not. A separately licensed AK60 test-rig holder is not the motor itself.
+No MyActuator or separate T-Motor queue entries matched this scope; TT Motor
+Shenzhen is a different maker.
+
+Education audit found complete community RoboMaster S1 / EP Core source
+dependencies at `jeguzzi/robomaster_ros@a8cdf42b5a7157fa3699eaa9dbb6ae021570c9c3`.
+Both are now being converted, with identity and mesh-provenance review pending.
+The repository-wide MIT licence and the package's TODO declaration are recorded
+explicitly. No publication approval is implied.
+
+Dobot X-Trainer official code pin `5862c3ba4997ae0d4c41f69c73981353af3a8346`
+points to external USD assets at
+`dstx123/xtrainer-leisaac@fb140bf9d4bf7de8b71818df59b93a1cb4c0564a`;
+no asset licence or complete layer closure established. Ozobot's official CAD
+library offers accessories rather than a verified complete Evo robot. ELECFREAKS
+32-in-1 has no established exact configuration with complete licensed geometry.
