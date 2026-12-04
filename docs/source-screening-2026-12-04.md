@@ -66,3 +66,11 @@ under separate investigation.
 No outreach was sent in these audits. The approved ten new requests have
 already been used. No new models were published on the strength of screening
 alone.
+
+## Permission-thread check
+
+On 4 December, all ten existing GitHub permission threads were checked:
+JAKA, AUBO, EngineAI, Galaxea, FAIRINO, Fourier, Kawasaki, LinkerBot, ROKAE
+and Reachy Mini. All remain open with zero replies from other accounts.
+No comments or duplicate requests were sent. This check does not cover email
+replies and establishes no new permission to publish.
