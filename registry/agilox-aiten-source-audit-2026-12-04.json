@@ -1,0 +1,577 @@
+{
+  "audit_date": "2026-12-04",
+  "scope": "Seven exact GRI listings; public official product/download routes and GitHub repository discovery. No project edits.",
+  "route_evidence": "gri-seven-route-checks.json",
+  "method": "HTTP GET snapshots with SHA256; HTML href/src extraction for downloads and common geometry extensions; GitHub repository search and recursive tree inspection. Not an exhaustive global or authenticated code search.",
+  "results": [
+    {
+      "slug": "agilox-north-america-agilox-odm",
+      "geometry_status": "NOT FOUND in checked routes",
+      "redistribution_status": "NOT ESTABLISHED for exact ODM geometry",
+      "checked_urls": [
+        "https://www.agilox.net/en/product/agilox-odm/",
+        "https://www.agilox.net/en/press-releases-download/",
+        "https://www.agilox.net/en/terms-and-conditions/",
+        "https://api.github.com/search/repositories?q=agilox",
+        "https://api.github.com/repos/AgiloxNA/agilox_support/git/trees/main?recursive=1"
+      ],
+      "findings": "Product page offers images and two dolly-size variants, not a geometry download. Press page links PDFs and a presskit ZIP. GitHub search returned four repositories; AgiloxNA/agilox_support describes itself as a North America support site, but official ownership was not independently established. Its recursive tree contains guides, photographs, SVG, PDF, XML and docs/agilox.gpl; no STEP/STP/URDF/STL/OBJ/GLB/GLTF paths observed. The .gpl filename alone is not license evidence.",
+      "variant_caution": "ODM page distinguishes 600x400 mm and 800x600 mm dolly carriers; neither variant's downloadable geometry was established.",
+      "rights_evidence": "AGILOX terms say contracting partners may not re-license, change or publish supplied services without express written consent. This is contractual context, not a determination about an unidentified model asset.",
+      "unresolved": [
+        "https://www.agilox.net/media/agilox_presskit.zip was attempted in a multi-URL command that timed out without retained results; archive contents are NOT VERIFIED.",
+        "Support resources.html and docs/agilox.gpl content checks were in the same timed-out command; contents NOT VERIFIED.",
+        "Parent-verified https://www.agilox.net/media/agilox-odm-datasheet-en.pdf is a datasheet lead, not established geometry; not refetched here."
+      ]
+    },
+    {
+      "slug": "aiten-ae10",
+      "checked_product_url": "https://www.aitenrobot.com/products/ae10",
+      "checked_series_url": "https://www.aitenrobot.com/series/ae",
+      "geometry_status": "NOT FOUND in checked routes",
+      "redistribution_status": "NOT ESTABLISHED for exact AE10 geometry"
+    },
+    {
+      "slug": "aiten-ape15",
+      "checked_product_url": "https://www.aitenrobot.com/products/ape15",
+      "checked_series_url": "https://www.aitenrobot.com/series/ape-2",
+      "geometry_status": "NOT FOUND in checked routes",
+      "redistribution_status": "NOT ESTABLISHED for exact APe15 geometry"
+    },
+    {
+      "slug": "aiten-apx20",
+      "checked_product_url": "https://www.aitenrobot.com/products/apx20",
+      "checked_series_url": "https://www.aitenrobot.com/series/apx",
+      "geometry_status": "NOT FOUND in checked routes",
+      "redistribution_status": "NOT ESTABLISHED for exact APx20 geometry"
+    },
+    {
+      "slug": "aiten-apx30",
+      "checked_product_url": "https://www.aitenrobot.com/products/apx30",
+      "checked_series_url": "https://www.aitenrobot.com/series/apx",
+      "geometry_status": "NOT FOUND in checked routes",
+      "redistribution_status": "NOT ESTABLISHED for exact APx30 geometry"
+    },
+    {
+      "slug": "aiten-tp100",
+      "checked_product_url": "https://www.aitenrobot.com/products/tp100",
+      "checked_series_url": "https://www.aitenrobot.com/series/tp",
+      "geometry_status": "NOT FOUND in checked routes",
+      "redistribution_status": "NOT ESTABLISHED for exact TP100 geometry"
+    },
+    {
+      "slug": "aiten-tp150",
+      "checked_product_url": "https://www.aitenrobot.com/products/tp150",
+      "checked_series_url": "https://www.aitenrobot.com/series/tp",
+      "geometry_status": "NOT FOUND in checked routes",
+      "redistribution_status": "NOT ESTABLISHED for exact TP150 geometry"
+    }
+  ],
+  "aiten_shared_checks": {
+    "checked_urls": [
+      "https://www.aitenrobot.com/downloads",
+      "https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2",
+      "https://api.github.com/search/repositories?q=aiten+robot"
+    ],
+    "findings": "All six exact product pages and their series pages returned HTTP 200. No geometry-extension href/src was observed. Downloads index describes brochures, product manuals and technical documents; E-book detail links a PDF, not an established geometry source. Repository search returned one dispatch-system repository, JoseLRJM/SISTEMA-DE-DESPACHO-AMR, with no API license value; this is not evidence of an official exact-variant model.",
+    "ebook_link_discovered_not_downloaded": "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5f2/684b7215ae6ba5e29aebc3f1_AiTEN%20E-book.pdf",
+    "rights_evidence": "Checked pages show AiTEN Robotics © 2025 All rights reserved. No asset-specific geometry redistribution grant established; this does not assert that none exists elsewhere."
+  },
+  "search_queries": [
+    "\"AGILOX\" \"ODM\" (CAD OR STEP OR URDF OR github)",
+    "\"AiTEN\" (\"AE10\" OR \"APe15\" OR \"APx20\" OR \"APx30\" OR \"TP100\" OR \"TP150\") (CAD OR STEP OR URDF OR github OR download)"
+  ],
+  "decision": "No import-ready exact geometry with established redistribution rights identified in this bounded audit. Preserve all seven as unresolved; no live-count increase supported.",
+  "route_checks": [
+    {
+      "url": "https://www.agilox.net/en/product/agilox-odm/",
+      "status": 200,
+      "final_url": "https://www.agilox.net/en/product/agilox-odm/",
+      "sha256": "48f472354a67318fa8c96ecc8d09a43ebb6bfa1d2e9a5e6f8c405808c835044b",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-3b96ecb15e.txt",
+      "route_links": [
+        "https://www.agilox.net/en/general-terms-and-conditions-of-purchase/",
+        "https://www.agilox.net/en/press-releases-download/",
+        "https://www.agilox.net/en/product/agilox-ocf/",
+        "https://www.agilox.net/en/product/agilox-odm/",
+        "https://www.agilox.net/en/product/agilox-ofl/",
+        "https://www.agilox.net/en/product/agilox-one/",
+        "https://www.agilox.net/en/products/",
+        "https://www.agilox.net/en/terms-and-conditions/"
+      ],
+      "evidence_excerpts": [
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"wistia\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-ba",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"hubspot-forms\",\"visualThumbnail\":null},{\"id\":24173,\"name\":\"Google Ads\",\"description\":\"\",\"rule",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"google-ads-conversion-tracking\",\"visualThumbnail\":null},{\"id\":22444,\"name\":\"Google Ads\",\"desc",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"google-ads-conversion-tracking\",\"visualThumbnail\":null},{\"id\":21828,\"name\":\"YouTube\",\"descrip",
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"youtube\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"\",\"visualThumbnail\":null},{\"id\":13196,\"name\":\"Wistia\",\"description\":\"\",\"rules\":[\"*fast.wistia.",
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"wistia\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-ba",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"linkedin-ads\",\"visualThumbnail\":null},{\"id\":13180,\"name\":\"Google Tag Manager\",\"description\":\"",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"gtm\",\"visualThumbnail\":null},{\"id\":13164,\"name\":\"Google Maps\",\"description\":\"\",\"rules\":[\"*map",
+        "\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"map\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"Load map\",\"shouldForceToShowVisual\":true,\"presetId\":\"google-maps\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/r",
+        "ilox.net\\/media\\/87e96e5ecb\\/dist\\/\",\"anonymousHash\":\"87e96e5ecb\",\"hasDynamicPreDecisions\":false,\"isLicensed\":true,\"isDevLicense\":false,\"multilingualSkipHTMLForTag\":\"\",\"isCurrentlyInTranslationEditorPreview\":false,\"defaultLanguage\":\"de\",\"currentLanguage\":\"en\",\"activeLanguages\":[\"de\",\"en",
+        "6e5ecb\\/dist\\/\",\"anonymousHash\":\"87e96e5ecb\",\"hasDynamicPreDecisions\":false,\"isLicensed\":true,\"isDevLicense\":false,\"multilingualSkipHTMLForTag\":\"\",\"isCurrentlyInTranslationEditorPreview\":false,\"defaultLanguage\":\"de\",\"currentLanguage\":\"en\",\"activeLanguages\":[\"de\",\"en\",\"cn\",\"fr\",\"es\"],\"co",
+        "oseWithoutSaving\":\"Close without saving\",\"yes\":\"Yes\",\"no\":\"No\",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/",
+        "ing\":\"Close without saving\",\"yes\":\"Yes\",\"no\":\"No\",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-bas",
+        ",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" ",
+        "n\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\"",
+        "nse activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate",
+        "use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate safeguard\",\"dataProcessingInUnsafe",
+        "ion use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate safeguard\",\"dataProcessingInUnsafeCountries\":\"Data processing in unsafe third countri",
+        "ILOX ODM \n\t Financing Options \n \n \n Company \n \n\t Locations & Partners \n\t Events \n\t Press Releases & Download \n\t AGILOX Videos \n \n \n Career \n Blog \n Contact \n EN \n \n\t DE \n\t CN \n\t FR \n\t ES \n \n \n             \r\n\r\n         \r\n\r\n     \r\n \n \n\n    \r\n     \r\n                     \r\n                \r\n",
+        "     \r\n                                                     Locations & Partners \n Press Releases & Download \n General Terms and Conditions of Purchase \n Terms and Conditions \n AGILOX Quality Policy \n Code of Conduct \n Code of Conduct for Suppliers \n \r\n                \r\n             \r\n  ",
+        "    *  Requires: iframeResizer.contentWindow.min.js to be loaded into the target frame.\r\n        *  Copyright: (c) 2023 David J. Bradshaw - dave@bradshaw.net\r\n        *  License: MIT\r\n        */\r\n        !function(d){var c,u,a,v,x,I,M,r,f,k,i,l,z;function m(){return window.MutationObserve",
+        "the target frame.\r\n        *  Copyright: (c) 2023 David J. Bradshaw - dave@bradshaw.net\r\n        *  License: MIT\r\n        */\r\n        !function(d){var c,u,a,v,x,I,M,r,f,k,i,l,z;function m(){return window.MutationObserver||window.WebKitMutationObserver||window.MozMutationObserver}functio",
+        "\"toggleHelp\":\"Toggle Help\",\"singlePageMode\":\"Single Page Mode\",\"doublePageMode\":\"Double Page Mode\",\"downloadPDFFile\":\"Download PDF File\",\"gotoFirstPage\":\"Goto First Page\",\"gotoLastPage\":\"Goto Last Page\",\"share\":\"Share\",\"search\":\"Search\",\"print\":\"Print\",\"mailSubject\":\"I wanted you to see ",
+        "le Help\",\"singlePageMode\":\"Single Page Mode\",\"doublePageMode\":\"Double Page Mode\",\"downloadPDFFile\":\"Download PDF File\",\"gotoFirstPage\":\"Goto First Page\",\"gotoLastPage\":\"Goto Last Page\",\"share\":\"Share\",\"search\":\"Search\",\"print\":\"Print\",\"mailSubject\":\"I wanted you to see this FlipBook\",\"ma",
+        "ite {{url}}\",\"loading\":\"Loading\"},\"viewerType\":\"flipbook\",\"mobileViewerType\":\"auto\",\"moreControls\":\"download,pageMode,startPage,endPage,sound\",\"hideControls\":\"\",\"leftControls\":\"outline,thumbnail\",\"rightControls\":\"fullScreen,share,download,more\",\"hideShareControls\":\"\",\"scrollWheel\":\"true\"",
+        "dPage,sound\",\"hideControls\":\"\",\"leftControls\":\"outline,thumbnail\",\"rightControls\":\"fullScreen,share,download,more\",\"hideShareControls\":\"\",\"scrollWheel\":\"true\",\"backgroundColor\":\"#393E42\",\"backgroundImage\":\"\",\"height\":\"auto\",\"paddingTop\":\"20\",\"paddingBottom\":\"20\",\"paddingLeft\":\"20\",\"paddi",
+        "Position\":\"bottom\",\"controlsFloating\":true,\"direction\":1,\"duration\":\"800\",\"soundEnable\":\"true\",\"showDownloadControl\":\"true\",\"showSearchControl\":\"false\",\"showPrintControl\":\"false\",\"hashNavigationEnabled\":false,\"enableAnalytics\":false,\"webgl\":\"true\",\"hard\":\"none\",\"autoEnableOutline\":\"false"
+      ]
+    },
+    {
+      "url": "https://www.agilox.net/en/press-releases-download/",
+      "status": 200,
+      "final_url": "https://www.agilox.net/en/press-releases-download/",
+      "sha256": "501eac645ac79e7bbe8f0a02e5e3083567280adfde1f116119c360e75523996d",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-ad966b75be.txt",
+      "route_links": [
+        "https://www.agilox.net/cn/press-releases-download/",
+        "https://www.agilox.net/en/general-terms-and-conditions-of-purchase/",
+        "https://www.agilox.net/en/press-releases-download/",
+        "https://www.agilox.net/en/product/agilox-ocf/",
+        "https://www.agilox.net/en/product/agilox-odm/",
+        "https://www.agilox.net/en/product/agilox-ofl/",
+        "https://www.agilox.net/en/product/agilox-one/",
+        "https://www.agilox.net/en/products/",
+        "https://www.agilox.net/en/terms-and-conditions/",
+        "https://www.agilox.net/media/03-agilox_press-release_managment-change_en.pdf",
+        "https://www.agilox.net/media/03-agilox_press-release_nvidia_en.pdf",
+        "https://www.agilox.net/media/03-agilox_press-release_ofl_en.pdf",
+        "https://www.agilox.net/media/240612-pr-agilox-north-america-new-location.pdf",
+        "https://www.agilox.net/media/agilox-corporate-folder-o-en_02_2026_web.pdf",
+        "https://www.agilox.net/media/agilox_press-release_agilox-automation-day-2024_en.pdf",
+        "https://www.agilox.net/media/agilox_press-release_agilox-automation-day-en.pdf",
+        "https://www.agilox.net/media/agilox_press-release_agilox-nominated-for-ifoy-2024.pdf",
+        "https://www.agilox.net/media/agilox_press-release_expansion-to-iberia-en.pdf",
+        "https://www.agilox.net/media/agilox_press-release_logimat25-ofl_en.pdf",
+        "https://www.agilox.net/media/agilox_press-release_officeopeninglinz23-en.pdf",
+        "https://www.agilox.net/media/agilox_press-release_opening-ceremony-en.pdf",
+        "https://www.agilox.net/media/agilox_presskit.zip",
+        "https://www.agilox.net/media/new-agilox-odm_pr-en.pdf",
+        "https://www.agilox.net/media/pdad23_agilox_press-release_en.pdf",
+        "https://www.agilox.net/media/press-release_agilox-rockwell-automation_18112026.pdf",
+        "https://www.agilox.net/presse-download/"
+      ],
+      "evidence_excerpts": [
+        "\r\n\r\n\r\n \r\n \r\n \r\n\r\n     \r\n     \r\n     \r\n          \r\n     Press Releases & Downloads AGILOX \r\n     \r\n     \r\n     \r\n      \r\n     \r\n     \r\n\r\n    \r\n     \r\n\r\n         \r\n    \r\n             \r\n     \r\n     \r\n     \r\n\r\n     \r\n\r\n     \r\n     \r\n     \n \n \n \n \n \n \n(function(w,d",
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"wistia\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-ba",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"hubspot-forms\",\"visualThumbnail\":null},{\"id\":24173,\"name\":\"Google Ads\",\"description\":\"\",\"rule",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"google-ads-conversion-tracking\",\"visualThumbnail\":null},{\"id\":22444,\"name\":\"Google Ads\",\"desc",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"google-ads-conversion-tracking\",\"visualThumbnail\":null},{\"id\":21828,\"name\":\"YouTube\",\"descrip",
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"youtube\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"\",\"visualThumbnail\":null},{\"id\":13196,\"name\":\"Wistia\",\"description\":\"\",\"rules\":[\"*fast.wistia.",
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"wistia\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-ba",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"linkedin-ads\",\"visualThumbnail\":null},{\"id\":13180,\"name\":\"Google Tag Manager\",\"description\":\"",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"gtm\",\"visualThumbnail\":null},{\"id\":13164,\"name\":\"Google Maps\",\"description\":\"\",\"rules\":[\"*map",
+        "\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"map\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"Load map\",\"shouldForceToShowVisual\":true,\"presetId\":\"google-maps\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/r",
+        "t\\/plugins\\/sitepress-multilingual-cms\\/res\\/flags\\/de.svg\",\"url\":\"https:\\/\\/www.agilox.net\\/presse-download\\/\",\"locale\":\"de\"},{\"name\":\"EN\",\"current\":true,\"flag\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/sitepress-multilingual-cms\\/res\\/flags\\/en.svg\",\"url\":\"https:\\/\\/www.agilox.ne",
+        "sitepress-multilingual-cms\\/res\\/flags\\/en.svg\",\"url\":\"https:\\/\\/www.agilox.net\\/en\\/press-releases-download\\/\",\"locale\":\"en\"},{\"name\":\"CN\",\"current\":false,\"flag\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/sitepress-multilingual-cms\\/res\\/flags\\/nil.svg\",\"url\":\"https:\\/\\/www.agilox.",
+        "itepress-multilingual-cms\\/res\\/flags\\/nil.svg\",\"url\":\"https:\\/\\/www.agilox.net\\/cn\\/press-releases-download\\/\",\"locale\":\"cn\"},{\"name\":\"FR\",\"current\":false,\"flag\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/sitepress-multilingual-cms\\/res\\/flags\\/fr.svg\",\"url\":\"https:\\/\\/www.agilox.n",
+        "ilox.net\\/media\\/87e96e5ecb\\/dist\\/\",\"anonymousHash\":\"87e96e5ecb\",\"hasDynamicPreDecisions\":false,\"isLicensed\":true,\"isDevLicense\":false,\"multilingualSkipHTMLForTag\":\"\",\"isCurrentlyInTranslationEditorPreview\":false,\"defaultLanguage\":\"de\",\"currentLanguage\":\"en\",\"activeLanguages\":[\"de\",\"en",
+        "6e5ecb\\/dist\\/\",\"anonymousHash\":\"87e96e5ecb\",\"hasDynamicPreDecisions\":false,\"isLicensed\":true,\"isDevLicense\":false,\"multilingualSkipHTMLForTag\":\"\",\"isCurrentlyInTranslationEditorPreview\":false,\"defaultLanguage\":\"de\",\"currentLanguage\":\"en\",\"activeLanguages\":[\"de\",\"en\",\"cn\",\"fr\",\"es\"],\"co",
+        "oseWithoutSaving\":\"Close without saving\",\"yes\":\"Yes\",\"no\":\"No\",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/",
+        "ing\":\"Close without saving\",\"yes\":\"Yes\",\"no\":\"No\",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-bas",
+        ",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" ",
+        "n\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\"",
+        "nse activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate",
+        "use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate safeguard\",\"dataProcessingInUnsafe",
+        "ion use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate safeguard\",\"dataProcessingInUnsafeCountries\":\"Data processing in unsafe third countri",
+        "ILOX ODM \n\t Financing Options \n \n \n Company \n \n\t Locations & Partners \n\t Events \n\t Press Releases & Download \n\t AGILOX Videos \n \n \n Career \n Blog \n Contact \n EN \n \n\t DE \n\t CN \n\t FR \n\t ES \n \n \n             \r\n\r\n         \r\n\r\n     \r\n \n \n\n    \r\n\r\n     \r\n        \r\n\r\n                     \r\n    ",
+        " \r\n\r\n                     \r\n\r\n                                                     Press Releases & Download \r\n                        \r\n                                             \r\n\r\n                     \r\n\r\n                        \r\n\r\n                        \r\n\r\n                     ",
+        "ome in the press area of AGILOX. Discover our latest press releases, which are available for you to download. \n                               \n                \n                \n     \n\n\n\n\n    \n     \n             \n\n\n\n\n    \n     \n             \n\n\n\n\n\t\t\n     \t\t\n\n            \n         \n        ",
+        "l Automation Signs Definitive Agreement to Acquire AGILOX         \n                                 Download  Press kit  here and Press Release below. \n\n                             \n\n                             \n\n                                \n                                \n       ",
+        "                          \n                                \n                                 \n      Download  \n \n                                \n                             \n\n\n                         \n\n                \n                 \n                \n            \n                \n ",
+        "                               AGILOX Automation Day 2025         \n                                 Download press release here. \n\n                             \n\n                             \n\n                                \n                                \n                             ",
+        "                          \n                                \n                                 \n      Download  \n \n                                \n                             \n\n\n                         \n\n                \n                 \n                \n            \n                \n "
+      ]
+    },
+    {
+      "url": "https://www.agilox.net/en/terms-and-conditions/",
+      "status": 200,
+      "final_url": "https://www.agilox.net/en/terms-and-conditions/",
+      "sha256": "84f444c29c75b2af00c65acbeb70bbf10433ffccd5614f992cb56130d3f626f4",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-2c08a1b00c.txt",
+      "route_links": [
+        "https://www.agilox.net/en/general-terms-and-conditions-of-purchase/",
+        "https://www.agilox.net/en/press-releases-download/",
+        "https://www.agilox.net/en/product/agilox-ocf/",
+        "https://www.agilox.net/en/product/agilox-odm/",
+        "https://www.agilox.net/en/product/agilox-ofl/",
+        "https://www.agilox.net/en/product/agilox-one/",
+        "https://www.agilox.net/en/products/",
+        "https://www.agilox.net/en/terms-and-conditions/",
+        "https://www.agilox.net/media/agbs-agilox-en-oktober-2026.pdf"
+      ],
+      "evidence_excerpts": [
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"wistia\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-ba",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"hubspot-forms\",\"visualThumbnail\":null},{\"id\":24173,\"name\":\"Google Ads\",\"description\":\"\",\"rule",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"google-ads-conversion-tracking\",\"visualThumbnail\":null},{\"id\":22444,\"name\":\"Google Ads\",\"desc",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"google-ads-conversion-tracking\",\"visualThumbnail\":null},{\"id\":21828,\"name\":\"YouTube\",\"descrip",
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"youtube\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"\",\"visualThumbnail\":null},{\"id\":13196,\"name\":\"Wistia\",\"description\":\"\",\"rules\":[\"*fast.wistia.",
+        "diaThumbnail\":\"0\",\"visualContentType\":\"video-player\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":true,\"presetId\":\"wistia\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/real-cookie-ba",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"linkedin-ads\",\"visualThumbnail\":null},{\"id\":13180,\"name\":\"Google Tag Manager\",\"description\":\"",
+        "t\",\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":false,\"visualHeroButtonText\":\"\",\"shouldForceToShowVisual\":false,\"presetId\":\"gtm\",\"visualThumbnail\":null},{\"id\":13164,\"name\":\"Google Maps\",\"description\":\"\",\"rules\":[\"*map",
+        "\"visualMediaThumbnail\":\"0\",\"visualContentType\":\"map\",\"isVisualDarkMode\":false,\"visualBlur\":0,\"visualDownloadThumbnail\":true,\"visualHeroButtonText\":\"Load map\",\"shouldForceToShowVisual\":true,\"presetId\":\"google-maps\",\"visualThumbnail\":{\"url\":\"https:\\/\\/www.agilox.net\\/wp-content\\/plugins\\/r",
+        "ilox.net\\/media\\/87e96e5ecb\\/dist\\/\",\"anonymousHash\":\"87e96e5ecb\",\"hasDynamicPreDecisions\":false,\"isLicensed\":true,\"isDevLicense\":false,\"multilingualSkipHTMLForTag\":\"\",\"isCurrentlyInTranslationEditorPreview\":false,\"defaultLanguage\":\"de\",\"currentLanguage\":\"en\",\"activeLanguages\":[\"de\",\"en",
+        "6e5ecb\\/dist\\/\",\"anonymousHash\":\"87e96e5ecb\",\"hasDynamicPreDecisions\":false,\"isLicensed\":true,\"isDevLicense\":false,\"multilingualSkipHTMLForTag\":\"\",\"isCurrentlyInTranslationEditorPreview\":false,\"defaultLanguage\":\"de\",\"currentLanguage\":\"en\",\"activeLanguages\":[\"de\",\"en\",\"fr\",\"es\"],\"context",
+        "oseWithoutSaving\":\"Close without saving\",\"yes\":\"Yes\",\"no\":\"No\",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/",
+        "ing\":\"Close without saving\",\"yes\":\"Yes\",\"no\":\"No\",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-bas",
+        ",\"unknown\":\"Unknown\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" ",
+        "n\",\"none\":\"None\",\"noLicense\":\"No license activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\"",
+        "nse activated - not for production use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate",
+        "use!\",\"devLicense\":\"Product license not for production use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate safeguard\",\"dataProcessingInUnsafe",
+        "ion use!\",\"devLicenseLearnMore\":\"Learn more\",\"devLicenseLink\":\"https:\\/\\/devowl.io\\/knowledge-base\\/license-installation-type\\/\",\"andSeparator\":\" and \",\"deprecated\":{\"appropriateSafeguard\":\"Appropriate safeguard\",\"dataProcessingInUnsafeCountries\":\"Data processing in unsafe third countri",
+        "ILOX ODM \n\t Financing Options \n \n \n Company \n \n\t Locations & Partners \n\t Events \n\t Press Releases & Download \n\t AGILOX Videos \n \n \n Career \n Blog \n Contact \n EN \n \n\t DE \n\t FR \n\t ES \n \n \n             \r\n\r\n         \r\n\r\n     \r\n \n \n\n    \r\n\n     \n         \n\n            \t\n\t \n    \n\n\n\n    \n     \n",
+        "s: October 2026 \n \n \n \n The general terms and conditions of purchase are additionally available for download as PDF here. \n \n \n \n                               \n                \n                \n     \n\n\n\n\n    \n     \n             \n\n\n\n\n    \n     \n        \n             \n                 \n  ",
+        "s for its own purposes when the contract is concluded. The contracting partner is not allowed to re-license, change, publish, rent out or lease any services rendered and/or supplied by AGILOX Services without the express written consent of AGILOX Services GmbH or to make them accessible",
+        "     \r\n                                                     Locations & Partners \n Press Releases & Download \n General Terms and Conditions of Purchase \n Terms and Conditions \n AGILOX Quality Policy \n Code of Conduct \n Code of Conduct for Suppliers \n \r\n                \r\n             \r\n  ",
+        "    *  Requires: iframeResizer.contentWindow.min.js to be loaded into the target frame.\r\n        *  Copyright: (c) 2023 David J. Bradshaw - dave@bradshaw.net\r\n        *  License: MIT\r\n        */\r\n        !function(d){var c,u,a,v,x,I,M,r,f,k,i,l,z;function m(){return window.MutationObserve",
+        "the target frame.\r\n        *  Copyright: (c) 2023 David J. Bradshaw - dave@bradshaw.net\r\n        *  License: MIT\r\n        */\r\n        !function(d){var c,u,a,v,x,I,M,r,f,k,i,l,z;function m(){return window.MutationObserver||window.WebKitMutationObserver||window.MozMutationObserver}functio",
+        "\"toggleHelp\":\"Toggle Help\",\"singlePageMode\":\"Single Page Mode\",\"doublePageMode\":\"Double Page Mode\",\"downloadPDFFile\":\"Download PDF File\",\"gotoFirstPage\":\"Goto First Page\",\"gotoLastPage\":\"Goto Last Page\",\"share\":\"Share\",\"search\":\"Search\",\"print\":\"Print\",\"mailSubject\":\"I wanted you to see ",
+        "le Help\",\"singlePageMode\":\"Single Page Mode\",\"doublePageMode\":\"Double Page Mode\",\"downloadPDFFile\":\"Download PDF File\",\"gotoFirstPage\":\"Goto First Page\",\"gotoLastPage\":\"Goto Last Page\",\"share\":\"Share\",\"search\":\"Search\",\"print\":\"Print\",\"mailSubject\":\"I wanted you to see this FlipBook\",\"ma",
+        "ite {{url}}\",\"loading\":\"Loading\"},\"viewerType\":\"flipbook\",\"mobileViewerType\":\"auto\",\"moreControls\":\"download,pageMode,startPage,endPage,sound\",\"hideControls\":\"\",\"leftControls\":\"outline,thumbnail\",\"rightControls\":\"fullScreen,share,download,more\",\"hideShareControls\":\"\",\"scrollWheel\":\"true\"",
+        "dPage,sound\",\"hideControls\":\"\",\"leftControls\":\"outline,thumbnail\",\"rightControls\":\"fullScreen,share,download,more\",\"hideShareControls\":\"\",\"scrollWheel\":\"true\",\"backgroundColor\":\"#393E42\",\"backgroundImage\":\"\",\"height\":\"auto\",\"paddingTop\":\"20\",\"paddingBottom\":\"20\",\"paddingLeft\":\"20\",\"paddi",
+        "Position\":\"bottom\",\"controlsFloating\":true,\"direction\":1,\"duration\":\"800\",\"soundEnable\":\"true\",\"showDownloadControl\":\"true\",\"showSearchControl\":\"false\",\"showPrintControl\":\"false\",\"hashNavigationEnabled\":false,\"enableAnalytics\":false,\"webgl\":\"true\",\"hard\":\"none\",\"autoEnableOutline\":\"false"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/downloads",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/downloads",
+      "sha256": "1f2a49894cab0f0b4bfb0b11144cd9b85a74d71823ebc3c8166f7ea53ac5f764",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-f0bfc739cb.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/de/downloads",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/downloads/mp",
+        "https://www.aitenrobot.com/downloads/rct---robot-remote-control-terminal",
+        "https://www.aitenrobot.com/downloads/rds---robot-dispatch-system",
+        "https://www.aitenrobot.com/downloads/unlock-data-driven-intelligence-with-das-data-analysis-system",
+        "https://www.aitenrobot.com/downloads/vms---vision-monitoring-system",
+        "https://www.aitenrobot.com/es/downloads",
+        "https://www.aitenrobot.com/fr/downloads",
+        "https://www.aitenrobot.com/ja/downloads",
+        "https://www.aitenrobot.com/ko/downloads",
+        "https://www.aitenrobot.com/ms/downloads",
+        "https://www.aitenrobot.com/th/downloads",
+        "https://www.aitenrobot.com/tw/downloads"
+      ],
+      "evidence_excerpts": [
+        "AiTEN - Downloads !function(o,c){var n=c.documentElement,t=\" w-mod-\";n.className+=t+\"js\",(\"ontouchstart\"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+\"touch\")}(window,documen",
+        "M-MDSZNGG2'); \n \n\n \n \n\n \n \n\n \n \n\n \n \n\n \n \n\n  \n {\"allLanguageUrls\":{\"en\":\"https://www.aitenrobot.com/downloads\",\"ja\":\"https://www.aitenrobot.com/ja/downloads\",\"ko\":\"https://www.aitenrobot.com/ko/downloads\",\"es\":\"https://www.aitenrobot.com/es/downloads\",\"de\":\"https://www.aitenrobot.com/de/",
+        "{\"allLanguageUrls\":{\"en\":\"https://www.aitenrobot.com/downloads\",\"ja\":\"https://www.aitenrobot.com/ja/downloads\",\"ko\":\"https://www.aitenrobot.com/ko/downloads\",\"es\":\"https://www.aitenrobot.com/es/downloads\",\"de\":\"https://www.aitenrobot.com/de/downloads\",\"tw\":\"https://www.aitenrobot.com/tw/",
+        "t.com/downloads\",\"ja\":\"https://www.aitenrobot.com/ja/downloads\",\"ko\":\"https://www.aitenrobot.com/ko/downloads\",\"es\":\"https://www.aitenrobot.com/es/downloads\",\"de\":\"https://www.aitenrobot.com/de/downloads\",\"tw\":\"https://www.aitenrobot.com/tw/downloads\",\"th\":\"https://www.aitenrobot.com/th/",
+        "om/ja/downloads\",\"ko\":\"https://www.aitenrobot.com/ko/downloads\",\"es\":\"https://www.aitenrobot.com/es/downloads\",\"de\":\"https://www.aitenrobot.com/de/downloads\",\"tw\":\"https://www.aitenrobot.com/tw/downloads\",\"th\":\"https://www.aitenrobot.com/th/downloads\",\"ms\":\"https://www.aitenrobot.com/ms/",
+        "om/ko/downloads\",\"es\":\"https://www.aitenrobot.com/es/downloads\",\"de\":\"https://www.aitenrobot.com/de/downloads\",\"tw\":\"https://www.aitenrobot.com/tw/downloads\",\"th\":\"https://www.aitenrobot.com/th/downloads\",\"ms\":\"https://www.aitenrobot.com/ms/downloads\",\"fr\":\"https://www.aitenrobot.com/fr/",
+        "om/es/downloads\",\"de\":\"https://www.aitenrobot.com/de/downloads\",\"tw\":\"https://www.aitenrobot.com/tw/downloads\",\"th\":\"https://www.aitenrobot.com/th/downloads\",\"ms\":\"https://www.aitenrobot.com/ms/downloads\",\"fr\":\"https://www.aitenrobot.com/fr/downloads\"},\"originalCanonicalUrl\":\"https://www",
+        "om/de/downloads\",\"tw\":\"https://www.aitenrobot.com/tw/downloads\",\"th\":\"https://www.aitenrobot.com/th/downloads\",\"ms\":\"https://www.aitenrobot.com/ms/downloads\",\"fr\":\"https://www.aitenrobot.com/fr/downloads\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads\",\"originalPath\":\"/dow",
+        "om/tw/downloads\",\"th\":\"https://www.aitenrobot.com/th/downloads\",\"ms\":\"https://www.aitenrobot.com/ms/downloads\",\"fr\":\"https://www.aitenrobot.com/fr/downloads\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads\",\"originalPath\":\"/downloads\",\"settings\":{\"auto_switch\":true,\"auto_sw",
+        "om/th/downloads\",\"ms\":\"https://www.aitenrobot.com/ms/downloads\",\"fr\":\"https://www.aitenrobot.com/fr/downloads\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads\",\"originalPath\":\"/downloads\",\"settings\":{\"auto_switch\":true,\"auto_switch_fallback\":null,\"category\":9,\"custom_settin",
+        ",\"fr\":\"https://www.aitenrobot.com/fr/downloads\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads\",\"originalPath\":\"/downloads\",\"settings\":{\"auto_switch\":true,\"auto_switch_fallback\":null,\"category\":9,\"custom_settings\":{\"button_style\":{\"with_name\":false,\"full_name\":false,\"is_dr",
+        "t.com/fr/downloads\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads\",\"originalPath\":\"/downloads\",\"settings\":{\"auto_switch\":true,\"auto_switch_fallback\":null,\"category\":9,\"custom_settings\":{\"button_style\":{\"with_name\":false,\"full_name\":false,\"is_dropdown\":false,\"with_flags\":f",
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "\n \n Get in touch Get in touch \n \n \n \n \n \n Become a distributor Become a distributor \n \n \n Resources Downloads Access the latest brochures, product manuals, and technical documents from AiTEN Robotics. Download essential resources to better understand our autonomous forklift solutions. E-",
+        "ownloads Access the latest brochures, product manuals, and technical documents from AiTEN Robotics. Download essential resources to better understand our autonomous forklift solutions. E-book AiTEN Robotics E-book E-book Unlock Data-Driven Intelligence with DAS:  Data Analysis System RCT",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/series/ae",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/ae",
+      "sha256": "d35e0f73479525ab6d2b71b08e3988fe317490e0e4e6e3352604857fdba4b86e",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-13a86bdc07.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/ae10",
+        "https://www.aitenrobot.com/products/ae15",
+        "https://www.aitenrobot.com/products/ae20",
+        "https://www.aitenrobot.com/products/ae30"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/series/ape-2",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/ape-2",
+      "sha256": "4222f024b8858859c2f3e52aecf397d05273c7d59cf3fcb3131792841edf3762",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-33184891e5.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/ape15"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/series/apx",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/apx",
+      "sha256": "e2944cfbc19c72e48c7c4fe7e129340a0fbc15b884a83c1eab456d6e238e628a",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-588a4c8e31.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/apx20",
+        "https://www.aitenrobot.com/products/apx30"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/series/tp",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/tp",
+      "sha256": "0850c539a02efaab95cdbcbcd460921f1360083af44c983943df50b053c973dc",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-996e43855b.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/tp100",
+        "https://www.aitenrobot.com/products/tp150",
+        "https://www.aitenrobot.com/products/tp30",
+        "https://www.aitenrobot.com/products/tp60"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=agilox",
+      "status": 200,
+      "final_url": "https://api.github.com/search/repositories?q=agilox",
+      "sha256": "cf0ebb3bf1e33aaae0018c9e6d5c5dcff1eb0dc8314c0c4b876494b6f266672e",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-2c152ddf43.txt",
+      "total_count": 4,
+      "repositories": [
+        {
+          "url": "https://github.com/Hranice/AgiloxSortingHall",
+          "description": null,
+          "license": null
+        },
+        {
+          "url": "https://github.com/proxyprochy/AgiloxProgrammingHelper",
+          "description": null,
+          "license": null
+        },
+        {
+          "url": "https://github.com/AgiloxNA/agilox_support",
+          "description": "Support site for AGILOX North America containing instructions, guides, and video tutorials",
+          "license": null
+        },
+        {
+          "url": "https://github.com/proxyprochy/agilox-programming-helper",
+          "description": null,
+          "license": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=aiten+robot",
+      "status": 200,
+      "final_url": "https://api.github.com/search/repositories?q=aiten+robot",
+      "sha256": "760fe3b83018bfd85dfd01d1e50108e44868d60fd1b65b023f42a65aaf4e24a7",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-d6d92f6d9d.txt",
+      "total_count": 1,
+      "repositories": [
+        {
+          "url": "https://github.com/JoseLRJM/SISTEMA-DE-DESPACHO-AMR",
+          "description": "Sistema para enviar tareas monitorear el robot para distintas plataformas AITEN y HIKROBOT",
+          "license": null
+        }
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/products/ae10",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/ae",
+      "sha256": "d35e0f73479525ab6d2b71b08e3988fe317490e0e4e6e3352604857fdba4b86e",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-b0ba24271f.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/ae10",
+        "https://www.aitenrobot.com/products/ae15",
+        "https://www.aitenrobot.com/products/ae20",
+        "https://www.aitenrobot.com/products/ae30"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/products/ape15",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/ape-2",
+      "sha256": "4222f024b8858859c2f3e52aecf397d05273c7d59cf3fcb3131792841edf3762",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-9e3be863c8.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/ape15"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/products/apx20",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/apx",
+      "sha256": "e2944cfbc19c72e48c7c4fe7e129340a0fbc15b884a83c1eab456d6e238e628a",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-f29366ac07.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/apx20",
+        "https://www.aitenrobot.com/products/apx30"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/products/apx30",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/apx",
+      "sha256": "e2944cfbc19c72e48c7c4fe7e129340a0fbc15b884a83c1eab456d6e238e628a",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-dcd45196ba.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/apx20",
+        "https://www.aitenrobot.com/products/apx30"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/products/tp100",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/tp",
+      "sha256": "0850c539a02efaab95cdbcbcd460921f1360083af44c983943df50b053c973dc",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-7aae9d85b3.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/tp100",
+        "https://www.aitenrobot.com/products/tp150",
+        "https://www.aitenrobot.com/products/tp30",
+        "https://www.aitenrobot.com/products/tp60"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/products/tp150",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/series/tp",
+      "sha256": "0850c539a02efaab95cdbcbcd460921f1360083af44c983943df50b053c973dc",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-628bef824f.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/products/tp100",
+        "https://www.aitenrobot.com/products/tp150",
+        "https://www.aitenrobot.com/products/tp30",
+        "https://www.aitenrobot.com/products/tp60"
+      ],
+      "evidence_excerpts": [
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin"
+      ]
+    },
+    {
+      "url": "https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2",
+      "status": 200,
+      "final_url": "https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2",
+      "sha256": "f0bad95575b48924d6628a153e1628824a7a8dc3a919973a24b75cda3f3563ff",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-17186ffd6d.txt",
+      "route_links": [
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5ea/6852746e4ba84d2624c91453_Download.webp",
+        "https://cdn.prod.website-files.com/66d2f8971cc622fcb028d5f2/684b7215ae6ba5e29aebc3f1_AiTEN%20E-book.pdf",
+        "https://www.aitenrobot.com/de/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/downloads",
+        "https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/downloads/rct---robot-remote-control-terminal",
+        "https://www.aitenrobot.com/downloads/rds---robot-dispatch-system",
+        "https://www.aitenrobot.com/downloads/unlock-data-driven-intelligence-with-das-data-analysis-system",
+        "https://www.aitenrobot.com/es/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/fr/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/ja/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/ko/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/ms/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/th/downloads/aiten-robotics-e-book-2",
+        "https://www.aitenrobot.com/tw/downloads/aiten-robotics-e-book-2"
+      ],
+      "evidence_excerpts": [
+        "M-MDSZNGG2'); \n \n\n \n \n\n \n \n\n \n \n\n \n \n\n \n \n\n  \n {\"allLanguageUrls\":{\"en\":\"https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2\",\"ja\":\"https://www.aitenrobot.com/ja/downloads/aiten-robotics-e-book-2\",\"ko\":\"https://www.aitenrobot.com/ko/downloads/aiten-robotics-e-book-2\",\"es\":\"https",
+        ":\"https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2\",\"ja\":\"https://www.aitenrobot.com/ja/downloads/aiten-robotics-e-book-2\",\"ko\":\"https://www.aitenrobot.com/ko/downloads/aiten-robotics-e-book-2\",\"es\":\"https://www.aitenrobot.com/es/downloads/aiten-robotics-e-book-2\",\"de\":\"https",
+        "ttps://www.aitenrobot.com/ja/downloads/aiten-robotics-e-book-2\",\"ko\":\"https://www.aitenrobot.com/ko/downloads/aiten-robotics-e-book-2\",\"es\":\"https://www.aitenrobot.com/es/downloads/aiten-robotics-e-book-2\",\"de\":\"https://www.aitenrobot.com/de/downloads/aiten-robotics-e-book-2\",\"tw\":\"https",
+        "ttps://www.aitenrobot.com/ko/downloads/aiten-robotics-e-book-2\",\"es\":\"https://www.aitenrobot.com/es/downloads/aiten-robotics-e-book-2\",\"de\":\"https://www.aitenrobot.com/de/downloads/aiten-robotics-e-book-2\",\"tw\":\"https://www.aitenrobot.com/tw/downloads/aiten-robotics-e-book-2\",\"th\":\"https",
+        "ttps://www.aitenrobot.com/es/downloads/aiten-robotics-e-book-2\",\"de\":\"https://www.aitenrobot.com/de/downloads/aiten-robotics-e-book-2\",\"tw\":\"https://www.aitenrobot.com/tw/downloads/aiten-robotics-e-book-2\",\"th\":\"https://www.aitenrobot.com/th/downloads/aiten-robotics-e-book-2\",\"ms\":\"https",
+        "ttps://www.aitenrobot.com/de/downloads/aiten-robotics-e-book-2\",\"tw\":\"https://www.aitenrobot.com/tw/downloads/aiten-robotics-e-book-2\",\"th\":\"https://www.aitenrobot.com/th/downloads/aiten-robotics-e-book-2\",\"ms\":\"https://www.aitenrobot.com/ms/downloads/aiten-robotics-e-book-2\",\"fr\":\"https",
+        "ttps://www.aitenrobot.com/tw/downloads/aiten-robotics-e-book-2\",\"th\":\"https://www.aitenrobot.com/th/downloads/aiten-robotics-e-book-2\",\"ms\":\"https://www.aitenrobot.com/ms/downloads/aiten-robotics-e-book-2\",\"fr\":\"https://www.aitenrobot.com/fr/downloads/aiten-robotics-e-book-2\"},\"originalC",
+        "ttps://www.aitenrobot.com/th/downloads/aiten-robotics-e-book-2\",\"ms\":\"https://www.aitenrobot.com/ms/downloads/aiten-robotics-e-book-2\",\"fr\":\"https://www.aitenrobot.com/fr/downloads/aiten-robotics-e-book-2\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads/aiten-robotics-e-boo",
+        "ttps://www.aitenrobot.com/ms/downloads/aiten-robotics-e-book-2\",\"fr\":\"https://www.aitenrobot.com/fr/downloads/aiten-robotics-e-book-2\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2\",\"originalPath\":\"/downloads/aiten-robotics-e-book-2\",\"settings\":{\"a",
+        "robot.com/fr/downloads/aiten-robotics-e-book-2\"},\"originalCanonicalUrl\":\"https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2\",\"originalPath\":\"/downloads/aiten-robotics-e-book-2\",\"settings\":{\"auto_switch\":true,\"auto_switch_fallback\":null,\"category\":9,\"custom_settings\":{\"button_st",
+        "iginalCanonicalUrl\":\"https://www.aitenrobot.com/downloads/aiten-robotics-e-book-2\",\"originalPath\":\"/downloads/aiten-robotics-e-book-2\",\"settings\":{\"auto_switch\":true,\"auto_switch_fallback\":null,\"category\":9,\"custom_settings\":{\"button_style\":{\"with_name\":false,\"full_name\":false,\"is_dropdo",
+        "ship \n \n News & Resources \n \n \n \n \n \n \n \n \n \n News & Blog \n \n \n \n Case study \n \n \n \n Events \n \n \n \n Downloads About \n \n \n \n \n \n \n \n \n \n Company \n \n \n \n Manufacturing Facilities \n \n \n \n ESG \n \n \n \n R&D Login Career \n \n En \n \n \n \n \n \n English \n \n 日本語 \n \n 한국어 \n \n Español \n \n German \n \n 繁体中文",
+        "in touch Get in touch \n \n \n \n \n \n Become a distributor Become a distributor \n \n \n \n\t.text-rich-text-downloads ul {\n    list-style-type: none;\n    padding-left: 1.5rem;\n    margin: 0;\n  }\n Back all download Back all download \n \n \n \n \n \n \n \n \n \n \n \n AiTEN Robotics E-book The industrial lan",
+        "xt-downloads ul {\n    list-style-type: none;\n    padding-left: 1.5rem;\n    margin: 0;\n  }\n Back all download Back all download \n \n \n \n \n \n \n \n \n \n \n \n AiTEN Robotics E-book The industrial landscape is undergoing a seismic shift, driven by technological innovations and the demand for effi",
+        "    list-style-type: none;\n    padding-left: 1.5rem;\n    margin: 0;\n  }\n Back all download Back all download \n \n \n \n \n \n \n \n \n \n \n \n AiTEN Robotics E-book The industrial landscape is undergoing a seismic shift, driven by technological innovations and the demand for efficient, flexible, a",
+        "up to the time of withdrawal. Personal data is processed in accordance with  AiTEN's privacy policy Download ebook Download ebook Thank you! Your download should being automatically Oops! Something went wrong while submitting the form. \n  .label {\n  pointer-events: none;\n  }\n\t/* disable ",
+        "of withdrawal. Personal data is processed in accordance with  AiTEN's privacy policy Download ebook Download ebook Thank you! Your download should being automatically Oops! Something went wrong while submitting the form. \n  .label {\n  pointer-events: none;\n  }\n\t/* disable default select ",
+        " processed in accordance with  AiTEN's privacy policy Download ebook Download ebook Thank you! Your download should being automatically Oops! Something went wrong while submitting the form. \n  .label {\n  pointer-events: none;\n  }\n\t/* disable default select arrow */\n  select {-webkit-appe",
+        "ld(option);\n    });\n  });\n}\n\ndocument.addEventListener(\"DOMContentLoaded\", populateCountrySelect);\n Download file Downloads Related Resources E-book Unlock Data-Driven Intelligence with DAS:  Data Analysis System RCT-Robot Remote Control Terminal RDS – Robot Dispatch System View all View",
+        "  });\n  });\n}\n\ndocument.addEventListener(\"DOMContentLoaded\", populateCountrySelect);\n Download file Downloads Related Resources E-book Unlock Data-Driven Intelligence with DAS:  Data Analysis System RCT-Robot Remote Control Terminal RDS – Robot Dispatch System View all View all \n \n \n \n \n",
+        "l MGT Software *2 PDS DMS Technology Partnership News & Resources Case study News Events Case study Downloads About us Company Manufacturing Facilities ESG R&D Career Contact US Login AiTEN Robotics © 2025 All rights reserved Privacy Policy designed by  celerart \n \n \n \n Back to top \n_lin",
+        "tion () {\n  setTimeout(function () {\n    var vacancyTitleText = $(\".vacancy-title\").text();\n    $(\"#Download-name\").val(vacancyTitleText);\n\n    var currentPageUrl = window.location.href;\n    $(\"#Download-link\").val(currentPageUrl);\n  }, 100); // Задержка в 0.1 секунды\n});\n \n\n \n\tdocument\n",
+        " $(\"#Download-name\").val(vacancyTitleText);\n\n    var currentPageUrl = window.location.href;\n    $(\"#Download-link\").val(currentPageUrl);\n  }, 100); // Задержка в 0.1 секунды\n});\n \n\n \n\tdocument\n  .querySelector(\"form#wf-form-Downloads\")\n  .addEventListener(\"submit\", function (e) {\n    set",
+        "entPageUrl);\n  }, 100); // Задержка в 0.1 секунды\n});\n \n\n \n\tdocument\n  .querySelector(\"form#wf-form-Downloads\")\n  .addEventListener(\"submit\", function (e) {\n    setTimeout(function () {\n      document.querySelector(\".download-file\")?.click();\n    }, 200);\n  });\n",
+        "dEventListener(\"submit\", function (e) {\n    setTimeout(function () {\n      document.querySelector(\".download-file\")?.click();\n    }, 200);\n  });\n"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/AgiloxNA/agilox_support/git/trees/main?recursive=1",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/AgiloxNA/agilox_support/git/trees/main?recursive=1",
+      "sha256": "e1c490da8b80d1aaadaa4546a29acda8391306842aa1ed5b82f57f8485fc76ee",
+      "snapshot": "/private/var/folders/dx/ymlzmnz96sv8wj27n5lz3cpr0000gn/T/opencode/gri-seven-500ab54c56.txt",
+      "total_count": null,
+      "repositories": []
+    }
+  ]
+}
