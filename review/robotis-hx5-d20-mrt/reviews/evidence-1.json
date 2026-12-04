@@ -1,0 +1,165 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "00884d2e9e54",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc173fb44ffelvRHQvNPdfEKGu",
+ "started": "2026-12-04T00:54:53Z",
+ "seconds": 50,
+ "tools_used": [
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://robotis.us/products/hx5-d20-mrt-right-hand",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (429 GET https://robotis.us/products/hx5-d20-mrt-right-hand)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_right.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac5/robotis_hand_description/mujoco/hx5_d20_rev2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ROBOTIS-GIT/robotis_hand/blob/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac51786b122023a7ab2afc17afc7d12",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/ROBOTIS-GIT/robotis_hand/git/trees/7730b76bbac51786b122023a7ab2afc17afc7d12?recursive=1",
+   "ok": false,
+   "note": "StatusCode: non 2xx status code (403 GET https://api.github.com/repos/ROBOTIS-GIT/robotis_hand/git/trees/7730b76bbac51786b122023a7ab2afc17afc7d12?recursive=1)"
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.robotis.com/docs/systems/hx5_d20/introduction",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.robotis.com/docs/systems/hx5_d20/specifications/hardware",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/meshes/hx5_d20_rev2/hx5_d20_right",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://docs.robotis.com/docs/systems/hx5_d20/resources/open_source",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "uncertain",
+  "criteria": {
+   "identity": {
+    "result": "uncertain",
+    "note": "The maker identifies the source as an HX5-D20 rev2 model, and its right-hand joint names match the maker’s right-hand joint table. However, the MJCF does not name the MRT SKU, and the SKU-specific drawing and product page could not be inspected; the claimed exact match to HX5-D20-MRT is not independently established."
+   },
+   "variant_label": {
+    "result": "uncertain",
+    "note": "The source names the right hand and XM335-T323-T actuator class, and the maker describes HX5-D20 tactile fingertips. The source does not itself identify the MRT SKU or simulate tactile sensing; the claimed SKU-specific geometry match remains unverified."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned repository has a root Apache-2.0 licence, the description package declares Apache 2.0, and the inspected right-hand mesh directory contains no separate licence. No mesh exclusion was found in the inspected sources."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache-2.0 sections 2 and 4 permit public display, modification and redistribution in source or object form, including commercial use, subject to licence and notice obligations. Facts identify the shipped LICENSE as a copy of the repository licence."
+   },
+   "dimensions_vs_specs": {
+    "result": "uncertain",
+    "note": "The measured model is approximately 243 × 209 × 65 mm, but no comparable dimensional spec was available in the inspected maker text. The claimed drawing dimensions could not be checked because the drawing is a PDF."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The MJCF contains 20 named finger joints, matching the listing’s 20 DoF and the maker hardware page’s 20 DoF, four per finger."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The MJCF supports the palm, four thumb links, 16 other finger links and 20 joints described in facts.json. The viewer limitations say tactile sensing and electronics are not simulated, and the explode note describes link separation rather than internal disassembly."
+   }
+  },
+  "defects": [
+   {
+    "severity": "major",
+    "issue": "The exact association of the rev2 right-hand source geometry with the commercial MRT SKU and the claimed drawing dimensions could not be verified from accessible primary evidence.",
+    "where": "variant label and identity; maker MRT drawing",
+    "fix_hint": "Provide an inspectable maker drawing or other primary documentation tying the right-hand rev2 geometry to HX5-D20-MRT, including comparable dimensions."
+   }
+  ],
+  "sources_checked": [
+   "./facts.json",
+   "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac5/robotis_hand_description/mujoco/hx5_d20_rev2",
+   "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac51786b122023a7ab2afc17afc7d12",
+   "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_right.xml",
+   "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE",
+   "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/package.xml",
+   "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/meshes/hx5_d20_rev2/hx5_d20_right",
+   "https://docs.robotis.com/docs/systems/hx5_d20/introduction",
+   "https://docs.robotis.com/docs/systems/hx5_d20/specifications/hardware",
+   "https://docs.robotis.com/docs/systems/hx5_d20/resources/open_source",
+   "https://robotis.us/products/hx5-d20-mrt-right-hand (fetch returned 429)"
+  ],
+  "summary": "The model and licence are consistent with the ROBOTIS HX5-D20 family, but its exact MRT SKU identity and claimed dimensional match remain unverified."
+ },
+ "raw": "{\"verdict\":\"uncertain\",\"criteria\":{\"identity\":{\"result\":\"uncertain\",\"note\":\"The maker identifies the source as an HX5-D20 rev2 model, and its right-hand joint names match the maker’s right-hand joint table. However, the MJCF does not name the MRT SKU, and the SKU-specific drawing and product page could not be inspected; the claimed exact match to HX5-D20-MRT is not independently established.\"},\"variant_label\":{\"result\":\"uncertain\",\"note\":\"The source names the right hand and XM335-T323-T actuator class, and the maker describes HX5-D20 tactile fingertips. The source does not itself identify the MRT SKU or simulate tactile sensing; the claimed SKU-specific geometry match remains unverified.\"},\"licence_covers_asset\":{\"result\":\"pass\",\"note\":\"The pinned repository has a root Apache-2.0 licence, the description package declares Apache 2.0, and the inspected right-hand mesh directory contains no separate licence. No mesh exclusion was found in the inspected sources.\"},\"licence_permits_use\":{\"result\":\"pass\",\"note\":\"Apache-2.0 sections 2 and 4 permit public display, modification and redistribution in source or object form, including commercial use, subject to licence and notice obligations. Facts identify the shipped LICENSE as a copy of the repository licence.\"},\"dimensions_vs_specs\":{\"result\":\"uncertain\",\"note\":\"The measured model is approximately 243 × 209 × 65 mm, but no comparable dimensional spec was available in the inspected maker text. The claimed drawing dimensions could not be checked because the drawing is a PDF.\"},\"dof_vs_specs\":{\"result\":\"pass\",\"note\":\"The MJCF contains 20 named finger joints, matching the listing’s 20 DoF and the maker hardware page’s 20 DoF, four per finger.\"},\"no_fabrication\":{\"result\":\"pass\",\"note\":\"The MJCF supports the palm, four thumb links, 16 other finger links and 20 joints described in facts.json. The viewer limitations say tactile sensing and electronics are not simulated, and the explode note describes link separation rather than internal disassembly.\"}},\"defects\":[{\"severity\":\"major\",\"issue\":\"The exact association of the rev2 right-hand source geometry with the commercial MRT SKU and the claimed drawing dimensions could not be verified from accessible primary evidence.\",\"where\":\"variant label and identity; maker MRT drawing\",\"fix_hint\":\"Provide an inspectable maker drawing or other primary documentation tying the right-hand rev2 geometry to HX5-D20-MRT, including comparable dimensions.\"}],\"sources_checked\":[\"./facts.json\",\"https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac5/robotis_hand_description/mujoco/hx5_d20_rev2\",\"https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac51786b122023a7ab2afc17afc7d12\",\"https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_right.xml\",\"https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE\",\"https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/package.xml\",\"https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/meshes/hx5_d20_rev2/hx5_d20_right\",\"https://docs.robotis.com/docs/systems/hx5_d20/introduction\",\"https://docs.robotis.com/docs/systems/hx5_d20/specifications/hardware\",\"https://docs.robotis.com/docs/systems/hx5_d20/resources/open_source\",\"https://robotis.us/products/hx5-d20-mrt-right-hand (fetch returned 429)\"],\"summary\":\"The model and licence are consistent with the ROBOTIS HX5-D20 family, but its exact MRT SKU identity and claimed dimensional match remain unverified.\"}",
+ "sandbox": true,
+ "listing_sha": "922e64758a0e",
+ "evidence_basis": "9ae8e46c5214"
+}

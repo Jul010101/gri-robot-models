@@ -1,0 +1,367 @@
+{
+ "key": "robotis-hx5-d20-mlt",
+ "model_version": "fc7b5324a821",
+ "gri_listing": {
+  "slug": "robotis-hx5-d20-mlt",
+  "name": "HX5-D20-MLT",
+  "maker": "ROBOTIS",
+  "maker_website": "https://www.robotis.us",
+  "family": null,
+  "category": "dexterous-hand",
+  "page": "https://globalrobotindex.com/en/robots/robotis-hx5-d20-mlt",
+  "photo_source_page": null
+ },
+ "gri_specs": [
+  {
+   "field_key": "dof",
+   "value_num": 20.0,
+   "unit": "DoF",
+   "grade": "C"
+  },
+  {
+   "field_key": "tactile_sensing",
+   "value_text": "Yes",
+   "grade": "C"
+  },
+  {
+   "field_key": "actuator",
+   "value_text": "XM335",
+   "grade": "C"
+  }
+ ],
+ "asset": {
+  "variant_label": "HX5-D20-MLT (left, XM335, tactile fingertips; maker geometry hx5_d20_rev2)",
+  "options_shown": [],
+  "source_repository": "https://github.com/ROBOTIS-GIT/robotis_hand",
+  "commit": "7730b76bbac51786b122023a7ab2afc17afc7d12",
+  "file_in_repository": "robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_left.xml",
+  "format": "mjcf",
+  "source_folder_url": "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac5/robotis_hand_description/mujoco/hx5_d20_rev2",
+  "publisher_type": "maker",
+  "names_inside_file": {
+   "file": "hx5_d20_left.xml",
+   "name_attr": "hx5_d20_left",
+   "links": [
+    "hx5_d20_left_base",
+    "finger_l_link1",
+    "finger_l_link2",
+    "finger_l_link3",
+    "finger_l_link4",
+    "finger_l_link5",
+    "finger_l_link6",
+    "finger_l_link7",
+    "finger_l_link8",
+    "finger_l_link9",
+    "finger_l_link10",
+    "finger_l_link11",
+    "finger_l_link12",
+    "finger_l_link13",
+    "finger_l_link14",
+    "finger_l_link15",
+    "finger_l_link16",
+    "finger_l_link17",
+    "finger_l_link18",
+    "finger_l_link19",
+    "finger_l_link20"
+   ],
+   "joints": [
+    null,
+    "finger_l_joint1",
+    "finger_l_joint2",
+    "finger_l_joint3",
+    "finger_l_joint4",
+    "finger_l_joint5",
+    "finger_l_joint6",
+    "finger_l_joint7",
+    "finger_l_joint8",
+    "finger_l_joint9",
+    "finger_l_joint10",
+    "finger_l_joint11",
+    "finger_l_joint12",
+    "finger_l_joint13",
+    "finger_l_joint14",
+    "finger_l_joint15",
+    "finger_l_joint16",
+    "finger_l_joint17",
+    "finger_l_joint18",
+    "finger_l_joint19",
+    "finger_l_joint20"
+   ]
+  },
+  "import_notes": [],
+  "claims_to_verify": [
+   "LOCAL PRIMARY EVIDENCE: sources/HX5-D20-MLT.pdf contains the original maker drawing bytes fetched from https://dl.dropboxusercontent.com/scl/fi/9ca4lvttaeypbpnowx45v/HX5-D20-MLT.pdf?rlkey=1109pwzijgsnef1hrbj2ox32w&dl=1; sources/HX5-D20-MLT-page1.png is the complete page rendered with macOS PDFKit and the matching -page1.txt is full-page PDFKit text extraction. Read the PNG for spatial dimensions and title block. sources/provenance.json records original URLs, SHA256 hashes and derived-file provenance. The newly downloaded PDF bytes match the original audit copy exactly.",
+   "LOCAL SKU/REV2 BRIDGE: sources/hardware.mdx and sources/open_source.mdx are unmodified ROBOTIS docs at d9eac762787b10f3bfe00309be1704bb24a814f5. Read sources/hx5_d20_lineup_R.png for the maker suffix legend, and open_source.mdx for the maker links to the rev2 MJCF directory and both separately named SKU drawings. sources/download-2242.html (MLT) or sources/download-2239.html (MRT) preserves the maker download response containing the Dropbox link. The SKU-to-source association is corroborated by that documentation, handedness and drawing geometry; the PDF itself does not print the repository selector rev2. No separate retail-generation name is invented.",
+   "Live GRI row robotis-hx5-d20-mlt is published, commercial, left, 20 DoF, XM335 and tactile sensing (robot_specs source 6610). The maker product page identifies SKU 905-0059-000.",
+   "Maker hardware documentation and its hx5_d20_lineup_R.png explicitly decode HX=hand, 5=five fingers, D20=20 DoF, M=XM335, R=right, L=left, T=tactile. The same hardware document shows hx5_d20_rev2.png and names XM335-T323-T. The maker open-source resource page explicitly links the rev2 MJCF directory alongside the separately named HX5-D20-MLT and HX5-D20-MRT drawings.",
+   "The SKU-specific drawing from maker download 2242 is titled HX5-D20-MLT and dated 2025/11/20. Its 243 mm height and 65.4 mm depth match the source visual bounds (243.03 and about 65.43 mm). Source finger inter-joint spacings are 35.5 mm; index/ring/little PIP joint heights are 161.75/163.75/144.75 mm, matching the drawing; middle is 169.53 versus the drawing 169.5 mm. Palm, thumb arrangement and handedness match the drawing in a CPU-rendered orthographic check.",
+   "rev1 and rev2 have different thumb origins and kinematics, so rev2 is not assumed to be merely an export iteration. No maker statement establishing a separately marketed retail generation was found. This entry identifies the current maker rev2 geometry matched to the named commercial SKU drawing, not every historical unit.",
+   "At the source pin, both individual MJCFs compile with 20 hinge joints, 20 position actuators and no equality/mimic constraints: five independently articulated four-joint fingers. All 11 referenced STL assets per side were downloaded and compiled, including two palm collision meshes; no missing assets or LFS pointers. Root LICENSE is Apache-2.0 and robotis_hand_description/package.xml also declares Apache 2.0; the repository tree contains no nested license/NOTICE override."
+  ]
+ },
+ "licence": {
+  "detected": {
+   "spdx": "Apache-2.0",
+   "status": "allowed",
+   "file": "LICENSE",
+   "attribution": "Apache License"
+  },
+  "licence_file_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work "
+ },
+ "model_on_gri": {
+  "fidelity": {
+   "level": 3,
+   "key": "engineering-description",
+   "label": "Engineering description"
+  },
+  "modes_enabled": [
+   "orbit",
+   "explode",
+   "parts",
+   "joints"
+  ],
+  "component_groups": [
+   {
+    "part": "palm",
+    "components": 1
+   },
+   {
+    "part": "thumb",
+    "components": 4
+   },
+   {
+    "part": "fingers",
+    "components": 16
+   }
+  ],
+  "explode_note": "Visual separation of the documented links; not a disassembly procedure.",
+  "limitations_shown_to_visitors": [
+   "Uses the maker’s hx5_d20_rev2 geometry. The source also contains an older rev1 with different thumb geometry; the files do not establish a separately named retail generation.",
+   "The source has 20 independent hinge joints and no mimic coupling. Joint limits are rounded in radians (for example 0.6 rad rather than exactly 35 degrees). Tactile sensing, force performance and control electronics are not simulated by this viewer.",
+   "Geometry is for visualization, not manufacturing: spread width is about 208.5 mm versus 209.5 mm in the maker drawing; height/depth are about 243.03/65.43 mm versus 243/65.4 mm. Source inertial mass is about 0.920 kg, not the shop’s 0.970 kg or manual’s 1.000 kg. The separately supplied wrist-frame set, cables and accessories are not included."
+  ]
+ },
+ "reference_images": [
+  {
+   "file": "refs/01-maker.jpg",
+   "kind": "maker",
+   "image_url": "https://raw.githubusercontent.com/ROBOTIS-GIT/docs/d9eac762787b10f3bfe00309be1704bb24a814f5/docusaurus/static/img/systems/hx5_d20/specifications/hardware/hx5_d20_rev2.png",
+   "page": "https://github.com/ROBOTIS-GIT/docs/blob/d9eac762787b10f3bfe00309be1704bb24a814f5/docusaurus/docs/systems/hx5_d20/specifications/hardware.mdx",
+   "note": "WARNING: Pinned ROBOTIS rev2 hardware illustration, showing the RIGHT hand and optional wrist frame. This establishes family appearance/materials, not left-hand identity. For exact left-hand SKU geometry inspect sources/HX5-D20-MLT-page1.png and its original PDF; the drawing is not mirrored or redrawn."
+  },
+  {
+   "file": "refs/02-maker-drawing.png",
+   "kind": "maker",
+   "image_url": "https://dl.dropboxusercontent.com/scl/fi/9ca4lvttaeypbpnowx45v/HX5-D20-MLT.pdf?rlkey=1109pwzijgsnef1hrbj2ox32w&dl=1#page=1",
+   "page": "https://en.robotis.com/service/download.php?no=2242",
+   "note": "Complete original maker HX5-D20-MLT dimension drawing, page 1 rendered with PDFKit, not redrawn. Original PDF, text and provenance hashes in sources/.",
+   "source_file": "sources/HX5-D20-MLT.pdf",
+   "derivation": "PDFKit full-page render at 3x media-box resolution"
+  }
+ ],
+ "measured": {
+  "height_m": 0.243,
+  "overall_extent_m": [
+   0.209,
+   0.065
+  ],
+  "overall_extent_note": "width x depth of the whole model in the shipped pose, including arms or legs that stick out; not the base footprint",
+  "moving_joints": 20,
+  "components": 21,
+  "joint_types": [
+   "revolute"
+  ],
+  "base_footprint_m": [
+   0.111,
+   0.048
+  ],
+  "base_footprint_note": "width x depth of the root link only (hx5_d20_left_base)"
+ },
+ "technical_checks": {
+  "build": [
+   {
+    "id": "component-boundaries",
+    "ok": true,
+    "level": "block",
+    "detail": "21 nodes in GLB, 21 in manifest"
+   },
+   {
+    "id": "parts",
+    "ok": true,
+    "level": "block",
+    "detail": "3 parts"
+   },
+   {
+    "id": "explode-finite",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "joint-pivots-inside",
+    "ok": true,
+    "level": "warn",
+    "detail": ""
+   },
+   {
+    "id": "size",
+    "ok": true,
+    "level": "block",
+    "detail": "1090 KB"
+   },
+   {
+    "id": "licence",
+    "ok": true,
+    "level": "block",
+    "detail": "Apache-2.0 -> allowed"
+   },
+   {
+    "id": "meshes-complete",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "plausible-scale",
+    "ok": true,
+    "level": "block",
+    "detail": "0.243 m (need 0.03 < height < 4.0)"
+   }
+  ],
+  "viewer": [
+   {
+    "id": "loads",
+    "ok": true,
+    "level": "block",
+    "detail": "1117076 bytes"
+   },
+   {
+    "id": "nodes-present",
+    "ok": true,
+    "level": "block",
+    "detail": "21 meshes; missing none; orphan meshes 0"
+   },
+   {
+    "id": "unique-ids",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "finite-geometry",
+    "ok": true,
+    "level": "block",
+    "detail": ""
+   },
+   {
+    "id": "vertex-colours",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes use their material colour (no COLOR_0)"
+   },
+   {
+    "id": "scale-matches-manifest",
+    "ok": true,
+    "level": "block",
+    "detail": "GLB 0.209 x 0.243 x 0.065 m vs manifest h 0.243"
+   },
+   {
+    "id": "grounded",
+    "ok": true,
+    "level": "block",
+    "detail": "lowest point y=0.0000 m"
+   },
+   {
+    "id": "centred",
+    "ok": true,
+    "level": "warn",
+    "detail": "centre x=0.000 z=0.000"
+   },
+   {
+    "id": "duplicate-geometry",
+    "ok": true,
+    "level": "warn",
+    "detail": "0 faces in meshes duplicated at the same place"
+   },
+   {
+    "id": "face-budget",
+    "ok": true,
+    "level": "block",
+    "detail": "220086 faces (budget 250000)"
+   },
+   {
+    "id": "draw-calls",
+    "ok": true,
+    "level": "block",
+    "detail": "21 meshes (budget 400)"
+   },
+   {
+    "id": "selectable",
+    "ok": true,
+    "level": "block",
+    "detail": "0 meshes outside any part; empty parts none"
+   },
+   {
+    "id": "rest-is-original",
+    "ok": true,
+    "level": "block",
+    "detail": "max deviation 0.00e+0"
+   },
+   {
+    "id": "explode-separates",
+    "ok": true,
+    "level": "block",
+    "detail": "21/21 meshes move > 1% of size"
+   },
+   {
+    "id": "explode-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece 0.25 m from centre (size 0.24 m)"
+   },
+   {
+    "id": "explode-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "joints-valid",
+    "ok": true,
+    "level": "block",
+    "detail": "20 moving joints; unknown nodes 0"
+   },
+   {
+    "id": "joint-motion-in-frame",
+    "ok": true,
+    "level": "block",
+    "detail": "farthest piece while moving 0.15 m"
+   },
+   {
+    "id": "joints-reversible",
+    "ok": true,
+    "level": "block",
+    "detail": "return-to-rest deviation 0.00e+0"
+   },
+   {
+    "id": "mobile-memory",
+    "ok": true,
+    "level": "block",
+    "detail": "6.1 MB estimated GPU buffers"
+   }
+  ],
+  "stats": {
+   "faces": 220086,
+   "verts": 109439,
+   "meshes": 21,
+   "bytes": 1117076,
+   "size": [
+    0.20850001275539398,
+    0.24302999675273895,
+    0.06543233245611191
+   ],
+   "minY": -0.03722968031784907,
+   "gpuMB": 6.1
+  }
+ }
+}

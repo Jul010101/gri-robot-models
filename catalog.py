@@ -60,6 +60,116 @@ XARM_BOX = dict(en="UFACTORY's model does not include the control box that runs 
                 zh='UFACTORY的模型不包含驱动机械臂的控制箱（交流版，或选配直流版）。')
 
 CATALOG = [
+    dict(
+        gri='dexrobot-dexhand021-mass-production',
+        cat='dexterous-hand',
+        src='git:https://github.com/DexRobot/dexrobot_urdf@'
+            'eb5ecde3c71d5e88964d4bc37685bdaafea8e949:urdf/dexhand021_left.urdf',
+        variant='DexHand021 Mass Production (left; static exterior, articulation disabled)',
+        author='DexRobot Co., Ltd. (dexrobot_urdf)',
+        origin='maker',
+        license='Apache-2.0',
+        license_file='LICENSE',
+        fidelity=3,
+        opts=dict(
+            motion=r'(?!)',
+            explode=0.0,
+            internals=False,
+            parts={r'.*': 'hand'},
+            yaw_deg=-90,
+            omit_visual_markers=[
+                dict(
+                    link=f'l_f_link{i}_{kind}',
+                    why='Maker README identifies nonphysical visualization/policy-target markers.',
+                    count=1,
+                    **shape,
+                )
+                for kind, shape in [
+                    ('tip', dict(shape='sphere', radius=.002)),
+                    ('pad', dict(shape='box', size=[.012, .001, .006])),
+                ]
+                for i in range(1, 6)
+            ],
+        ),
+        ref_images=[
+            dict(
+                url='https://activestatic.brandsh.cn/dexrobot/image/categorysList/'
+                    'DexHand021%20MP.png',
+                page='https://www.dex-robot.com/en/productionDexhand',
+                note='Official MP-labelled five-finger product image. Silver perimeter and '
+                     'black dorsal panel match the source model. Do not use the live listing '
+                     'image, whose image_meta.source_image incorrectly points to DexHand021 S.png.',
+            ),
+            dict(
+                url='https://activestatic.brandsh.cn/dexrobot/image/productionDexhand/'
+                    'productionDexhand_banner.jpg',
+                page='https://www.dex-robot.com/en/productionDexhand',
+                note='Official Mass Production product-page banner; contextual product reference.',
+            ),
+        ],
+        ref_pages=[
+            'https://www.dex-robot.com/en/productionDexhand',
+            'https://github.com/DexRobot/dexrobot_urdf/blob/'
+            'eb5ecde3c71d5e88964d4bc37685bdaafea8e949/README.md',
+            'https://github.com/DexRobot/dexhand_sdk_cpp/blob/'
+            '9c59f7b7b52be9447289704d333cd0ec9a618f88/README.md',
+        ],
+        claims=[
+            'Live published GRI row 2b51cec7-26a0-40b9-8eff-cd85058b7bfc is '
+            'dexrobot-dexhand021-mass-production. Its image_meta.source_image incorrectly '
+            'points to DexHand021 S.png. That image is excluded as identity evidence; '
+            'no listing image or database field has been changed.',
+            'The official SDK at 9c59f7b7b52be9447289704d333cd0ec9a618f88 identifies '
+            'DX021 as the five-finger DexHand-021M. Its '
+            'urdf-models/urdf-021/urdf/dexhand021_left.urdf has Git blob '
+            'f7c268f8322eb56c9131b2c3cd05d2946c7a2e1a, identical to the licensed '
+            'dexrobot_urdf entry. All 57 referenced mesh Git blobs also match.',
+            'All 57 referenced mesh assets were downloaded: 31,112,588 bytes, no missing '
+            'resources or LFS pointers. The maker model repository supplies Apache-2.0 '
+            'LICENSE and no nested license/NOTICE override was found. The SDK itself '
+            'has no license file, and supplies identity evidence only, not imported assets.',
+            'Official MP product specifications give 292.6 mm length, 1 kg weight and '
+            '19 DoF. Unmodified source visual height is 292.90 mm and inertial mass '
+            '1.013 kg. Source palm/dorsal styling matches the official MP product image, '
+            'not the silver-center/black-perimeter Concept image.',
+            'Read-only physical-visual bounds excluding exactly the ten marker bodies are '
+            '95.687 x 191.486 x 292.615 mm in source XYZ. Height matches the maker 292.6 mm; '
+            'the spread thumb explains the large lateral envelope. Dimension-checked '
+            'omit_visual_markers declarations remove only the five 2-mm-radius spheres '
+            'and five 12 x 1 x 6 mm boxes, preserving physical mesh geometry.',
+            'The SDK describes 12 active DoF. The URDF has 20 revolute entries, including '
+            'near-fixed middle-finger spread (-0.001..0.001 rad). The maker README '
+            'explicitly says physical proximal/distal coupling is not encoded. '
+            'The product 19 DoF and SDK 12 active DoF must not be replaced by a '
+            'claim of 20 independent motors or zero hardware DoF.',
+            'Only l_f_link1_tip through l_f_link5_tip (five sphere visuals) and '
+            'l_f_link1_pad through l_f_link5_pad (five box visuals) are nonphysical '
+            'markers. The maker README labels them visualization/policy targets. '
+            'No physical mesh, scale or joint rest pose is to be changed.',
+            'Requested static viewer settings are motion=(?!), one whole-hand part, '
+            'explode=0 and internals=False. These settings suppress joints/explode/parts/'
+            'internals modes without falsifying the hardware DoF.',
+        ],
+        limits=(
+            dict(
+                en='Static exterior only: articulation, exploded view and internals are disabled. '
+                   'The maker lists 19 total DoF; its SDK describes 12 active DoF. The URDF '
+                   'contains 20 revolute entries and omits physical coupling, so it is not '
+                   'used to demonstrate independent joint motion. This is not a zero-DoF hand.',
+                zh='仅展示静态外观，禁用关节运动、爆炸视图及内部结构。制造商标称19个总自由度，'
+                   'SDK说明12个主动自由度。URDF含20个旋转关节条目且未建模实际联动，因此不演示独立关节运动。'
+                   '这不代表实物为零自由度。',
+            ),
+            dict(
+                en='Five fingertip spheres and five fingerpad boxes are nonphysical training/'
+                   'visualization markers and must be omitted. Physical meshes and source units '
+                   'are retained; marker-free height is approximately 292.615 mm versus the maker’s '
+                   '292.6 mm nominal length. Tactile sensing and force performance are not simulated.',
+                zh='五个指尖球体和五个指腹方块是非实物训练/可视化标记，须予移除。保留实物网格及源单位；'
+                   '移除标记后的高度约292.615毫米，制造商标称长度292.6毫米。不模拟触觉传感或力性能。',
+            ),
+        ),
+    ),
     # Current maker HX5 descriptions, matched to the SKU-specific 2025-11-20 drawings.
     # "rev2" is the upstream geometry revision, not a claimed retail generation name.
     *[dict(gri=f'robotis-hx5-d20-{suffix}', cat='dexterous-hand',
@@ -80,10 +190,35 @@ CATALOG = [
                'd9eac762787b10f3bfe00309be1704bb24a814f5/'
                'docusaurus/docs/systems/hx5_d20/specifications/hardware.mdx',
                'https://github.com/ROBOTIS-GIT/docs/blob/'
-               'd9eac762787b10f3bfe00309be1704bb24a814f5/'
-               'docusaurus/docs/systems/hx5_d20/resources/open_source.mdx'],
-           claims=[
-               f'Live GRI row robotis-hx5-d20-{suffix} is published, commercial, {side}, '
+                'd9eac762787b10f3bfe00309be1704bb24a814f5/'
+                'docusaurus/docs/systems/hx5_d20/resources/open_source.mdx'],
+            ref_images=[dict(
+                url='https://raw.githubusercontent.com/ROBOTIS-GIT/docs/'
+                    'd9eac762787b10f3bfe00309be1704bb24a814f5/'
+                    'docusaurus/static/img/systems/hx5_d20/specifications/hardware/hx5_d20_rev2.png',
+                page='https://github.com/ROBOTIS-GIT/docs/blob/'
+                     'd9eac762787b10f3bfe00309be1704bb24a814f5/'
+                     'docusaurus/docs/systems/hx5_d20/specifications/hardware.mdx',
+                note='WARNING: Pinned ROBOTIS rev2 hardware illustration, showing the RIGHT hand and optional wrist frame. '
+                     'This establishes family appearance/materials, not left-hand identity. '
+                     f'For exact {side}-hand SKU geometry inspect sources/HX5-D20-{suffix.upper()}-page1.png '
+                     'and its original PDF; the drawing is not mirrored or redrawn.')],
+            claims=[
+                f'LOCAL PRIMARY EVIDENCE: sources/HX5-D20-{suffix.upper()}.pdf contains the original '
+                f'maker drawing bytes fetched from {pdf_url}; sources/HX5-D20-{suffix.upper()}-page1.png '
+                'is the complete page rendered with macOS PDFKit and the matching -page1.txt is full-page '
+                'PDFKit text extraction. Read the PNG for spatial dimensions and title block. '
+                'sources/provenance.json records original URLs, SHA256 hashes and derived-file provenance. '
+                'The newly downloaded PDF bytes match the original audit copy exactly.',
+                'LOCAL SKU/REV2 BRIDGE: sources/hardware.mdx and sources/open_source.mdx are unmodified '
+                'ROBOTIS docs at d9eac762787b10f3bfe00309be1704bb24a814f5. '
+                'Read sources/hx5_d20_lineup_R.png for the maker suffix legend, and open_source.mdx '
+                'for the maker links to the rev2 MJCF directory and both separately named SKU drawings. '
+                'sources/download-2242.html (MLT) or sources/download-2239.html (MRT) preserves the '
+                'maker download response containing the Dropbox link. The SKU-to-source association '
+                'is corroborated by that documentation, handedness and drawing geometry; the PDF itself '
+                'does not print the repository selector rev2. No separate retail-generation name is invented.',
+                f'Live GRI row robotis-hx5-d20-{suffix} is published, commercial, {side}, '
                '20 DoF, XM335 and tactile sensing (robot_specs source 6610). '
                f'The maker product page identifies SKU {sku}.',
                'Maker hardware documentation and its hx5_d20_lineup_R.png explicitly decode '

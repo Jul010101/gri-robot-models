@@ -1,8 +1,54 @@
 # Additional source screening — 4 December 2026
 
 These are bounded screening results, not a claim that all available robot
-models have been exhausted. Last reconciled coverage: 205 published 3D models
-among 2,134 published listings.
+models have been exhausted. Last reconciled coverage: 208 published 3D models
+among 2,142 published listings.
+
+## ROBOTIS publication and ongoing candidates
+
+HX5-D20-MLT (`fc7b5324a821`) and MRT (`00884d2e9e54`) passed independent
+reviews and publication smoke checks. Recovery supplied original SKU drawing
+PDFs, full-page image/text and pinned maker lineup documentation with hashes;
+the earlier inaccessible-evidence holds are resolved.
+
+DexHand021 Mass Production is built as a static left-hand exterior: 57 visual
+bodies, no animated joints, one group and orbit-only controls. Ten explicitly
+identified nonphysical markers are omitted with shape/dimension checks; physical
+geometry and source kinematic relationships are preserved. Independent review
+is running. Marker support passed 262 full-suite tests and a separate 26-test
+targeted run. No hardware DoF is inferred from the viewer's disabled animation.
+
+Kepler K2's 53-mesh candidate is complete but lacks a verified geometry licence
+and exact V20A retail mapping. ROBOTO_ORIGIN's 24-mesh description is explicitly
+CERN-OHL-W-2.0, not its training module's BSD licence; compliance and the separate
+appearance module still need assessment. Both bounded findings are in the queue.
+Newly published Throwbot 2 and Taurob Inspector V8 joined the unaudited queue.
+
+## Six newly published drone listings
+
+Bounded searches of Deep Trekker product/support resources for DTG3, PHOTON,
+PIVOT, REVOLUTION and SPECTRA found no complete robot-geometry download with
+verified redistribution rights. Direct product requests returned 403, so some
+evidence was indexed official content. Photogrammetry outputs, a canoe example,
+wireframe illustrations and the physical die-cast DTG3 paperweight are not robot
+CAD. Public repository discovery did not establish an eligible asset.
+
+WingtraRAY product, technical-specification PDF, getting-started resources and
+the inventory of fourteen Wingtra software repositories did not establish an
+eligible RAY assembly. RAY is not WingtraOne GEN II; survey OBJ exports describe
+mapped sites, not the aircraft. Neither audit establishes worldwide absence or
+an explicit rights denial. Six queue rows now record incomplete source audits
+with their exact official product URLs; no outreach was sent.
+
+## RH56E2 listing correction
+
+Verified the maker's RH56E2 table independently: six active degrees of freedom,
+twelve joints; seventeen refers to tactile-sensor modules. Standard curation
+retired erroneous `active_dof=17` row 3728 and created `active_dof=6` row 15584
+with maker source 104. Existing `dof=6` row 6407 and all other specs were
+preserved. Persistent record:
+`data/pipeline/data/curated/inspire-robots-rh56e2.json` (GRI workspace path).
+The model remains held on mesh-rights provenance, not geometry completeness.
 
 ## XT32 and OS1 follow-up
 

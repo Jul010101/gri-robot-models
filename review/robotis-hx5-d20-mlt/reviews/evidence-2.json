@@ -1,0 +1,159 @@
+{
+ "role": "evidence",
+ "protocol": 4,
+ "version": "fc7b5324a821",
+ "model": "openai/gpt-6.1-terra",
+ "family": "gpt",
+ "session": "ses_dc14fcfc6ffeD9e2Hk8Okn1Ekr",
+ "started": "2026-12-04T01:34:23Z",
+ "seconds": 40,
+ "tools_used": [
+  "read",
+  "read",
+  "read",
+  "read",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "read",
+  "webfetch",
+  "webfetch",
+  "webfetch",
+  "webfetch"
+ ],
+ "tool_log": [
+  {
+   "tool": "read",
+   "target": "./facts.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/hardware.mdx",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/open_source.mdx",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/HX5-D20-MLT-page1.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/hx5_d20_lineup_R.png",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac5/robotis_hand_description/mujoco/hx5_d20_rev2",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://github.com/ROBOTIS-GIT/robotis_hand/blob/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_left.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "read",
+   "target": "sources/provenance.json",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/package.xml",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://api.github.com/repos/ROBOTIS-GIT/robotis_hand/git/trees/7730b76bbac51786b122023a7ab2afc17afc7d12?recursive=1",
+   "ok": true,
+   "note": null
+  },
+  {
+   "tool": "webfetch",
+   "target": "https://www.robotis.us",
+   "ok": true,
+   "note": null
+  }
+ ],
+ "errors": [],
+ "result": {
+  "verdict": "pass",
+  "criteria": {
+   "identity": {
+    "result": "pass",
+    "note": "The maker’s open-source documentation links the HX5-D20 rev2 MJCF and the HX5-D20-MLT drawing. The pinned file identifies a left HX5-D20 hand; the maker’s SKU legend decodes MLT as XM335, left, tactile. Its dimensions and joint layout also correspond to the MLT drawing."
+   },
+   "variant_label": {
+    "result": "pass",
+    "note": "The source is the left-hand rev2 file and names the XM335-T323-T actuator class. The maker’s SKU legend identifies T as tactile; the viewer limitations correctly say tactile sensing is not simulated."
+   },
+   "licence_covers_asset": {
+    "result": "pass",
+    "note": "The pinned robot-description package declares Apache 2.0, and its MJCF references meshes within that package. The repository tree shows no separate mesh licence or exclusion."
+   },
+   "licence_permits_use": {
+    "result": "pass",
+    "note": "Apache 2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and notices of changes. Facts state that the repository licence ships in the package."
+   },
+   "dimensions_vs_specs": {
+    "result": "pass",
+    "note": "The maker’s MLT drawing gives 243 mm height, 209.5 mm spread width and 65.4 mm depth; the converted model measures approximately 243.03 × 208.5 × 65.43 mm."
+   },
+   "dof_vs_specs": {
+    "result": "pass",
+    "note": "The maker specifies 20 DoF, four per finger. The pinned left MJCF declares joints 1–20, consistent with the converted model’s 20 moving joints."
+   },
+   "no_fabrication": {
+    "result": "pass",
+    "note": "The source contains a palm and 20 articulated finger links, consistent with the displayed groups and joint mode. The explode note describes visual separation, and the limitations disclose that tactile sensing and electronics are not simulated and that the wrist-frame set and accessories are omitted."
+   }
+  },
+  "defects": [],
+  "sources_checked": [
+   "facts.json",
+   "sources/hardware.mdx",
+   "sources/open_source.mdx",
+   "sources/hx5_d20_lineup_R.png",
+   "sources/HX5-D20-MLT-page1.png",
+   "sources/provenance.json",
+   "https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac5/robotis_hand_description/mujoco/hx5_d20_rev2",
+   "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_left.xml",
+   "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/package.xml",
+   "https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE",
+   "https://api.github.com/repos/ROBOTIS-GIT/robotis_hand/git/trees/7730b76bbac51786b122023a7ab2afc17afc7d12?recursive=1",
+   "https://www.robotis.us"
+  ],
+  "summary": "The maker’s rev2 left-hand model is consistent with the HX5-D20-MLT listing, dimensions and DoF, and its repository licence permits the proposed use."
+ },
+ "raw": "{\n  \"verdict\": \"pass\",\n  \"criteria\": {\n    \"identity\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker’s open-source documentation links the HX5-D20 rev2 MJCF and the HX5-D20-MLT drawing. The pinned file identifies a left HX5-D20 hand; the maker’s SKU legend decodes MLT as XM335, left, tactile. Its dimensions and joint layout also correspond to the MLT drawing.\"\n    },\n    \"variant_label\": {\n      \"result\": \"pass\",\n      \"note\": \"The source is the left-hand rev2 file and names the XM335-T323-T actuator class. The maker’s SKU legend identifies T as tactile; the viewer limitations correctly say tactile sensing is not simulated.\"\n    },\n    \"licence_covers_asset\": {\n      \"result\": \"pass\",\n      \"note\": \"The pinned robot-description package declares Apache 2.0, and its MJCF references meshes within that package. The repository tree shows no separate mesh licence or exclusion.\"\n    },\n    \"licence_permits_use\": {\n      \"result\": \"pass\",\n      \"note\": \"Apache 2.0 section 2 permits public display, derivative works and distribution in source or object form, including commercial use. Section 4 requires licence and applicable notice preservation and notices of changes. Facts state that the repository licence ships in the package.\"\n    },\n    \"dimensions_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker’s MLT drawing gives 243 mm height, 209.5 mm spread width and 65.4 mm depth; the converted model measures approximately 243.03 × 208.5 × 65.43 mm.\"\n    },\n    \"dof_vs_specs\": {\n      \"result\": \"pass\",\n      \"note\": \"The maker specifies 20 DoF, four per finger. The pinned left MJCF declares joints 1–20, consistent with the converted model’s 20 moving joints.\"\n    },\n    \"no_fabrication\": {\n      \"result\": \"pass\",\n      \"note\": \"The source contains a palm and 20 articulated finger links, consistent with the displayed groups and joint mode. The explode note describes visual separation, and the limitations disclose that tactile sensing and electronics are not simulated and that the wrist-frame set and accessories are omitted.\"\n    }\n  },\n  \"defects\": [],\n  \"sources_checked\": [\n    \"facts.json\",\n    \"sources/hardware.mdx\",\n    \"sources/open_source.mdx\",\n    \"sources/hx5_d20_lineup_R.png\",\n    \"sources/HX5-D20-MLT-page1.png\",\n    \"sources/provenance.json\",\n    \"https://github.com/ROBOTIS-GIT/robotis_hand/tree/7730b76bbac5/robotis_hand_description/mujoco/hx5_d20_rev2\",\n    \"https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/mujoco/hx5_d20_rev2/hx5_d20_left.xml\",\n    \"https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/robotis_hand_description/package.xml\",\n    \"https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_hand/7730b76bbac51786b122023a7ab2afc17afc7d12/LICENSE\",\n    \"https://api.github.com/repos/ROBOTIS-GIT/robotis_hand/git/trees/7730b76bbac51786b122023a7ab2afc17afc7d12?recursive=1\",\n    \"https://www.robotis.us\"\n  ],\n  \"summary\": \"The maker’s rev2 left-hand model is consistent with the HX5-D20-MLT listing, dimensions and DoF, and its repository licence permits the proposed use.\"\n}",
+ "sandbox": true,
+ "listing_sha": "61fdbe9ae218",
+ "evidence_basis": "47b99b0ecc4b"
+}
